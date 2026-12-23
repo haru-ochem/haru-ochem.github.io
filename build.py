@@ -29,3 +29,7 @@ addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method
   e.respondWith(caches.open(q?QN:N).then(async c=>{{const r=await c.match(e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(q&&n.ok)c.put(e.request,n.clone());return n}}))}});
 """)
 M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#fafbfd',theme_color='#fafbfd',categories=['education']);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
+# 2026-12-23 이사: 원본 폴더에 옛 주소가 남아 있어도 나가는 파일은 늘 새 주소로 (자산 앱과 주소를 나눔)
+for f in ['index.html']+js:
+    t=open(o+f,encoding='utf-8').read();n=t.replace('uosmk.github.io/ochem/','haru-ochem.github.io/')
+    if n!=t: open(o+f,'w',encoding='utf-8').write(n);print('옛 주소를 새 주소로 바꿈:',f)
