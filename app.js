@@ -848,6 +848,8 @@ function Quiz(){const s=S,q=s.q,ex=s.mode==='exam',sec=h('section.pad.grow.quiz'
       look?[h('div.nav',null,h('button.alt.pv0',{'aria-label':'이전 문제',disabled:s.look===0,on:()=>turn(-1)},chev()),va&&btn('변형 문제',()=>startVar(q,s.qt),'alt'),btn(s.look<s.log.length-1?'다음':'결과로',()=>turn(1)||leave()))]:
       s.kind==='dev'||s.kd==='bz'?null:
       h('div.nav',null,va&&btn('변형 4개',()=>startVar(q,s.qt),'alt'),btn(last?(s.mode==='les'?'수업 끝내기':'결과 보기'):'다음 문제',step))))}
+  // 그림이 없는 문제는 물음과 보기가 멀어지지 않게 위로 붙임
+  if(!box.querySelector('.mol,.fig,svg,table,.m3,.sch'))box.classList.add('txt');
   return sec}
 const pics0=q=>!!q.options?.every(o=>o.s);
 // 풀이 그림에서 빼는 용매
