@@ -39,7 +39,7 @@ addEventListener('message',e=>{{const K=e.data==='all'?['qb','vb','s3']:e.data==
 addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('version.json')||u.pathname.includes('/orgo-v7/'))return;const d=u.pathname.match(/\\/(qb|vb|s3)\\/\\d+\\.js$/)?.[1];
   e.respondWith(caches.open(d?D[d][0]:N).then(async c=>{{const r=await c.match(e.request.mode==='navigate'&&/^\\/(index\\.html)?$/.test(u.pathname)?'./':e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(d&&n.ok)c.put(e.request,n.clone());return n}}))}});
 """)
-M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#fbfcfe',theme_color='#fbfcfe',categories=['education'],shortcuts=[dict(name=n,url='./?go='+k,icons=[dict(src='icon-192.png',sizes='192x192',type='image/png')]) for n,k in(('이어서 배우기','next'),('오늘의 복습','rev'),('낱말 외우기','word'))]);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
+M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#fbfcfe',theme_color='#fbfcfe',categories=['education'],shortcuts=[dict(name=n,url='./?go='+k,icons=[dict(src='icon-192.png',sizes='192x192',type='image/png')]) for n,k in(('이어서 배우기','next'),('오늘의 복습','rev'),('개발자 모드','dev'))]);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
 # 2026-12-23 이사: 원본 폴더에 옛 주소가 남아 있어도 나가는 파일은 늘 새 주소로 (자산 앱과 주소를 나눔)
 for f in ['index.html']+js:
     t=open(o+f,encoding='utf-8').read();n=t.replace('uosmk.github.io/ochem/','haru-ochem.github.io/')

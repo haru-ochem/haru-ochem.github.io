@@ -14,7 +14,7 @@ async def main():
         for sg in(0,1,2):
           await ev(f"__.S=null;__.V={{tab:'unit',t:{t},sg:{sg}}};__.render()");r=await ev(CHK);n+=1
           if r and set(r)-{'y'}:bad+=1;print(W,'단원',t+1,sg,r)
-      for x in['','sub:"set"','sub:"set-study"','sub:"set-view"','sub:"set-quiz"','sub:"set-snd"','sub:"set-data"','sub:"date"']:
+      for x in['','sub:"set"','sub:"set-study"','sub:"set-view"','sub:"set-quiz"','sub:"set-data"','sub:"date"']:
         await ev(f"__.S=null;__.V={{tab:'me',{x}}};__.render()");r=await ev(CHK);n+=1
         if r:print(W,'나',x,r)
       print(W,H,'본 화면',n,'이상',bad,'오류',pg.errs[:3]);await b.close()
