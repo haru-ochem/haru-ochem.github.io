@@ -27,7 +27,7 @@ navigator.storage?.persist?.().catch(()=>{});
 // 설정의 업데이트 단추: 새 파일을 모두 받아 바꿔 끼울 때까지 기다림
 window.UPDATE=async()=>{const sw=navigator.serviceWorker;if(!sw)return true;const r=await sw.getRegistration();if(!r)return true;return new Promise(ok=>{const t=setTimeout(()=>ok(false),60000),done=()=>{clearTimeout(t);ok(true)};sw.addEventListener('controllerchange',done,{once:true});r.update().then(()=>{if(!r.installing&&!r.waiting)done()}).catch(()=>{clearTimeout(t);ok(false)})})};
 // 새 버전을 받으면, 막 연 참이고 아직 아무것도 누르지 않았을 때만 바로 바꿔 보여 줌
-if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(performance.now()<2e4&&history.state?.g!==1)return location.reload();fresh2=true;window.ONNEW?.()});
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(performance.now()<2e4&&!history.state?.g)return location.reload();fresh2=true;window.ONNEW?.()});
   // 쓰는 중에 새 버전이 왔으면, 수업 밖에서 앱을 내려놓았다가 다시 열 때 바꿔 보여 줌
   let fresh2=false;addEventListener('visibilitychange',()=>{if(fresh2&&!document.hidden&&window.IDLE?.())location.reload()});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage(navigator.connection?.saveData?'qb':'all'),4000))}
 // 문제(qb), 변형(vb), 입체(s3)를 폰에 받아 둔 수. 데이터 절약 모드에서는 문제만 저절로 받고, 나머지는 눌러서 받음
