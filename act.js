@@ -19,7 +19,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 7~2|any|Tap the carbonyl carbon.|carbonyl 탄소를 누르세요.|COC(=O)CC|2|산소와 두 줄로 이어진 탄소예요.|C=O의 탄소가 carbonyl 탄소예요.|0:산소와 한 줄로만 이어졌어요.;*:C=O의 탄소가 아니에요.
 7~3|any|Tap the amide nitrogen.|amide의 질소를 누르세요.|NCCC(=O)NC|5|C=O 바로 옆의 N을 찾으세요.|C=O에 바로 붙은 N이 amide예요. 다른 N은 amine이에요.|0:C=O와 떨어져 있어서 amine이에요.;*:질소가 아니에요.
 7~1|any|Tap the ether oxygen.|ether의 산소를 누르세요.|OCCOC|3|양쪽이 모두 탄소인 O예요.|산소 양쪽이 탄소면 ether, 한쪽이 H면 alcohol이에요.|0:한쪽이 H라서 alcohol이에요.;*:탄소예요.
-8~2|any|Tap the atom that holds the most acidic H.|가장 산성인 H를 가진 원자를 누르세요.|OCCC(=O)O|5|H가 떠난 뒤 −가 공명으로 퍼지는 곳이에요.|COOH의 H는 pKa 약 5, alcohol은 약 16이에요.|0:alcohol의 H는 pKa 약 16이라 훨씬 약해요.;4:이 O에는 H가 없어요.;*:C–H의 H는 거의 산성이 아니에요.
+8~2|any|Tap the atom that holds the most acidic H.|가장 산성인 H가 있는 원자를 누르세요.|OCCC(=O)O|5|H가 떠난 뒤 −가 공명으로 퍼지는 곳이에요.|COOH의 H는 pKa 약 5, alcohol은 약 16이에요.|0:alcohol의 H는 pKa 약 16이라 훨씬 약해요.;4:이 O에는 H가 없어요.;*:C–H의 H는 거의 산성이 아니에요.
 8~0|any|Tap the atom that takes H⁺ first.|H⁺를 먼저 받는 원자를 누르세요.|OCCN|3|전자쌍을 더 쉽게 내주는 원자예요.|N은 O보다 전자쌍을 덜 세게 붙잡아서 더 센 염기예요.|0:O는 전자쌍을 더 세게 붙잡아 N보다 약한 염기예요.;*:lone pair가 없어요.
 9~1|any|Tap carbon 2 of the parent chain.|주사슬의 2번 탄소를 누르세요.|CCCC(C)C|3|가지에 가까운 끝에서 세기 시작하세요.|오른쪽 끝에서 세면 가지가 2번이에요. 2-methylpentane이에요.|1:왼쪽에서 세면 가지가 4번이 돼요. 가지 번호가 작은 쪽에서 세세요.;*:2번 자리가 아니에요.
 9~1|all|Tap every carbon of the parent chain.|주사슬의 탄소를 모두 누르세요.|CC(CC)CCC|1,2,3,4,5,6|꺾여도 괜찮아요. 가장 길게 이어지는 길을 찾으세요.|탄소 6개짜리 길이 가장 길어요. 남은 하나가 methyl 가지예요.|0:이 탄소를 지나는 길은 5개짜리예요. 이것이 가지예요.
@@ -31,7 +31,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 13~0|any|Tap the leaving group.|이탈기를 누르세요.|OCCCBr|4|떠난 뒤에 편안한 것이에요.|Br⁻는 약한 염기라 잘 떠나요. OH⁻는 강한 염기라 못 떠나요.|0:OH⁻는 강한 염기라 그대로는 거의 못 떠나요.;*:탄소는 떠나지 않아요.
 13~1|any|Tap the carbon where SN2 is faster.|SN2가 더 빠른 탄소를 누르세요.|BrCCCC(C)(C)Br|1|뒤쪽이 덜 막힌 곳을 찾으세요.|1차 탄소는 뒤쪽이 열려 있어요. 3차는 막혀서 SN2가 거의 안 돼요.|4:3차라서 뒤쪽이 CH3들로 막혀 있어요.;*:이탈기가 붙은 탄소를 고르세요.
 13~3|any|Tap the carbon that forms a carbocation first.|탄소양이온이 먼저 되는 탄소를 누르세요.|BrCCCC(C)(C)Br|4|+를 도와줄 이웃이 많은 쪽이에요.|3차 carbocation이 1차보다 훨씬 안정해서 이쪽 Br이 먼저 떠나요.|1:1차 carbocation은 너무 불안정해서 거의 안 생겨요.;*:이탈기가 붙은 탄소를 고르세요.
-14~0|all|Tap every carbon that carries a beta hydrogen.|beta 수소를 가진 탄소를 모두 누르세요.|CC(Br)CC|0,3|이탈기가 붙은 탄소의 바로 옆이에요.|Br이 붙은 탄소가 alpha, 그 이웃이 beta예요.|1:Br이 붙은 alpha 탄소예요.;4:한 칸 더 떨어져 있어요.;*:탄소가 아니에요.
+14~0|all|Tap every carbon that carries a beta hydrogen.|beta 수소가 있는 탄소를 모두 누르세요.|CC(Br)CC|0,3|이탈기가 붙은 탄소의 바로 옆이에요.|Br이 붙은 탄소가 alpha, 그 이웃이 beta예요.|1:Br이 붙은 alpha 탄소예요.;4:한 칸 더 떨어져 있어요.;*:탄소가 아니에요.
 14~5|any|NaOCH2CH3 causes E2. Tap the carbon that loses H for the major product.|NaOCH2CH3로 E2가 일어나요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|1|더 많이 붙은 alkene이 되는 쪽이에요.|이 탄소가 H를 잃으면 탄소가 셋 붙은 2-methylbut-2-ene이 돼요. Zaitsev rule이에요.|3,4:덜 붙은 alkene이 되어 부생성물이에요.;0:이탈기 옆 탄소가 아니에요.;*:이탈기가 붙은 탄소에는 H가 없어요.
 14~5|any|The base is bulky tert-butoxide. Tap a carbon that loses H for the major product.|염기가 부피 큰 tert-butoxide예요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|3,4|덩치 큰 염기가 쉽게 닿는 H예요.|부피가 커서 바깥쪽 CH3의 H를 떼요. 덜 붙은 2-methylbut-1-ene이 많아요.|1:사슬 안쪽이라 덩치 큰 염기가 닿기 어려워요.;*:beta 탄소가 아니에요.
 15~3|any|HBr adds. Tap the carbon that gets H.|HBr이 붙어요. H가 붙는 탄소를 누르세요.|CC(C)=CC|3|수소가 더 많은 탄소예요.|H는 H 많은 탄소로 가고, +는 탄소가 많이 붙은 쪽에 생겨요.|1:H가 없는 탄소예요. 여기에는 Br이 붙어요.;*:이중결합의 탄소가 아니에요.
@@ -42,7 +42,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 21~4|all|O3, then Zn. Tap every carbon that becomes C=O.|O3, 그다음 Zn을 써요. C=O가 되는 탄소를 모두 누르세요.|CC(C)=CCC=C|1,3,5,6|이중결합이 있던 탄소를 모두 세세요.|이중결합마다 잘려서 양쪽 탄소가 각각 C=O가 돼요.|*:이중결합에 있던 탄소가 아니라 그대로 남아요.
 22~1|any|H2O, H2SO4 and HgSO4. Tap the carbon that becomes C=O.|H2O, H2SO4, HgSO4를 써요. C=O가 되는 탄소를 누르세요.|CCC#C|2|OH가 탄소 많은 쪽에 붙었다가 C=O로 바뀌어요.|안쪽 탄소에 OH가 붙은 enol이 ketone으로 바뀌어요.|3:R2BH를 쓸 때 C=O가 되는 자리예요.;*:삼중결합의 탄소가 아니에요.
 22~2|any|R2BH, then H2O2. Tap the carbon that becomes C=O.|R2BH, 그다음 H2O2를 써요. C=O가 되는 탄소를 누르세요.|CCC#C|3|B는 끝 탄소에 붙어요.|끝 탄소에 OH가 붙은 enol이 aldehyde로 바뀌어요.|2:물과 HgSO4를 쓸 때의 자리예요.;*:삼중결합의 탄소가 아니에요.
-23~0|any|Tap the carbon that holds the most acidic H.|가장 산성인 H를 가진 탄소를 누르세요.|C=CCCC#C|5|s 성분이 많을수록 −를 잘 견뎌요.|끝 alkyne의 C–H는 pKa 약 25, alkene은 약 44, alkane은 약 50이에요.|4:이 탄소에는 H가 없어요.;0,1:sp2 C–H라 pKa가 약 44예요.;*:sp3 C–H라 가장 약한 산이에요.
+23~0|any|Tap the carbon that holds the most acidic H.|가장 산성인 H가 있는 탄소를 누르세요.|C=CCCC#C|5|s 성분이 많을수록 −를 잘 견뎌요.|끝 alkyne의 C–H는 pKa 약 25, alkene은 약 44, alkane은 약 50이에요.|4:이 탄소에는 H가 없어요.;0,1:sp2 C–H라 pKa가 약 44예요.;*:sp3 C–H라 가장 약한 산이에요.
 24~2|any|Br2 and light. Tap the carbon that loses H most easily.|Br2와 빛을 써요. H를 가장 쉽게 잃는 탄소를 누르세요.|CC(C)CC|1|가장 안정한 radical이 생기는 자리예요.|3차 radical이 가장 안정하고, Br은 까다롭게 그 자리만 골라요.|3:2차 자리예요. 3차가 있으면 Br은 3차를 골라요.;*:1차 자리라 거의 반응하지 않아요.
 24~2|any|Tap the allylic carbon.|allylic 탄소를 누르세요.|C=CCCC|2|이중결합의 바로 옆이에요.|이중결합 바로 옆 sp3 탄소가 allylic이에요. NBS와 빛은 이 자리에 Br을 붙여요.|0,1:이중결합 자신의 탄소는 vinylic이에요.;*:이중결합에서 더 떨어져 있어요.
 25~1|any|Mg in ether. Tap the carbon that becomes a nucleophile.|ether 속에서 Mg를 넣어요. 친핵체가 되는 탄소를 누르세요.|CCCBr|2|Mg가 끼어드는 자리예요.|C–Mg가 되면 탄소가 전자를 더 가져 δ−가 돼요.|3:Br은 Mg와 함께 남아요.;*:Br이 붙어 있던 탄소가 아니에요.
@@ -61,7 +61,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 34~3|any|In DEPT-135, tap the carbon that points down.|DEPT-135에서 아래로 향하는 탄소를 누르세요.|CC(C)CO|3|CH2를 찾으세요.|CH2는 아래로, CH와 CH3는 위로 나와요.|1:CH라서 위로 나와요.;0,2:CH3라서 위로 나와요.;*:탄소가 아니에요.
 35~2|any|Tap the basic nitrogen.|염기로 일하는 질소를 누르세요.|C1=CN=CN1|2|전자쌍이 방향족 전자 6개에 끼지 않는 N이에요.|이중결합에 낀 N의 전자쌍은 고리 밖을 향해 H⁺를 받을 수 있어요.|4:이 N의 전자쌍은 방향족 전자 6개에 쓰여서 내주기 어려워요.;*:탄소예요.
 36~0|any|NaBH4 is added. Tap the carbon it attacks.|NaBH4를 넣어요. 공격받는 탄소를 누르세요.|O=CCCC(=O)OC|1|NaBH4는 순한 시약이에요.|NaBH4는 aldehyde와 ketone만 줄여요. ester는 그대로예요.|4:ester는 더 센 LiAlH4가 있어야 줄어요.;*:C=O의 탄소가 아니에요.
-36~3|any|Tap the atom that holds the more acidic H.|더 산성인 H를 가진 원자를 누르세요.|OCC1=CC=C(O)C=C1|6|−가 고리로 퍼질 수 있는 쪽이에요.|phenol의 O⁻는 고리로 퍼져서 pKa 약 10이에요. 보통 alcohol은 약 16이에요.|0:사이에 CH2가 있어 −가 고리로 퍼지지 못해요.;*:산소에 붙은 H를 견주세요.
+36~3|any|Tap the atom that holds the more acidic H.|더 산성인 H가 있는 원자를 누르세요.|OCC1=CC=C(O)C=C1|6|−가 고리로 퍼질 수 있는 쪽이에요.|phenol의 O⁻는 고리로 퍼져서 pKa 약 10이에요. 보통 alcohol은 약 16이에요.|0:사이에 CH2가 있어 −가 고리로 퍼지지 못해요.;*:산소에 붙은 H를 견주세요.
 37~3|any|Tap the C=O carbon that a nucleophile attacks faster.|친핵체가 더 빨리 공격하는 C=O 탄소를 누르세요.|O=CCCC(C)=O|1|덜 붐비고 δ+가 큰 쪽이에요.|aldehyde는 한쪽이 H라 덜 붐비고 전자도 덜 받아 더 잘 반응해요.|4:ketone은 양쪽이 탄소라 더 붐비고 덜 배고파요.;*:C=O의 탄소가 아니에요.
 38~4|any|(CH3)2CuLi, then H3O⁺. Tap the carbon that gets CH3.|(CH3)2CuLi, 그다음 H3O⁺를 써요. CH3가 붙는 탄소를 누르세요.|CC(=O)C=C|4|구리 시약은 두 칸 건너에 붙어요.|R2CuLi는 1,4 첨가를 해서 beta 탄소에 붙어요.|1:CH3Li를 쓸 때 붙는 자리예요.;3:H⁺를 받는 alpha 탄소예요.;*:공격받지 않아요.
 38~4|any|CH3Li, then H3O⁺. Tap the carbon that gets CH3.|CH3Li, 그다음 H3O⁺를 써요. CH3가 붙는 탄소를 누르세요.|CC(=O)C=C|1|세고 급한 친핵체는 C=O를 바로 쳐요.|RLi는 1,2 첨가를 해서 C=O 탄소에 붙어요.|4:(CH3)2CuLi를 쓸 때 붙는 자리예요.;*:공격받지 않아요.
@@ -137,7 +137,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 43~2|NaOH, heat|CC=O|CC=CC=O|CC(O)CC=O::여기서 멈추지 않아요. 가열하면 물이 빠져요.|aldol이 된 뒤 물이 빠져요.|물이 빠져 C=C와 C=O가 이어진 enone이 돼요.
 44~0|NaOCH2CH3; H3O⁺|CC(=O)OCC|CC(=O)CC(=O)OCC||같은 ester 둘을 잇고 OCH2CH3 하나를 떼세요.|alpha 탄소가 다른 ester의 C=O를 공격하고 ethoxide가 떠나 beta-keto ester가 돼요.
 45~3|Br2, NaOH|CCC(N)=O|CCN|CCCN::탄소 수가 그대로예요. C=O의 탄소가 CO2로 빠져요.|탄소가 하나 줄어요.|Hofmann 자리옮김이에요. C=O의 탄소가 CO2로 나가요.
-45~2|CH3NH2; NaBH4|CC(C)=O|CC(C)NC|CC(C)=NC::imine까지는 맞아요. NaBH4가 C=N을 줄여요.|C=N이 된 뒤 H가 붙어요.|reductive amination이에요. imine이 줄어 2차 amine이 돼요.`.split('\n').forEach((l,n)=>{const[h,rx,start,target,tr,hint,solution,own]=l.split('|'),[t,card]=h.split('~').map(Number),[qe,qk]=(own||'').split('='),traps=(tr||'').split(';;').filter(Boolean).map(x=>x.split('::'));
+45~2|CH3NH2; NaBH4|CC(C)=O|CC(C)NC|CC(C)=NC::imine까지는 맞아요. NaBH4가 C=N을 환원해요.|C=N이 된 뒤 H가 붙어요.|reductive amination이에요. imine이 줄어 2차 amine이 돼요.`.split('\n').forEach((l,n)=>{const[h,rx,start,target,tr,hint,solution,own]=l.split('|'),[t,card]=h.split('~').map(Number),[qe,qk]=(own||'').split('='),traps=(tr||'').split(';;').filter(Boolean).map(x=>x.split('::'));
   act(t,{g:'xd',type:'draw',key:'rx'+n,rx,start,target,traps,question:qe||`Edit the structure into the major product with ${rx.replaceAll(';',', then')}.`,ko:qk||`${rx.replaceAll(';',', 그다음')}와 반응했을 때의 주생성물로 그림을 고치세요.`,hint,solution,card})});
 
 // 시약 순서 놓기: 주제~카드|질문|번역|출발|목표|정답 순서|섞인 시약|힌트|풀이
@@ -154,7 +154,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 36~2|Turn 3-bromopropan-1-ol into pentane-1,4-diol.|3-bromopropan-1-ol을 pentane-1,4-diol로 바꾸세요.|OCCCBr|OCCCC(C)O|TMSCl ; Mg, ether ; CH3CHO ; H3O⁺|H2O|OH가 Grignard를 망치지 않게 먼저 가리세요.|OH를 TMS로 가리고 Grignard를 만들어 CH3CHO에 붙인 뒤, 산으로 TMS까지 떼요.
 39~3|Turn bromoethane into propanoic acid.|bromoethane을 propanoic acid로 바꾸세요.|CCBr|CCC(=O)O|Mg, ether ; CO2 ; H3O⁺|KMnO4 ; NaOH|탄소 하나를 더하는 방법이에요.|Grignard가 CO2를 공격하고, 산을 넣으면 COOH가 돼요.
 40~4|Turn acetic acid into N-methylacetamide.|acetic acid를 N-methylacetamide로 바꾸세요.|CC(=O)O|CC(=O)NC|SOCl2 ; CH3NH2|LiAlH4 ; NaOH|OH를 먼저 좋은 이탈기로 바꾸세요.|acid chloride로 활발하게 만든 뒤 amine을 넣어요. 바로 섞으면 염만 생겨요.
-41~2|Turn acetic acid into N-methylethanamine.|acetic acid를 N-methylethanamine으로 바꾸세요.|CC(=O)O|CCNC|SOCl2 ; CH3NH2 ; LiAlH4|PCC ; NaBH4|amide를 거쳐 가세요.|acid chloride, amide를 거쳐 C=O를 CH2로 줄여요. NaBH4는 amide를 못 줄여요.
+41~2|Turn acetic acid into N-methylethanamine.|acetic acid를 N-methylethanamine으로 바꾸세요.|CC(=O)O|CCNC|SOCl2 ; CH3NH2 ; LiAlH4|PCC ; NaBH4|amide를 거쳐 가세요.|acid chloride, amide를 거쳐 C=O를 CH2로 환원해요. NaBH4는 amide를 못 줄여요.
 42~5|Turn diethyl malonate into butanoic acid.|diethyl malonate를 butanoic acid로 바꾸세요.|CCOC(=O)CC(=O)OCC|CCCC(=O)O|NaOCH2CH3 ; CH3CH2Br ; H3O⁺, heat|NaBH4 ; CH3Br|사이의 CH2를 먼저 enolate로 만드세요.|enolate에 ethyl을 붙이고, 산과 열로 ester를 쪼개면 CO2 하나가 빠져요.
 45~4|Turn aniline into bromobenzene.|aniline을 bromobenzene으로 바꾸세요.|NC1=CC=CC=C1|BrC1=CC=CC=C1|NaNO2, HCl ; CuBr|Br2 ; FeBr3|질소를 날아가기 쉬운 모습으로 바꾸세요.|diazonium salt를 만든 뒤 CuBr로 N2를 Br로 바꿔요. Sandmeyer 반응이에요.
 45~2|Turn benzene into aniline.|benzene을 aniline으로 바꾸세요.|C1=CC=CC=C1|NC1=CC=CC=C1|HNO3, H2SO4 ; Fe, HCl ; NaOH|NH3 ; CuCN|질소는 NO2로 먼저 들어와요.|NO2를 붙이고 Fe와 산으로 줄인 뒤, 염기로 amine을 꺼내요.`.split('\n').forEach((l,n)=>{const[h,question,ko,from,to,want,extra,hint,solution]=l.split('|'),[t,card]=h.split('~').map(Number),sp=x=>x.split(' ; ').map(y=>y.trim());act(t,{g:'xo',type:'order',key:'ord'+n,question,ko,from,to,want:sp(want),extra:sp(extra),hint,solution,card})});

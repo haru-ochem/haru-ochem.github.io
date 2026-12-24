@@ -95,7 +95,7 @@ q:`0|(R)-X rotates light by +20°. What does (S)-X do under the same conditions?
 2|What makes a compound meso?|meso 화합물은 무엇 때문에 meso일까요?|A plane of symmetry inside~안에 있는 대칭면|No chiral centers at all~chiral center가 없음~중심은 있어요.|Two R centers~R 중심 둘~R과 S로 짝을 이뤄요.|A charge on carbon~탄소의 전하~전하와 상관없어요.|가운데를 접어 보세요.|중심이 있어도 대칭면이 있으면 거울상과 겹쳐요.|C[C@H](O)[C@H](O)C
 2|How many stereoisomers does butane-2,3-diol have?|butane-2,3-diol의 입체 이성질체는 몇 개일까요?|3|4~~R,S와 S,R이 같은 분자예요.|2~~R,R과 S,S 말고 하나 더 있어요.|1~~중심이 둘이에요.|최대 4개에서 겹치는 것을 빼세요.|R,R과 S,S, meso까지 3개예요.|CC(O)C(O)C
 3|Which pair has different boiling points?|끓는점이 다른 짝은 무엇일까요?|R,R and R,S~R,R과 R,S|R and S~R과 S~거울상끼리는 같아요.|R,R and S,S~R,R과 S,S~모두 반대라 거울상이에요.|R,S,R and S,R,S~R,S,R과 S,R,S~모두 반대라 거울상이에요.|거울상이 아닌 짝을 찾으세요.|하나만 달라서 diastereomer(부분입체 이성질체)예요.
-3|What is resolution in stereochemistry?|입체화학에서 분할은 무엇일까요?|Separating two enantiomers~두 거울상을 나누는 일|Mixing two enantiomers~두 거울상을 섞는 일~섞으면 racemic이 돼요.|Breaking a C–C bond~C–C 결합을 끊는 일~뼈대는 그대로예요.|Naming R and S~R과 S를 정하는 일~그것은 이름 규칙이에요.|나눈다는 뜻이에요.|diastereomer로 바꿔 나눈 뒤 되돌려요.`,
+3|What is resolution in stereochemistry?|입체화학에서 분할은 무엇일까요?|Separating two enantiomers~두 거울상을 나누는 일|Mixing two enantiomers~두 거울상을 섞는 일~섞으면 racemic이 돼요.|Breaking a C–C bond~C–C 결합을 끊는 일~뼈대는 그대로예요.|Naming R and S~R과 S를 정하는 일~이름 규칙이에요.|나눈다는 뜻이에요.|diastereomer로 바꿔 나눈 뒤 되돌려요.`,
 es:`Explain why a meso compound has chiral centers but is not chiral.|meso 화합물은 chiral center가 있는데 왜 chiral이 아닌지 설명하세요.|대칭면을 말한다;거울상과 겹침을 말한다;회전이 분자 안에서 지워짐을 말한다|한쪽 중심이 R, 다른 쪽이 S이고 붙은 것이 같아 가운데에 대칭면이 있어요. 그래서 거울상과 겹치고, 두 중심의 회전이 한 분자 안에서 지워져 빛을 돌리지 않아요.`},
 
 {t:['E/Z와 alkene의 안정성','이중결합의 이름과 편한 정도를 따져요','불포화도, E/Z 명명, alkene 안정성, 수소화열, 치환이 많을수록 안정'],pic:'C/C=C/C',goal:'분자식에서 고리와 π 결합 수를 알고 E/Z를 정할 수 있어요',life:'식용유의 불포화 지방은 대부분 cis(Z)예요. 꺾인 모양이라 잘 쌓이지 않아서 냉장고에서도 액체예요.',pre:[3,11],
@@ -189,7 +189,7 @@ st:`이중결합을 가위로 자르고, 잘린 두 끝에 O를 하나씩 달아
 시약은 *ozone*(오존), O3이고 뒤에 아연과 산을 넣어요. 이 반응이 *ozonolysis*(오존 분해)예요.
 거꾸로 쓰면 탐정이 돼요. 조각의 O를 떼고 마주 이으면 원래 alkene이 나와요.`,ask:['but-2-ene을 O3로 자르면?','ethanal 둘','propanone 둘','butanal 하나']}],
 q:`0|Which change is an oxidation?|산화인 변화는 무엇일까요?|Alcohol to ketone~alcohol에서 ketone|Alkene to alkane~alkene에서 alkane~H가 늘어 환원이에요.|Ketone to alcohol~ketone에서 alcohol~H가 늘어 환원이에요.|Alkene to alcohol~alkene에서 alcohol~물이 붙어 비겨요.|O가 늘거나 H가 주는 것을 찾으세요.|C–H가 줄고 C–O 결합이 늘어요.
-1|Why does Br2 add anti to an alkene?|Br2는 왜 alkene에 anti로 첨가할까요?|A bromonium ion blocks one face~bromonium이 한 면을 막아서|A metal holds both Br~금속이 Br 둘을 잡아서~그것은 H2예요.|Both Br come together~Br 둘이 함께 와서~그러면 syn이에요.|The alkene is a cation~alkene이 양이온이라서~alkene은 전자가 많아요.|첫 번째 Br이 어디에 있나요?|걸쳐 앉은 Br의 반대편으로 Br⁻가 들어와요.
+1|Why does Br2 add anti to an alkene?|Br2는 왜 alkene에 anti로 첨가할까요?|A bromonium ion blocks one face~bromonium이 한 면을 막아서|A metal holds both Br~금속이 Br 둘을 잡아서~H2예요.|Both Br come together~Br 둘이 함께 와서~그러면 syn이에요.|The alkene is a cation~alkene이 양이온이라서~alkene은 전자가 많아요.|첫 번째 Br이 어디에 있나요?|걸쳐 앉은 Br의 반대편으로 Br⁻가 들어와요.
 3|Which reagent turns an alkene into an epoxide?|alkene을 epoxide로 바꾸는 시약은 무엇일까요?|A peroxyacid, RCO3H~과산화산 RCO3H|OsO4~osmium tetroxide~OH 둘이 붙어요.|H2 with Pd~H2와 Pd~alkane이 돼요.|O3, then Zn~O3, 그다음 Zn~이중결합이 잘려요.|산소 하나만 건네주는 것이에요.|RCO3H가 산소 하나를 걸쳐 놓아요.
 3|OsO4 reacts with cyclohexene. What is the product?|OsO4가 cyclohexene과 반응해요. 생성물은 무엇일까요?|A cis diol~cis diol|A trans diol~trans diol~epoxide를 물로 열 때예요.|A ketone~ketone~잘리지 않아요.|A dibromide~dibromide~Br이 없어요.|두 O가 한꺼번에 같은 면에서 붙어요.|syn으로 붙어 cis-1,2-diol이에요.|~C1=CCCCC1
 4|Ozonolysis of an alkene gives only propanone. What was the alkene?|alkene을 오존 분해했더니 propanone만 나왔어요. alkene은 무엇이었을까요?|2,3-dimethylbut-2-ene|but-2-ene~~ethanal이 나와요.|propene~~조각이 둘로 달라요.|2-methylpropene~~한쪽은 CH2O예요.|O를 떼고 마주 이으세요.|propanone 둘을 마주 이으면 (CH3)2C=C(CH3)2예요.|CC(C)=O
@@ -203,7 +203,7 @@ c:[{h:'두 번 붙는 세 줄',e:'Addition to alkynes',p:'alkyne은 pi 결합이
 st:`삼중결합은 σ 하나와 π 둘이에요. π가 둘이니 첨가도 두 번 할 수 있어요.|CC#C!*1,2::propyne
 HBr을 한 번 붙이면 이중결합이 남아요. H는 H가 많은 끝 탄소로 가요.|CC(Br)=C!*2::한 번
 한 번 더 붙이면 Br은 또 같은 탄소로 가요. 먼저 붙은 Br이 + 전하를 전자쌍으로 달래 주기 때문이에요.|CC(Br)(Br)C!*2,3::두 번, 같은 탄소에 둘`,ask:['propyne에 HBr을 두 번 붙이면?','2,2-dibromo\u200bpropane','1,2-dibromo\u200bpropane','1,1-dibromo\u200bpropane']},
-{h:'물이 붙으면 C=O가 된다',e:'Hydration and tautomerism',p:'물이 붙으면 이중결합 탄소에 OH가 달린 *enol*이 생겨요. enol은 곧 C=O를 가진 *keto form*으로 바뀌어요. H 하나가 옮겨 가는 이 관계가 *tautomer*(호변 이성질체)예요.',m:[['CC(O)=C','enol'],['CC(C)=O','ketone']],
+{h:'물이 붙으면 C=O가 된다',e:'Hydration and tautomerism',p:'물이 붙으면 이중결합 탄소에 OH가 달린 *enol*이 생겨요. enol은 곧 C=O가 있는 *keto form*으로 바뀌어요. H 하나가 옮겨 가는 이 관계가 *tautomer*(호변 이성질체)예요.',m:[['CC(O)=C','enol'],['CC(C)=O','ketone']],
 st:`alkene에 물을 붙이면 alcohol이었어요. alkyne은 한 걸음이 더 있어요.|CC#C::propyne
 물과 수은 촉매를 쓰면 안쪽 탄소에 OH가 붙어요. 이중결합이 아직 남아 있어서 ene과 ol을 합쳐 *enol*이라고 불러요.|CC(O)=C!*2::enol
 enol은 불안정해요. O의 H가 탄소로 옮겨 가고 이중결합이 C=O로 옮겨요. 훨씬 편한 ketone이 돼요.|CC(C)=O!*1,3::ketone
@@ -217,7 +217,7 @@ st:`H2와 Pd를 쓰면 쉬지 않고 두 번 붙어 alkane이 돼요.|CC#CC::but
 중간에 멈추려면 촉매의 힘을 약하게 만들어요. 이것이 *Lindlar catalyst*예요. 금속 표면에서 같은 면으로 붙으니 cis예요.|C/C=C\\C::cis
 *liquid ammonia*에 녹인 sodium은 전자를 하나씩 건네요. 덩치끼리 멀어진 모양으로 굳어 trans가 돼요.|C/C=C/C::trans`,ask:['but-2-yne에서 trans alkene을 만드는 것은?','Na, NH3','H2, Lindlar','H2, Pd']}],
 q:`0|How many moles of HBr can add to one mole of propyne?|propyne 1몰에 HBr은 몇 몰까지 붙을 수 있을까요?|2|1~~π 결합이 하나 더 남아요.|3~~σ에는 붙지 않아요.|4~~π 결합은 둘이에요.|π 결합 수를 세세요.|π 결합이 2개라 두 번 붙어요.|CC#C
-1|An enol quickly changes into what?|enol은 곧 무엇으로 바뀔까요?|A carbonyl compound~carbonyl 화합물|An alkane~alkane~H2가 필요해요.|An alkyne~alkyne~거꾸로 가지 않아요.|An ether~ether~C–O–C가 아니에요.|C=O가 더 편해요.|H가 옮겨 가며 C=O를 가진 keto form이 돼요.
+1|An enol quickly changes into what?|enol은 곧 무엇으로 바뀔까요?|A carbonyl compound~carbonyl 화합물|An alkane~alkane~H2가 필요해요.|An alkyne~alkyne~거꾸로 가지 않아요.|An ether~ether~C–O–C가 아니에요.|C=O가 더 편해요.|H가 옮겨 가며 C=O가 있는 keto form이 돼요.
 1|Propyne reacts with H2O, H2SO4 and HgSO4. What is the product?|propyne이 물, 황산, 황산수은과 반응해요. 생성물은 무엇일까요?|propanone~propanone|propanal~propanal~borane 길의 생성물이에요.|propan-2-ol~propan-2-ol~alkene일 때의 생성물이에요.|propene~propene~H2가 필요해요.|OH가 안쪽에 붙고 한 번 더 바뀌어요.|안쪽 OH enol이 ketone으로 바뀌어요.|CC#C
 2|Which starting alkyne gives an aldehyde after hydroboration?|수소화붕소-산화 뒤에 aldehyde를 주는 alkyne은 무엇일까요?|but-1-yne~but-1-yne|but-2-yne~but-2-yne~안쪽이라 ketone이 돼요.|pent-2-yne~pent-2-yne~안쪽이라 ketone이 돼요.|hex-3-yne~hex-3-yne~안쪽이라 ketone이 돼요.|C=O가 사슬 끝에 오려면?|끝에 있는 alkyne이어야 OH가 끝에 붙어요.
 3|H2 with Lindlar catalyst reacts with but-2-yne. What forms?|H2와 Lindlar 촉매가 but-2-yne과 반응해요. 무엇이 생길까요?|cis-but-2-ene|trans-but-2-ene~~Na와 NH3를 쓸 때예요.|butane~butane~힘을 약하게 한 촉매라 멈춰요.|but-1-ene~but-1-ene~자리는 그대로예요.|H 둘이 같은 면에서 붙어요.|syn으로 한 번만 붙어 cis예요.|CC#CC
@@ -261,10 +261,10 @@ es:`You want to make 4-methylpent-2-yne. Why use 3-methylbut-1-yne and CH3Br, no
 
 {t:['radical 반응','전자가 하나씩 움직이는 반응이에요','radical 연쇄 반응, 개시·전파·종결, halogenation 선택성, allylic radical과 NBS, 과산화물 HBr, 첨가 중합'],pic:'C=Cc1ccccc1',goal:'연쇄 반응의 세 단계를 나누고 Br2와 Cl2의 차이를 말할 수 있어요',life:'비닐봉지의 저밀도 polyethylene, PVC 파이프, 스티로폼은 radical 중합으로 만들어요. 화학공학의 큰 공정이에요.',pre:[16,12],
 k:['radical은 짝 없는 전자 하나','개시, 전파, 종결의 연쇄','Br은 까다롭게 고르고 Cl은 덜 고른다','과산화물 + HBr은 Br이 끝으로'],
-c:[{h:'짝을 잃은 전자',e:'Radical',p:'짝 없는 전자 하나를 가진 원자나 분자가 *radical*이에요. 결합이 반반으로 갈라지는 *homolysis*(균일 분해)로 생겨요. 안정한 순서는 carbocation과 같아요.',r:[['homolysis','전자를 하나씩 나눠 가짐'],['heterolysis','한쪽이 둘 다 가져감'],['안정성','3차 > 2차 > 1차']],
+c:[{h:'짝을 잃은 전자',e:'Radical',p:'짝 없는 전자 하나가 있는 원자나 분자가 *radical*이에요. 결합이 반반으로 갈라지는 *homolysis*(균일 분해)로 생겨요. 안정한 순서는 carbocation과 같아요.',r:[['homolysis','전자를 하나씩 나눠 가짐'],['heterolysis','한쪽이 둘 다 가져감'],['안정성','3차 > 2차 > 1차']],
 st:`지금까지는 전자가 늘 두 개씩 짝지어 움직였어요. 이번에는 하나씩 움직여요.
 Cl2에 빛을 쬐면 결합이 반으로 갈라져 Cl 둘이 전자를 하나씩 나눠 가져요. 이것이 *homolysis*(균일 분해)예요.
-짝 없는 전자 하나를 가진 조각이 *radical*이에요. 점 하나를 찍어 Cl· 이라고 써요. 짝을 찾으려고 아주 활발해요.
+짝 없는 전자 하나가 있는 조각이 *radical*이에요. 점 하나를 찍어 Cl· 이라고 써요. 짝을 찾으려고 아주 활발해요.
 화살표도 달라요. 전자 하나가 움직일 때는 깃이 하나뿐인 낚싯바늘 화살표를 써요.
 탄소 radical도 전자가 모자라요. 그래서 이웃 탄소가 많은 3차가 가장 안정해요.`,ask:['radical이 가진 것은?','짝 없는 전자 하나','짝 없는 전자쌍 둘','양전하 하나']},
 {h:'꼬리를 무는 반응',e:'Chain reaction',p:'radical 반응은 *initiation*(개시), *propagation*(전파), *termination*(종결) 세 단계예요. 전파에서 radical 하나가 새 radical 하나를 만들어 계속 이어져요.',r:[['개시','radical 0 → 2개'],['전파','1 → 1개'],['종결','2 → 0개']],
@@ -283,13 +283,13 @@ st:`과산화물은 쉽게 갈라져 radical을 만들어요. 이 radical이 alk
 π 전자 하나는 새 결합에 쓰이고 하나는 반대쪽 탄소에 남아요. 또 radical이니 다음 alkene에 붙어요.
 수천 번 되풀이하면 긴 사슬이 돼요. 작은 조각이 *monomer*(단량체), 긴 사슬이 *polymer*(고분자)예요.|CCCCCCCC::polyethylene의 한 토막
 HBr에 과산화물을 넣으면 Br·이 먼저 alkene 끝에 붙어요. 더 안정한 radical이 안쪽에 남기 때문이에요. 그래서 결과가 Markovnikov와 반대예요.|CCCBr!*3::Br이 끝에`,ask:['propene에 HBr과 과산화물을 쓰면?','1-bromo\u200bpropane','2-bromo\u200bpropane','1,2-dibromo\u200bpropane']}],
-q:`0|What is a radical?|radical은 무엇일까요?|It has one unpaired electron~짝 없는 전자 하나를 가진 것|It has only a lone pair~전자쌍만 가진 것~짝이 있으면 radical이 아니에요.|A carbon with a positive charge~양전하를 띤 탄소~그것은 carbocation이에요.|A carbon with a negative charge~음전하를 띤 탄소~그것은 carbanion이에요.|점 하나를 떠올리세요.|unpaired electron(짝 없는 전자)이 하나 있어요.
+q:`0|What is a radical?|radical은 무엇일까요?|It has one unpaired electron~짝 없는 전자 하나가 있는 것|It has only a lone pair~전자쌍만 가진 것~짝이 있으면 radical이 아니에요.|A carbon with a positive charge~양전하를 띤 탄소~carbocation이에요.|A carbon with a negative charge~음전하를 띤 탄소~carbanion이에요.|점 하나를 떠올리세요.|unpaired electron(짝 없는 전자)이 하나 있어요.
 1|In which step are two radicals made from a neutral molecule?|중성 분자에서 radical 둘이 생기는 단계는 무엇일까요?|Initiation~개시|Propagation~전파~하나가 들어가 하나가 나와요.|Termination~종결~둘이 만나 사라져요.|Hydration~수화~물이 붙는 반응이에요.|맨 처음 단계예요.|빛이나 열이 결합을 반으로 갈라 시작해요.
 1|Two methyl radicals join to form ethane. Which step is this?|methyl radical 둘이 만나 ethane이 돼요. 어느 단계일까요?|Termination~종결|Initiation~개시~radical이 생기는 단계예요.|Propagation~전파~radical 수가 그대로여야 해요.|Elimination~제거~이중결합이 안 생겨요.|radical 수가 어떻게 됐나요?|radical이 둘에서 0으로 줄어 끝나요.
 2|2-methylpropane reacts with Br2 and light. What is the major product?|2-methylpropane이 Br2와 빛으로 반응해요. 주생성물은 무엇일까요?|2-bromo-2-methylpropane|1-bromo-2-methylpropane~~Br은 3차 H를 골라 떼요.|2-methylpropene~~halogen이 붙는 반응이에요.|2-bromobutane~~탄소 뼈대는 바뀌지 않아요.|가장 안정한 radical을 떠올리세요.|3차 radical을 거쳐 3차 탄소에 Br이 붙어요.|CC(C)C
 2|Why is Br2 more selective than Cl2?|Br2는 왜 Cl2보다 선택적일까요?|Br radical is less reactive~Br radical이 덜 활발해서|Br radical is smaller~Br radical이 더 작아서~Br이 더 커요.|Br2 needs no light~Br2는 빛이 필요 없어서~둘 다 빛이나 열이 필요해요.|Br radical has a charge~Br radical이 전하를 띠어서~radical은 중성이에요.|급한 쪽과 느긋한 쪽을 떠올리세요.|덜 활발해서 안정한 radical 쪽을 골라요.
 3|HBr adds to propene with peroxides. Where does Br go?|과산화물과 함께 HBr이 propene에 붙어요. Br은 어디로 갈까요?|The end carbon~끝 탄소|The middle carbon~가운데 탄소~과산화물이 없을 때예요.|Both carbons~두 탄소 모두~HBr에는 Br이 하나예요.|The methyl carbon~methyl 탄소~이중결합에 붙어요.|Br radical이 먼저 붙어요.|Br·이 끝에 붙어 안정한 2차 radical을 남겨요.|CC=C
-3|What is the monomer of polyethylene?|polyethylene의 단량체는 무엇일까요?|ethene~ethene|ethane~ethane~π 결합이 있어야 이어져요.|ethanol~ethanol~OH가 없어요.|propene~propene~그것은 polypropylene이에요.|이름 속 ethylene의 다른 이름이에요.|ethylene은 ethene이에요.`,
+3|What is the monomer of polyethylene?|polyethylene의 단량체는 무엇일까요?|ethene~ethene|ethane~ethane~π 결합이 있어야 이어져요.|ethanol~ethanol~OH가 없어요.|propene~propene~polypropylene이에요.|이름 속 ethylene의 다른 이름이에요.|ethylene은 ethene이에요.`,
 es:`Why does radical bromination give mainly one product while chlorination gives a mixture?|radical bromination은 왜 주로 한 생성물을 주고 염소화는 섞인 것을 줄까요?|Br radical이 덜 활발함을 말한다;radical 안정성을 말한다;Cl은 덜 고름을 말한다|Br·은 덜 활발해서 H를 떼는 단계가 어렵고, 전이 상태가 radical을 많이 닮아요. 그래서 안정한 3차 radical 쪽만 골라요. Cl·은 활발해서 어느 H든 쉽게 떼어 여러 생성물이 섞여요.`},
 // ───────── 7부 ─────────
 {t:['halide와 Grignard','alcohol을 바꾸고 탄소를 친핵체로 뒤집어요','alcohol에서 halide 만들기(HX, SOCl2, PBr3), Grignard 시약, 양성자와의 반응, Gilman 시약 짝지음'],pic:'CCBr',goal:'alcohol을 halide로, halide를 Grignard 시약으로 바꿀 수 있어요',life:'Grignard는 이 시약으로 1912년 노벨상을 받았어요. 지금도 향료와 약을 만드는 공장에서 큰 통으로 쓰여요.',pre:[13],
@@ -411,7 +411,7 @@ q:`1|Which alcohol cannot be oxidized by chromic acid?|chromic acid로 산화되
 3|CH3O- opens 1,2-epoxypropane. Which carbon does it attack?|CH3O⁻가 1,2-epoxypropane을 열어요. 어느 탄소를 칠까요?|The CH2 end~끝의 CH2|The CH carbon~가운데 CH~산성일 때 더 유리해요.|The CH3 carbon~CH3 탄소~고리 밖이에요.|The oxygen~산소~전자가 많은 곳이에요.|SN2는 넓은 쪽을 좋아해요.|염기성에서는 덜 붐비는 CH2를 쳐요.|CC1CO1
 0|What forms when ethanol reacts with sodium metal?|ethanol이 sodium 금속과 반응하면 무엇이 생길까요?|Sodium ethoxide and H2~sodium ethoxide와 H2|Ethane and NaOH~ethane과 NaOH~C–O는 그대로예요.|Ethene and water~ethene과 물~산과 가열일 때예요.|Ethanal and NaH~ethanal과 NaH~산화가 아니에요.|O–H의 H가 떨어져요.|H가 H2로 나가고 alkoxide가 남아요.|CCO
 0|Why does ethanol boil higher than dimethyl ether?|ethanol은 왜 dimethyl ether보다 높은 온도에서 끓을까요?|It forms hydrogen bonds~수소 결합을 해서|It is heavier~더 무거워서~분자량이 같아요.|It has a double bond~이중결합이 있어서~둘 다 없어요.|It is an ion~이온이라서~둘 다 중성이에요.|O–H가 있는 쪽을 보세요.|O–H끼리 hydrogen bond(수소 결합)를 해요.
-1|Cyclohexanol is oxidized. What is the product?|cyclohexanol을 산화해요. 생성물은 무엇일까요?|cyclohexanone~cyclohexanone|cyclohexane~cyclohexane~그것은 환원이에요.|cyclohexene~cyclohexene~그것은 탈수예요.|hexanoic acid~hexanoic acid~고리는 열리지 않아요.|몇 차 alcohol인가요?|2차라서 ketone이 돼요.|OC1CCCCC1`,
+1|Cyclohexanol is oxidized. What is the product?|cyclohexanol을 산화해요. 생성물은 무엇일까요?|cyclohexanone~cyclohexanone|cyclohexane~cyclohexane~환원이에요.|cyclohexene~cyclohexene~탈수예요.|hexanoic acid~hexanoic acid~고리는 열리지 않아요.|몇 차 alcohol인가요?|2차라서 ketone이 돼요.|OC1CCCCC1`,
 es:`Why can PCC give an aldehyde while aqueous chromic acid gives a carboxylic acid?|PCC는 aldehyde를 주는데 물 속 chromic acid는 왜 carboxylic acid를 줄까요?|1차 alcohol이 aldehyde를 거침을 말한다;물이 더해짐을 말한다;PCC는 물이 없어 멈춤을 말한다|1차 alcohol은 먼저 aldehyde가 돼요. 물이 있으면 aldehyde에 물이 붙어 OH가 새로 생기고, 이것이 한 번 더 산화돼 acid가 돼요. PCC는 물 없는 용매에서 써서 aldehyde에서 멈춰요.`},
 
 {t:['conjugated diene','이중결합이 한 칸 건너 있을 때 생기는 일이에요','conjugation 안정성, 1,2-와 1,4-첨가, 속도론적·열역학적 조절, Diels–Alder 반응, UV'],pic:'C=CC=C',goal:'1,2-첨가와 1,4-첨가를 가르고 Diels–Alder 생성물을 알아볼 수 있어요',life:'당근의 주황색은 이중결합 11개가 한 칸씩 건너 이어진 beta-carotene 때문이에요.',pre:[6,15,16],
@@ -442,7 +442,7 @@ q:`0|Which diene is conjugated?|conjugated diene은 무엇일까요?|penta-1,3-d
 1|Why do two products form when HBr adds to a conjugated diene?|conjugated diene에 HBr이 붙을 때 왜 생성물이 둘일까요?|Two carbons share the cation~+를 두 탄소가 나눠서|HBr has two H atoms~HBr에 H가 둘이라서~하나뿐이에요.|The diene breaks in half~diene이 반으로 갈라져서~뼈대는 그대로예요.|Br adds before H~Br이 H보다 먼저 붙어서~H⁺가 먼저예요.|공명 구조를 그려 보세요.|allylic carbocation의 +가 2번과 4번에 퍼져요.
 3|How many pi electrons move in a Diels-Alder reaction?|Diels–Alder 반응에서 움직이는 π 전자는 몇 개일까요?|6|4~~dienophile의 2개를 더하세요.|2~~diene의 4개를 더하세요.|8~~π 결합은 모두 셋이에요.|π 결합 수에 2를 곱하세요.|diene 4개와 dienophile 2개, 모두 6개예요.
 3|What shape must the diene have to react?|diene이 반응하려면 어떤 모양이어야 할까요?|s-cis|s-trans~~양 끝이 너무 멀어요.|chair~의자형~고리의 모양이에요.|staggered~엇갈린 형태~단일결합 이야기예요.|양 끝이 같은 쪽을 봐야 해요.|s-cis라야 양 끝이 dienophile에 닿아요.
-2|What does thermodynamic control mean?|열역학적 조절은 무슨 뜻일까요?|The more stable product wins~더 안정한 생성물이 이김|The faster product wins~더 빠른 생성물이 이김~그것은 kinetic control이에요.|No product forms~생성물이 없음~가열하면 잘 생겨요.|Only light matters~빛만 중요함~온도가 중요해요.|뜨거우면 되돌아갈 수 있어요.|오가다가 더 안정한 쪽에 모여요.
+2|What does thermodynamic control mean?|열역학적 조절은 무슨 뜻일까요?|The more stable product wins~더 안정한 생성물이 이김|The faster product wins~더 빠른 생성물이 이김~kinetic control이에요.|No product forms~생성물이 없음~가열하면 잘 생겨요.|Only light matters~빛만 중요함~온도가 중요해요.|뜨거우면 되돌아갈 수 있어요.|오가다가 더 안정한 쪽에 모여요.
 0|What happens to light absorption as conjugation gets longer?|conjugation이 길어지면 빛 흡수는 어떻게 될까요?|It moves to longer wavelength~긴 파장으로 옮겨 감|It moves to shorter wavelength~짧은 파장으로 옮겨 감~거꾸로예요.|It disappears~사라짐~오히려 색이 보여요.|It stays the same~그대로~길이에 따라 달라져요.|당근의 색을 떠올리세요.|길수록 에너지 간격이 줄어 긴 파장을 흡수하고 색이 보여요.`,
 es:`Explain why temperature changes the product ratio when HBr adds to buta-1,3-diene.|buta-1,3-diene에 HBr이 붙을 때 온도가 왜 생성물 비율을 바꾸는지 설명하세요.|차가울 때 빠른 1,2를 말한다;뜨거울 때 되돌아감을 말한다;1,4가 더 안정한 이유를 말한다|차가우면 되돌아갈 힘이 없어 언덕이 낮은 1,2가 많아요. 뜨거우면 반응이 되돌아가며 평형을 이뤄, 이중결합에 탄소가 더 많이 붙은 안정한 1,4가 많아져요.`},
 
@@ -512,7 +512,7 @@ H 신호가 하나뿐이니 H 6개가 모두 똑같은 자리예요. C=O 양쪽�
 질량 분석도 도와줘요. Br은 79와 81이 반반이라 M과 M+2가 똑같은 키로 나와요. Cl은 35와 37이 3대 1이에요.`,ask:['M과 M+2가 똑같은 크기예요. 무엇이 들었나요?','Br','Cl','N']}],
 q:`1|An IR spectrum has a strong peak at 1715. Which group is present?|IR에서 1715에 센 봉우리가 있어요. 어떤 작용기가 있을까요?|C=O~carbonyl|O–H~~3300 근처의 넓은 봉우리예요.|C≡N~~2250 근처예요.|C–H~~3000 근처예요.|1700의 주인을 떠올리세요.|1670에서 1780 사이의 센 봉우리는 C=O예요.
 1|A broad IR peak near 3300 and no peak near 1700 suggest which compound?|3300 근처에 넓은 봉우리가 있고 1700에는 없어요. 어떤 화합물일까요?|An alcohol~alcohol|A ketone~ketone~1700에 봉우리가 있어야 해요.|A carboxylic acid~carboxylic acid~1700에도 있어야 해요.|An alkane~alkane~O–H가 없어요.|O–H는 있고 C=O는 없어요.|넓은 O–H만 있으니 alcohol이에요.
-3|How many lines does the CH3 of CH3CH2Br show in the 1H NMR?|CH3CH2Br의 CH3는 1H NMR에서 몇 줄로 보일까요?|3|4~~그것은 CH2예요.|2~~옆 H의 수에 1을 더해요.|1~~옆에 H가 있어요.|옆 탄소의 H를 세고 1을 더하세요.|옆의 CH2에 H가 2개라 2 + 1 = 3줄이에요.|CCBr
+3|How many lines does the CH3 of CH3CH2Br show in the 1H NMR?|CH3CH2Br의 CH3는 1H NMR에서 몇 줄로 보일까요?|3|4~~CH2예요.|2~~옆 H의 수에 1을 더해요.|1~~옆에 H가 있어요.|옆 탄소의 H를 세고 1을 더하세요.|옆의 CH2에 H가 2개라 2 + 1 = 3줄이에요.|CCBr
 4|In a mass spectrum, M and M+2 have equal height. Which atom is present?|질량 스펙트럼에서 M과 M+2의 높이가 같아요. 어떤 원자가 있을까요?|Br~bromine|Cl~염소~그러면 3 대 1이에요.|O~산소~M+2가 아주 작아요.|F~fluorine~한 종류뿐이에요.|두 동위원소가 반반인 원소예요.|79Br과 81Br이 거의 1:1이에요.
 3|Which H has the largest chemical shift?|화학적 이동이 가장 큰 H는 무엇일까요?|COOH|CH3 of an alkane~alkane의 CH3~1 근처로 가장 작아요.|benzene H~benzene의 H~7 근처예요.|H next to O~O 옆의 H~3에서 4 사이예요.|10이 넘는 H를 찾으세요.|carboxylic acid의 H는 10에서 13 사이예요.
 4|C3H6O shows one 1H NMR signal and an IR peak at 1715. What is it?|C3H6O가 1H NMR 신호 하나와 IR 1715 봉우리를 보여요. 무엇일까요?|propanone~propanone|propanal~propanal~신호가 셋이에요.|prop-2-en-1-ol~~C=O가 없어요.|propan-2-ol~propan-2-ol~H가 8개예요.|H 6개가 모두 똑같은 자리예요.|C=O 양쪽에 똑같은 CH3가 있어요.

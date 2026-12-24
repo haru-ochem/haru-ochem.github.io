@@ -11,8 +11,11 @@
 | 어디 | 무엇 | 고쳐도 되나 |
 | --- | --- | --- |
 | 맨 위 폴더 | 폰에서 열리는 앱 | 네. 앱의 기준은 여기 하나예요 |
-| `qb/1.js`~`46.js`, `qbn.js`, `ex.js` | 단계별 문제 3,740개와 개념마다 붙는 예제 296개 | 직접 고치지 말고 `tools/v9`로 다시 만들기 |
-| `qxy.js` | 문제에 나오는 구조 1,189개의 그림 좌표(RDKit) | 직접 고치지 않기 |
+| `qb/1.js`~`46.js`, `qbn.js`, `ex.js` | 단계별 문제 3,740개와 개념마다 붙는 예제 296개 | 버전 10에서 `tools/v10`으로 다듬음. 고친 뒤 `exopt.py`를 돌려 예제도 맞추기 |
+| `vb/1.js`~`46.js`, `vbn.js` | 변형 문제 11,089개(유형 218개)와 유형 표 | 직접 고치지 말고 `tools/v10/var`로 다시 만들기 |
+| `s3/0.js`~`39.js` | 구조 6,900개의 입체 좌표(RDKit ETKDG, MMFF94) | 직접 고치지 않기. 더할 때는 `tools/v10/add3.py` |
+| `xy.js` | 구조식 그림 좌표(RDKit). 변형에만 나오는 것은 `vb/` 안에 있음 | 직접 고치지 않기 |
+| `les.js`, `ref.js` | 단원별 수업 나눔과 까닭, 표 모음 | 네 |
 | `lec/` | 강의 원고. `node lec/mk.mjs`가 `lec.js`로 바꿈 | 네. 설명, 낱말, 이름 퍼즐, 형식 전하 문제는 여기서 고치기 |
 | `lec.js`, `db.js` | 만들어진 강의와 구조식 자료(이름은 OPSIN, 좌표는 RDKit) | 직접 고치지 않기 |
 | `orgo-v7/` | 문제은행 원본 5,947개와 참고 자료 | 아니요. 원본 그대로 보관 |
@@ -21,7 +24,10 @@
 
 - 사이트는 `main`에서 바로 열려요. 2026-12-23에 uosmk.github.io/ochem에서 옮겼어요(자산 앱과 주소를 나누려고). 이 조직에는 다른 앱을 올리지 않아요. `orgo-v7/README.md`의 설명과 달라요.
 - `orgo-v7/orgo_learning_hub_app.html`은 참고용 시안이에요. 앱에는 쓰지 않아요.
-- 되돌릴 곳: 버전 8은 커밋 `4297864`, 버전 7은 커밋 `9a81751`, 문제은행을 넣기 전 버전 6은 커밋 `0ffe115`예요.
+- 되돌릴 곳: 버전 9는 이 저장소의 커밋 `5205416`, 버전 8은 옛 저장소(uosmk/ochem)의 커밋 `4297864`, 버전 7은 커밋 `9a81751`, 문제은행을 넣기 전 버전 6은 커밋 `0ffe115`예요.
+- 버전 10 자료를 다시 만드는 순서: `var/out.py go` → `mkvb.py` → `vfix.py` → `krfix.py`. 문제은행은 `remap` → `hint` → `qmisc` → `head2 go` → `figback go` → `onestep` → `tone` → `broken` → `krfix` → `exopt`. `head2`는 한 번만 돌려요.
+- 검사: `tools/v10/test/dev.py 종류 너비 높이 몫/전체`가 앱의 개발자 모드 길을 따라 화면(scr), 수업(les), 문제(q), 변형(v)을 모두 열어 봐요. `site.py`는 인터넷을 끊고, `mig11.py`는 버전 9 기록을 옮겨 확인해요.
+- 버전 10에서 찾은 결점과 고친 방법: `docs/v10-결점과-고친-것.md`
 - `lec/`, `tools/` 안의 폴더 위치는 작업 컴퓨터 기준이에요.
 
 쓴 것: [SmilesDrawer](https://github.com/reymond-group/smilesDrawer)(MIT), [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1, 쓰는 글자만 추림)
