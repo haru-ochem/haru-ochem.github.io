@@ -1,6 +1,6 @@
 4-1a N namer | 1,4-Dimethylcyclohexane
 4-1b N namer | 1-Methyl-3-propylcyclopentane
-4-1c N namer | 3-Cyclobutylpentane | (1-ethylpropyl)cyclobutane;고리보다 사슬의 탄소가 많으면 사슬이 주인이에요. | 2-cyclobutylpentane;고리는 사슬의 가운데 탄소에 붙어 있어요. | 3-cyclopentylpentane;고리의 탄소는 4개예요. | 사슬은 탄소 5개, 고리는 4개라 사슬이 주인이에요. / 고리는 cyclobutyl이라는 가지예요. / 사슬의 3번에 붙어 3-cyclobutylpentane이에요.
+4-1c N namer | 3-Cyclobutylpentane | 3-cyclobutylhexane;사슬의 탄소는 5개예요. | 2-cyclobutylpentane;고리는 사슬의 가운데 탄소에 붙어 있어요. | 3-cyclopentylpentane;고리의 탄소는 4개예요. | 사슬은 탄소 5개, 고리는 4개라 사슬이 주인이에요. / 고리는 cyclobutyl이라는 가지예요. / 사슬의 3번에 붙어 3-cyclobutylpentane이에요.
 4-1d N namer | 1-Bromo-4-ethylcyclodecane
 4-1e N namer | 1-Isopropyl-2-methylcyclohexane | 1-methyl-2-isopropylcyclohexane;알파벳이 앞선 isopropyl이 1번이에요. | 1-isopropyl-6-methylcyclohexane;먼 길로 돌아 번호를 매겼어요. | 2-isopropyl-1-methylcyclohexane;1번은 알파벳이 앞선 가지에 줘요. | 고리의 탄소가 6개라 cyclohexane이에요. / 두 가지가 이웃해 있어 1번과 2번이에요. / i가 m보다 앞이라 isopropyl이 1번이에요.
 4-1f N namer | 4-Bromo-1-tert-butyl-2-methylcycloheptane | 1-bromo-4-tert-butyl-5-methylcycloheptane;1,4,5보다 1,2,4가 작아요. | 5-bromo-1-tert-butyl-2-methylcycloheptane;Br은 methyl에서 두 칸 떨어져 있어요. | 1-tert-butyl-4-bromo-2-methylcycloheptane;적는 차례는 알파벳 순이라 bromo가 먼저예요. | 고리의 탄소가 7개예요. / 번호의 묶음이 가장 작은 1,2,4가 되게 매겨요. / 적는 차례는 bromo, butyl, methyl이에요.

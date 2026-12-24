@@ -77,7 +77,7 @@
 7-35c # ihd | C9H?NO has one ring and three double bonds. How many hydrogens? | C9H?NO에는 고리 하나와 이중결합 셋이 있어요. 수소는 몇 개일까요? | 13 개 | 불포화도는 4예요. | 최대 2 × 9 + 2 + 1 = 21개예요. / 21 − 4 × 2 = 13개예요.
 7-36 # ihd | Loratadine has four rings, eight double bonds, and the formula C22H?ClN2O2. How many hydrogens? | loratadine은 고리 넷, 이중결합 여덟에 C22H?ClN2O2예요. 수소는 몇 개일까요? | 23 개 | 불포화도는 12예요. | H와 Cl의 최대 수는 2 × 22 + 2 + 2 = 48이에요. / 48 − 12 × 2 = 24예요. / Cl 하나를 빼면 23개예요.
 7-37a N ez | trans-4-methylhex-2-ene | cis-4-methylhex-2-ene;두 H가 반대쪽이라 trans예요. | trans-3-methylhex-4-ene;C=C에 작은 번호를 줘요. | trans-4-ethylpent-2-ene;가장 긴 사슬은 탄소 6개예요. | C=C가 든 가장 긴 사슬은 탄소 6개예요. / C=C는 2번, methyl은 4번이에요. / 사슬이 반대쪽으로 뻗어 trans예요.
-7-37c N namef | 2-ethylbut-1-ene | 3-methylenepentane;C=C가 든 사슬을 골라 -ene으로 끝내요. | 2-ethylbut-2-ene;C=C는 1번에서 시작해요. | 3-ethylbut-3-ene;C=C에 작은 번호를 줘요. | C=C가 든 가장 긴 사슬은 탄소 4개예요. / 2번에 ethyl이 있어요.
+7-37c N namef | 2-ethylbut-1-ene | 2-ethylpent-1-ene;C=C가 든 사슬의 탄소는 4개예요. | 2-ethylbut-2-ene;C=C는 1번에서 시작해요. | 3-ethylbut-3-ene;C=C에 작은 번호를 줘요. | C=C가 든 가장 긴 사슬은 탄소 4개예요. / 2번에 ethyl이 있어요.
 7-37f N allene | buta-1,2-diene | buta-1,3-diene;두 C=C가 바로 붙어 있어요. | but-1-ene;C=C가 둘이에요. | but-1-yne;삼중결합이 아니에요. | 탄소 4개에 C=C가 1번과 2번에서 시작해요. / 가운데 탄소를 함께 쓰는 allene이에요.
 7-38a P ez | (4E)-2,4-dimethylhexa-1,4-diene | =(4Z)-2,4-dimethylhexa-1,4-diene;높은 순위가 같은 쪽이라 Z예요. | =(4E)-4-methylhexa-1,4-diene;2번의 methyl이 빠졌어요. | =(3E)-2,4-dimethylhexa-1,3-diene;C=C가 1번과 3번에 있어요. | 탄소 6개에 C=C가 1번과 4번이에요. / 4번 C=C에서 높은 순위(C3 쪽 사슬과 CH3)가 반대쪽이면 E예요.
 7-38c D allene | 4-Methyl-1,2-pentadiene

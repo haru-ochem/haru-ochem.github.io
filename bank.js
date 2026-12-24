@@ -1,19 +1,20 @@
 'use strict';
 // 문제 은행: Claude를 부르지 않고 내는 문제. ① 앱이 분자를 계산해 만드는 문제(정답도 계산) ② 미리 써 둔 개념 문제
 // ───────── 분자 계산 ─────────
-const VAL={C:4,N:3,O:2,Br:1,Cl:1,F:1};
+const VAL={C:4,N:3,O:2,Br:1,Cl:1,F:1,I:1,S:2,B:3,P:3};
 // 전하가 있을 때 맺을 수 있는 결합 수
-const VALQ=(e,c)=>!c?VAL[e]:e==='C'?3:c>0?VAL[e]+1:VAL[e]-1;
+// u는 지금 맺은 결합 수. 황은 2, 4, 6을 모두 맺음
+const VALQ=(e,c,u=0)=>!c&&e==='S'?u<=2?2:u<=4?4:6:!c?VAL[e]:e==='C'?3:c>0?VAL[e]+1:VAL[e]-1;
 function chem(s){ // 방향족·전하 없는 SMILES → 원자, 결합, 수소
   const A=[],st=[],ring={};let prev=-1,ord=1,end=0;
-  for(const m of s.matchAll(/\[(?:Br|Cl|[CNOF])H?\d?[+-]?\]|Br|Cl|[CNOF]|[=#().]|\d/g)){const t=m[0];
+  for(const m of s.matchAll(/\[(?:Br|Cl|[CNOFSIBP])H?\d?[+-]?\]|Br|Cl|[CNOFSIBP]|[=#().]|\d/g)){const t=m[0];
     if(t==='.'){prev=-1;ord=1}else if(t==='=')ord=2;else if(t==='#')ord=3;else if(t==='(')st.push(prev);else if(t===')')prev=st.pop();
     else if(/^\d$/.test(t)){if(ring[t]!=null){const o=ring[t];A[o].b.push([prev,ord]);A[prev].b.push([o,ord]);delete ring[t];ord=1}else ring[t]=prev;A[prev].end=m.index+1}
-    else{A.push({e:t[0]==='['?t.match(/Br|Cl|[CNOF]/)[0]:t,q:/\+\]/.test(t)?1:/-\]/.test(t)?-1:0,b:[],end:m.index+t.length});const i=A.length-1;if(prev>=0){A[i].b.push([prev,ord]);A[prev].b.push([i,ord])}prev=i;ord=1}}
-  const n={C:0,H:0,Br:0,Cl:0,F:0,N:0,O:0};let heavy=0,pi=0;const hyb={sp3:0,sp2:0,sp:0};
-  for(const a of A){const u=a.b.reduce((x,[,o])=>x+o,0),p=a.b.reduce((x,[,o])=>x+o-1,0);a.h=VALQ(a.e,a.q)-u;n[a.e]++;n.H+=a.h;heavy+=a.b.length;pi+=p;if(a.e==='C')hyb[['sp3','sp2','sp'][p]]++}
+    else{A.push({e:t[0]==='['?t.match(/Br|Cl|[CNOFSIBP]/)[0]:t,q:/\+\]/.test(t)?1:/-\]/.test(t)?-1:0,b:[],end:m.index+t.length});const i=A.length-1;if(prev>=0){A[i].b.push([prev,ord]);A[prev].b.push([i,ord])}prev=i;ord=1}}
+  const n={C:0,H:0,B:0,Br:0,Cl:0,F:0,I:0,N:0,O:0,P:0,S:0};let heavy=0,pi=0;const hyb={sp3:0,sp2:0,sp:0};
+  for(const a of A){const u=a.b.reduce((x,[,o])=>x+o,0),p=a.b.reduce((x,[,o])=>x+o-1,0);a.h=Math.max(0,VALQ(a.e,a.q,u)-u);n[a.e]++;n.H+=a.h;heavy+=a.b.length;pi+=p;if(a.e==='C')hyb[['sp3','sp2','sp'][p]]++}
   let full='',at=0;for(const a of A){full+=s.slice(at,a.end)+'([H])'.repeat(a.h);at=a.end}full+=s.slice(at);
-  return{A,n,sigma:heavy/2+n.H,pi:pi/2,hyb,full,formula:['C','H','Br','Cl','F','N','O'].filter(k=>n[k]).map(k=>k+(n[k]>1?n[k]:'')).join('')}}
+  return{A,n,sigma:heavy/2+n.H,pi:pi/2,hyb,full,formula:['C','H','B','Br','Cl','F','I','N','O','P','S'].filter(k=>n[k]).map(k=>k+(n[k]>1?n[k]:'')).join('')}}
 // [SMILES, 영어 이름, 한국어 이름, 작용기]
 const M=[['CC','ethane','ethane','alkane'],['CCC','propane','propane','alkane'],['CCCC','butane','butane','alkane'],['CCCCC','pentane','pentane','alkane'],['CCCCCC','hexane','hexane','alkane'],['CC(C)C','2-methylpropane','2-methylpropane','alkane'],['CC(C)CC','2-methylbutane','2-methylbutane','alkane'],['CC(C)CCC','2-methylpentane','2-methylpentane','alkane'],['CCC(C)CC','3-methylpentane','3-methylpentane','alkane'],['CC(C)(C)C','2,2-dimethylpropane','2,2-dimethylpropane','alkane'],['CC(C)(C)CC','2,2-dimethylbutane','2,2-dimethylbutane','alkane'],['CC(C)C(C)C','2,3-dimethylbutane','2,3-dimethylbutane','alkane'],
 ['C=C','ethene','ethene','alkene'],['CC=C','propene','propene','alkene'],['C=CCC','but-1-ene','but-1-ene','alkene'],['CC=CC','but-2-ene','but-2-ene','alkene'],['C=CC=C','buta-1,3-diene','buta-1,3-diene','alkene'],['C=CCCC','pent-1-ene','pent-1-ene','alkene'],['CC=CCC','pent-2-ene','pent-2-ene','alkene'],['CC(C)=C','2-methylpropene','2-methylpropene','alkene'],

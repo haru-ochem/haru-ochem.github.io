@@ -1,5 +1,5 @@
 'use strict';
-/* 원서(McMurry 10판) 차례에서 빠졌던 절과 2학기 범위. 형식은 full.js와 같음. MINI: 유기화학1 보충(29~30번), REST: 구조 분석 뒤(35번부터) */
+/* 원서(McMurry 10판) 차례에서 빠졌던 절과 뒤쪽 범위. 형식은 full.js와 같음. MINI: 보충(29~30번), REST: 구조 분석 뒤(35번부터) */
 const MINI=[
 {t:['극성과 분자 사이 힘','전자의 자리, 치우침, 분자끼리 끌리는 힘을 봐요','전자 배치, 전기음성도와 쌍극자, Lewis 산·염기, 비공유 상호작용과 끓는점, alkyl group과 차수, 분자 orbital'],pic:'CC(C)=O',goal:'결합의 치우침을 표시하고 끓는점을 견줄 수 있어요',life:'도마뱀붙이는 발바닥 털과 벽 사이의 분산력만으로 천장에 매달려요.',pre:[0,7],ch:'1, 2, 3',
 k:['탄소는 1s² 2s² 2p²','전기음성도가 큰 쪽이 δ−','Lewis acid는 전자쌍을 받는다','수소결합 > 쌍극자 > 분산력','methyl, 1차, 2차, 3차는 붙은 탄소 수','bonding MO가 차면 결합이 생긴다'],
@@ -41,7 +41,7 @@ q:`1|Which atom is the most electronegative?|전기음성도가 가장 큰 원�
 5|Where do the two pi electrons of ethene sit?|ethene의 π 전자 둘은 어디에 있을까요?|In the bonding pi orbital~결합성 π orbital|In the antibonding pi orbital~반결합성 π orbital~높은 자리라 비어 있어요.|One in each orbital~하나씩 나눠서~낮은 쪽에 둘이 들어가요.|In the 1s orbital~1s orbital~안쪽 전자의 자리예요.|낮은 자리부터 채워요.|낮은 bonding π에 둘이 모두 들어가 결합이 돼요.|C=C`,
 es:`Why does 2,2-dimethylpropane boil at a lower temperature than pentane?|2,2-dimethylpropane은 왜 pentane보다 낮은 온도에서 끓을까요?|분자식이 같음을 말한다;모양과 닿는 면적을 비교한다;분산력과 끓는점을 잇는다|둘 다 C5H12예요. 2,2-dimethylpropane은 공처럼 둥글어 서로 닿는 면이 좁아요. 그래서 분산력이 약해 더 낮은 온도에서 떨어져 끓어요.`},
 
-{t:['더 깊은 입체와 반응','1학기 원서의 남은 절을 채워요','cycloalkane 이름, 다환 고리, prochirality, N·P·S chiral, carbene과 고리 만들기, alkyne 절단, 동위원소 효과, E1cB, 생체 반응'],pic:'~C1CC2CCC1C2',goal:'prochiral 탄소를 찾고 E1cB와 carbene 반응을 알아볼 수 있어요',life:'몸속 효소는 ethanol의 똑같아 보이는 H 둘을 구별해서 언제나 같은 하나만 떼어 가요.',pre:[11,14,21],ch:'4, 5, 8, 9, 11',
+{t:['더 깊은 입체와 반응','원서의 남은 절을 채워요','cycloalkane 이름, 다환 고리, prochirality, N·P·S chiral, carbene과 고리 만들기, alkyne 절단, 동위원소 효과, E1cB, 생체 반응'],pic:'~C1CC2CCC1C2',goal:'prochiral 탄소를 찾고 E1cB와 carbene 반응을 알아볼 수 있어요',life:'몸속 효소는 ethanol의 똑같아 보이는 H 둘을 구별해서 언제나 같은 하나만 떼어 가요.',pre:[11,14,21],ch:'4, 5, 8, 9, 11',
 k:['고리 이름은 cyclo-, 가지는 작은 번호로','하나만 바꾸면 chiral이 되는 탄소가 prochiral','carbene은 alkene에 붙어 삼각 고리','KMnO4나 O3는 alkyne을 COOH로 자른다','C–D가 느리면 그 단계에서 C–H가 끊긴다'],
 c:[{h:'고리의 이름과 겹친 고리',e:'Cycloalkane names and polycycles',p:'고리는 cyclo-를 붙이고 가지에 가장 작은 번호를 줘요. 두 고리가 붙은 *decalin*이나 다리를 놓은 *norbornane*은 *polycyclic*(다환) 분자예요.',m:[['~C1CCC2CCCCC2C1','decalin'],['~C1CC2CCC1C2','norbornane']],
 st:`고리에 가지가 하나면 번호가 필요 없어요. 둘부터 번호를 매겨요.|CC1CCCC1::methylcyclopentane

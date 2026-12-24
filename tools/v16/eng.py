@@ -203,7 +203,7 @@ def line(L):
         if a_!=b_:SKW.append((ref,z,a_,b_))
         big=M(z[2]).GetNumAtoms()>15 or '@' in z[2] or '/' in z[2]
         if kind=='Xc' or big:
-            O,a=opts(ref,['§'+z[2]]+W);q.update(t='choice',q='What is the major organic product?',ko='주생성물은 무엇일까요?',o=O,a=a,h=h,e=e,rx=[kek(z[0]),z[1]])
+            O,a=opts(ref,['§'+z[2]]+[w if w[0]=='§' else '§'+w for w in W]);q.update(t='choice',q='What is the major organic product?',ko='주생성물은 무엇일까요?',o=O,a=a,h=h,e=e,rx=[kek(z[0]),z[1]])
         else:
             P=[]
             for w in W:
@@ -237,7 +237,11 @@ def line(L):
         s=F[3];mm=M(s);w={str(a.GetIdx()):a.GetFormalCharge() for a in mm.GetAtoms() if a.GetFormalCharge()}
         q.update(t='charge',q=F[1],ko=F[2],m=s,w=w,h=F[4],e=F[5].split(' / '),N=mm.GetNumAtoms());put(ref,t,c,v,q);return
     if kind=='O':  # 시약 차례: 출발>>목표|시약1 ;; 시약2|남는 시약 ;; |도움|풀이
-        a,b=[kek(x.strip()) for x in F[1].split('>>')];q.update(t='order',q='Put the reagents in the right order to carry out this synthesis.',ko='이 합성을 하려면 시약을 어떤 순서로 써야 할까요?',f=a,g=b,w=[x.strip() for x in F[2].split(';;')],x=[x.strip() for x in F[3].split(';;')],h=F[4],e=F[5].split(' / '));put(ref,t,c,v,q);return
+        a,b=[kek(x.strip()) for x in F[1].split('>>')];q.update(t='order',q='Put the reagents in the right order to carry out this synthesis.',ko='이 합성을 하려면 시약을 어떤 순서로 써야 할까요?',f=a,g=b,w=[x.strip() for x in F[2].split(';;')],x=[x.strip() for x in F[3].split(';;')],h=F[4],e=F[5].split(' / '))
+        if 'os' in ex:
+            q['al']=[[y.strip() for y in x.split(';;')] for x in ex['os'].split('||')]
+            assert all(sorted(x)==sorted(q['w']) and x!=q['w'] for x in q['al'])
+        put(ref,t,c,v,q);return
     raise ValueError('모르는 종류 '+kind)
 # 유형에 새 출발 물질을 넣어 만들기: 유형을 만든 인수를 다시 씀
 def fstr(C,H,R):return ''.join(f'{e}{n if n>1 else ""}' for e,n in [('C',C),('H',H)]+R if n)

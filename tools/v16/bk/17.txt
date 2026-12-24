@@ -95,7 +95,7 @@
 17-44c X esgr | CCOC(=O)c1ccccc1 >> 1) 2 CH3CH2MgBr; 2) H3O⁺ >> CCC(O)(CC)c1ccccc1 | 첫 ethyl이 붙고 OC2H5가 떠나 ketone이 돼요. / 둘째 ethyl이 붙어요. / 똑같은 ethyl이 둘이에요. | CCC(=O)c1ccccc1;ketone에서 멈추지 않아요. | CCOC(O)(CC)c1ccccc1;OC2H5는 떠나요.
 17-44e O 37.3 | Cc1ccc(Br)cc1 >> Cc1ccc(CCO)cc1 | Mg, ether ;; ethylene oxide, then H3O⁺ | NaOH, H2O ;; PCC | 탄소 둘을 한꺼번에 늘리는 시약을 찾으세요. | Mg로 Grignard를 만들어요. / ethylene oxide를 치면 CH2CH2OH가 달려요. | s=6
 17-45b O 37.3 | CCCC(C)CO >> CCCC(C)CCO | PBr3 ;; Mg, ether ;; CH2O, then H3O⁺ | PCC ;; NaBH4 | 탄소 하나를 늘리는 길이에요. | OH를 Br로 바꿔 Grignard를 만들어요. / formaldehyde가 탄소 하나를 더해 1차 alcohol이 돼요.
-17-45c O 37.3 | CCCCO >> CCCC(C)(O)c1ccccc1 | PCC ;; CH3MgBr, then H3O⁺ ;; PCC ;; C6H5MgBr, then H3O⁺ | PBr3 ;; NaCN | C=O를 만들고 기를 하나씩 붙이세요. | aldehyde에 CH3을 붙여 2차 alcohol로 만들어요. / 다시 산화해 ketone으로 만들고 고리를 붙여요.
+17-45c O 37.3 | CCCCO >> CCCC(C)(O)c1ccccc1 | PCC ;; CH3MgBr, then H3O⁺ ;; PCC ;; C6H5MgBr, then H3O⁺ | PBr3 ;; NaCN | C=O를 만들고 기를 하나씩 붙이세요. | aldehyde에 CH3을 붙여 2차 alcohol로 만들어요. / 다시 산화해 ketone으로 만들고 고리를 붙여요. | os=PCC ;; C6H5MgBr, then H3O⁺ ;; PCC ;; CH3MgBr, then H3O⁺
 17-46a R pbr3 | CCCCCO
 17-46b R socl2 | CCCCCO
 17-46c X pcc | CCCCCO >> Dess–Martin periodinane >> CCCCC=O | 1차 alcohol이 aldehyde에서 멈춰요. / 탄소 수는 그대로예요. | CCCCC(=O)O;CrO3와 산을 쓸 때예요. | CCCC(C)=O;C=O는 OH가 있던 끝 탄소에 생겨요.

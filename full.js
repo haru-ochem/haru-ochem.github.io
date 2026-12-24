@@ -303,7 +303,7 @@ SN2라서 carbocation이 없어요. 자리옮김이 없고 입체는 뒤집혀�
 st:`halide의 탄소는 Br에게 전자를 빼앗겨 δ+예요. 그래서 늘 공격을 받는 쪽이었어요.|CCBr!*1::δ+ 탄소
 *ether* 속에서 Mg를 넣으면 Mg가 C와 Br 사이로 들어가요. 금속은 전자를 내주는 원소라 이번에는 탄소가 전자를 얻어요.
 그래서 탄소가 δ−가 돼요. 공격받던 탄소가 공격하는 탄소로 바뀐 거예요. 이것이 *Grignard reagent*예요.
-나중에 C=O를 공격해 탄소를 이을 때 주인공이 돼요. 2학기의 큰 줄기예요.`,ask:['CH3CH2MgBr에서 Mg에 붙은 탄소는?','δ−, 친핵체','δ+, 친전자체','전하 치우침 없음']},
+나중에 C=O를 공격해 탄소를 이을 때 주인공이 돼요. 뒤에 나올 C=O 단원의 큰 줄기예요.`,ask:['CH3CH2MgBr에서 Mg에 붙은 탄소는?','δ−, 친핵체','δ+, 친전자체','전하 치우침 없음']},
 {h:'물이 닿으면 끝',e:'Protonation',p:'Grignard 시약은 아주 센 염기라 물이나 alcohol의 H를 바로 떼어 alkane이 돼요. 그래서 마른 기구와 ether를 써요. 거꾸로 이용하면 halogen을 H로 바꿀 수 있어요.',m:[['CCBr','Mg, 그다음 H2O'],['CC','ethane']],
 st:`alkane의 pKa는 50이 넘어요. 그 짝염기와 같은 Grignard 시약은 엄청나게 센 염기예요.
 물을 만나면 H를 바로 빼앗아 R–H가 돼요. 애써 만든 시약이 사라지는 거예요.|CC::ethane이 되어 버림
@@ -384,7 +384,7 @@ q:`0|In retrosynthesis, which question do you ask first?|역합성에서 맨 먼
 1|The target has three more carbons than the starting alkyne. What must the plan include?|목표는 출발 alkyne보다 탄소가 3개 많아요. 계획에 꼭 있어야 할 것은 무엇일까요?|A step that makes a C–C bond~C–C 결합을 만드는 단계|An ozonolysis step~오존 분해 단계~사슬을 잘라 버려요.|Only oxidation steps~산화 단계만~뼈대가 안 바뀌어요.|A resolution step~분할 단계~거울상을 나누는 일이에요.|뼈대가 커져야 해요.|탄소가 늘려면 acetylide 같은 탄소 잇기가 필요해요.`,
 es:`Plan a synthesis of hexan-3-one from ethyne and any alkyl halides.|ethyne과 alkyl halide로 hexan-3-one을 만드는 계획을 세우세요.|탄소 수를 비교한다;NaNH2와 bromoethane을 두 번 쓴다고 말한다;수화로 ketone이 됨을 말한다|탄소 2개에서 6개로 늘어야 하니 NaNH2와 CH3CH2Br을 두 번 써서 hex-3-yne을 만들어요. 대칭이라 물과 산, 수은 촉매로 수화하면 hexan-3-one 하나만 나와요.`},
 
-// ───────── 8부 2학기 미리보기 ─────────
+// ───────── 산소, 방향족, 분석 ─────────
 {t:['alcohol과 ether','산소가 들어간 분자의 반응이에요','수소결합과 산성도, 탈수, alcohol 산화(PCC, chromic acid), Williamson ether 합성, epoxide 열기'],pic:'CCOCC',goal:'alcohol을 산화하고 ether를 만드는 시약을 고를 수 있어요',life:'음주 측정기는 예전에 ethanol이 산화되며 chromium의 색이 주황에서 초록으로 바뀌는 것을 이용했어요.',pre:[25,8],
 k:['1차 → aldehyde(PCC) → acid, 2차 → ketone','3차 alcohol은 산화되지 않는다','alkoxide + 1차 R–X → ether','epoxide: 염기는 덜 붐비는 쪽, 산은 더 치환된 쪽'],
 c:[{h:'alcohol의 두 얼굴',e:'Alcohols',p:'alcohol은 *hydrogen bond*(수소결합) 때문에 끓는점이 높아요. H를 내놓으면 *alkoxide*가 되어 센 염기이자 친핵체이고, 산 속에서는 물로 떠날 수 있어요.',r:[['pKa','약 16–18'],['+ Na','alkoxide, H2'],['+ H2SO4, 가열','alkene, H2O']],
