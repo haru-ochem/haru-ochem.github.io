@@ -5,7 +5,7 @@ async def main():
   async with async_playwright() as p:
     b,pg=await open_(p,W,H,dark,dpr=1);await pg.evaluate("__.devOn();__.DEV.nobar=1;__.G.tip=9;window.NOS={}")
     N=await pg.evaluate("({scr:()=>__.DEV,les:()=>0})&&0");total=await pg.evaluate(f"__.devN('{k}')");bad=0;seen=0
-    for i in range(a,total,n*st):
+    for i in range(max(a,int(next((x[5:] for x in sys.argv if x.startswith('from=')),0))+a),total,n*st):
       try:r=await pg.evaluate(f"""async()=>{{const CHK={CHK};await __.devGo('{k}',{i});const out=[];const c=t=>{{const r=CHK();if(r)out.push([t,r])}};c('');
         const need=async L=>{{for(const x of L){{let d=null;try{{d=await getS3(x[0])}}catch{{}}if(!d)NOS[x[0]]='{k}{i}'}}}};
         if('{k}'==='les')await need(__.pageSolids());

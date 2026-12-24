@@ -1,0 +1,159 @@
+P05-15|Same formula, different hybridization|분자식은 같고 혼성이 달라요
+P05-29|C–N is partly a double bond|C–N이 부분적으로 이중결합이에요
+11-B4-14|Two axial, one equatorial|둘은 axial, 하나는 equatorial
+12-B4-60|They are enantiomers|enantiomer
+12-B8-30|Diol from one enantiomer of a chiral epoxide|한쪽 enantiomer인 chiral epoxide에서 나온 diol
+13-B18-31|A hydride, H⁻|hydride, H⁻
+13-B6-6c|O⁻ pushes in as C–Cl breaks|O⁻가 밀고 들어오며 C–Cl이 끊긴다
+14-B11-40|R–OTs → R–OAc|R–OTs → R–OAc
+14-B18-59|Diethyl ether leaves easily|diethyl ether가 쉽게 떠난다
+14-B11-62|Both cis and trans alcohols|cis와 trans alcohol 둘 다
+14-B11-65|Water leaves and adds back|물이 떠났다가 다시 붙는다
+14-B11-70|I⁻ attacks well and leaves well|I⁻는 잘 치고 잘 떠난다
+15-B11-74|N(CH3)3|N(CH3)3
+15-B11-24|Place H and halogen anti|H와 halogen을 anti로 놓는다
+15-B11-53|No H is anti to a Cl|Cl과 anti인 H가 없다
+16-B17-68|The new cation is C=O⁺H|새 양이온이 C=O⁺H이다
+18-B4-53|A trans three-membered ring is too strained|trans로 붙은 삼각 고리는 너무 눌린다
+18-B4-54c|The ring is flat and aromatic|고리가 평평한 방향족이다
+19-B5-18|Through C1 and the C3–C4 bond|C1과 C3–C4 결합의 가운데
+20-18|3 stereoisomers|3가지
+20-87|C6 has two identical CH3 groups|C6에 똑같은 CH3가 둘 있다
+20-B7-47|No, neither exists|아니요, 둘 다 없다
+21-B8-39|B moves reversibly to the end carbon|B가 떨어졌다 붙으며 끝 탄소로 간다
+21-B8-6|Yes, Br adds to the CH2 carbon|네, Br이 CH2 탄소에 붙는다
+22-B10-13b|Neither one|둘 다 아니다
+22-B10-29b|Neither redox type|산화도 환원도 아니다
+22-B18-22|Br takes the open face first|Br이 열린 면을 먼저 차지한다
+22-B18-47|R,R and S,S as a racemate|R,R과 S,S가 섞인 racemate
+22-B19-47|Anti opening, then syn loss|anti로 열고 syn으로 떠난다
+23-B9-3c|Both alkyne carbons are alike|삼중결합의 두 탄소가 비슷하다
+24-B9-44|Twice|두 번
+25-B10-26|The benzylic CH2|고리와 C=C 사이의 CH2
+25-B10-6|It leaves a more substituted C=C|가지가 더 많은 C=C가 남는다
+25-B14-11|One C=C with phenyl|phenyl이 달린 C=C 하나
+25-B14-12|Another diene|다른 diene
+25-B5-70|The C2 radical is planar|C2의 radical이 평평하다
+25-90|High and low [Br2] favor different paths|[Br2]가 높고 낮음에 따라 길이 갈린다
+26-B24-61e|CH4 and an amide salt|CH4와 amide 염
+27-25|It is too crowded and has no β-H|너무 붐비고 β-H도 없다
+27-90|Both the back side and C=C are blocked|뒤쪽도 막히고 C=C도 생기지 못한다
+30-B5-69|Two perpendicular end planes|서로 직각인 두 끝의 평면
+30-B11-14|A C=C closes a ring on the cation|C=C가 양이온을 쳐서 고리를 닫는다
+30-B11-73|Two SN2 steps in a row|이어지는 두 번의 SN2
+30-B5-60|A single enantiomer|한쪽 enantiomer
+30-B5-61|The two H are diastereotopic|두 H가 diastereotopic이다
+30-B19-19|One enantiomer only|한쪽 enantiomer만
+30-B7-32|An electrophilic addition|electrophilic addition
+31-B18-20|The one that best supports +|양전하를 가장 잘 견디는 탄소
+31-B18-43|O⁻ must attack anti to Cl|O⁻는 Cl의 반대쪽에서 쳐야 한다
+31-B19-41|(CH3)2S|(CH3)2S
+31-B18-40d|(CH3)2C=CH2 + cyclopentanol, Hg(II); NaBH4|(CH3)2C=CH2 + cyclopentanol, Hg(II); NaBH4
+31-B18-68|H⁻ adds, then O⁻ displaces Br⁻|H⁻가 붙고 O⁻가 Br⁻를 밀어낸다
+31-B21-82|Each amine links several chains|amine 하나가 사슬 여럿을 잇는다
+32-B14-27c|Both allylic ends are equivalent|allylic 양이온의 두 끝이 같다
+32-B14-5|Br⁻ leaves and adds back|Br⁻가 떠났다가 다시 붙는다
+32-B14-41|It pulls electrons through the C=O|C=O를 거쳐 전자를 끌어간다
+33-B16-31|Its + charge pulls electrons|양전하가 전자를 끌어간다
+33-B16-2|A base removes H⁺|염기가 H⁺를 떼어 간다
+33-B16-35|HO⁺|HO⁺
+33-B16-37|It bonds to a ring as an electrophile|electrophile로 고리에 붙는다
+33-B16-67|One benzene ring stays intact longer|benzene 고리 하나가 더 많이 남는다
+33-B16-63|Racemic|racemic
+33-B16-65|OH directs para, away from crowding|OH가 덜 붐비는 para로 보낸다
+33-B24-61f|N ties up the AlCl3|N이 AlCl3를 붙든다
+34-B12-31b|C–H at 2720 and 2820 cm⁻¹|2720과 2820 cm⁻¹의 C–H
+34-B17-18|3300 goes and 1715 appears|3300이 사라지고 1715가 나타난다
+34-B13-43d|The quartet: 4.1 δ in the ester|quartet: ester에서 4.1 δ
+34-B13-12d|They are diastereotopic|diastereotopic이다
+34-B13-65|They are diastereotopic|diastereotopic이다
+35-B12-13b|The C–C bond next to C–N|C–N 옆의 C–C
+35-N12-911|Its flight time to the detector|검출기까지 날아가는 시간
+36-B15-34|Remove H⁺ from the CH2|CH2에서 H⁺를 떼기
+36-B15-53|+ is shared by all seven carbons|양전하를 탄소 일곱이 나눈다
+36-B18-35|F speeds up the first attack|F가 첫 공격을 빠르게 한다
+36-B16-27|Both are ortho, para-directors|둘 다 ortho, para로 보낸다
+36-B16-71b|(CH3)2CHCOCl, AlCl3; H2, Pd|(CH3)2CHCOCl, AlCl3; H2, Pd
+38-B19-72|The hydrate loses water|hydrate에서 물이 빠진다
+38-B19-8|The hydrate, C(¹⁶OH)(¹⁸OH)|hydrate, C(¹⁶OH)(¹⁸OH)
+38-B19-84|The open aldehyde keeps re-forming|열린 aldehyde가 계속 다시 생긴다
+38-B21-43|A phenyl group, to carbon|phenyl이 탄소로
+39-B24-46|The aromatic ring|방향족 고리
+39-B19-31b|They are unchanged|그대로다
+39-B14-64|N pushes electrons onto the far carbon|N이 먼 탄소로 전자를 민다
+39-B19-62c|Cyclopentylidene=PPh3|cyclopentylidene=PPh3
+39-B24-44|Michael, then acyl substitution|Michael, 그다음 acyl 치환
+40-B21-74|H2, metal catalyst|H2, 금속 촉매
+41-B21-3|An sp³ alkoxide|sp³ alkoxide
+41-B17-71|Leftover ethanol meets the acid|남은 ethanol이 acid와 만난다
+41-B21-68|The OH groups become equivalent|OH들이 똑같아진다
+41-B23-40|Acetal hydrolysis, then ring closing|acetal 가수분해, 그다음 고리 닫기
+42-B21-16|The acid becomes a carboxylate|acid가 carboxylate가 된다
+42-B21-39|Ring closing by the amide N|amide N이 고리를 닫는 걸음
+43-B22-51|The enol is flat at that carbon|enol이 되면 그 탄소가 평평하다
+43-B22-31|The C=O carbon left the ring|C=O 탄소가 고리에서 나갔다
+43-B22-37b|Those on C2|C2의 H
+43-B22-37d|The CH2 next to C≡N|C≡N 옆의 CH2
+43-B22-41|That C–H lies in the plane|그 C–H가 평면에 놓여 있다
+43-B22-55|Both give the same dienolate|둘이 같은 dienolate를 만든다
+43-B22-9|HX regenerates acid, uses up base|HX가 산은 되살리고 염기는 없앤다
+43-B22-61|On neighboring carbons|이웃한 탄소에
+43-B20-28|An α H|α H
+44-B23-4|Its two α carbons differ|두 α 탄소가 다르다
+44-B23-2|C3–C4|C3–C4
+44-B23-44|Retro-Michael, then Michael|retro-Michael, 그다음 Michael
+44-B23-53|Water adds back, then retro-aldol|물이 다시 붙고 retro-aldol이 일어난다
+44-B23-57|Its bridgehead enolate cannot be flat|다리목 enolate는 평평해지지 못한다
+44-B23-68a|Both have α H|둘 다 α H가 있다
+44-B23-9|Its enolate is too stable|enolate가 너무 안정하다
+45-B23-61|It exists as its enolate|enolate로 있다
+45-B23-42|Dieckmann condensation|Dieckmann 축합
+45-B23-32|A C=C bond|C=C 결합
+45-B23-39|O⁻ displaces the Cl⁻|O⁻가 Cl⁻를 밀어낸다
+45-B23-68b|Its two α sides differ|두 α 쪽이 다르다
+45-B23-73|The CH3 would hit the ring on N|CH3가 N의 고리와 부딪친다
+46-B24-43|A carbamic acid|carbamic acid
+46-B24-81|A Diels–Alder reaction|Diels–Alder 반응
+46-B24-15|An open-chain amino alkene|열린 사슬의 amino alkene
+46-B24-61b|An ammonium salt|ammonium 염
+46-B24-62c|2-Methylhex-3-ene|2-methylhex-3-ene
+46-B24-75|An amino alkene|amino alkene
+46-B24-76|Methylation, then elimination|methylation, 그다음 제거
+46-B24-82|Hofmann elimination|Hofmann 제거
+46-B24-37|The 2° amine reacts again|2차 amine이 다시 반응한다
+46-B24-77|C≡N is reduced, then a ring closes|C≡N이 줄고 고리가 닫힌다
+46-B24-22|C2 and C4 put + on N|C2와 C4는 양전하를 N에 싣는다
+46-B24-24|It keeps the benzene ring intact|benzene 고리가 그대로 남는다
+46-B24-50|Its anion is aromatic|음이온이 방향족이다
+46-B24-84|NMe2 stabilizes the cation|NMe2가 양이온을 안정하게 한다
+P46-05|An aldehyde without α H + a ketone|α H가 없는 aldehyde + ketone
+47-N25-908|The OH on C5 is on the right|C5의 OH가 오른쪽이다
+47-N25-926|Hemiacetal formation, giving a stable ring|hemiacetal이 생겨 안정한 고리가 된다
+48-N25-951|C1 (β) is bonded to the O on C4|C1(β)이 C4의 O와 이어진다
+48-N25-955|Our enzymes cut only α links|우리 효소는 α 이음매만 자른다
+48-N25-942|The open aldehyde keeps re-forming|열린 aldehyde가 계속 다시 생긴다
+48-B25-22|It is an L sugar|L 당이다
+48-B25-66|Loss and return of H⁺ at C2|C2의 H⁺가 떨어졌다 다시 붙는다
+49-N26-920|N shares its lone pair with C=O|N이 전자쌍을 C=O와 나눈다
+50-N26-961|A side chain acts as the base|곁사슬이 염기 노릇을 한다
+50-B26-26|The anion left is aromatic|남은 음이온이 방향족이다
+51-N27-911|It has a phosphate group|phosphate가 있다
+51-N27-922|Three six- and one five-membered ring|육각 셋과 오각 하나
+51-B27-21b|H2, Pd|H2, Pd
+51-N27-925|It opens to start the ring closures|열리면서 고리 닫기를 시작한다
+51-N27-924|The next ring locks them|옆 고리가 잠근다
+52-N28-925|It has no 3′ OH|3′ OH가 없다
+52-N28-905|3′ O and 5′ O of two sugars|한 당의 3′ O와 다음 당의 5′ O
+52-N28-920|Every later codon is shifted|뒤의 codon이 모두 밀린다
+53-N29-920|Its OH is tertiary|OH가 3차이다
+53-N29-915|The enol becomes a ketone|enol이 ketone이 된다
+53-N29-918|Its electrons have nowhere to go|남은 전자가 갈 곳이 없다
+53-N29-907|So a nucleophile can cut the bond|친핵체가 결합을 끊을 수 있게 하려고
+53-B29-39|It makes a C=C|C=C를 만든다
+54-N30-901|A cyclic transition state|고리 모양 전이상태
+54-N30-919|The orbital signs match at one end only|orbital의 부호가 한쪽 끝에서만 맞는다
+54-B30-3|The CH3 groups avoid turning inward|CH3가 안쪽으로 도는 것을 피한다
+54-B30-9|Repeated [1,5] shifts|되풀이되는 [1,5] 자리옮김
+55-B31-29|Cyclic acetals|고리 모양 acetal
+55-N31-921|It pulls the equilibrium forward|평형을 앞으로 당긴다
+55-N31-910|The chain end takes an H from the chain|사슬 끝이 사슬의 H를 떼어 온다
