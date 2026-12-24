@@ -14,6 +14,7 @@ function judge(g,target,q={}){const KO={C:'탄소',N:'질소',O:'산소',Br:'bro
   const GP=parts(g),TP=parts(t);if(TP.length===1&&GP.length>1)return{s:0,m:'그림이 두 조각으로 나뉘어 있어요. 한 분자는 모두 이어져야 해요.'};
   if(TP.length>1){const L=[...TP];let hit=0;for(const x of GP){const i=L.findIndex(y=>same(x,y));if(i>=0){L.splice(i,1);hit++}}if(hit===TP.length&&GP.length===TP.length)return{s:1,m:'정확해요. 두 생성물이 모두 맞아요.'};if(hit)return{s:.5,m:GP.length<TP.length?'그린 하나는 맞았어요. 생성물이 하나 더 있어요.':'하나는 맞았어요. 나머지 하나를 다시 보세요.'};if(GP.length<TP.length&&!(q.start&&same(g,molG(q.start))))return{s:0,m:'생성물은 둘이에요. 끊어진 두 조각을 따로 그려 보세요.'}}
   if(same(g,t))return{s:1,m:'정확해요. 이어진 순서까지 모두 같아요.'};
+  for(const x of q.alt||[]){try{if(same(g,molG(x)))return{s:1,m:'정확해요. 조건에 맞는 답이 여러 개인데 그 가운데 하나예요.'}}catch{}}
   if(q.start&&same(g,molG(q.start)))return{s:0,m:'아직 출발 물질 그대로예요. 시약이 무엇을 바꾸는지 떠올려 보세요.'};for(const[s,m]of q.traps||[])if(same(g,molG(s)))return{s:0,m};
   for(const k of['C','O','N','Br','Cl']){const a=g.e.filter(x=>x===k).length,b=t.e.filter(x=>x===k).length;if(a!==b)return{s:0,m:`${KO[k]} 수가 달라요. ${b}개여야 하는데 ${a}개를 그렸어요.`}}
   const H=x=>x.e.reduce((s,e,i)=>s+VALQ(e,x.c?.[i])-x.b.reduce((z,[a,b,o])=>z+(a===i||b===i?o:0),0),0);if(H(g)!==H(t))return{s:0,m:'원자 수는 맞지만 이중결합, 삼중결합이나 고리의 수가 달라요.'};

@@ -215,7 +215,8 @@ const toQ=(t,o)=>{const q={qid:o.id,g:'q1',key:o.id,v:o.v,sg:o.t==='number'&&(o.
   else if(o.t==='number')Object.assign(q,{smiles:o.m||'',answer:o.a,unit:o.u,tol:o.l||0});
   else if(o.t==='tap')Object.assign(q,{code:o.m,want:o.w,need:o.n,why:o.y});
   else if(o.t==='charge')Object.assign(q,{code:o.m,want:o.w});
-  else Object.assign(q,{rx:o.x||'',start:o.f,target:o.g,traps:o.p});return q};
+  else Object.assign(q,{rx:o.x||'',start:o.f,target:o.g,traps:o.p});
+  if(o.al)q.alt=o.al;if(o.bk)q.bk=o.bk;return q};
 const hits=(t,k)=>Object.entries(G.qb[t]||{}).filter(([i,v])=>v===1&&(k==null||+i[0]===k)).length,qAll=t=>QBN[t].reduce((a,b)=>a+b,0);
 const NOQ='문제를 받지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.';
 async function climb(t,lv){dir=1;const v=V;let L;try{L=(await getQb(t)).filter(o=>okQ(t,o)&&cardSeen(t,o.c))}catch{v.qErr=NOQ;if(V===v&&!S)render();return}
@@ -242,7 +243,7 @@ async function pull(ts,f,n){const L=(await Promise.all(ts.map(t=>getQb(t).then(L
   return shuffle(L).sort((a,b)=>st(a)-st(b)).slice(0,n).map(([t,o])=>({topic:t,q:{...mix(toQ(t,o)),step:o.s-1}}))}
 async function kindDrill(k){dir=1;const v=V,ts=shuffle(kTopics(k)).slice(0,8);let q;try{q=await pull(ts,KTEST[k],6)}catch{v.qErr='문제를 받지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.';if(V===v&&!S)render();return}if(!q.length)return;S=fresh('review',{title:KINDQ.find(x=>x[0]===k)[1],kind:'drill',kd:k,queue:q});load()}
 // 오늘의 전공책 문제: 하루 한 문제. 더 풀고 싶으면 이어서
-async function bookQ(more){dir=1;const v=V,D=[...Array(N).keys()].filter(learned),ts=more?shuffle(D).slice(0,4):shuffle(D).slice(0,2);let q;try{q=await pull(ts,o=>o.s===6&&/-T/.test(o.id),more?4:1)}catch{v.qErr='net';if(V===v&&!S)render();return}if(!q.length)return;G.bk=day();save();S=fresh('review',{title:'오늘의 전공책 문제',kind:'drill',kd:'book',queue:q});load()}
+async function bookQ(more){dir=1;const v=V,D=[...Array(N).keys()].filter(learned),ts=more?shuffle(D).slice(0,4):shuffle(D).slice(0,2);let q;try{q=await pull(ts,o=>o.s===6&&/-[TB]/.test(o.id),more?4:1)}catch{v.qErr='net';if(V===v&&!S)render();return}if(!q.length)return;G.bk=day();save();S=fresh('review',{title:'오늘의 전공책 문제',kind:'drill',kd:'book',queue:q});load()}
 function choose(s,t,step,last){
   const seen=new Set(s.seen),old=new Set([...G.recent,...G.banned]),ban=new Set(G.banned),ok=q=>!seen.has(idOf(q))&&!old.has(idOf(q)),gens=GEN[t]||[];
   const gen=(f,test)=>{for(let i=0;i<14;i++){const q=f(step);if(test(q))return q}return null},soft=q=>!seen.has(idOf(q))&&!ban.has(idOf(q));
@@ -539,11 +540,11 @@ const uName=u=>u[0].replace(/^\d+부 /,''),meter=p=>h('div.meter',null,h('i',{cs
 const exGo=p=>()=>{dir=1;V={tab:'ex',p};render()},subBar=(tab,t,x,p)=>bar(h('button.back',{on:()=>{dir=-1;V={tab,...p};render()}},chev(),h('span',{rich:t})),x);
 const someDone=()=>T.some((_,t)=>learned(t)||LES[t].some((_,i)=>lesDone(t,i)));
 const ROW1=(ic,t,r,on)=>h('button.item',{on,disabled:!on},h('i.ric',{html:ICO(ic)}),h('span',null,h('b',{rich:t})),r&&h('span.small.nw',null,r));
-const SUBP=()=>({miss:PMiss,kind:PKind,hand:PHand,part:PPart,exam:PExam,not:PNot,mem:PMem,var:PVar}[V.p]());
+const SUBP=()=>({miss:PMiss,kind:PKind,hand:PHand,part:PPart,exam:PExam,not:PNot,mem:PMem,var:PVar,book:PBook}[V.p]());
 function Practice(){if(V.p)return SUBP();const any=someDone(),n=G.miss.length,d=due().length,bk=any&&[...Array(N).keys()].some(learned),W=any?T.map((_,t)=>t).filter(t=>LES[t].some((_,i)=>lesDone(t,i))).sort((a,b)=>(acc(a)??70)-(acc(b)??70)).slice(0,2):[],G0=(t,...r)=>[h('h2.sec',null,t),h('div.list',null,r)];
   return[bar(h('h1.ttl',null,'연습')),h('section.pad.grow',null,h('button.mixb',{on:any?()=>mixUp():null,disabled:!any},h('span',null,h('b',null,'섞어 풀기'),h('span',any?{rich:W.map(t=>T[t][0]).join(', ')+' 위주로 10문제'}:null,any?null:'1단원 첫 수업을 끝내면 열려요')),h('i',{html:ICO(IC.play)})),V.qErr&&h('p.small',{role:'alert'},V.qErr),
     ...G0('익히기',ROW1(IC.back,'틀린 문제',n?d?`오늘 ${d}개`:`${n}개 기다리는 중`:'아직 없어요',n?exGo('miss'):null),ROW1(IC.swap,'변형 훈련',`${vDone(Object.keys(VF))} / ${Object.keys(VF).length} 유형`,exGo('var')),ROW1(IC.words,'외우기','낱말, 시약, 이름',exGo('mem')),ROW1('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','1분 도전',G.bz?`최고 ${G.bz[0]}개`:'60초 안에 몇 개나',any?blitz:null)),
-    ...G0('골라 풀기',ROW1('M4 6h9M4 12h9M4 18h9M17 5v14M14 16l3 3 3-3','물음별','생성물, 조건, 순서',exGo('kind')),ROW1('M4 20l4-1L19 8l-3-3L5 16z','손으로 풀기','그리기, 화살표, 입체',exGo('hand')),ROW1('M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11','전공책 문제',!bk?'단원 하나를 끝내면':G.bk===day()?'오늘 풀었어요':'하루 한 문제',bk?()=>bookQ(G.bk===day()):null)),
+    ...G0('골라 풀기',ROW1('M4 6h9M4 12h9M4 18h9M17 5v14M14 16l3 3 3-3','물음별','생성물, 조건, 순서',exGo('kind')),ROW1('M4 20l4-1L19 8l-3-3L5 16z','손으로 풀기','그리기, 화살표, 입체',exGo('hand')),ROW1('M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11','전공책 문제',!bk?'단원 하나를 끝내면':`24개 장, ${bkAll()}문제`,bk?exGo('book'):null)),
     ...G0('시험 준비',ROW1('M4 18 10 12l4 4 6-8M15 8h5v5','부별 총정리','모든 개념 한 번씩',exGo('part')),ROW1('M6 3h12v18H6zM9 8h6M9 12h6M9 16h3','모의시험','중간, 기말, 누적',exGo('exam'))))]}
 // 섞어 풀기: 틀린 것 셋까지, 약한 유형의 새 변형 둘까지, 나머지는 단원마다 지금 단계의 문제. 약한 단원이 먼저
 async function mixUp(){dir=1;const v=V,ms=due().concat(G.miss.filter(m=>m.due>day())).slice(0,3).map(m=>({topic:m.topic,miss:m})),ts=T.map((_,t)=>t).filter(t=>LES[t].some((_,i)=>lesDone(t,i))),w=t=>(acc(t)??50)+Math.random()*40-(weak(t)?40:0),P=[...ts].sort((a,b)=>w(a)-w(b)).slice(0,6),vw=shuffle(Object.keys(VF).filter(k=>famOpen(k)&&(vWeak(k)||vMiss(k).size))).slice(0,2);let Q=[];
@@ -581,6 +582,27 @@ function Cards(){const per=innerHeight<700?6:innerHeight<800?8:10,mx=Math.max(0,
 function PMiss(){const per=innerHeight<700?6:8,A=[...G.miss].sort((a,b)=>a.due<b.due?-1:1),mx=Math.max(0,Math.ceil(A.length/per)-1),pg=Math.min(V.pg||0,mx),d=due().length;return[subBar('ex','틀린 문제',h('span.small',null,`${A.length}개`)),h('section.pad.grow',null,!A.length?h('p.pv',null,'다시 볼 문제가 없어요. 틀린 문제는 1일, 3일, 7일 뒤에 다시 나와요.'):h('div.list',null,A.slice(pg*per,pg*per+per).map(m=>h('button.item',{on:()=>{dir=1;S=fresh('review',{title:'틀린 문제',kind:'drill',from2:'miss',queue:[{topic:m.topic,miss:m}]});load()}},h('span',null,h('b.cut',{rich:m.q.ko}),h('span.small',{rich:`${T[m.topic][0]}, ${m.due<=day()?'오늘 볼 차례':m.due.slice(5).replace('-','/')+'에 다시'}`}))))),
   A.length>0&&h('div.nav',null,mx>0&&btn('다음 쪽',()=>{V.pg=pg<mx?pg+1:0;render()},'alt'),btn(d?`오늘 볼 ${Math.min(d,10)}개 풀기`:'미리 풀기',()=>{dir=1;const q=(d?due():A).slice(0,10).map(m=>({topic:m.topic,miss:m}));S=fresh('review',{title:'틀린 문제',kind:'drill',from2:'miss',queue:q});load()})))]}
 const rowB=(a,b,c,on)=>h('button.item',{on,disabled:!on},h('span',null,h('b',null,a),h('span.small',null,b)),c&&h('span.small.nw',null,c));
+// ───────── 전공책 문제: McMurry 10판 장별로 풀기 ─────────
+const BKT=['구조와 결합','극성 결합과 산·염기','작용기와 알케인','고리 화합물의 입체','입체화학','반응을 보는 법','알켄의 구조와 반응','알켄의 반응과 합성','알카인','할로젠화 알킬','치환과 제거','질량분석과 적외선','핵자기공명','짝지은 화합물','벤젠과 방향족성','방향족 치환','알코올과 페놀','에터와 에폭사이드','알데하이드와 케톤','카복실산과 나이트릴','카복실산 유도체','알파 자리 치환','카보닐 축합','아민과 헤테로고리'];
+const bkKeys=ch=>Object.keys(BKN[ch]||{}).map(Number);
+const bkAll=ch=>ch?Object.values(BKN[ch]||{}).reduce((a,b)=>a+b,0):Object.keys(BKN).reduce((a,k)=>a+bkAll(k),0);
+const bkDone=ch=>{let n=0;for(const t of ch?bkKeys(ch):Object.keys(G.qb))for(const k in G.qb[t]||{})if(G.qb[t][k]===1&&(ch?k.includes('-B'+ch+'-'):/-B\d+-/.test(k)))n++;return n};
+const bkNo=b=>{const m=/^(\d+)-(\d+)([a-z]?)/.exec(b)||[];return[+m[2]||0,m[3]||'']};
+async function bookCh(ch){dir=1;const v=V,ts=bkKeys(ch).filter(t=>learned(t)||LES[t].some((_,i)=>lesDone(t,i)));if(!ts.length)return;
+  let L;try{L=(await Promise.all(ts.map(t=>getQb(t).then(A=>A.filter(o=>o.bk&&+o.bk.split('-')[0]===ch&&okQ(t,o)&&cardSeen(t,o.c)).map(o=>[t,o]))))).flat()}
+  catch{v.qErr=NOQ;if(V===v&&!S)render();return}
+  if(!L.length){v.qErr='이 장의 문제는 해당 단원을 배운 뒤에 열려요.';if(V===v&&!S)render();return}
+  const got=([t,o])=>(G.qb[t]||{})[(o.s-1)+o.id]===1?1:0;
+  L.sort((a,b)=>got(a)-got(b)||bkNo(a[1].bk)[0]-bkNo(b[1].bk)[0]||(bkNo(a[1].bk)[1]<bkNo(b[1].bk)[1]?-1:1));
+  const q=L.slice(0,8).sort((a,b)=>bkNo(a[1].bk)[0]-bkNo(b[1].bk)[0]).map(([t,o])=>({topic:t,q:{...mix(toQ(t,o)),step:o.s-1}}));
+  G.bk=day();save();S=fresh('review',{title:`전공책 ${ch}장`,kind:'drill',kd:'bk',ch,queue:q});load()}
+function PBook(){const T0=Object.keys(BKN).map(Number).sort((a,b)=>a-b);
+  return[subBar('ex','전공책 문제',h('span.small',null,`${bkDone()} / ${bkAll()}`)),h('section.pad.grow',null,
+    h('p.small.bknote',null,'McMurry 유기화학 10판(OpenStax)의 장 끝 문제를 바탕으로 만든 문제예요. 배운 단원의 문제만 열려요.'),
+    V.qErr&&h('p.small',{role:'alert'},V.qErr),
+    h('div.list',null,T0.map(ch=>{const on=bkKeys(ch).some(t=>learned(t)||LES[t].some((_,i)=>lesDone(t,i))),d=bkDone(ch),m=bkAll(ch);
+      const u=bkKeys(ch).map(t=>t+1).sort((a,b)=>a-b);
+      return rowB(`${ch}장 ${BKT[ch-1]||''}`,on?(d>=m?'다 풀었어요':`${u[0]}~${u.at(-1)}단원`):'아직 안 배운 단원',`${d} / ${m}`,on?()=>bookCh(ch):null)})))]}
 function PKind(){return[subBar('ex','물음별'),h('section.pad.grow',null,h('div.list',null,KINDQ.map(([k,a,b])=>{const ts=kTopics(k),m=ts.reduce((x,t)=>x+QBK[k][t],0),f=Math.min(...Object.keys(QBK[k]).map(Number))+1;return rowB(a,b,m?`${m}문제`:`${f}단원부터`,m?()=>kindDrill(k):null)}),rowB('안 되는 까닭','틀린 합성 찾기','',exGo('not'))))]}
 const HAND=[['draw','구조 그리기','이름과 생성물을 손으로'],['tap','자리 짚기','반응할 곳을 눌러서'],['charge','형식전하 적기','원자마다 + 와 −'],['arrow','화살표 그리기','전자가 가는 길'],['order','시약 순서 놓기','출발에서 목표까지'],['road','스스로 카드','']];
 // 종이 그림 대신 돌려 보는 모형만 보고 정하기
@@ -793,7 +815,7 @@ function Basic(end){const s=S,ck=s.course,L=COURSE[ck].L,c=L[s.at],n=L.length,ta
   sec.append(h('div.nav',null,s.pg>0&&prevB(),btn(last?(s.ct<0&&preW(s).length>3?'확인 문제 풀기':'끝내기'):'다음',()=>last?end():turn(1),open1?'alt':'go')));return sec}
 // 영어 문장을 낱말마다 누를 수 있게 그림. 누르면 뜻이 hint 자리에 나옴
 // 그리는 문제에서 답이 되는 분자는 풀기 전에 그림을 보여 주지 않음
-const spoil=x=>{const q=S?.q;if(!x||!q||S.graded||q.type!=='draw'||!q.target)return false;try{return same(molG(x),molG(q.target))}catch{return false}};
+const spoil=x=>{const q=S?.q;if(!x||!q||S.graded||q.type!=='draw'||!q.target)return false;try{return [q.target,...(q.alt||[])].some(y=>same(molG(x),molG(y)))}catch{return false}};
 // 문제는 톡 누르면 번역, 화학 낱말은 꾹 누르면 뜻
 function tapText(el,text){text=chg(text);const long=/\S{25}/.test(text);el.replaceChildren(...pieces(text).map(([t,x])=>{const e=h('span',{rich:long?t:t.replace(/-(?=[\w(]|$)/g,'-\u2060')});if(isChem(t,x)){e.className='tw u'+(t.length<17?' nb':'');hold(e,()=>{const m=meaning(t,x);const g=x.k==='term'&&GLOSS.find(g=>g.en.toLowerCase()===x.en);if(x.k!=='form')addWord(g?g.en:x.k==='word'?x.en:t,g?g.ko:clip(m,60));const w=WD[wk(g?g.en:t)];popMol(e,t,spoil(nameOf(t))?'':nameOf(t)||(w?.f||''),(spoil(nameOf(t))?'그림은 푼 뒤에 보여 줘요. ':'')+m+(w?.d&&!m.includes(w.d)?`. ${w.d}`:''))})}return e}))}
 // 영어와 우리말을 톡 눌러 오감
@@ -802,7 +824,8 @@ function Quiz(){const s=S,q=s.q,ex=s.mode==='exam',sec=h('section.pad.grow.quiz'
   if(s.err)return sec.append(fail(s.err,s.again)),sec;if(!q)return sec.append(wait(s.wait)),sec;const g=s.graded;sec.append(box);if(g)sec.classList.add('done');
   const qt=h('p.qt',{tabIndex:0,role:'button'}),tip=!q.kq&&!ex&&s.kind!=='place'&&G.tip<4&&!g,hint=h('p.small.tip'),put=()=>{if(q.inKo||q.kq)richC(qt,q.ko);else tapText(qt,q.question);qt.lang=q.inKo||q.kq?'ko':'en';hint.textContent=tip?q.inKo?'한 번 더 누르면 영어로':'누르면 번역, 낱말은 꾹 눌러 뜻 보기':'';hint.hidden=!tip};
   const flip=()=>{q.inKo=!q.inKo;if(q.inKo)q.terms.forEach(t=>addWord(t.en,t.ko));put();fit()};if(!q.kq){qt.onclick=flip;qt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}}}put();
-  const tg=!g&&(s.slot?.ag?'틀린 유형을 한 번 더':s.slot?.nv?'틀렸던 문제의 다른 모습':'');if(tg)box.append(h('p.small.tagv',null,tg));box.append(qt,hint);
+  const tg=!g&&(s.slot?.ag?'틀린 유형을 한 번 더':s.slot?.nv?'틀렸던 문제의 다른 모습':'');if(tg)box.append(h('p.small.tagv',null,tg));
+  if(q.bk)box.append(h('p.small.tagv.bkt',null,`전공책 ${q.bk.replace('-','장 ')}번`));box.append(qt,hint);
   if(q.hinted&&!g)box.append(h('p.hintbox',{richc:q.hinted<2&&q.hint?'힌트: '+q.hint:q.options?(q.options[q.cut].ko?`"${q.options[q.cut].ko}"는 답이 아니에요. `:`${q.cut+1}번 구조는 답이 아니에요. `)+(q.options[q.cut].why||''):'첫 계단: '+explain(q,s.qt)[0].p}));
   if(q.v3){const L=q.pair||[q.smiles],W=h('div.fig.m3q'+(L.length>1?'.two':''),null,L.map((x,i)=>{const H0=Math.round(Math.max(120,Math.min(L.length>1?200:280,innerHeight*(g?.2:.3)))),b=h('div.m3',{css:`min-height:${H0}px`});later.push(()=>getS3(x).then(d=>{if(!b.isConnected)return;if(!d)throw 0;const a=view3(b,{...d,name:'입체 모형'},{h:H0});a.lab(true)}).catch(()=>{if(b.isConnected)b.replaceChildren(h('p.pv',null,'인터넷에 연결되면 볼 수 있어요.'))}));return h('figure',null,b,L.length>1&&h('figcaption',null,i?'나':'가'))}));box.append(W);if(!g)box.append(h('p.small.capq',null,'끌어서 돌려 보세요. 두 손가락으로 키울 수 있어요.'))}
   if(q.smiles&&!q.v3){const can=!/[@\/\\c]|\[/.test(q.smiles.replace(/Cl/g,'')),lock=/^(1[ab]|2a|3a|7a)$/.test(q.g||'')&&!g,m=h('div.mol.qm',can?{role:'button',tabIndex:0,'aria-label':'구조식 풀어 보기'}:null),dr=()=>{fig(m,(q.open?'':s.qt===1?'~':'')+q.smiles+(q.open?'!h':'!'),96);cap.textContent=!can||lock||G.tip>3?'':'그림을 누르면 숨은 C와 H가 보여요';cap.hidden=!cap.textContent},cap=h('p.small.capq'),tg=()=>{if(!can||lock)return;q.open=!q.open;dr();fit();mo(m,[{transform:'scale(.92)'},{transform:'none'}],520)};
@@ -1078,7 +1101,7 @@ function Talk(){const s=S,t=s.topic??s.qt,box=h('section.pad.grow',{'aria-live':
 function Result(){const s=S,t=s.ct,L1=s.log.filter(x=>!x.re),ok=L1.reduce((a,x)=>a+x.pts,0),bz=s.kd==='bz',rev=s.kd==='rev',ml=rev?(s.ml||[]).filter(x=>x[3]>x[2]).sort((a,b)=>b[3]-a[3]).slice(0,innerHeight<700?3:4):[],n=s.mode==='exam'?s.queue.length:L1.length,up=s.kind==='up',unit=s.kind==='unit',wk=s.mode==='week',bad=[...new Set(s.log.filter(r=>!r.ok&&r.q.g!=='w').map(r=>r.t))],sc=`${n}문제 중 ${ok%1?ok+'점':ok+'개'}`;
   const bv=Object.entries(s.log.reduce((a,r)=>{if(!r.ok&&r.q.vk)a[r.q.vk]=(a[r.q.vk]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);
   const home=()=>{if(s.kind==='var'&&s.from){S=s.from;dir=-1;return render()}S=null;V=V.tab==='home'?{tab:'home'}:V.tab==='unit'?{tab:'unit',t:V.t,sg:1}:s.kd==='var'?V.p==='var'?V:{tab:'ex',p:'var'}:up||unit||s.from2==='home'||s.kd==='mix'&&!someDone()?{tab:'home'}:s.part!=null?{tab:'ex',p:'part'}:s.act?{tab:'ex',p:'hand'}:bz?{tab:'ex'}:s.kd==='not'?{tab:'ex',p:'not'}:s.from2==='miss'?{tab:'ex',p:G.miss.length?'miss':undefined}:s.mode==='exam'?{tab:'ex',p:'exam'}:wk?{tab:'home'}:s.kd&&!['book','mix'].includes(s.kd)?{tab:'ex',p:'kind'}:{tab:'ex'};dir=-1;render()},
-    more=s.kind==='var'?['4개 더 풀기',()=>startVar(...s.vq)]:s.kd==='v3'?['계속하기',solidDrill]:s.kd==='var'?['계속하기',()=>vGo(s.vf,s.title)]:up?['계속하기',()=>climb(t)]:unit?(s.pass?(t<LAST?['다음 단원으로',()=>openCh(t+1)]:null):['실력 올리기',()=>climb(t)]):bz?['한 번 더',blitz]:rev?null:s.part!=null?['계속하기',()=>partReview(s.part)]:s.kd?['계속하기',()=>s.kd==='book'?bookQ(1):s.kd==='mix'?mixUp():s.kd==='not'?(S=null,V={tab:'ex',p:'not'},render()):kindDrill(s.kd)]:s.act?['계속하기',()=>drill(s.act)]:null;
+    more=s.kind==='var'?['4개 더 풀기',()=>startVar(...s.vq)]:s.kd==='v3'?['계속하기',solidDrill]:s.kd==='var'?['계속하기',()=>vGo(s.vf,s.title)]:up?['계속하기',()=>climb(t)]:unit?(s.pass?(t<LAST?['다음 단원으로',()=>openCh(t+1)]:null):['실력 올리기',()=>climb(t)]):bz?['한 번 더',blitz]:rev?null:s.part!=null?['계속하기',()=>partReview(s.part)]:s.kd?['계속하기',()=>s.kd==='bk'?bookCh(s.ch):s.kd==='book'?bookQ(1):s.kd==='mix'?mixUp():s.kd==='not'?(S=null,V={tab:'ex',p:'not'},render()):kindDrill(s.kd)]:s.act?['계속하기',()=>drill(s.act)]:null;
   const title=bz?`${ok}개 맞혔어요`:up?(s.lv>s.lv0?`${STEPS[s.lv][0]}까지 올라왔어요`:`${s.lv+1}단계 ${STEPS[s.lv][0]}`):unit?(s.pass?'단원을 끝냈어요':'조금만 더 해 봐요'):sc,sub=bz?ok>s.best?s.best?`지금까지 가장 많이 맞혔어요. 전에는 ${s.best}개였어요`:'첫 기록이에요':`최고 기록은 ${s.best}개예요`:s.late?`시간이 끝났어요. ${s.skipped?`못 본 문제가 ${s.skipped}개예요.`:'풀던 문제는 틀린 것으로 했어요.'}`:up?sc+'를 맞혔어요':unit?`${sc}를 맞혔어요${s.pass?'':`. ${UP}개를 맞히면 끝나요`}`:bad.length?'틀린 문제는 내일 다시 나와요':'모두 맞혔어요';
   return h('section.pad.grow.card.resu',null,h('div.head.mid1',null,unit&&s.pass&&h('i.okb',{html:CK2}),h('h1.h.big',null,title),h('p.read',null,sub),skLine(s)),
     ml.length>0&&h('div.mls',null,h('h2',null,'기억이 버티는 날이 늘었어요'),ml.map(([t,c,a,b])=>h('div',null,h('span.cut',{rich:lesName(t,Math.max(0,LES[t].findIndex(l=>l.c===c)))}),h('b',null,`${a}일`,h('i',{html:ICO('M5 12h14M13 6l6 6-6 6')}),`${b}일`)))),
