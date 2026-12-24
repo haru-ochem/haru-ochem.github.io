@@ -87,7 +87,7 @@ t 말|뜻 // cleavage|끊어짐 // protonation|H⁺ 붙이기 // double-barbed|�
 ! cleavage는 끊어짐이에요. 머리 둘은 전자 2개, 머리 하나는 전자 1개예요.
 ## 14
 = 문제에 나오는 말 | Words you will meet
-- 줄임말 :: MeOH는 methanol, EtOH는 ethanol, t-BuBr은 tert-butyl bromide예요. equiv는 당량, RDS는 가장 느린 걸음이에요. NaI의 I⁻, NaBr의 Br⁻가 친핵체이고 Na⁺는 구경만 해요.
+- 줄임말 :: MeOH는 methanol, EtOH는 ethanol, t-BuBr은 tert-butyl bromide예요. equiv는 당량, RDS는 가장 느린 걸음이에요. NaI의 I⁻, NaBr의 Br⁻이 친핵체이고 Na⁺는 구경만 해요.
 t 말|뜻 // MeOH, EtOH|methanol, ethanol // equiv|당량 // RDS|속도 결정 단계 // unimolecular|분자 하나가 참여하는, SN1 // bimolecular|둘이 참여하는, SN2 // solvated|용매에 둘러싸인
 - 속도와 세기의 말 :: kinetics는 속도를 다루는 일이에요. polarizable은 전자 구름이 물렁해 잘 찌그러지는이에요. I⁻가 그래서 센 친핵체예요. frontside는 앞쪽, decompose는 부서지다예요. S-adenosylmethionine은 몸속에서 CH3를 건네는 분자예요.
 Q bimolecular의 뜻은? ; 느린 단계에 분자 둘이 참여한다 ; 걸음이 둘이다 ; 생성물이 둘이다
@@ -220,9 +220,9 @@ t 이름|무엇을 하나 // Kolbe–Schmitt reaction|phenoxide에 CO2를 붙여
 ! Kolbe–Schmitt는 CO2, Reimer–Tiemann은 CHO를 phenol의 ortho에 붙여요.
 ## 38
 = 문제에 나오는 말 | Words you will meet
-- C=O 문제의 말 :: cuprate는 R2CuLi, electrophilicity는 공격받는 정도예요. enolization은 염기가 공격 대신 alpha H를 떼는 일이에요. KCN의 CN⁻가 친핵체예요. Bürgi–Dunitz trajectory는 친핵체가 들어오는 약 105° 각도예요.
-t 말|뜻 // dialkylcuprate|R2CuLi, 1,4로 붙음 // enolization|alpha H를 떼는 일 // PhLi, CH3Li|1,2로 붙음 // NaBH4와 CeCl3|enone을 1,2로만 줄임, Luche // crowding|붐빔 // mandelic acid|benzaldehyde의 cyanohydrin에서 만든 산
-! cuprate는 1,4로, RLi는 1,2로 붙어요. NaBH4와 CeCl3는 enone의 C=O만 줄여요.
+- C=O 문제의 말 :: cuprate는 R2CuLi, electrophilicity는 공격받는 정도예요. enolization은 염기가 공격 대신 α-H를 떼는 일이에요. KCN의 CN⁻이 친핵체예요. Bürgi–Dunitz trajectory는 친핵체가 들어오는 약 105° 각도예요.
+t 말|뜻 // dialkylcuprate|R2CuLi, 1,4로 붙음 // enolization|α-H를 떼는 일 // PhLi, CH3Li|1,2로 붙음 // NaBH4와 CeCl3|enone을 1,2로만 줄임, Luche // crowding|붐빔 // mandelic acid|benzaldehyde의 cyanohydrin에서 만든 산
+! cuprate는 1,4로, RLi는 1,2로 붙어요. NaBH4와 CeCl3는 enone의 C=O만 환원해요.
 ## 39
 = 문제에 나오는 말 | Words you will meet
 - 물을 빼고 붙이는 말 :: condensation은 작은 분자를 빼며 이어지는 것, hydrolysis는 물로 쪼개는 것, TsOH는 물 없는 산 촉매예요. migratory aptitude는 Baeyer–Villiger에서 옮겨 갈 차례로 H, 3차, 2차와 benzene 고리, 1차, methyl이에요.
@@ -247,19 +247,19 @@ t 이름|이음매|쓰임 // Kevlar|amide|방탄조끼 // Lexan|carbonate|방탄
 ! Kevlar와 nylon은 amide, Dacron과 PLA는 ester, Lexan은 carbonate, polyurethane은 carbamate예요.
 ## 43
 = 문제에 나오는 말 | Words you will meet
-- alpha 자리의 말 :: enolizable은 alpha H가 있어 enol이 될 수 있는이에요. MeI는 methyl iodide, monohalogenation은 halogen이 하나만 붙는 것이에요. dianion은 H를 둘 뗀 −2로, acetoacetic ester의 끝 CH3에 붙이고 싶을 때 써요.
-t 말|뜻 // enolizable|alpha H가 있는 // MeI, EtBr|1차 halide // racemize at the alpha carbon|enol을 거쳐 배열이 섞임 // PCC, PBr3와 헷갈리지 않기|HVZ는 PBr3와 Br2
-! enolizable은 alpha H가 있다는 뜻이에요. alpha 자리의 배열은 enol을 거치면 섞여요.
+- alpha 자리의 말 :: enolizable은 α-H가 있어 enol이 될 수 있는이에요. MeI는 methyl iodide, monohalogenation은 halogen이 하나만 붙는 것이에요. dianion은 H를 둘 뗀 −2로, acetoacetic ester의 끝 CH3에 붙이고 싶을 때 써요.
+t 말|뜻 // enolizable|α-H가 있는 // MeI, EtBr|1차 halide // racemize at the alpha carbon|enol을 거쳐 배열이 섞임 // PCC, PBr3와 헷갈리지 않기|HVZ는 PBr3와 Br2
+! enolizable은 α-H가 있다는 뜻이에요. alpha 자리의 배열은 enol을 거치면 섞여요.
 ## 44
 = 문제에 나오는 말 | Words you will meet
-- aldol 문제의 말 :: self-aldol은 같은 것끼리, crossed aldol은 다른 것끼리예요. retro-aldol은 거꾸로 쪼개지는 것, non-enolizable은 alpha H가 없는이에요. Claisen–Schmidt는 benzaldehyde와 ketone의 aldol이에요.
-t 말|뜻 // self-aldol|같은 것끼리 // retro-aldol|거꾸로 쪼개짐 // Claisen–Schmidt|benzaldehyde와 ketone // mesityl oxide|acetone 둘의 enone // Zimmerman–Traxler|aldol의 의자 모양 전이 상태
+- aldol 문제의 말 :: self-aldol은 같은 것끼리, crossed aldol은 다른 것끼리예요. retro-aldol은 거꾸로 쪼개지는 것, non-enolizable은 α-H가 없는이에요. Claisen–Schmidt는 benzaldehyde와 ketone의 aldol이에요.
+t 말|뜻 // self-aldol|같은 것끼리 // retro-aldol|거꾸로 쪼개짐 // Claisen–Schmidt|benzaldehyde와 ketone // mesityl oxide|acetone 둘의 enone // Zimmerman–Traxler|aldol의 의자 모양 전이상태
 ! non-enolizable한 짝을 쓰면 깔끔해요. 거꾸로 쪼개지는 것은 retro-aldol이에요.
 ## 45
 = 문제에 나오는 말 | Words you will meet
-- Claisen 식구의 말 :: diethyl carbonate, ethyl formate, ethyl benzoate는 alpha H가 없어 받기만 하는 짝이에요. acylate는 acyl을 붙이다예요. Wieland–Miescher ketone은 Robinson으로 만드는 스테로이드의 재료예요.
-t 말|뜻 // retro-Claisen|거꾸로 쪼개짐 // mixed Claisen|한쪽에 alpha H가 없는 ester // annulation|고리 만들기 // malonyl-CoA|몸에서 지방산을 만들 때 쓰는 조각 // spirocyclic|탄소 하나를 함께 쓰는 두 고리
-! alpha H가 없는 ester는 받기만 해서 mixed Claisen이 깔끔해요.
+- Claisen 식구의 말 :: diethyl carbonate, ethyl formate, ethyl benzoate는 α-H가 없어 받기만 하는 짝이에요. acylate는 acyl을 붙이다예요. Wieland–Miescher ketone은 Robinson으로 만드는 스테로이드의 재료예요.
+t 말|뜻 // retro-Claisen|거꾸로 쪼개짐 // mixed Claisen|한쪽에 α-H가 없는 ester // annulation|고리 만들기 // malonyl-CoA|몸에서 지방산을 만들 때 쓰는 조각 // spirocyclic|탄소 하나를 함께 쓰는 두 고리
+! α-H가 없는 ester는 받기만 해서 mixed Claisen이 깔끔해요.
 ## 46
 = 문제에 나오는 말 | Words you will meet
 - amine 문제의 말 :: deamination은 NH2를 떼는 일, overalkylation은 여러 번 붙는 일이에요. anilide는 aniline의 amide, nitrosamine은 2차 amine에 HNO2를 쓰면 생기는 해로운 물질이에요. Ag2O는 Hofmann 제거에서 OH⁻를 내는 데 써요.

@@ -2,7 +2,7 @@
 /* 원서(McMurry 10판) 차례에서 빠졌던 절과 2학기 범위. 형식은 full.js와 같음. MINI: 유기화학1 보충(29~30번), REST: 구조 분석 뒤(35번부터) */
 const MINI=[
 {t:['극성과 분자 사이 힘','전자의 자리, 치우침, 분자끼리 끌리는 힘을 봐요','전자 배치, 전기음성도와 쌍극자, Lewis 산·염기, 비공유 상호작용과 끓는점, alkyl group과 차수, 분자 orbital'],pic:'CC(C)=O',goal:'결합의 치우침을 표시하고 끓는점을 견줄 수 있어요',life:'도마뱀붙이는 발바닥 털과 벽 사이의 분산력만으로 천장에 매달려요.',pre:[0,7],ch:'1, 2, 3',
-k:['탄소는 1s² 2s² 2p²','전기음성도가 큰 쪽이 δ−','Lewis acid는 전자쌍을 받는다','수소 결합 > 쌍극자 > 분산력','methyl, 1차, 2차, 3차는 붙은 탄소 수','bonding MO가 차면 결합이 생긴다'],
+k:['탄소는 1s² 2s² 2p²','전기음성도가 큰 쪽이 δ−','Lewis acid는 전자쌍을 받는다','수소결합 > 쌍극자 > 분산력','methyl, 1차, 2차, 3차는 붙은 탄소 수','bonding MO가 차면 결합이 생긴다'],
 c:[{h:'전자가 앉는 자리',e:'Electron configuration',p:'전자는 낮은 자리부터 채워요. 이 자리표가 *electron configuration*(전자 배치)이에요. orbital 하나에는 전자가 둘까지 들어가요.',r:[['H','1s¹'],['C','1s² 2s² 2p²'],['N','1s² 2s² 2p³'],['O','1s² 2s² 2p⁴']],
 st:`원자 속 전자에게는 방이 있어요. 이 방이 *orbital*예요. 공 모양이 s, 아령 모양이 p예요.
 방 하나에는 둘까지만 들어가요. 두 전자는 서로 반대로 도는 *spin*이어야 해요.
@@ -18,11 +18,11 @@ st:`Brønsted는 H⁺를 주고받는 것으로 봤어요. Lewis는 전자쌍을
 BF3의 붕소는 전자가 6개뿐이라 빈자리가 있어요. 전자쌍을 받을 수 있으니 산이에요.
 ether의 산소는 전자쌍이 있으니 주는 쪽, 염기예요.|CCOCC!l*2::전자쌍을 주는 O
 benzene 반응에 쓴 AlCl3와 FeBr3가 바로 Lewis acid였어요. 빈자리로 halogen을 끌어당겨 사납게 만들었지요.`,ask:['Lewis acid가 하는 일은?','전자쌍을 받는다','전자쌍을 준다','H를 준다']},
-{h:'분자끼리 끌리는 힘',e:'Noncovalent interactions',p:'끓는점은 분자끼리 끌리는 힘이 정해요. *hydrogen bond*(수소 결합)가 가장 세고, *dipole–dipole force*(쌍극자 힘), *dispersion force*(분산력) 순서예요.',r:[['수소 결합','O–H, N–H가 있을 때'],['쌍극자 힘','극성 분자끼리'],['분산력','모든 분자. 클수록 셈']],
+{h:'분자끼리 끌리는 힘',e:'Noncovalent interactions',p:'끓는점은 분자끼리 끌리는 힘이 정해요. *hydrogen bond*(수소결합)가 가장 세고, *dipole–dipole force*(쌍극자 힘), *dispersion force*(분산력) 순서예요.',r:[['수소결합','O–H, N–H가 있을 때'],['쌍극자 힘','극성 분자끼리'],['분산력','모든 분자. 클수록 셈']],
 st:`물이 끓을 때 O–H는 끊어지지 않아요. 분자끼리 떨어질 뿐이에요. 그래서 끌리는 힘이 중요해요.
 모든 분자에는 *dispersion force*(분산력)가 있어요. 전자가 잠깐 쏠리며 생기는 약한 힘이에요. 분자가 크고 길수록 세요.|~CCCCC::36 °C&&~CC(C)(C)C::9.5 °C
 가지가 많으면 공처럼 둥글어 닿는 면이 좁아요. 그래서 같은 C5H12라도 가지가 많으면 낮은 온도에서 끓어요.
-O나 N에 붙은 H는 옆 분자의 전자쌍에 끌려요. 이것이 *hydrogen bond*(수소 결합)예요. 물과 친하면 *hydrophilic*(친수성), 멀리하면 *hydrophobic*(소수성)이에요.`,ask:['끓는점이 가장 높은 것은?','pentane','2-methyl\u200bbutane','2,2-dimethyl\u200bpropane']},
+O나 N에 붙은 H는 옆 분자의 전자쌍에 끌려요. 이것이 *hydrogen bond*(수소결합)예요. 물과 친하면 *hydrophilic*(친수성), 멀리하면 *hydrophobic*(소수성)이에요.`,ask:['끓는점이 가장 높은 것은?','pentane','2-methyl\u200bbutane','2,2-dimethyl\u200bpropane']},
 {h:'가지 이름과 차수',e:'Alkyl groups',p:'alkane에서 H 하나를 뺀 조각이 *alkyl group*이에요. 붙은 탄소의 수에 따라 *primary*(1차), *secondary*(2차), *tertiary*(3차), *quaternary*(4차)로 불러요.',r:[['isopropyl','(CH3)2CH–'],['sec-butyl','CH3CH2CH(CH3)–'],['isobutyl','(CH3)2CHCH2–'],['tert-butyl','(CH3)3C–']],
 st:`methyl, ethyl은 이미 배웠어요. 탄소가 셋을 넘으면 어디로 붙느냐에 따라 이름이 달라져요.
 propyl은 끝으로, isopropyl은 가운데로 붙은 것이에요.|CCCBr::propyl&&CC(C)Br::isopropyl
@@ -36,7 +36,7 @@ st:`두 물결이 만나면 합쳐져 커지거나 서로 지워져요. orbital�
 q:`1|Which atom is the most electronegative?|전기음성도가 가장 큰 원자는 무엇일까요?|F~fluorine|O~산소~두 번째예요.|N~질소~산소보다 작아요.|C~탄소~가운데쯤이에요.|주기율표의 오른쪽 위를 보세요.|F가 4.0으로 가장 커요.
 1|Why is the dipole moment of CO2 zero?|CO2의 dipole moment은 왜 0일까요?|Its two bond dipoles cancel~두 결합의 치우침이 비겨서|Its bonds are not polar~결합에 치우침이 없어서~C=O는 크게 치우쳐요.|It has no electrons~전자가 없어서~많이 있어요.|It is bent~꺾여 있어서~곧은 분자예요.|양쪽에서 똑같이 당기면?|곧은 분자라 양쪽 힘이 서로 지워져요.|O=C=O
 2|Why is BF3 a Lewis acid?|BF3는 왜 Lewis 산일까요?|B can accept an electron pair~B가 전자쌍을 받을 수 있어서|B gives an electron pair~B가 전자쌍을 줘서~줄 전자쌍이 없어요.|It has an acidic H~산성 H가 있어서~H가 없어요.|F is a metal~F가 금속이라서~halogen이에요.|B의 전자 수를 세어 보세요.|B는 전자가 6개뿐이라 빈자리로 전자쌍을 받아요.
-3|Which compound boils at the highest temperature?|가장 높은 온도에서 끓는 것은 무엇일까요?|butan-1-ol~butan-1-ol|diethyl ether~diethyl ether~O–H가 없어요.|pentane~pentane~분산력뿐이에요.|butanal~butanal~O–H가 없어요.|크기가 비슷하니 O–H를 찾으세요.|hydrogen bond(수소 결합)를 하는 alcohol이 가장 높아요.
+3|Which compound boils at the highest temperature?|가장 높은 온도에서 끓는 것은 무엇일까요?|butan-1-ol~butan-1-ol|diethyl ether~diethyl ether~O–H가 없어요.|pentane~pentane~분산력뿐이에요.|butanal~butanal~O–H가 없어요.|크기가 비슷하니 O–H를 찾으세요.|hydrogen bond(수소결합)를 하는 alcohol이 가장 높아요.
 4|What type of carbon is bonded to four other carbons?|다른 탄소 넷과 결합한 탄소는 무엇일까요?|Quaternary~4차|Tertiary~3차~탄소 셋과 H 하나예요.|Secondary~2차~탄소 둘이에요.|Primary~1차~탄소 하나예요.|붙은 탄소의 수가 곧 이름이에요.|넷이면 quaternary(4차)이고 H가 없어요.
 5|Where do the two pi electrons of ethene sit?|ethene의 π 전자 둘은 어디에 있을까요?|In the bonding pi orbital~결합성 π orbital|In the antibonding pi orbital~반결합성 π orbital~높은 자리라 비어 있어요.|One in each orbital~하나씩 나눠서~낮은 쪽에 둘이 들어가요.|In the 1s orbital~1s orbital~안쪽 전자의 자리예요.|낮은 자리부터 채워요.|낮은 bonding π에 둘이 모두 들어가 결합이 돼요.|C=C`,
 es:`Why does 2,2-dimethylpropane boil at a lower temperature than pentane?|2,2-dimethylpropane은 왜 pentane보다 낮은 온도에서 끓을까요?|분자식이 같음을 말한다;모양과 닿는 면적을 비교한다;분산력과 끓는점을 잇는다|둘 다 C5H12예요. 2,2-dimethylpropane은 공처럼 둥글어 서로 닿는 면이 좁아요. 그래서 분산력이 약해 더 낮은 온도에서 떨어져 끓어요.`},
@@ -107,7 +107,7 @@ st:`π가 길게 이어질수록 채워진 방과 빈 방의 높이 차가 줄�
 이중결합이 여덟 개쯤 넘으면 눈에 보이는 빛까지 흡수해요. 남은 빛이 우리가 보는 색이에요.
 당근은 푸른빛을 먹고 주황빛을 돌려보내요. 청바지의 남색도 긴 conjugation 덕분이에요.
 얼마나 먹는지는 농도와 지나간 길이에 비례해요. A = εcl, 이것으로 농도를 재요.`,ask:['conjugation이 길어지면 λmax는?','커진다','작아진다','그대로다']}],
-q:`0|Why does 2,2-dimethylbutane show a large peak at m/z 57?|2,2-dimethylbutane은 왜 m/z 57에 큰 봉우리가 있을까요?|A stable tert-butyl cation forms~안정한 tert-butyl 양이온이 생겨서|Water is lost~물이 빠져서~산소가 없어요.|It is the molecular ion~분자 이온이라서~분자량은 86이에요.|A CH3 cation forms~CH3 양이온이 생겨서~15예요.|57은 탄소 4개와 H 9개예요.|ethyl이 떨어지고 3차인 C4H9⁺가 남아요.|CC(C)(C)CC
+q:`0|Why does 2,2-dimethylbutane show a large peak at m/z 57?|2,2-dimethylbutane은 왜 m/z 57에 큰 봉우리가 있을까요?|A stable tert-butyl cation forms~안정한 tert-butyl 양이온이 생겨서|Water is lost~물이 빠져서~산소가 없어요.|It is the molecular ion~분자 이온이라서~분자량은 86이에요.|A CH3 cation forms~CH3 양이온이 생겨서~15예요.|57은 탄소 4개와 H 9개예요.|ethyl이 떨어지고 3차인 C4H9⁺이 남아요.|CC(C)(C)CC
 3|A carbon signal points down in DEPT-135. What is it?|DEPT-135에서 아래를 향한 탄소 신호예요. 무엇일까요?|CH2|CH3~~위로 나와요.|CH~~위로 나와요.|C with no H~H 없는 C~아예 안 나와요.|뒤집히는 것은 하나뿐이에요.|DEPT-135에서는 CH2만 아래로 나와요.
 2|A vinyl H has J = 16 Hz with its neighbor. What is the geometry?|vinyl H가 이웃과 J = 16 Hz예요. 모양은 무엇일까요?|trans|cis~~약 10 Hz예요.|Both on one carbon~한 탄소에 둘 다~약 2 Hz예요.|It is a ring~고리임~J만으로는 몰라요.|큰 값은 서로 반대쪽이에요.|trans 이웃끼리의 J가 약 15 Hz로 가장 커요.
 4|Which compound absorbs at the longest wavelength?|가장 긴 파장을 흡수하는 화합물은 무엇일까요?|octa-1,3,5,7-tetraene|hexa-1,3,5-triene~~π가 하나 적어요.|buta-1,3-diene~~π가 둘뿐이에요.|ethene~~이어진 π가 없어요.|이어진 이중결합을 세세요.|넷이 이어져 HOMO와 LUMO의 차이가 가장 작아요.
@@ -150,10 +150,10 @@ meta로 보내는 C=O를 먼저 달아요. propanoyl을 붙이고, Cl을 meta에
 halogen과 alkyl은 바꿀 수 없는 가지, NO2와 C=O는 나중에 바꿀 수 있는 가지라고 생각하면 편해요.`,ask:['NO2가 이미 붙은 benzene에서 안 되는 것은?','Friedel–Crafts','bromination','nitration']}],
 q:`1|Why is cyclopentadiene unusually acidic?|cyclopentadiene은 왜 유난히 산성일까요?|Its anion is aromatic~음이온이 방향족이라서|It has an sp carbon~sp 탄소가 있어서~sp2와 sp3뿐이에요.|It has an O–H bond~O–H가 있어서~탄소와 수소뿐이에요.|Its cation is aromatic~양이온이 방향족이라서~양이온은 4개예요.|H⁺를 잃은 뒤 π 전자를 세세요.|전자쌍이 들어와 6개가 되어 방향족이 돼요.|C1=CCC=C1
 2|Which compound is the stronger base?|더 센 염기는 무엇일까요?|pyridine~pyridine|pyrrole~pyrrole~전자쌍이 방향족에 묶여 있어요.|benzene~benzene~전자쌍이 없어요.|naphthalene~naphthalene~질소가 없어요.|자유로운 전자쌍을 찾으세요.|pyridine의 전자쌍은 고리 밖에 있어 H⁺를 받아요.
-4|Which compound reacts fastest with NaOH by addition and elimination?|NaOH와 첨가-제거로 가장 빨리 반응하는 것은 무엇일까요?|p-chloronitrobenzene~para|m-chloronitrobenzene~meta~−가 NO2에 닿지 않아요.|chlorobenzene~chlorobenzene~당기는 기가 없어요.|p-chlorotoluene~para toluene~CH3는 전자를 줘요.|−를 받아 줄 기의 자리를 보세요.|para의 NO2가 −를 받아 안정하게 해요.
+4|Which compound reacts fastest with NaOH by addition and elimination?|NaOH와 첨가-제거로 가장 빨리 반응하는 것은 무엇일까요?|p-chloronitrobenzene~para|m-chloronitrobenzene~meta~−가 NO2에 닿지 않아요.|chlorobenzene~chlorobenzene~당기는 가지가 없어요.|p-chlorotoluene~para toluene~CH3는 전자를 줘요.|−를 받아 줄 가지의 자리를 보세요.|para의 NO2가 −를 받아 안정하게 해요.
 4|What is the intermediate when chlorobenzene reacts with NaNH2?|chlorobenzene이 NaNH2와 반응할 때의 중간체는 무엇일까요?|Benzyne~benzyne|A carbocation~탄소양이온~센 염기 조건이에요.|A carbene~carbene~이웃 탄소에서 H가 빠져요.|A radical~radical~전자쌍이 움직여요.|HCl이 빠지면?|이웃한 H와 Cl이 빠져 삼중결합 같은 benzyne이 돼요.
 5|How is aniline made from benzene?|benzene에서 aniline을 어떻게 만들까요?|Nitration, then reduction~nitration, 그다음 환원|NH3 and FeBr3~NH3와 FeBr3~NH2를 바로 붙일 수 없어요.|Bromination, then H2~bromination, 그다음 H2~질소가 들어오지 않아요.|KMnO4, then NH3~KMnO4, 그다음 NH3~benzene은 KMnO4에 안 변해요.|질소를 먼저 NO2로 붙이세요.|HNO3로 NO2를 달고 Fe와 산으로 NH2로 바꿔요.|Nc1ccccc1
-3|In 4-methylphenol, where does Br2 mainly go?|4-methylphenol에서 Br2는 주로 어디로 갈까요?|ortho to OH~OH의 ortho|ortho to CH3~CH3의 ortho~OH가 더 세요.|on the CH3 group~CH3에~radical 조건이 아니에요.|it replaces OH~OH를 바꿈~H를 바꿔요.|전자를 더 많이 주는 기를 따르세요.|OH가 더 센 활성화기라 그 옆으로 가요.|Cc1ccc(O)cc1`,
+3|In 4-methylphenol, where does Br2 mainly go?|4-methylphenol에서 Br2는 주로 어디로 갈까요?|ortho to OH~OH의 ortho|ortho to CH3~CH3의 ortho~OH가 더 세요.|on the CH3 group~CH3에~radical 조건이 아니에요.|it replaces OH~OH를 바꿈~H를 바꿔요.|전자를 더 많이 주는 가지를 따르세요.|OH가 더 센 활성화기라 그 옆으로 가요.|Cc1ccc(O)cc1`,
 es:`Why is pyridine basic but pyrrole almost not?|pyridine은 염기성인데 pyrrole은 왜 거의 아닐까요?|pyridine의 전자쌍이 고리 밖임을 말한다;pyrrole의 전자쌍이 6개에 포함됨을 말한다;H⁺가 붙으면 방향족이 깨짐을 말한다|pyridine은 이미 π 전자 6개라 N의 전자쌍이 고리 밖에 남아 H⁺를 받아요. pyrrole은 그 전자쌍까지 합쳐야 6개라, H⁺를 잡으면 방향족성을 잃으니 거의 받지 않아요.`},
 
 {t:['alcohol 만들기와 phenol','C=O에서 alcohol로, 산소의 친척 황까지','alcohol·phenol 이름, carbonyl 환원과 Grignard로 alcohol 만들기, 보호기, phenol과 quinone, ether 끊기, crown ether, thiol과 sulfide'],pic:'Oc1ccccc1',goal:'원하는 alcohol을 Grignard 시약으로 만들 수 있어요',life:'스컹크의 냄새는 탄소 4개짜리 thiol 때문이에요. 도시가스의 냄새도 황 화합물을 일부러 넣은 거예요.',pre:[30,25],ch:'17, 18',
@@ -207,7 +207,7 @@ ester를 차가운 DIBAH로 환원하면 aldehyde에서 멈춰요. benzene에는
 st:`O가 전자를 끌어가서 C는 δ+예요. 게다가 평평해서 위아래가 훤히 열려 있어요.|CC=O!*1::열려 있는 δ+ 탄소
 친핵체가 C에 붙으면 C는 결합이 다섯이 될 수 없어요. 그래서 π 전자가 O로 올라가 O⁻가 돼요.
 평평하던 탄소가 *tetrahedral intermediate*(사면체 중간체)로 바뀌어요. H⁺를 받으면 alcohol이에요.|CC(O)C#N::CN이 붙은 뒤
-약한 친핵체는 혼자 힘으로 못 붙어요. 산이 O에 H⁺를 달아 주면 C가 더 배고파져서 붙을 수 있어요.`,ask:['친핵체가 붙는 곳은?','C=O의 탄소','C=O의 산소','CH3의 H']},
+약한 친핵체는 혼자 힘으로 못 붙어요. 산이 O에 H⁺를 달아 주면 C의 δ+가 커져서 붙을 수 있어요.`,ask:['친핵체가 붙는 곳은?','C=O의 탄소','C=O의 산소','CH3의 H']},
 {h:'한 걸음씩 보기: Grignard 첨가',e:'Grignard addition, step by step',s:[
 {p:'CH₃의 탄소가 *nucleophile*(친핵체)이에요. C=O의 탄소로 가고, π 전자는 O로 올라가요.',A:[['H₃C',46,86],['MgBr',110,86],['C(CH₃)₂',226,86],['O',226,26]],B:[[0,1],[2,3,2]],R:[[[0,1],2,-30],[[2,3],3,-22]]},
 {p:'새 C–C 결합이 생기고 O⁻가 남았어요. *acid*(산)를 넣으면 O⁻가 H를 잡아요.',A:[['(CH₃)₃C',70,76],['O⁻',140,76],['H',206,76],['⁺OH₂',262,76]],B:[[0,1],[2,3]],R:[[1,2,-26],[[2,3],3,-22]]},
@@ -222,14 +222,14 @@ st:`물도 친핵체예요. C=O에 붙으면 한 탄소에 OH가 둘 달려요. 
 이 반응은 왔다 갔다 해요. ketone은 거의 C=O로 있고, formaldehyde만 물속에서 거의 다 수화물이에요.
 HCN은 쓸모가 커요. 탄소가 하나 늘거든요. OH와 CN이 한 탄소에 있는 *cyanohydrin*이에요.|CC(O)C#N!*3,4::새로 온 CN
 CN을 물과 산으로 끓이면 COOH, LiAlH4로 환원하면 CH2NH2가 돼요.`,ask:['aldehyde에 HCN이 붙으면?','cyanohydrin','hydrate','acetal']},
-{h:'H⁻와 R⁻ 붙이기',e:'Hydride and carbon nucleophiles',p:'NaBH4와 LiAlH4는 H⁻를, RMgX는 R⁻를 건네요. 이 둘은 되돌아가지 않아요. 몸속에서는 *NADH*가 H⁻를 건네는 일을 해요.',r:[['H⁻','alcohol'],['R⁻','가지가 늘어난 alcohol'],['NADH','몸속의 H⁻']],
+{h:'H⁻와 R⁻ 붙이기',e:'Hydride and carbon nucleophiles',p:'NaBH4와 LiAlH4는 H⁻를, RMgX는 R⁻을 건네요. 이 둘은 되돌아가지 않아요. 몸속에서는 *NADH*가 H⁻를 건네는 일을 해요.',r:[['H⁻','alcohol'],['R⁻','가지가 늘어난 alcohol'],['NADH','몸속의 H⁻']],
 st:`앞 주제에서 만든 alcohol들이 모두 이 반응이었어요. 이제 화살표로 이어 볼 수 있어요.
 H⁻도 전자쌍이 있는 친핵체예요. C에 붙으면 O⁻가 생기고 물을 넣으면 OH예요.|CC(C)=O::H⁻가 오기 전&&CC(C)O::뒤
-H⁻나 R⁻는 너무 나쁜 이탈기라 다시 나가지 못해요. 그래서 되돌아가지 않아요.
+H⁻나 R⁻은 너무 나쁜 이탈기라 다시 나가지 못해요. 그래서 되돌아가지 않아요.
 세포는 NADH라는 분자를 써요. 육각 고리가 H⁻를 내주면 방향족이 되어 기꺼이 건네요.`,ask:['몸속에서 H⁻를 건네는 분자는?','NADH','ATP','DNA']}],
 q:`3|Which compound reacts fastest with a nucleophile?|친핵체와 가장 빨리 반응하는 것은 무엇일까요?|formaldehyde~formaldehyde|acetone~acetone~양쪽에 가지가 있어요.|acetaldehyde~acetaldehyde~한쪽에 가지가 있어요.|benzaldehyde~benzaldehyde~고리가 전자를 나눠 줘요.|가지가 가장 적은 것을 찾으세요.|양쪽이 모두 H라 가장 열려 있고 δ+도 커요.
 1|What shape does the carbonyl carbon have after a nucleophile adds?|친핵체가 붙은 뒤 carbonyl 탄소는 어떤 모양일까요?|Tetrahedral, sp3~정사면체, sp3|Planar, sp2~평면, sp2~붙기 전의 모양이에요.|Linear, sp~직선, sp~π가 둘일 때예요.|It has five bonds~결합이 다섯~탄소는 넷까지예요.|결합 수를 세어 보세요.|결합이 넷이 되어 tetrahedral이에요.
-4|What forms when HCN adds to acetone?|acetone에 HCN이 붙으면 무엇이 생길까요?|A cyanohydrin~cyanohydrin|A nitrile only~nitrile만~OH도 함께 있어요.|An amide~amide~물이 더 필요해요.|An imine~imine~amine이 붙을 때예요.|OH와 CN이 한 탄소에 있어요.|CN⁻가 C에 붙고 O⁻가 H를 받아요.|CC(C)=O
+4|What forms when HCN adds to acetone?|acetone에 HCN이 붙으면 무엇이 생길까요?|A cyanohydrin~cyanohydrin|A nitrile only~nitrile만~OH도 함께 있어요.|An amide~amide~물이 더 필요해요.|An imine~imine~amine이 붙을 때예요.|OH와 CN이 한 탄소에 있어요.|CN⁻이 C에 붙고 O⁻가 H를 받아요.|CC(C)=O
 3|Tollens reagent gives a silver mirror with which compound?|Tollens 시약이 은거울을 만드는 것은 무엇일까요?|butanal~butanal|butanone~butanone~C=O에 H가 없어요.|butan-2-ol~butan-2-ol~C=O가 없어요.|diethyl ether~diethyl ether~C=O가 없어요.|산화되기 쉬운 것을 찾으세요.|aldehyde가 산화되며 은 이온이 은이 돼요.
 0|What is the name of CH3CH2COCH2CH3?|CH3CH2COCH2CH3의 이름은 무엇일까요?|pentan-3-one|pentanal~~C=O가 사슬 끝에 없어요.|pentan-2-one~~C=O의 양쪽이 같아요.|diethyl ether~~C=O가 있어요.|C=O의 자리를 세세요.|탄소 5개의 가운데라 3번이에요.
 5|Why does NaBH4 addition not go backward?|NaBH4 첨가는 왜 되돌아가지 않을까요?|H- is a very poor leaving group~H⁻가 아주 나쁜 이탈기라서|H- is too heavy~H⁻가 너무 무거워서~가장 가벼워요.|The product is a gas~생성물이 기체라서~액체예요.|Na blocks the carbon~Na가 탄소를 막아서~Na⁺는 구경꾼이에요.|떠나기 싫은 것은 무엇인가요?|H⁻는 너무 센 염기라 혼자 떠나지 못해요.`,
@@ -277,50 +277,50 @@ q:`0|Cyclohexanone reacts with CH3NH2. What forms?|cyclohexanone이 CH3NH2와 �
 es:`You must reduce an ester in a molecule that also has a ketone, and keep the ketone. How?|ketone과 ester가 함께 있는 분자에서 ketone은 두고 ester만 환원하려면 어떻게 할까요?|ketone이 더 잘 반응함을 말한다;acetal로 ketone을 가린다고 말한다;LiAlH4 뒤 산과 물로 벗긴다고 말한다|ketone이 ester보다 먼저 반응하니 가려야 해요. ethylene glycol과 산으로 ketone을 acetal로 바꾸고, LiAlH4로 ester를 alcohol로 만든 뒤, 산과 물로 acetal을 벗겨 ketone을 되찾아요.`},
 
 {t:['carboxylic acid와 nitrile','COOH와 CN의 성질과 만드는 법이에요','이름, 산성도와 치환기 효과, Henderson–Hasselbalch 식, 만들기, nitrile의 가수분해·환원·Grignard, 분석'],pic:'CC(=O)O',goal:'치환기를 보고 산의 세기를 견주고 carboxylic acid를 만들 수 있어요',life:'비타민 C와 식초, 개미의 독, 땀 냄새가 모두 산이에요. formic acid의 이름도 개미에서 왔어요.',pre:[37,8],ch:'20',
-k:['이름은 -oic acid, 고리에 붙으면 -carboxylic acid','전자를 당기는 기가 가까울수록 센 산','pH = pKa + log([A⁻]/[HA])','R–X에서 CN⁻ 길 또는 Mg와 CO2 길','nitrile은 물로 acid, LiAlH4로 amine'],
+k:['이름은 -oic acid, 고리에 붙으면 -carboxylic acid','전자를 당기는 가지가 가까울수록 센 산','pH = pKa + log([A⁻]/[HA])','R–X에서 CN⁻ 길 또는 Mg와 CO2 길','nitrile은 물로 acid, LiAlH4로 amine'],
 c:[{h:'이름과 모양',e:'Naming acids and nitriles',p:'alkane의 -e를 -oic acid로 바꿔요. COOH 탄소가 1번이에요. CN이 달리면 -nitrile이고, 그 탄소도 사슬에 세요. 산은 둘씩 짝지은 *dimer*(이합체)를 이뤄 끓는점이 아주 높아요.',r:[['HCOOH','formic acid'],['CH3COOH','acetic acid'],['HOOC–COOH','oxalic acid'],['CH3CN','acetonitrile']],
 st:`COOH는 늘 사슬 끝이에요. 그래서 1번을 따로 적지 않아요.|CC(C)CC(=O)O::3-methylbutanoic acid
 고리에 붙으면 -carboxylic acid라고 이름 뒤에 붙여요.|OC(=O)C1CCCCC1::cyclohexanecarboxylic acid
 CN은 -nitrile이에요. CN의 탄소도 세요. CH3CN은 탄소 둘이라 ethanenitrile, 흔히 acetonitrile이라고 해요.|CC#N::acetonitrile
-두 산 분자는 서로의 O–H와 C=O를 맞대고 수소 결합을 둘씩 해요. 꼭 껴안은 셈이라 끓이기 힘들어요.`,ask:['CH3CH2CN에서 이름에 세는 탄소는 몇 개인가요?','3개','2개','1개']},
-{h:'산의 세기를 바꾸는 것',e:'Substituent effects on acidity',p:'H⁺를 잃은 *carboxylate*가 편할수록 센 산이에요. 전자를 당기는 기는 −를 나눠 가져 산을 세게 하고, 멀어지면 힘이 빨리 줄어요. 이것이 *inductive effect*(유도 효과)예요.',r:[['CH3COOH','4.76'],['ClCH2COOH','2.85'],['Cl3CCOOH','0.64'],['CF3COOH','0.23'],['p-NO2 benzoic acid','3.41'],['benzoic acid','4.19']],
+두 산 분자는 서로의 O–H와 C=O를 맞대고 수소결합을 둘씩 해요. 꼭 껴안은 셈이라 끓이기 힘들어요.`,ask:['CH3CH2CN에서 이름에 세는 탄소는 몇 개인가요?','3개','2개','1개']},
+{h:'산의 세기를 바꾸는 것',e:'Substituent effects on acidity',p:'H⁺를 잃은 *carboxylate*가 편할수록 센 산이에요. 전자를 당기는 가지는 −를 나눠 가져 산을 세게 하고, 멀어지면 힘이 빨리 줄어요. 이것이 *inductive effect*(유도 효과)예요.',r:[['CH3COOH','4.76'],['ClCH2COOH','2.85'],['Cl3CCOOH','0.64'],['CF3COOH','0.23'],['p-NO2 benzoic acid','3.41'],['benzoic acid','4.19']],
 st:`짝염기의 −를 누가 달래 주느냐가 전부예요. 공명으로 두 산소가 나눠 갖는 것은 모든 carboxylic acid가 같아요.|CC(=O)[O-]!*2,3::나눠 가진 −
 옆에 Cl이 있으면 결합을 타고 전자를 더 끌어가요. 이 힘이 *inductive effect*(유도 효과)예요. Cl이 많을수록 세져요.|OC(=O)CCl::2.85&&OC(=O)C(Cl)(Cl)Cl::0.64
 거리도 중요해요. 한 칸만 멀어져도 힘이 뚝 떨어져요.
-benzoic acid에서는 NO2처럼 당기는 기가 산을 세게, OCH3처럼 주는 기가 약하게 해요. benzene 치환에서 배운 활성, 비활성과 거꾸로 외우면 돼요.`,ask:['가장 센 산은?','Cl3CCOOH','ClCH2COOH','CH3COOH']},
+benzoic acid에서는 NO2처럼 당기는 가지가 산을 세게, OCH3처럼 주는 가지가 약하게 해요. benzene 치환에서 배운 활성, 비활성과 거꾸로 외우면 돼요.`,ask:['가장 센 산은?','Cl3CCOOH','ClCH2COOH','CH3COOH']},
 {h:'pH가 정하는 모습',e:'Henderson–Hasselbalch equation',p:'pH가 pKa와 같으면 반은 HA, 반은 A⁻예요. pH가 더 크면 A⁻가 많아요. 몸속 pH 7.3에서 carboxylic acid는 거의 모두 *carboxylate*로 있어요.',r:[['pH = pKa','1 : 1'],['pH = pKa + 1','A⁻가 10배'],['pH = pKa + 2','A⁻가 100배']],
 st:`pKa는 H를 내놓기 시작하는 문턱이에요. pH가 문턱과 같으면 딱 반반이에요.
 식은 pH = pKa + log([A⁻]/[HA])예요. 1 올라갈 때마다 열 배씩 기울어요.
 acetic acid의 pKa는 4.76, 몸속은 7.3이에요. 차이가 2.5쯤이니 300배 넘게 A⁻가 많아요.
 그래서 생물 책에서는 산 이름 대신 acetate, citrate, lactate라고 -ate를 써요.`,ask:['pH 4.76에서 acetic acid의 A⁻ : HA는?','1 : 1','10 : 1','1 : 10']},
-{h:'carboxylic acid 만들기',e:'Preparing carboxylic acids',p:'1차 alcohol이나 aldehyde의 산화, benzylic 자리의 산화가 있어요. R–X에서는 CN⁻를 붙여 *hydrolysis*(가수분해)하거나, Grignard 시약에 CO2를 넣어요. 둘 다 탄소가 하나 늘어요.',r:[['RCH2OH + chromic acid','RCOOH'],['R–X → R–CN → RCOOH','1차만, SN2'],['R–X → RMgX → RCOOH','CO2, 그다음 산']],
+{h:'carboxylic acid 만들기',e:'Preparing carboxylic acids',p:'1차 alcohol이나 aldehyde의 산화, benzylic 자리의 산화가 있어요. R–X에서는 CN⁻을 붙여 *hydrolysis*(가수분해)하거나, Grignard 시약에 CO2를 넣어요. 둘 다 탄소가 하나 늘어요.',r:[['RCH2OH + chromic acid','RCOOH'],['R–X → R–CN → RCOOH','1차만, SN2'],['R–X → RMgX → RCOOH','CO2, 그다음 산']],
 st:`R–X에서 탄소 하나를 늘리며 산을 만드는 길이 둘이에요.|CCBr::출발&&CCC(=O)O::탄소 하나가 늘어남
-첫째, CN⁻로 SN2를 하고 물과 산이나 염기로 끓여요. CN이 COOH로 바뀌어요. 물로 쪼갠다고 *hydrolysis*(가수분해)라고 해요.|CCC#N::중간 물질
+첫째, CN⁻으로 SN2를 하고 물과 산이나 염기로 끓여요. CN이 COOH로 바뀌어요. 물로 쪼갠다고 *hydrolysis*(가수분해)라고 해요.|CCC#N::중간 물질
 둘째, Mg로 Grignard를 만들고 드라이아이스 CO2를 넣어요. C=O를 공격한 셈이에요.
-기질을 보고 고르세요. 3차 halide는 SN2가 안 되니 Grignard예요. OH가 있는 분자는 Grignard가 안 되니 CN⁻예요.`,ask:['(CH3)3CBr을 산으로 바꾸는 좋은 길은?','Mg, 그다음 CO2','NaCN, 그다음 물','KMnO4']},
+기질을 보고 고르세요. 3차 halide는 SN2가 안 되니 Grignard예요. OH가 있는 분자는 Grignard가 안 되니 CN⁻이에요.`,ask:['(CH3)3CBr을 산으로 바꾸는 좋은 길은?','Mg, 그다음 CO2','NaCN, 그다음 물','KMnO4']},
 {h:'nitrile의 반응',e:'Chemistry of nitriles',p:'C≡N의 탄소도 δ+라 C=O처럼 공격받아요. 물이면 amide를 거쳐 acid, LiAlH4면 1차 amine, RMgX면 ketone이에요. amide에서 물을 빼면 nitrile이 돼요.',r:[['H2O, 산 또는 염기','amide → acid'],['LiAlH4','RCH2NH2'],['RMgX, 그다음 물','ketone'],['amide + SOCl2','nitrile']],
 st:`C≡N과 C=O는 사촌이에요. N이 전자를 끌어가서 C가 δ+예요.|CC#N!*1::공격받는 탄소
 물이 한 번 붙으면 amide, 한 번 더 가면 acid예요.|CC(N)=O::amide&&CC(=O)O::acid
 LiAlH4로 환원하면 H가 넷 붙어 1차 amine이 돼요.|CCN::ethylamine
 Grignard 시약은 한 번만 붙어요. 물을 넣으면 ketone이에요. ester와 달리 두 번 공격받지 않아 좋아요.|CC(=O)CC::ketone`,ask:['nitrile에 RMgX, 그다음 물을 넣으면?','ketone','3차 alcohol','amine']},
 {h:'산을 알아보는 신호',e:'Spectroscopy of acids',p:'IR에서 O–H가 2500–3300에 아주 넓게, C=O가 1710에 보여요. 1H NMR의 COOH는 약 12, 13C는 165–185예요. nitrile은 2250에 날카로운 봉우리가 있어요.',r:[['COOH O–H','2500–3300, 아주 넓음'],['COOH C=O','1710'],['C≡N','2250'],['COOH의 1H','약 12 ppm'],['COOH의 13C','165–185 ppm']],
-st:`수소 결합으로 꼭 껴안고 있어서 O–H가 제각각 떨려요. 그래서 봉우리가 산맥처럼 넓어요.
+st:`수소결합으로 꼭 껴안고 있어서 O–H가 제각각 떨려요. 그래서 봉우리가 산맥처럼 넓어요.
 C–H 봉우리까지 덮을 만큼 넓고 1710에 C=O가 있으면 carboxylic acid예요.
 COOH의 H는 거의 벌거벗은 H라 12 근처까지 가요. D2O를 넣으면 D로 바뀌어 사라져요.
 13C에서 ketone은 200 근처, 산과 그 식구들은 165–185예요. 이 차이로 가려내요.`,ask:['2250에 날카로운 봉우리가 있어요. 무엇인가요?','C≡N','C=O','O–H']}],
-q:`1|Which acid is the strongest?|가장 센 산은 무엇일까요?|CF3COOH~trifluoroacetic acid|CH3COOH~acetic acid~당기는 기가 없어요.|ClCH2COOH~chloroacetic acid~Cl이 하나뿐이에요.|CH3CH2COOH~propanoic acid~alkyl은 전자를 밀어 줘요.|전자를 가장 세게 당기는 것을 찾으세요.|F 셋이 −를 나눠 가져 짝염기가 아주 편해요.
+q:`1|Which acid is the strongest?|가장 센 산은 무엇일까요?|CF3COOH~trifluoroacetic acid|CH3COOH~acetic acid~당기는 가지가 없어요.|ClCH2COOH~chloroacetic acid~Cl이 하나뿐이에요.|CH3CH2COOH~propanoic acid~alkyl은 전자를 밀어 줘요.|전자를 가장 세게 당기는 것을 찾으세요.|F 셋이 −를 나눠 가져 짝염기가 아주 편해요.
 2|At pH 6.76, what is the ratio of acetate to acetic acid (pKa 4.76)?|pH 6.76에서 acetate와 acetic acid(pKa 4.76)의 비는 얼마일까요?|100 to 1~100 대 1|2 to 1~2 대 1~차이만큼 10을 곱해요.|1 to 100~1 대 100~pH가 pKa보다 커요.|10 to 1~10 대 1~차이가 1일 때예요.|6.76 − 4.76 = 2예요.|차이 2는 10 × 10 = 100배예요.
 3|A tertiary bromide must become a carboxylic acid. Which route works?|3차 bromide를 carboxylic acid로 바꿔야 해요. 되는 길은 무엇일까요?|Mg, then CO2, then acid~Mg, CO2, 산|NaCN, then H3O+~NaCN, 그다음 산~3차라 SN2가 안 돼요.|KMnO4 only~KMnO4만~자리가 맞지 않아요.|NaBH4, then water~NaBH4, 그다음 물~환원제예요.|SN2가 필요 없는 길이에요.|Grignard 시약이 CO2를 공격해 COOH가 돼요.
 4|What forms when LiAlH4 reduces CH3CN?|LiAlH4가 CH3CN을 환원하면 무엇이 될까요?|CH3CH2NH2~ethylamine|CH3CONH2~acetamide~물이 붙은 것이에요.|CH3CHO~acetaldehyde~DIBAH를 쓸 때예요.|CH3CH3~ethane~N은 남아요.|H가 넷 붙어요.|C≡N이 CH2NH2가 되어 1차 amine이에요.|CC#N
-0|Why does acetic acid boil at a high temperature for its size?|acetic acid는 왜 크기에 비해 높은 온도에서 끓을까요?|It forms dimers~이합체를 이뤄서|It is an ion~이온이라서~대부분 중성 분자예요.|It has a ring~고리가 있어서~고리는 없어요.|It has strong C–C bonds~C–C가 세서~끓을 때 안 끊겨요.|두 분자가 껴안는 모습을 떠올리세요.|수소 결합 둘로 짝지어 떨어지기 힘들어요.|CC(=O)O
+0|Why does acetic acid boil at a high temperature for its size?|acetic acid는 왜 크기에 비해 높은 온도에서 끓을까요?|It forms dimers~이합체를 이뤄서|It is an ion~이온이라서~대부분 중성 분자예요.|It has a ring~고리가 있어서~고리는 없어요.|It has strong C–C bonds~C–C가 세서~끓을 때 안 끊겨요.|두 분자가 껴안는 모습을 떠올리세요.|수소결합 둘로 짝지어 떨어지기 힘들어요.|CC(=O)O
 5|Which 13C signal belongs to a carboxylic acid carbon?|carboxylic acid 탄소의 13C 신호는 무엇일까요?|178 ppm|205 ppm~~ketone이에요.|128 ppm~~benzene 고리예요.|30 ppm~~보통 alkane 탄소예요.|165와 185 사이예요.|산과 그 유도체는 165–185에 나와요.`,
 es:`Why does a chlorine close to COOH make the acid stronger, but not when it is far away?|COOH 가까이의 Cl은 산을 세게 하는데 멀면 왜 아닐까요?|Cl이 전자를 당김을 말한다;짝염기의 −가 안정해짐을 말한다;결합을 탈수록 효과가 줄어듦을 말한다|Cl은 σ 결합을 타고 전자를 당겨 carboxylate의 −를 나눠 가져요. 짝염기가 편해지니 산이 세져요. 이 힘은 결합을 하나 지날 때마다 크게 약해져 멀면 거의 사라져요.`},
 
-{t:['acyl 치환','carboxylic acid 식구끼리 바뀌는 원리예요','유도체 이름, 친핵성 acyl 치환의 원리와 반응성 순서, Fischer esterification, 산 염화물과 산 무수물, DCC'],pic:'CC(=O)Cl',goal:'carboxylic acid 유도체의 반응성 순서로 갈 수 있는 길을 고를 수 있어요',life:'아스피린은 salicylic acid에 산 무수물을 반응시켜 만들어요. 화학공학 실험 시간에 자주 만드는 물질이에요.',pre:[39],ch:'21',
+{t:['acyl 치환','carboxylic acid 식구끼리 바뀌는 원리예요','유도체 이름, 친핵성 acyl 치환의 원리와 반응성 순서, Fischer esterification, 산 염화물과 acid anhydride, DCC'],pic:'CC(=O)Cl',goal:'carboxylic acid 유도체의 반응성 순서로 갈 수 있는 길을 고를 수 있어요',life:'아스피린은 salicylic acid에 acid anhydride을 반응시켜 만들어요. 화학공학 실험 시간에 자주 만드는 물질이에요.',pre:[39],ch:'21',
 k:['첨가한 뒤 이탈기가 떠난다','acid chloride > anhydride > ester > amide','높은 것에서 낮은 것으로만 쉽게 간다','Fischer: 산 + alcohol ⇌ ester + 물','SOCl2로 acid chloride를 만든다'],
-c:[{h:'carboxylic acid의 식구들',e:'Carboxylic acid derivatives',p:'C=O 옆의 OH를 다른 것으로 바꾼 것이 *derivative*(유도체)예요. *acid chloride*(산 염화물), *acid anhydride*(산 무수물), ester, *thioester*, amide가 있어요.',r:[['RCOCl','-oyl chloride'],['(RCO)2O','-oic anhydride'],['RCOOR′','alkyl -oate'],['RCONH2','-amide'],['RCOSR′','thioester']],
+c:[{h:'carboxylic acid의 식구들',e:'Carboxylic acid derivatives',p:'C=O 옆의 OH를 다른 것으로 바꾼 것이 *derivative*(유도체)예요. *acid chloride*(산 염화물), *acid anhydride*(acid anhydride), ester, *thioester*, amide가 있어요.',r:[['RCOCl','-oyl chloride'],['(RCO)2O','-oic anhydride'],['RCOOR′','alkyl -oate'],['RCONH2','-amide'],['RCOSR′','thioester']],
 st:`모두 RC(=O)–Y 꼴이에요. Y만 달라요. R과 C=O를 합쳐 *acyl group*이라고 해요.|CC(=O)Cl!*3::Y가 Cl
-두 산이 물을 하나 잃고 이어지면 산 무수물이에요.|CC(=O)OC(C)=O::acetic anhydride
+두 산이 물을 하나 잃고 이어지면 acid anhydride이에요.|CC(=O)OC(C)=O::acetic anhydride
 ester 이름은 O에 붙은 alkyl을 먼저, 산 쪽을 -oate로 불러요.|CCC(=O)OC::methyl propanoate
 amide의 N에 가지가 있으면 N-을 붙여요.|CC(=O)NC::N-methylacetamide`,ask:['CH3COOCH2CH3의 이름은?','ethyl ethanoate','methyl propanoate','ethanoic anhydride']},
 {h:'붙고 나서 떠난다',e:'Nucleophilic acyl substitution',p:'친핵체가 C=O에 붙어 *tetrahedral intermediate*(사면체 중간체)가 되고, Y가 떠나며 C=O가 되살아나요. 이것이 *nucleophilic acyl substitution*이에요. aldehyde와 ketone은 떠날 것이 없어 첨가로 끝나요.',r:[['aldehyde, ketone','첨가'],['산 유도체','첨가 + 제거 = 치환'],['SN2와의 차이','두 단계, sp2 탄소']],
@@ -329,11 +329,11 @@ st:`시작은 C=O 첨가와 똑같아요. 친핵체가 붙고 O⁻가 생겨요.
 결과만 보면 Y가 바뀌었으니 치환이에요. 하지만 SN2처럼 한 번에 밀어낸 것이 아니라 붙고 나서 떠난 거예요.`,ask:['ketone이 acyl 치환을 못 하는 까닭은?','떠날 이탈기가 없어서','C=O가 없어서','친핵체가 안 붙어서']},
 {h:'누가 더 활발한가',e:'Reactivity order',p:'Y가 좋은 이탈기이고 전자를 덜 나눠 줄수록 활발해요. 활발한 쪽에서 얌전한 쪽으로는 쉽게 가지만 거꾸로는 어려워요.',r:[['가장 활발','acid chloride'],['','acid anhydride'],['','thioester'],['','ester'],['가장 얌전','amide']],
 st:`두 가지를 봐요. Y가 잘 떠나는가, 그리고 Y가 C=O에 전자를 얼마나 나눠 주는가예요.
-Cl⁻는 잘 떠나고 전자도 잘 안 나눠 줘요. 그래서 acid chloride가 가장 활발해요.
+Cl⁻은 잘 떠나고 전자도 잘 안 나눠 줘요. 그래서 acid chloride가 가장 활발해요.
 N은 전자쌍을 아낌없이 나눠 주고 NH2⁻는 절대 떠나기 싫어해요. 그래서 amide가 가장 얌전해요.|CC(N)=O!*2::전자를 나눠 주는 N
 계단을 내려가는 것은 쉬워요. acid chloride에서는 ester도 amide도 바로 돼요. amide에서 ester로 올라가는 것은 안 돼요.`,ask:['바로 만들 수 있는 길은?','acid chloride → amide','amide → acid chloride','ester → anhydride']},
 {h:'한 걸음씩 보기: Fischer esterification',e:'Fischer esterification',s:[
-{p:'산이 C=O의 O에 H⁺를 달아 줬어요. *alcohol*의 전자쌍이 배고픈 탄소로 가요.',A:[['CH₃',46,76],['C',110,76],['OH⁺',110,22],['OH',166,76],['CH₃OH',262,50]],B:[[0,1],[1,2,2],[1,3]],R:[[4,1,-30],[[1,2],2,-20]]},
+{p:'산이 C=O의 O에 H⁺를 달아 줬어요. *alcohol*의 전자쌍이 δ+ 탄소로 가요.',A:[['CH₃',46,76],['C',110,76],['OH⁺',110,22],['OH',166,76],['CH₃OH',262,50]],B:[[0,1],[1,2,2],[1,3]],R:[[4,1,-30],[[1,2],2,-20]]},
 {p:'사면체 중간체에서 H⁺가 옮겨 가 OH가 물이 됐어요. 물이 떠나며 C=O가 되살아나요.',A:[['CH₃',56,78],['C',126,78],['OH',126,22],['⁺OH₂',196,78],['OCH₃',126,112]],B:[[0,1],[1,2],[1,3],[1,4]],R:[[2,[1,2],-24],[[1,3],3,-22]]},
 {p:'*ester*와 물이 됐어요. 모든 단계가 되돌아갈 수 있어요.',A:[['CH₃',60,80],['C',126,80],['O',126,26],['OCH₃',194,80],['H₂O',272,80]],B:[[0,1],[1,2,2],[1,3]]}]},
 {h:'산에서 ester, 산 염화물로',e:'Reactions of carboxylic acids',p:'산과 alcohol을 산 촉매로 가열하면 ester가 돼요. *Fischer esterification*이에요. SOCl2는 acid chloride를, *DCC*는 순한 조건에서 amide를 만들어 줘요.',r:[['ROH, H⁺','ester, 평형'],['SOCl2','acid chloride'],['RNH2, DCC','amide'],['LiAlH4','1차 alcohol']],
@@ -341,18 +341,18 @@ st:`carboxylic acid의 OH는 나쁜 이탈기라 그대로는 힘들어요. 산�
 ester가 되는 반응은 평형이에요. alcohol을 듬뿍 넣거나 물을 빼내면 ester 쪽으로 가요. 증류로 물을 빼는 공정이 흔해요.|CC(=O)O::앞&&CC(=O)OCC::ethanol 뒤
 아예 활발한 acid chloride로 바꾸는 방법도 있어요. SOCl2를 쓰면 SO2와 HCl이 기체로 날아가 되돌아오지 않아요.
 산과 amine을 그냥 섞으면 염이 되어 버려요. DCC가 OH를 좋은 이탈기로 바꿔 주면 amide가 돼요. 단백질을 만들 때 써요.`,ask:['Fischer esterification을 ester 쪽으로 미는 방법은?','물을 빼낸다','물을 더 넣는다','촉매를 뺀다']},
-{h:'산 염화물과 산 무수물',e:'Acid halides and anhydrides',p:'둘 다 물, alcohol, amine과 바로 반응해 acid, ester, amide를 줘요. acid chloride는 R2CuLi와 만나 ketone, RMgX와 만나 3차 alcohol이 돼요.',r:[['+ H2O','acid'],['+ ROH','ester'],['+ 2 NH3','amide'],['+ R2CuLi','ketone'],['+ 2 RMgX','3차 alcohol']],
+{h:'산 염화물과 acid anhydride',e:'Acid halides and anhydrides',p:'둘 다 물, alcohol, amine과 바로 반응해 acid, ester, amide를 줘요. acid chloride는 R2CuLi와 만나 ketone, RMgX와 만나 3차 alcohol이 돼요.',r:[['+ H2O','acid'],['+ ROH','ester'],['+ 2 NH3','amide'],['+ R2CuLi','ketone'],['+ 2 RMgX','3차 alcohol']],
 st:`acid chloride는 공기 속 물과도 반응해요. 그래서 꼭 닫아 둬요.
 amine을 쓸 때는 두 배를 넣어요. 하나는 반응하고, 하나는 나온 HCl을 잡아요. 대신 *pyridine*을 넣어도 돼요.
 구리 시약은 순해서 ketone에서 멈추고, Grignard는 끝까지 가서 3차 alcohol이 돼요.|CC(=O)Cl::앞&&CC(C)=O::(CH3)2CuLi 뒤
-산 무수물은 조금 순해서 다루기 쉬워요. 아스피린과 해열제 acetaminophen을 만들 때 acetic anhydride를 써요.|CC(=O)Nc1ccc(O)cc1::acetaminophen`,ask:['acid chloride에서 ketone을 얻는 시약은?','R2CuLi','RMgX 2당량','LiAlH4']}],
-q:`2|Which derivative is the most reactive toward nucleophiles?|친핵체에 가장 잘 반응하는 유도체는 무엇일까요?|Acid chloride~산 염화물|Amide~amide~가장 얌전해요.|Ester~ester~amide 다음으로 얌전해요.|Acid anhydride~산 무수물~두 번째예요.|가장 좋은 이탈기를 찾으세요.|Cl⁻가 잘 떠나고 전자도 잘 나눠 주지 않아요.
+acid anhydride은 조금 순해서 다루기 쉬워요. 아스피린과 해열제 acetaminophen을 만들 때 acetic anhydride를 써요.|CC(=O)Nc1ccc(O)cc1::acetaminophen`,ask:['acid chloride에서 ketone을 얻는 시약은?','R2CuLi','RMgX 2당량','LiAlH4']}],
+q:`2|Which derivative is the most reactive toward nucleophiles?|친핵체에 가장 잘 반응하는 유도체는 무엇일까요?|Acid chloride~산 염화물|Amide~amide~가장 얌전해요.|Ester~ester~amide 다음으로 얌전해요.|Acid anhydride~acid anhydride~두 번째예요.|가장 좋은 이탈기를 찾으세요.|Cl⁻이 잘 떠나고 전자도 잘 나눠 주지 않아요.
 1|What happens after a nucleophile adds to an acid derivative?|산 유도체에 친핵체가 붙은 다음에는 무슨 일이 일어날까요?|The leaving group is expelled~이탈기가 밀려남|The C=O is lost for good~C=O가 영영 사라짐~다시 생겨요.|A carbocation forms~탄소양이온이 생김~중간체는 사면체예요.|An alkene forms~alkene이 생김~C=C가 아니에요.|O⁻의 전자가 다시 내려와요.|C=O가 되살아나며 Y가 떠나 치환이 돼요.
 4|Acetic acid, ethanol and H2SO4 are heated. What forms?|acetic acid, ethanol, 황산을 가열해요. 무엇이 생길까요?|ethyl acetate and water~ethyl acetate와 물|acetic anhydride~acetic anhydride~alcohol이 이겨요.|acetyl chloride~acetyl chloride~Cl이 없어요.|diethyl ketone~diethyl ketone~C–C가 생기지 않아요.|산과 alcohol이 물을 잃어요.|Fischer esterification으로 ester가 돼요.|CC(=O)O
-4|Which reagent turns a carboxylic acid into an acid chloride?|carboxylic acid를 산 염화물로 바꾸는 시약은 무엇일까요?|SOCl2~thionyl chloride|NaCl~소금~Cl⁻는 OH를 밀어내지 못해요.|HCl in water~염산~물이 되돌려요.|Cl2 and light~Cl2와 빛~C–H를 바꿔요.|기체 둘이 날아가는 시약이에요.|SOCl2가 OH를 좋은 이탈기로 바꾸고 Cl이 들어가요.
+4|Which reagent turns a carboxylic acid into an acid chloride?|carboxylic acid를 산 염화물로 바꾸는 시약은 무엇일까요?|SOCl2~thionyl chloride|NaCl~소금~Cl⁻은 OH를 밀어내지 못해요.|HCl in water~염산~물이 되돌려요.|Cl2 and light~Cl2와 빛~C–H를 바꿔요.|기체 둘이 날아가는 시약이에요.|SOCl2가 OH를 좋은 이탈기로 바꾸고 Cl이 들어가요.
 5|Why are two moles of amine used with an acid chloride?|산 염화물에 왜 amine을 두 몰 쓸까요?|One mole traps HCl~한 몰은 HCl을 잡아서|Two amines add to C=O~amine 둘이 C=O에 붙어서~하나만 붙어요.|Amine is the solvent~amine이 용매라서~시약이에요.|It slows the reaction~반응을 늦추려고~늦출 까닭이 없어요.|반응에서 나오는 산을 떠올리세요.|HCl이 amine을 염으로 만들어 쉬게 하니 하나가 더 필요해요.
 2|Which change cannot be done directly?|바로 할 수 없는 변화는 무엇일까요?|Amide to acid chloride~amide에서 산 염화물|Acid chloride to ester~산 염화물에서 ester~내려가는 길이라 쉬워요.|Anhydride to amide~무수물에서 amide~내려가는 길이라 쉬워요.|Acid chloride to amide~산 염화물에서 amide~내려가는 길이라 쉬워요.|거꾸로 올라가는 길을 찾으세요.|얌전한 amide에서 활발한 acid chloride로는 못 올라가요.`,
-es:`Why does an acid chloride undergo substitution while a ketone undergoes addition?|산 염화물은 치환을, ketone은 첨가를 하는 이유는 무엇일까요?|둘 다 사면체 중간체를 거침을 말한다;Cl⁻가 좋은 이탈기임을 말한다;ketone의 R⁻나 H⁻는 못 떠남을 말한다|둘 다 친핵체가 붙어 사면체 중간체가 돼요. 산 염화물은 Cl⁻가 잘 떠나 C=O가 되살아나지만, ketone에서 떠나야 할 R⁻는 아주 센 염기라 떠나지 못해 O⁻가 H⁺를 받아 첨가로 끝나요.`},
+es:`Why does an acid chloride undergo substitution while a ketone undergoes addition?|산 염화물은 치환을, ketone은 첨가를 하는 이유는 무엇일까요?|둘 다 사면체 중간체를 거침을 말한다;Cl⁻이 좋은 이탈기임을 말한다;ketone의 R⁻나 H⁻는 못 떠남을 말한다|둘 다 친핵체가 붙어 사면체 중간체가 돼요. 산 염화물은 Cl⁻이 잘 떠나 C=O가 되살아나지만, ketone에서 떠나야 할 R⁻은 아주 센 염기라 떠나지 못해 O⁻가 H⁺를 받아 첨가로 끝나요.`},
 
 {t:['ester, amide와 고분자','물로 쪼개고, 줄이고, 길게 이어요','ester의 비누화·환원·Grignard, amide의 가수분해·환원, thioester, polyamide와 polyester, C=O 분석'],pic:'CC(=O)OCC',goal:'ester와 amide가 무엇으로 바뀌는지 말할 수 있어요',life:'페트병과 polyester 옷은 같은 고분자예요. 병을 녹여 실로 뽑으면 옷이 돼요.',pre:[40],ch:'21',
 k:['ester + NaOH = saponification, 되돌아가지 않음','ester: LiAlH4는 1차 alcohol, DIBAH는 aldehyde','amide + LiAlH4 = amine (C=O가 CH2로)','thioester는 몸속의 활발한 acyl group','diacid + diamine = nylon'],
@@ -384,7 +384,7 @@ OH가 둘이면 ester로 이어져요. terephthalic acid와 ethylene glycol로 �
 {h:'식구를 가려내는 IR',e:'Spectroscopy of derivatives',p:'IR의 C=O 숫자가 식구를 알려 줘요. 활발할수록 숫자가 커요. 13C에서는 모두 160–180에 나와요.',r:[['acid chloride','1810'],['anhydride','1820, 1760'],['ester','1735'],['amide','1650–1690'],['ketone','1715']],
 st:`전자를 나눠 받으면 C=O가 홑결합 쪽으로 물러져 천천히 떨려요. N이 많이 나눠 주는 amide가 가장 작아요.
 acid chloride는 나눠 주는 이가 없어 가장 커요. 반응성 순서와 똑같아요.
-산 무수물은 C=O가 둘이라 봉우리도 둘이에요.
+acid anhydride은 C=O가 둘이라 봉우리도 둘이에요.
 1735에 C=O, 1H NMR 4.1에 OCH2가 보이면 ester예요.|CC(=O)OCC!h*4::4.1 근처`,ask:['IR 1735의 센 봉우리는 무엇에 가까운가요?','ester','amide','alcohol']}],
 q:`0|Why does saponification go to completion?|비누화는 왜 끝까지 갈까요?|A carboxylate forms at the end~마지막에 carboxylate가 생겨서|NaOH is a catalyst~NaOH가 촉매라서~쓰여 없어져요.|The ester is a gas~ester가 기체라서~액체나 고체예요.|Water is removed~물을 빼내서~물속에서 해요.|마지막에 H⁺가 옮겨 가요.|carboxylate는 친핵체가 치지 않아 되돌아가지 못해요.
 1|An ester reacts with two moles of CH3MgBr, then H3O+. What type of product forms?|ester가 CH3MgBr 두 몰, 그다음 H3O⁺와 반응해요. 어떤 생성물일까요?|A tertiary alcohol~3차 alcohol|A ketone~ketone~ketone이 또 반응해요.|A primary alcohol~1차 alcohol~LiAlH4일 때예요.|An aldehyde~aldehyde~DIBAH일 때예요.|같은 가지가 둘 붙어요.|ketone을 거쳐 CH3가 한 번 더 붙어요.
@@ -397,10 +397,10 @@ es:`Why is base hydrolysis of an ester irreversible but acid hydrolysis reversib
 {t:['enolate와 alpha 치환','C=O 옆 탄소가 친핵체가 돼요','keto–enol tautomerization, alpha halogenation, HVZ, alpha H의 산성도, LDA, haloform, alkylation, malonic acid·acetoacetic ester 합성'],pic:'CC(=O)CC(C)=O',goal:'C=O 옆 탄소에 새 가지를 붙이는 길을 고를 수 있어요',life:'수면제로 쓰이던 barbiturate는 malonic ester로 만들어요.',pre:[38,41],ch:'22',
 k:['alpha H의 pKa는 ketone 약 19, ester 약 25','C=O 둘 사이의 H는 pKa 9–13','LDA는 enolate를 남김없이 만든다','enolate + 1차 R–X = 새 C–C','malonic ester → 치환된 acetic acid','acetoacetic ester → methyl ketone'],
 c:[{h:'enol이라는 다른 얼굴',e:'Keto–enol tautomerism',p:'C=O 옆의 탄소가 *alpha carbon*, 거기 H가 *alpha hydrogen*이에요. alpha H가 O로 옮겨 가면 *enol*이에요. 보통은 keto form이 거의 전부지만 enol이 반응을 이끌어요.',m:[['CC(C)=O','keto, 거의 전부'],['CC(O)=C','enol, 아주 조금']],
-st:`C=O의 바로 옆 탄소가 alpha, 그다음이 beta예요.|CCC(C)=O!*1,3::alpha 탄소 둘
+st:`C=O의 바로 옆 탄소가 alpha, 그다음이 beta예요.|CCC(C)=O!*1,3::α-탄소 둘
 alpha의 H가 O로 건너가고 이중결합이 옮겨 가면 enol이에요. 산이나 염기가 빠르게 도와줘요.
 acetone에서 enol은 만 분의 일도 안 돼요. 그래도 enol의 C=C는 전자가 넉넉해서 친전자체를 바로 잡아요.|CC(O)=C!*3::친핵체가 되는 탄소
-쓰인 만큼 enol이 다시 생겨요. 그래서 조금씩 있어도 반응은 끝까지 가요.`,ask:['alpha 탄소는 어디인가요?','C=O 바로 옆 탄소','C=O의 탄소','사슬의 끝 탄소']},
+쓰인 만큼 enol이 다시 생겨요. 그래서 조금씩 있어도 반응은 끝까지 가요.`,ask:['α-탄소는 어디인가요?','C=O 바로 옆 탄소','C=O의 탄소','사슬의 끝 탄소']},
 {h:'alpha에 halogen 붙이기',e:'Alpha halogenation',p:'산 속에서 Br2를 넣으면 alpha H가 Br로 바뀌어요. 속도는 Br2와 상관없고 enol이 생기는 속도예요. carboxylic acid는 PBr3와 Br2를 쓰는 *Hell–Volhard–Zelinskii reaction*으로 바꿔요.',m:[['CC(=O)CBr','alpha-bromoketone'],['CC(Br)C(=O)O','HVZ 뒤']],
 st:`enol의 C=C가 Br2를 잡아요. alkene의 첨가와 비슷하지만 끝에는 C=O로 돌아와요.|CC(C)=O::앞&&CC(=O)CBr::Br2, 산 뒤
 Br2를 두 배 넣어도 빨라지지 않아요. 느린 단계가 enol 만들기라서 그래요.
@@ -437,10 +437,10 @@ es:`Plan a synthesis of hexan-2-one by the acetoacetic ester route.|acetoacetic 
 {t:['aldol 반응','C=O 화합물끼리 이어 봐요','aldol 첨가와 축합, enone, 합성에 쓰기, 섞인 aldol, 분자 안 aldol, alpha 치환과의 비교'],pic:'CC(O)CC=O',goal:'aldol 생성물을 그리고 거꾸로 원료를 찾을 수 있어요',life:'몸은 포도당을 만들 때 탄소 3개짜리 둘을 aldol 반응으로 이어요.',pre:[42,38],ch:'23',
 k:['하나는 enolate, 하나는 C=O','생성물은 beta-hydroxy C=O','가열하면 물이 빠져 enone','섞을 때는 한쪽에 alpha H가 없어야','1,4-diketone은 5각, 1,5-diketone은 6각 고리'],
 c:[{h:'둘이 이어지는 원리',e:'Aldol reaction',p:'한 분자의 enolate가 다른 분자의 C=O를 공격해요. OH가 C=O의 두 칸 옆에 생겨요. ald와 ol을 합쳐 *aldol reaction*이라고 해요.',m:[['CC=O','둘이 만나'],['CC(O)CC=O','aldol']],
-st:`C=O 화합물은 두 얼굴이 있어요. C=O의 탄소는 공격받는 쪽, alpha 탄소는 enolate가 되면 공격하는 쪽이에요.
+st:`C=O 화합물은 두 얼굴이 있어요. C=O의 탄소는 공격받는 쪽, α-탄소는 enolate가 되면 공격하는 쪽이에요.
 염기를 조금 넣으면 일부만 enolate가 돼요. 나머지는 그대로 C=O예요. 둘이 만나요.|CC=O!*0::공격하는 탄소&&CC=O!*1::공격받는 탄소
 이어지면 새 C–C가 생기고 O⁻는 H를 받아 OH가 돼요.|CC(O)CC=O!*1,3::새로 이어진 두 탄소
-OH는 늘 C=O의 beta 탄소에 있어요. *beta-hydroxy carbonyl*이 보이면 aldol을 떠올리세요.`,ask:['aldol 생성물에서 OH가 있는 곳은?','beta 탄소','alpha 탄소','C=O 탄소']},
+OH는 늘 C=O의 β-탄소에 있어요. *beta-hydroxy carbonyl*이 보이면 aldol을 떠올리세요.`,ask:['aldol 생성물에서 OH가 있는 곳은?','β-탄소','α-탄소','C=O 탄소']},
 {h:'한 걸음씩 보기: aldol 반응',e:'Aldol mechanism',s:[
 {p:'OH⁻의 전자쌍이 *alpha hydrogen*을 떼요. C–H의 전자는 탄소에 남아요.',A:[['HO⁻',40,70],['H',110,70],['CH₂',176,70],['CHO',248,70]],B:[[1,2],[2,3]],R:[[0,1,-28],[[1,2],2,-26]]},
 {p:'*enolate ion*의 탄소가 다른 분자의 C=O를 공격해요. π 전자는 O로 가요.',A:[['OHC',36,84],['CH₂⁻',100,84],['CH',200,84],['O',200,28],['CH₃',268,84]],B:[[0,1],[2,3,2],[2,4]],R:[[1,2,-28],[[2,3],3,-22]]},
@@ -451,7 +451,7 @@ st:`보통 alcohol에서 물을 빼려면 센 산이 필요해요. aldol은 염�
 C=O 옆의 H가 산성이라 먼저 떨어지고, 그다음 OH⁻가 밀려나요. E1cB 길이에요.|CC(O)CC=O!*1,3::H와 OH가 빠질 자리
 생기는 C=C가 C=O와 이어져 편해져요. 물까지 빼내면 평형도 이쪽으로 기울어요.|CC=CC=O!*1,2::새 C=C
 ketone의 aldol은 되돌아가기를 좋아해서, 물을 빼내야 잘 나와요.`,ask:['aldol에서 물이 빠지면 생기는 것은?','enone','ester','acetal']},
-{h:'거꾸로 원료 찾기',e:'Aldol reactions in synthesis',p:'beta-hydroxy C=O는 alpha와 beta 사이를 끊어요. enone은 C=C를 끊고 beta 탄소에 O를 달아요. 그러면 원료 둘이 보여요.',r:[['enone의 alpha 쪽','alpha H가 있던 분자'],['enone의 beta 쪽','C=O였던 분자']],
+{h:'거꾸로 원료 찾기',e:'Aldol reactions in synthesis',p:'beta-hydroxy C=O는 alpha와 beta 사이를 끊어요. enone은 C=C를 끊고 β-탄소에 O를 달아요. 그러면 원료 둘이 보여요.',r:[['enone의 alpha 쪽','alpha H가 있던 분자'],['enone의 beta 쪽','C=O였던 분자']],
 st:`목표에 enone이 보이면 이중결합을 자르세요.|CCC=C(C)C=O!*2,3::자를 곳
 beta 쪽 탄소에는 O를 달고, alpha 쪽에는 H 둘을 돌려줘요. 둘 다 propanal이에요.|CCC=O::원료가 둘 다 같음
 원료가 같으면 좋은 길이에요. 다르면 다음 카드의 조건을 확인해야 해요.`,ask:['enone을 거꾸로 자르는 곳은?','C=C','C=O','C–H']},
@@ -462,11 +462,11 @@ alpha H가 없는 쪽을 넉넉히 두고 다른 쪽을 천천히 넣으면 거�
 다른 방법도 있어요. C=O 둘 사이에 낀 H가 있으면 그쪽만 먼저 enolate가 돼요.`,ask:['섞인 aldol에서 공격만 받는 것은?','benzaldehyde','acetone','propanal']},
 {h:'한 분자 안에서 고리 만들기',e:'Intramolecular aldol',p:'C=O가 둘이면 자기끼리 이어져 고리가 돼요. 5각이나 6각이 되는 쪽으로 가요. 1,4-diketone은 *cyclopentenone*, 1,5-diketone은 *cyclohexenone*을 줘요.',m:[['CC(=O)CCC(C)=O','1,4-diketone'],['CC1=CC(=O)CC1','cyclopentenone']],
 st:`한 분자에 C=O가 둘이면 꼬리를 물 수 있어요.|CC(=O)CCC(C)=O::hexane-2,5-dione
-alpha 탄소가 여럿이라 고리 크기도 여러 가지가 가능해요. 하지만 삼각, 사각은 불편하니 오각이나 육각만 나와요.
+α-탄소가 여럿이라 고리 크기도 여러 가지가 가능해요. 하지만 삼각, 사각은 불편하니 오각이나 육각만 나와요.
 aldol은 모든 단계가 되돌아가요. 불편한 고리가 잠깐 생겨도 풀렸다가 가장 편한 쪽에 모여요.|CC1=CC(=O)CC1::오각 고리`,ask:['1,5-diketone이 만드는 고리는?','6각 고리','3각 고리','4각 고리']}],
-q:`0|What is the product when two ethanal molecules undergo an aldol addition?|ethanal 둘이 aldol 첨가를 하면 생성물은 무엇일까요?|3-hydroxybutanal|4-hydroxybutanal~~OH는 beta 탄소예요.|2-hydroxybutanal~~OH는 두 칸 옆이에요.|butane-1,3-diol~~CHO가 남아요.|새 결합은 alpha와 C=O 탄소 사이예요.|탄소 4개, OH는 3번 탄소예요.|CC=O
+q:`0|What is the product when two ethanal molecules undergo an aldol addition?|ethanal 둘이 aldol 첨가를 하면 생성물은 무엇일까요?|3-hydroxybutanal|4-hydroxybutanal~~OH는 β-탄소예요.|2-hydroxybutanal~~OH는 두 칸 옆이에요.|butane-1,3-diol~~CHO가 남아요.|새 결합은 alpha와 C=O 탄소 사이예요.|탄소 4개, OH는 3번 탄소예요.|CC=O
 2|Heating an aldol product in base gives what?|aldol 생성물을 염기와 가열하면 무엇이 될까요?|A conjugated enone~conjugated enone|An ester~ester~alcohol과 산이 필요해요.|An alkyne~alkyne~물이 한 번만 빠져요.|A carboxylic acid~carboxylic acid~산화가 아니에요.|물이 빠져요.|H₂O가 빠져 C=C–C=O가 돼요.
-4|Why does benzaldehyde work well in mixed aldol reactions?|benzaldehyde는 왜 섞인 aldol에 좋을까요?|It has no alpha hydrogen~alpha 수소가 없어서|It has many alpha hydrogens~alpha 수소가 많아서~하나도 없어요.|It is a strong base~센 염기라서~염기가 아니에요.|It is a ketone~ketone이라서~aldehyde예요.|enolate가 될 수 있나요?|enolate가 못 되니 공격받기만 해요.|O=Cc1ccccc1
+4|Why does benzaldehyde work well in mixed aldol reactions?|benzaldehyde는 왜 섞인 aldol에 좋을까요?|It has no alpha hydrogen~α-수소가 없어서|It has many alpha hydrogens~α-수소가 많아서~하나도 없어요.|It is a strong base~센 염기라서~염기가 아니에요.|It is a ketone~ketone이라서~aldehyde예요.|enolate가 될 수 있나요?|enolate가 못 되니 공격받기만 해요.|O=Cc1ccccc1
 3|Which starting material gives 2-ethylhex-2-enal by aldol condensation?|aldol 축합으로 2-ethylhex-2-enal을 주는 원료는 무엇일까요?|butanal~butanal|propanal~propanal~탄소가 6개가 돼요.|ethanal~ethanal~탄소가 4개가 돼요.|hexanal~hexanal~탄소가 12개가 돼요.|탄소 8개를 반으로 나누세요.|butanal 둘이 이어지고 물이 빠져요.
 5|Hexane-2,5-dione is treated with base. What ring forms?|hexane-2,5-dione에 염기를 넣어요. 어떤 고리가 생길까요?|Five-membered~오각 고리|Three-membered~삼각 고리~너무 불편해요.|Four-membered~사각 고리~너무 불편해요.|Seven-membered~칠각 고리~탄소가 여섯뿐이에요.|1,4-diketone이에요.|3-methylcyclopent-2-enone이 생겨요.|CC(=O)CCC(C)=O
 0|What role does OH- play in the aldol reaction?|aldol 반응에서 OH⁻는 무슨 일을 할까요?|A base that makes the enolate~enolate를 만드는 염기|The leaving group only~이탈기일 뿐~첨가에서는 떠나지 않아요.|An oxidizing agent~산화제~전자를 빼앗지 않아요.|The solvent~용매~물이나 alcohol이 용매예요.|무엇을 떼어 내나요?|alpha H를 떼고 마지막에 되돌아와요.`,
@@ -484,17 +484,17 @@ st:`ethyl benzoate나 ethyl formate는 alpha H가 없어 공격받기만 해요.
 ketone의 enolate가 ester를 쳐도 돼요. 그러면 C=O 둘이 두 칸 사이인 diketone이에요.
 1,6-diester는 5각, 1,7-diester는 6각 고리를 만들어요. C=O 탄소까지 세어 보면 맞아요.|COC(=O)CCCCC(=O)OC::1,6-diester&&O=C1CCCC1C(=O)OC::5각 고리
 생긴 것은 acetoacetic ester처럼 쓸 수 있어요. 가지를 붙이고 가열해 CO2를 빼면 치환된 cyclopentanone이에요.`,ask:['1,7-diester의 Dieckmann 생성물은?','6각 고리','5각 고리','7각 고리']},
-{h:'두 칸 건너 잇기',e:'Michael reaction',p:'안정한 enolate가 enone의 beta 탄소에 붙는 것이 *Michael reaction*이에요. C=O 둘이 네 탄소 건너 놓인 *1,5-dicarbonyl*이 나와요.',r:[['주는 쪽','beta-diketone, malonic ester, beta-keto ester'],['받는 쪽','enone, acrylonitrile, nitroethylene']],
+{h:'두 칸 건너 잇기',e:'Michael reaction',p:'안정한 enolate가 enone의 β-탄소에 붙는 것이 *Michael reaction*이에요. C=O 둘이 네 탄소 건너 놓인 *1,5-dicarbonyl*이 나와요.',r:[['주는 쪽','beta-diketone, malonic ester, beta-keto ester'],['받는 쪽','enone, acrylonitrile, nitroethylene']],
 st:`앞에서 본 conjugate addition을 탄소 친핵체로 하는 거예요.|CC(=O)C=C!*4::붙는 자리
 C=O 둘 사이에 낀, 안정한 enolate가 잘해요. 너무 급한 것은 C=O를 바로 쳐 버려요.|CC(=O)CC(C)=O!*3::공격하는 탄소
 새 C–C가 생긴 뒤 두 C=O 사이를 세면 1번과 5번이에요. 1,5-dicarbonyl이 보이면 Michael을 떠올리세요.|CC(=O)CCC(C(C)=O)C(C)=O::생성물`,ask:['Michael 반응의 생성물은?','1,5-dicarbonyl','1,2-dicarbonyl','1,3-dicarbonyl']},
-{h:'enamine으로 잇기',e:'Stork enamine reaction',p:'ketone을 *enamine*으로 바꾸면 alpha 탄소가 순한 친핵체가 돼요. enone에 붙인 뒤 물로 풀면 다시 ketone이에요. 이것이 *Stork enamine reaction*이에요.',r:[['1','ketone + 2차 amine'],['2','enone에 1,4-첨가'],['3','물로 enamine을 풀기']],
+{h:'enamine으로 잇기',e:'Stork enamine reaction',p:'ketone을 *enamine*으로 바꾸면 α-탄소가 순한 친핵체가 돼요. enone에 붙인 뒤 물로 풀면 다시 ketone이에요. 이것이 *Stork enamine reaction*이에요.',r:[['1','ketone + 2차 amine'],['2','enone에 1,4-첨가'],['3','물로 enamine을 풀기']],
 st:`ketone 하나뿐인 enolate는 너무 급해서 Michael에 안 맞아요. 성질을 죽일 방법이 필요해요.
-2차 amine을 붙여 enamine으로 만들면 N이 전자를 밀어 줘 alpha 탄소가 적당히 친핵성을 띠어요.|C1CCC(=CC1)N1CCCC1::enamine
+2차 amine을 붙여 enamine으로 만들면 N이 전자를 밀어 줘 α-탄소가 적당히 친핵성을 띠어요.|C1CCC(=CC1)N1CCCC1::enamine
 enone에 붙고 나서 물을 넣으면 amine이 떨어지고 ketone이 돌아와요. 센 염기가 필요 없고 한 번만 붙는 것이 장점이에요.`,ask:['Stork 반응의 첫 단계에서 쓰는 것은?','2차 amine','센 산','Br2']},
 {h:'고리를 덧붙이기',e:'Robinson annulation',p:'Michael로 잇고 바로 분자 안 aldol로 닫으면 새 육각 고리 enone이 생겨요. 이것이 *Robinson annulation*이에요.',m:[['CC(=O)C=C','methyl vinyl ketone'],['O=C1C=C2CCCCC2CC1','새 고리가 붙음']],
 st:`annulation은 고리를 덧붙인다는 말이에요. 배운 것 둘을 이어서 해요.
-첫째, ketone의 alpha 탄소가 but-3-en-2-one에 Michael로 붙어요. 1,5-diketone이 돼요.
+첫째, ketone의 α-탄소가 but-3-en-2-one에 Michael로 붙어요. 1,5-diketone이 돼요.
 둘째, 1,5-diketone은 분자 안 aldol로 육각 고리가 된다고 했어요. 물까지 빠지면 enone이에요.|O=C1C=C2CCCCC2CC1::두 고리가 이어짐
 한 번에 고리가 하나 늘어요. 스테로이드처럼 고리가 겹친 분자를 지을 때 써요.`,ask:['Robinson의 두 단계는?','Michael, 그다음 aldol','aldol, 그다음 Claisen','SN2, 그다음 E2']},
 {h:'몸속의 축합',e:'Biological condensations',p:'몸은 탄소 사슬을 aldol과 Claisen으로 지어요. *aldolase*는 당을, acetyl CoA의 Claisen은 지방산과 콜레스테롤을 만들어요.',r:[['aldol형','포도당 만들기'],['Claisen형','지방산 만들기'],['거꾸로 Claisen','지방산 태우기']],
@@ -503,7 +503,7 @@ acetyl CoA 둘이 Claisen으로 이어지면 탄소 4개짜리 acetoacetyl CoA�
 지방을 태울 때는 이 반응을 거꾸로 돌려 탄소를 둘씩 잘라요.`,ask:['지방산을 만드는 몸속 반응은 무엇과 닮았나요?','Claisen','SN1','hydroboration']}],
 q:`0|What type of product does a Claisen condensation give?|Claisen 축합은 어떤 생성물을 줄까요?|A beta-keto ester~beta-keto ester|A beta-hydroxy aldehyde~beta-hydroxy aldehyde~aldol이에요.|A diol~diol~C=O가 되살아나요.|An acid chloride~산 염화물~Cl이 없어요.|OR이 떠나고 C=O가 남아요.|ketone과 ester가 두 칸 사이로 놓여요.|CC(=O)OCC
 1|Dimethyl hexanedioate (a 1,6-diester) is treated with NaOCH3. What ring forms?|1,6-diester에 NaOCH3를 넣어요. 어떤 고리가 생길까요?|Five-membered~오각 고리|Six-membered~육각 고리~1,7-diester일 때예요.|Four-membered~사각 고리~불편한 고리예요.|No ring~고리 없음~Dieckmann이 일어나요.|2번 탄소가 6번 C=O를 쳐요.|2, 3, 4, 5, 6번 탄소가 고리를 이뤄요.|COC(=O)CCCCC(=O)OC
-2|Which pair is best for a Michael reaction?|Michael 반응에 가장 좋은 짝은 무엇일까요?|Malonic ester and an enone~malonic ester와 enone|Benzene and Br2~benzene과 Br2~방향족 치환이에요.|An alkane and an ester~alkane과 ester~enolate가 없어요.|Acetylide and an alkene~acetylide와 alkene~C=O가 없어요.|안정한 enolate와 C=C–C=O를 찾으세요.|malonic ester의 enolate가 beta 탄소에 붙어요.
+2|Which pair is best for a Michael reaction?|Michael 반응에 가장 좋은 짝은 무엇일까요?|Malonic ester and an enone~malonic ester와 enone|Benzene and Br2~benzene과 Br2~방향족 치환이에요.|An alkane and an ester~alkane과 ester~enolate가 없어요.|Acetylide and an alkene~acetylide와 alkene~C=O가 없어요.|안정한 enolate와 C=C–C=O를 찾으세요.|malonic ester의 enolate가 β-탄소에 붙어요.
 4|Which two reactions make up the Robinson annulation?|Robinson 고리 만들기를 이루는 두 반응은 무엇일까요?|Michael, then aldol~Michael, 그다음 aldol|Claisen, then SN2~Claisen, 그다음 SN2~ester가 필요 없어요.|Wittig, then Michael~Wittig, 그다음 Michael~인이 안 들어가요.|Diels-Alder, then E2~Diels–Alder, 그다음 E2~enolate 반응이에요.|잇고 나서 닫아요.|1,5-diketone을 만든 뒤 육각 고리로 닫아요.
 0|Why is one full equivalent of base needed in a Claisen condensation?|Claisen 축합에는 왜 염기가 1당량 필요할까요?|The product is deprotonated~생성물이 H⁺를 잃어서|The base is a solvent~염기가 용매라서~alcohol이 용매예요.|The base is oxidized~염기가 산화돼서~산화가 아니에요.|The ester is a strong acid~ester가 센 산이라서~pKa 25로 약해요.|C=O 둘 사이의 H를 떠올리세요.|산성인 beta-keto ester가 염기를 하나 먹어요.
 3|What is the advantage of an enamine over an enolate in a Michael reaction?|Michael 반응에서 enamine이 enolate보다 좋은 점은 무엇일까요?|It is neutral and less reactive~중성이고 덜 급해서|It is a stronger base~더 센 염기라서~덜 세서 좋아요.|It has no nitrogen~질소가 없어서~N이 있어야 해요.|It needs no water~물이 필요 없어서~마지막에 물로 풀어요.|너무 급하면 어떻게 되나요?|센 염기 없이 한 번만 깔끔하게 붙어요.`,

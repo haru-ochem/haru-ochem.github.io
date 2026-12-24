@@ -1,0 +1,8 @@
+R('33-05','154 pm','153 pm');R('33-06',' (50 kcal/mol)','');R('33-06',' (3.6 kcal/mol)','');R('33-06',' (86 kcal/mol)','');R('33-06',' (36 kcal/mol)','');R('33-06','(36 kcal/mol)','')
+F('33-83',o={1:('Furan loses far less aromatic stabilization','furan은 잃는 방향족 안정화가 훨씬 작아서','')})
+F('33-T002',q='Pyrrole is far less basic than pyrrolidine. Which statement explains this?',ko='pyrrole은 pyrrolidine보다 염기성이 아주 약해요. 알맞은 설명은 무엇일까요?')
+F('33-66',e=['cytosine, thymine, uracil은 모두 고리 하나에 N이 1번과 3번에 있는 pyrimidine 뼈대예요.','adenine과 guanine은 고리가 둘인 purine 뼈대예요.'],k='고리 하나는 C, T, U이고 고리 둘은 A, G예요.')
+F('33-80',e=['pyridine: 전자쌍이 고리 바깥 sp² orbital에 있어 H⁺를 받아도 방향족 그대로예요.','pyrrole: 전자쌍이 6π에 들어 있어 내주면 방향족을 잃어요.','imidazole: =N–의 전자쌍이 H⁺를 받고, 양전하를 두 N이 나눠 셋 가운데 가장 센 염기예요.'])
+F('33-100',e=['π 전자가 자기장 속에서 돌면 고리 전류가 생겨요.','고리 바깥에서는 자기장이 더해져 왼쪽(9.3 ppm), 안쪽에서는 빼져 오른쪽(−3.0 ppm)에 나와요.','고리 전류가 없는 alkene은 5~6 ppm에 머물러요.'])
+F('33-98',e=['benzene: 평평하고 π 전자가 6개라 방향족이에요.','cyclobutadiene: 평평한데 π 전자가 4개라 반방향족이에요.','COT: π 전자가 8개지만 통 모양으로 꺾여 비방향족이에요.'])
+F('33-99',e=['C5H6이 H⁺를 잃으면 6π 음이온이라 방향족이에요. 그래서 산성이 세요.','C7H8이 H⁺를 잃으면 8π 음이온이라 이득이 없어요.','C7H7Br이 Br⁻을 잃으면 6π 양이온이라 방향족이에요. 그래서 쉽게 나뉘어요.'])

@@ -3,8 +3,8 @@
 // q 한 줄: 카드|질문|번역|정답~번역|오답~번역~이유 ×3|힌트|풀이|그림
 const FULL=[
 // ───────── 5부 ─────────
-{t:['반응과 에너지','반응이 왜, 얼마나 빨리 일어나는지 봐요','첨가·제거·치환·자리옮김, 발열·에너지 방출, 결합 해리 에너지, 에너지 그림, 전이 상태, 중간체, 속도 결정 단계'],pic:'@en:2',goal:'에너지 그림에서 전이 상태와 중간체를 가리킬 수 있어요',life:'자동차의 촉매 변환기는 언덕을 낮추는 일을 해요. 해로운 기체가 낮은 온도에서도 빨리 바뀌어요.',pre:[12],
-k:['첨가, 제거, 치환, 자리옮김 넷뿐','ΔG가 −면 생성물 쪽이 유리','언덕 꼭대기는 전이 상태, 높이는 활성화 에너지','골짜기는 중간체, 가장 높은 언덕이 속도를 정한다'],
+{t:['반응과 에너지','반응이 왜, 얼마나 빨리 일어나는지 봐요','첨가·제거·치환·자리옮김, 발열·에너지 방출, 결합 해리 에너지, 에너지 그림, 전이상태, 중간체, 속도 결정 단계'],pic:'@en:2',goal:'에너지 그림에서 전이상태와 중간체를 가리킬 수 있어요',life:'자동차의 촉매 변환기는 언덕을 낮추는 일을 해요. 해로운 기체가 낮은 온도에서도 빨리 바뀌어요.',pre:[12],
+k:['첨가, 제거, 치환, 자리옮김 넷뿐','ΔG가 −면 생성물 쪽이 유리','언덕 꼭대기는 전이상태, 높이는 활성화 에너지','골짜기는 중간체, 가장 높은 언덕이 속도를 정한다'],
 c:[{h:'반응은 네 종류',e:'Kinds of reactions',p:'유기 반응은 원자가 들고나는 모습에 따라 넷으로 나눠요. *addition*(첨가), *elimination*(제거), *substitution*(치환), *rearrangement*(자리옮김)이에요.',r:[['addition','A + B → C'],['elimination','A → B + C'],['substitution','서로 하나씩 바꿈'],['rearrangement','안에서 자리만 바꿈']],
 st:`앞에서 배운 반응들을 한자리에 모아 볼게요. 종류는 넷뿐이에요.
 둘이 하나로 합쳐지면 *addition*(첨가)이에요. alkene에 HBr이 붙는 것이 그래요.|C=C::앞&&CCBr::HBr이 붙은 뒤
@@ -15,19 +15,19 @@ st:`공은 높은 곳에서 낮은 곳으로 굴러요. 분자도 에너지가 �
 출발과 도착의 높이 차이를 *free energy change*(자유 에너지 변화), ΔG라고 써요. 도착이 더 낮으면 −예요.
 결합을 끊으려면 에너지를 넣어야 하고, 결합이 생기면 에너지가 나와요. 결합 하나를 끊는 값이 *bond dissociation energy*(결합 해리 에너지)예요.
 넣은 값에서 나온 값을 빼면 ΔH예요. 약한 결합을 끊고 강한 결합을 만들면 열이 나와요.`,ask:['끊을 때 440, 만들 때 570 kJ/mol이에요. 이 반응은?','열이 나온다','열을 빨아들인다','변화가 없다']},
-{h:'넘어야 할 언덕',e:'Transition state',p:'반응하려면 언덕을 넘어야 해요. 꼭대기의 순간 모습이 *transition state*(전이 상태)이고, 출발점에서 꼭대기까지의 높이가 *activation energy*(활성화 에너지)예요.',m:[['@en:1','한 단계 반응']],
+{h:'넘어야 할 언덕',e:'Transition state',p:'반응하려면 언덕을 넘어야 해요. 꼭대기의 순간 모습이 *transition state*(전이상태)이고, 출발점에서 꼭대기까지의 높이가 *activation energy*(활성화 에너지)예요.',m:[['@en:1','한 단계 반응']],
 st:`도착이 더 낮아도 바로 굴러가지 않아요. 사이에 언덕이 하나 있어요.|@en:1::TS가 언덕 꼭대기
-꼭대기에서는 옛 결합이 반쯤 끊기고 새 결합이 반쯤 생겨요. 이 순간이 *transition state*(전이 상태)예요. 너무 짧아서 병에 담을 수 없어요.
+꼭대기에서는 옛 결합이 반쯤 끊기고 새 결합이 반쯤 생겨요. 이 순간이 *transition state*(전이상태)예요. 너무 짧아서 병에 담을 수 없어요.
 출발점에서 꼭대기까지의 높이가 *activation energy*(활성화 에너지)예요. 언덕이 낮을수록 빨리 넘어요.
 *catalyst*(촉매)는 더 낮은 언덕을 만들어 줘요. 출발과 도착의 높이는 그대로예요.`,ask:['촉매가 바꾸는 것은?','언덕의 높이','도착의 높이','ΔG의 값']},
 {h:'언덕 사이의 골짜기',e:'Intermediate',p:'두 단계 반응은 언덕이 둘이에요. 사이 골짜기에 잠깐 머무는 분자가 *intermediate*(중간체)예요. 가장 느린 단계를 *rate-determining step*(속도 결정 단계)이라고 해요.',m:[['@en:2','두 단계 반응']],
 st:`SN1과 E1은 두 단계였어요. 그림으로 그리면 언덕이 두 개예요.|@en:2::언덕 둘, 골짜기 하나
 두 언덕 사이 골짜기에 carbocation이 잠깐 머물러요. 이렇게 길 중간에 생겼다 사라지는 분자가 *intermediate*(중간체)예요.
-전이 상태는 꼭대기, 중간체는 골짜기예요. 골짜기에는 진짜 분자가 있어서 짧게나마 존재해요.
+전이상태는 꼭대기, 중간체는 골짜기예요. 골짜기에는 진짜 분자가 있어서 짧게나마 존재해요.
 전체 속도는 가장 넘기 힘든 언덕이 정해요. 길이 좁아지는 곳에서 차가 막히는 것과 같아요. 그 단계가 *rate-determining step*(속도 결정 단계)이에요.
 높은 언덕의 꼭대기는 가까운 쪽 분자를 닮아요. 그래서 안정한 carbocation이 생길수록 그 앞의 언덕도 낮아요. 이것이 *Hammond postulate*예요.`,ask:['골짜기에 있는 것은?','intermediate','transition state','catalyst']}],
-q:`2|What is at the top of the hill in an energy diagram?|에너지 그림에서 언덕 꼭대기에는 무엇이 있을까요?|A transition state~전이 상태|An intermediate~중간체~중간체는 골짜기에 있어요.|A catalyst~촉매~촉매는 언덕을 낮춰 줘요.|A product~생성물~생성물은 오른쪽 끝이에요.|꼭대기와 골짜기를 나눠 보세요.|꼭대기는 transition state(전이 상태)예요.|@en:1
-3|Which one can exist for a short time in a valley?|골짜기에서 잠깐 존재할 수 있는 것은 무엇일까요?|An intermediate~중간체|A transition state~전이 상태~꼭대기라서 머물 수 없어요.|Activation energy~활성화 에너지~물질이 아니라 높이예요.|The rate law~속도식~식이에요.|SN1의 carbocation을 떠올리세요.|두 언덕 사이 골짜기의 분자가 intermediate(중간체)예요.|@en:2
+q:`2|What is at the top of the hill in an energy diagram?|에너지 그림에서 언덕 꼭대기에는 무엇이 있을까요?|A transition state~전이상태|An intermediate~중간체~중간체는 골짜기에 있어요.|A catalyst~촉매~촉매는 언덕을 낮춰 줘요.|A product~생성물~생성물은 오른쪽 끝이에요.|꼭대기와 골짜기를 나눠 보세요.|꼭대기는 transition state(전이상태)예요.|@en:1
+3|Which one can exist for a short time in a valley?|골짜기에서 잠깐 존재할 수 있는 것은 무엇일까요?|An intermediate~중간체|A transition state~전이상태~꼭대기라서 머물 수 없어요.|Activation energy~활성화 에너지~물질이 아니라 높이예요.|The rate law~속도식~식이에요.|SN1의 carbocation을 떠올리세요.|두 언덕 사이 골짜기의 분자가 intermediate(중간체)예요.|@en:2
 2|A catalyst makes a reaction faster. What does it change?|촉매는 반응을 빠르게 해요. 무엇을 바꿀까요?|The activation energy~활성화 에너지|The energy of the product~생성물의 에너지~도착 높이는 그대로예요.|The sign of ΔG~ΔG의 부호~출발과 도착은 안 바뀌어요.|The formula of the product~생성물의 식~같은 물질이 생겨요.|언덕과 도착점 중 무엇일까요?|더 낮은 언덕으로 가는 길을 만들어요.
 1|ΔG of a reaction is negative. What does this mean?|반응의 ΔG가 음수예요. 무슨 뜻일까요?|Products are favored~생성물이 유리함|The reaction is always fast~언제나 빠름~빠르기는 언덕 높이가 정해요.|Reactants are favored~출발 물질이 유리함~ΔG가 +일 때예요.|A catalyst is needed~촉매가 필요함~부호와는 별개예요.|높이 차이와 빠르기는 다른 이야기예요.|도착이 더 낮아서 생성물이 많아요. 속도는 따로 봐요.
 0|CH3Br + OH- gives CH3OH + Br-. What kind of reaction is this?|CH3Br + OH-가 CH3OH + Br-가 돼요. 무슨 종류의 반응일까요?|Substitution~치환|Addition~첨가~첨가라면 하나로 합쳐져야 해요.|Elimination~제거~이중결합이 생기지 않았어요.|Rearrangement~자리옮김~다른 분자와 맞바꿨어요.|무엇이 들어오고 무엇이 나갔나요?|OH가 들어오고 Br이 나가서 substitution(치환)이에요.
@@ -173,10 +173,10 @@ H가 늘거나 O가 줄면 *reduction*(환원)이에요. alkene에 H2가 붙는 
 st:`고리 alkene으로 보면 붙는 면이 눈에 보여요.|~C1=CCCCC1::cyclohexene
 H2는 금속 표면에 먼저 붙어 있어요. alkene이 그 위에 눕듯이 앉으니 H 둘이 모두 같은 면에서 붙어요. 이것이 *syn addition*(같은 쪽 첨가)예요.
 Br2는 달라요. 먼저 Br 하나가 다리처럼 걸쳐 한 면을 막아요. 이것이 *bromonium ion*이에요.
-두 번째 Br⁻는 막히지 않은 반대편에서 들어와요. SN2의 뒤쪽 공격과 같아요. 그래서 *anti addition*(반대쪽 첨가)고, 고리에서는 trans가 돼요.|Br[C@H]1CCCC[C@@H]1Br::서로 다른 면`,ask:['cyclohexene에 Br2를 붙이면?','trans 생성물','cis 생성물','반응하지 않음']},
+두 번째 Br⁻은 막히지 않은 반대편에서 들어와요. SN2의 뒤쪽 공격과 같아요. 그래서 *anti addition*(반대쪽 첨가)고, 고리에서는 trans가 돼요.|Br[C@H]1CCCC[C@@H]1Br::서로 다른 면`,ask:['cyclohexene에 Br2를 붙이면?','trans 생성물','cis 생성물','반응하지 않음']},
 {h:'한 걸음씩 보기: Br₂ 첨가',e:'Bromination, step by step',s:[
 {p:'*pi electron*(π 전자)가 가까운 Br을 잡고, Br–Br 결합의 전자는 먼 쪽 Br로 가요.',A:[['CH₂',60,98],['CH₂',130,98],['Br',95,50],['Br',95,14]],B:[[0,1,2],[2,3]],R:[[[0,1],2,-22],[[2,3],3,-20]]},
-{p:'Br이 두 탄소에 다리처럼 걸쳤어요. Br⁻가 아래, 반대편에서 탄소로 들어오며 다리 한쪽이 끊어져요.',A:[['CH₂',120,66],['CH₂',200,66],['⁺Br',160,18],['Br⁻',270,108]],B:[[0,1],[0,2],[1,2]],R:[[3,1,22],[[1,2],2,22]]},
+{p:'Br이 두 탄소에 다리처럼 걸쳤어요. Br⁻이 아래, 반대편에서 탄소로 들어오며 다리 한쪽이 끊어져요.',A:[['CH₂',120,66],['CH₂',200,66],['⁺Br',160,18],['Br⁻',270,108]],B:[[0,1],[0,2],[1,2]],R:[[3,1,22],[[1,2],2,22]]},
 {p:'Br 하나는 위, 하나는 아래에 붙었어요. *anti addition*(반대쪽 첨가)예요.',A:[['CH₂',120,62],['CH₂',200,62],['Br',120,18],['Br',200,108]],B:[[0,1],[0,2],[1,3]]}]},
 {h:'산소를 붙이기',e:'Epoxide and diol',p:'*peroxyacid*(과산화산), RCO3H는 산소 하나를 삼각 고리로 붙여 *epoxide*를 만들어요. OsO4는 같은 면에 OH 둘을 붙여 *diol*을 만들어요.',m:[['CC1CO1','epoxide'],['CC(O)CO','diol']],
 st:`산소 하나를 두 탄소에 걸쳐 놓으면 삼각 고리가 돼요. 이것이 *epoxide*예요. 시약은 *peroxyacid*(과산화산), RCO3H예요.|~CC=C::앞&&~CC1CO1::산소 하나가 걸침
@@ -189,7 +189,7 @@ st:`이중결합을 가위로 자르고, 잘린 두 끝에 O를 하나씩 달아
 시약은 *ozone*(오존), O3이고 뒤에 아연과 산을 넣어요. 이 반응이 *ozonolysis*(오존 분해)예요.
 거꾸로 쓰면 탐정이 돼요. 조각의 O를 떼고 마주 이으면 원래 alkene이 나와요.`,ask:['but-2-ene을 O3로 자르면?','ethanal 둘','propanone 둘','butanal 하나']}],
 q:`0|Which change is an oxidation?|산화인 변화는 무엇일까요?|Alcohol to ketone~alcohol에서 ketone|Alkene to alkane~alkene에서 alkane~H가 늘어 환원이에요.|Ketone to alcohol~ketone에서 alcohol~H가 늘어 환원이에요.|Alkene to alcohol~alkene에서 alcohol~물이 붙어 비겨요.|O가 늘거나 H가 주는 것을 찾으세요.|C–H가 줄고 C–O 결합이 늘어요.
-1|Why does Br2 add anti to an alkene?|Br2는 왜 alkene에 anti로 첨가할까요?|A bromonium ion blocks one face~bromonium이 한 면을 막아서|A metal holds both Br~금속이 Br 둘을 잡아서~H2예요.|Both Br come together~Br 둘이 함께 와서~그러면 syn이에요.|The alkene is a cation~alkene이 양이온이라서~alkene은 전자가 많아요.|첫 번째 Br이 어디에 있나요?|걸쳐 앉은 Br의 반대편으로 Br⁻가 들어와요.
+1|Why does Br2 add anti to an alkene?|Br2는 왜 alkene에 anti로 첨가할까요?|A bromonium ion blocks one face~bromonium이 한 면을 막아서|A metal holds both Br~금속이 Br 둘을 잡아서~H2예요.|Both Br come together~Br 둘이 함께 와서~그러면 syn이에요.|The alkene is a cation~alkene이 양이온이라서~alkene은 전자가 많아요.|첫 번째 Br이 어디에 있나요?|걸쳐 앉은 Br의 반대편으로 Br⁻이 들어와요.
 3|Which reagent turns an alkene into an epoxide?|alkene을 epoxide로 바꾸는 시약은 무엇일까요?|A peroxyacid, RCO3H~과산화산 RCO3H|OsO4~osmium tetroxide~OH 둘이 붙어요.|H2 with Pd~H2와 Pd~alkane이 돼요.|O3, then Zn~O3, 그다음 Zn~이중결합이 잘려요.|산소 하나만 건네주는 것이에요.|RCO3H가 산소 하나를 걸쳐 놓아요.
 3|OsO4 reacts with cyclohexene. What is the product?|OsO4가 cyclohexene과 반응해요. 생성물은 무엇일까요?|A cis diol~cis diol|A trans diol~trans diol~epoxide를 물로 열 때예요.|A ketone~ketone~잘리지 않아요.|A dibromide~dibromide~Br이 없어요.|두 O가 한꺼번에 같은 면에서 붙어요.|syn으로 붙어 cis-1,2-diol이에요.|~C1=CCCCC1
 4|Ozonolysis of an alkene gives only propanone. What was the alkene?|alkene을 오존 분해했더니 propanone만 나왔어요. alkene은 무엇이었을까요?|2,3-dimethylbut-2-ene|but-2-ene~~ethanal이 나와요.|propene~~조각이 둘로 달라요.|2-methylpropene~~한쪽은 CH2O예요.|O를 떼고 마주 이으세요.|propanone 둘을 마주 이으면 (CH3)2C=C(CH3)2예요.|CC(C)=O
@@ -227,7 +227,7 @@ es:`Why are keto and enol forms not resonance structures?|keto form과 enol form
 
 {t:['acetylide','탄소와 탄소를 새로 이어 봐요','말단 alkyne의 산성도, acetylide 음이온, 1차 halide와 SN2, 사슬 늘리기'],pic:'CCC#C',goal:'끝 alkyne에 새 탄소 사슬을 붙일 수 있어요',life:'먹는 피임약의 성분에도 끝 alkyne이 달려 있어요. 이 조각 덕분에 몸에서 천천히 분해돼요.',pre:[22,13],
 k:['끝 alkyne의 H는 pKa 약 25','NaNH2가 H를 떼어 acetylide를 만든다','acetylide는 1차 halide와 SN2','2차, 3차와는 E2가 일어난다'],
-c:[{h:'수소를 내놓는 탄소',e:'Terminal alkyne acidity',p:'사슬 끝에 있는 *terminal alkyne*(말단 alkyne)의 H는 C–H치고 잘 떨어져요. sp orbital은 s 성분이 50%라 음전하를 핵 가까이에 붙들어요.',r:[['alkyne, sp','pKa 약 25'],['ammonia','pKa 약 35–38'],['alkene, sp2','pKa 약 44'],['alkane, sp3','pKa 약 50–60']],
+c:[{h:'수소를 내놓는 탄소',e:'Terminal alkyne acidity',p:'사슬 끝에 있는 *terminal alkyne*(말단 alkyne)의 H는 C–H치고 잘 떨어져요. sp orbital은 s 성분이 50%라 음전하를 핵 가까이에 붙들어요.',r:[['alkyne, sp','pKa 약 25'],['ammonia','pKa 약 36'],['alkene, sp2','pKa 약 44'],['alkane, sp3','pKa 약 50–60']],
 st:`C–H는 보통 H를 안 내놓아요. 그런데 삼중결합 끝의 H는 달라요.|CC#C!h*2::끝의 H
 sp orbital은 s와 p가 반반이에요. s는 핵에 가까운 자리라, 전자를 핵 곁에 단단히 붙들어요.
 그래서 H⁺를 잃고 남은 전자쌍이 덜 불안해요. 짝염기가 편하면 산이 강하다는 원리 그대로예요.
@@ -290,7 +290,7 @@ q:`0|What is a radical?|radical은 무엇일까요?|It has one unpaired electron
 2|Why is Br2 more selective than Cl2?|Br2는 왜 Cl2보다 선택적일까요?|Br radical is less reactive~Br radical이 덜 활발해서|Br radical is smaller~Br radical이 더 작아서~Br이 더 커요.|Br2 needs no light~Br2는 빛이 필요 없어서~둘 다 빛이나 열이 필요해요.|Br radical has a charge~Br radical이 전하를 띠어서~radical은 중성이에요.|급한 쪽과 느긋한 쪽을 떠올리세요.|덜 활발해서 안정한 radical 쪽을 골라요.
 3|HBr adds to propene with peroxides. Where does Br go?|과산화물과 함께 HBr이 propene에 붙어요. Br은 어디로 갈까요?|The end carbon~끝 탄소|The middle carbon~가운데 탄소~과산화물이 없을 때예요.|Both carbons~두 탄소 모두~HBr에는 Br이 하나예요.|The methyl carbon~methyl 탄소~이중결합에 붙어요.|Br radical이 먼저 붙어요.|Br·이 끝에 붙어 안정한 2차 radical을 남겨요.|CC=C
 3|What is the monomer of polyethylene?|polyethylene의 단량체는 무엇일까요?|ethene~ethene|ethane~ethane~π 결합이 있어야 이어져요.|ethanol~ethanol~OH가 없어요.|propene~propene~polypropylene이에요.|이름 속 ethylene의 다른 이름이에요.|ethylene은 ethene이에요.`,
-es:`Why does radical bromination give mainly one product while chlorination gives a mixture?|radical bromination은 왜 주로 한 생성물을 주고 염소화는 섞인 것을 줄까요?|Br radical이 덜 활발함을 말한다;radical 안정성을 말한다;Cl은 덜 고름을 말한다|Br·은 덜 활발해서 H를 떼는 단계가 어렵고, 전이 상태가 radical을 많이 닮아요. 그래서 안정한 3차 radical 쪽만 골라요. Cl·은 활발해서 어느 H든 쉽게 떼어 여러 생성물이 섞여요.`},
+es:`Why does radical bromination give mainly one product while chlorination gives a mixture?|radical bromination은 왜 주로 한 생성물을 주고 염소화는 섞인 것을 줄까요?|Br radical이 덜 활발함을 말한다;radical 안정성을 말한다;Cl은 덜 고름을 말한다|Br·은 덜 활발해서 H를 떼는 단계가 어렵고, 전이상태가 radical을 많이 닮아요. 그래서 안정한 3차 radical 쪽만 골라요. Cl·은 활발해서 어느 H든 쉽게 떼어 여러 생성물이 섞여요.`},
 // ───────── 7부 ─────────
 {t:['halide와 Grignard','alcohol을 바꾸고 탄소를 친핵체로 뒤집어요','alcohol에서 halide 만들기(HX, SOCl2, PBr3), Grignard 시약, 양성자와의 반응, Gilman 시약 짝지음'],pic:'CCBr',goal:'alcohol을 halide로, halide를 Grignard 시약으로 바꿀 수 있어요',life:'Grignard는 이 시약으로 1912년 노벨상을 받았어요. 지금도 향료와 약을 만드는 공장에서 큰 통으로 쓰여요.',pre:[13],
 k:['3차 alcohol은 HX, 1·2차는 SOCl2나 PBr3','R–X + Mg → RMgX, 탄소가 δ−','Grignard는 물을 만나면 R–H가 된다','R2CuLi는 R–X와 만나 C–C를 잇는다'],
@@ -314,7 +314,7 @@ st:`탄소를 잇는 방법을 하나 더 배워요. 이번에는 구리예요.
 Grignard 시약은 halide와 잘 이어지지 않아요. 구리를 쓴 *Gilman reagent*, R2CuLi는 잘 이어져요.
 R이 halogen의 자리로 들어가 R–R′가 돼요. methyl을 쓰면 탄소 하나를 붙이는 거예요.|CCCCBr::1-bromobutane&&CCCCC::(CH3)2CuLi 뒤
 두 조각을 이어 붙인다고 해서 *coupling*(짝지음)이라고 불러요.`,ask:['(CH3)2CuLi와 1-bromobutane이 만나면?','pentane','butane','hexane']}],
-q:`0|Which reagent turns ethanol into bromoethane without rearrangement?|자리옮김 없이 ethanol을 bromoethane으로 바꾸는 시약은 무엇일까요?|PBr3~phosphorus tribromide|NaOH~sodium hydroxide~OH를 떼지 못해요.|H2 with Pd~H2와 Pd~π 결합이 없어요.|NaBr in water~물 속 NaBr~OH⁻는 혼자 떠나지 않아요.|산소를 좋은 이탈기로 바꿔야 해요.|PBr3가 O를 좋은 이탈기로 바꾸고 Br⁻가 SN2로 들어가요.
+q:`0|Which reagent turns ethanol into bromoethane without rearrangement?|자리옮김 없이 ethanol을 bromoethane으로 바꾸는 시약은 무엇일까요?|PBr3~phosphorus tribromide|NaOH~sodium hydroxide~OH를 떼지 못해요.|H2 with Pd~H2와 Pd~π 결합이 없어요.|NaBr in water~물 속 NaBr~OH⁻는 혼자 떠나지 않아요.|산소를 좋은 이탈기로 바꿔야 해요.|PBr3가 O를 좋은 이탈기로 바꾸고 Br⁻이 SN2로 들어가요.
 0|Which alcohol reacts fastest with HCl?|HCl과 가장 빨리 반응하는 alcohol은 무엇일까요?|2-methylpropan-2-ol~2-methylpropan-2-ol|ethanol~ethanol~1차 carbocation은 거의 안 생겨요.|butan-1-ol~butan-1-ol~1차예요.|propan-2-ol~propan-2-ol~2차라 더 느려요.|가장 안정한 carbocation을 찾으세요.|3차라 SN1이 빨라요.
 1|In CH3MgBr, what is the charge on carbon?|CH3MgBr에서 탄소의 전하는 어떨까요?|Partly negative~조금 음전하|Partly positive~조금 양전하~CH3Br일 때예요.|Exactly zero~정확히 0~Mg와 C는 치우쳐 있어요.|A full +1~완전한 +1~전자를 얻는 쪽이에요.|금속은 전자를 내주나요, 당기나요?|Mg가 전자를 내주어 탄소가 δ−예요.
 2|CH3CH2MgBr meets water. What forms?|CH3CH2MgBr이 물을 만나요. 무엇이 생길까요?|ethane~ethane|ethanol~ethanol~OH가 아니라 H를 가져가요.|ethene~ethene~제거가 아니에요.|butane~butane~둘이 이어지지 않아요.|센 염기가 물에서 무엇을 떼나요?|탄소가 물의 H를 떼어 ethane이 돼요.
@@ -345,13 +345,13 @@ st:`제거는 분자 하나가 여러 조각으로 나뉘어요. 조각이 늘�
 고리에서는 모양도 따져요. E2는 H와 이탈기가 정반대를 봐야 했어요. 고리에서 그런 짝은 축 방향끼리뿐이에요.|@chair::위로 선 a와 아래로 선 a
 그래서 이탈기가 axial인 의자형으로 먼저 뒤집혀야 해요. 큰 가지 때문에 뒤집기 힘들면 E2가 아주 느려요.
 이웃한 H 중에서도 이탈기와 trans인 것만 떼어져요. 그래서 Zaitsev와 다른 alkene이 나오기도 해요.`,ask:['고리의 E2에서 이탈기의 자리는?','axial','equatorial','상관없다']}],
-q:`1|CH3CH2Br reacts with NaCN in acetone. Which path is followed?|CH3CH2Br이 acetone에서 NaCN과 반응해요. 어느 길로 갈까요?|SN2|E1~~1차는 carbocation이 안 생겨요.|SN1~~1차는 carbocation이 안 생겨요.|E2~~CN⁻는 H를 잘 떼지 않아요.|몇 차인지 먼저 보세요.|1차에 좋은 친핵체라 SN2예요.
+q:`1|CH3CH2Br reacts with NaCN in acetone. Which path is followed?|CH3CH2Br이 acetone에서 NaCN과 반응해요. 어느 길로 갈까요?|SN2|E1~~1차는 carbocation이 안 생겨요.|SN1~~1차는 carbocation이 안 생겨요.|E2~~CN⁻은 H를 잘 떼지 않아요.|몇 차인지 먼저 보세요.|1차에 좋은 친핵체라 SN2예요.
 1|(CH3)3CBr is mixed with NaOCH3. What is the main path?|(CH3)3CBr에 NaOCH3를 섞어요. 주된 길은 무엇일까요?|E2|SN2~~3차는 뒤쪽이 막혀 있어요.|SN1~~센 염기가 있으면 E2가 먼저예요.|Addition~첨가~이중결합이 없어요.|3차에 센 염기예요.|SN2는 안 되고 센 염기가 H를 떼어 E2예요.
 2|2-bromopropane reacts with NaI in acetone. What is the product?|2-bromopropane이 acetone에서 NaI와 반응해요. 생성물은 무엇일까요?|2-iodopropane|propene~~I⁻는 약한 염기예요.|1-iodopropane~~자리는 바뀌지 않아요.|propane~~H가 들어갈 곳이 없어요.|I⁻는 염기일까요, 친핵체일까요?|약염기, 좋은 친핵체라 SN2로 I가 들어가요.
 0|Why does tert-butoxide favor elimination?|tert-butoxide는 왜 제거를 더 일으킬까요?|It is too bulky to attack carbon~커서 탄소를 못 쳐서|It is a weak base~약한 염기라서~아주 센 염기예요.|It has no lone pair~전자쌍이 없어서~O⁻에 있어요.|It is a good leaving group~좋은 이탈기라서~시약이지 이탈기가 아니에요.|크기를 떠올리세요.|탄소에 못 들어가고 바깥쪽 H를 떼요.
 3|A mixture of SN1 and E1 is heated. What happens to the ratio?|SN1과 E1이 섞인 반응을 가열해요. 비율은 어떻게 될까요?|More alkene forms~alkene이 늘어남|More substitution forms~치환이 늘어남~조각이 느는 쪽이 유리해져요.|Nothing changes~변화 없음~온도가 비율을 바꿔요.|Only SN2 occurs~SN2만 일어남~3차에서는 안 돼요.|조각 수가 느는 쪽이에요.|뜨거울수록 entropy가 커지는 제거가 유리해요.
 3|In a cyclohexane E2 reaction, where must H and the leaving group be?|cyclohexane의 E2에서 H와 이탈기는 어디 있어야 할까요?|Both axial~둘 다 축 방향|Both equatorial~둘 다 적도 방향~서로 정반대를 보지 못해요.|On the same carbon~같은 탄소~이웃한 탄소여야 해요.|Anywhere on the ring~고리 어디든~방향이 맞아야 해요.|anti-periplanar가 되는 자리예요.|위아래로 선 축 방향끼리만 정반대예요.
-1|Which substrate can never undergo elimination?|절대 제거가 일어날 수 없는 기질은 무엇일까요?|CH3Br|CH3CH2Br~~beta H가 셋 있어요.|(CH3)3CBr~~beta H가 아홉 있어요.|(CH3)2CHBr~~beta H가 여섯 있어요.|beta 탄소가 없는 것을 찾으세요.|탄소가 하나뿐이라 뗄 beta hydrogen이 없어요.`,
+1|Which substrate can never undergo elimination?|절대 제거가 일어날 수 없는 기질은 무엇일까요?|CH3Br|CH3CH2Br~~beta H가 셋 있어요.|(CH3)3CBr~~beta H가 아홉 있어요.|(CH3)2CHBr~~beta H가 여섯 있어요.|β-탄소가 없는 것을 찾으세요.|탄소가 하나뿐이라 뗄 beta hydrogen이 없어요.`,
 es:`2-bromobutane gives different main products with NaI in acetone and with NaOCH2CH3. Explain.|2-bromobutane은 acetone의 NaI와 NaOCH2CH3에서 주생성물이 달라요. 설명하세요.|2차 기질임을 말한다;I⁻는 약염기 친핵체라 SN2임을 말한다;ethoxide는 센 염기라 E2임을 말한다|2차라서 시약이 길을 정해요. I⁻는 염기성이 약한 좋은 친핵체라 SN2로 2-iodobutane을 줘요. ethoxide는 센 염기라 H를 떼어 E2로 but-2-ene을 주로 줘요.`},
 
 {t:['합성 설계','목표에서 거꾸로 걸어 나와요','역합성 분석, 작용기 변환 지도, 사슬 늘리기, 위치·입체 조절, 여러 단계 순서 정하기'],pic:'CC#CCC',goal:'두세 단계짜리 합성 길을 거꾸로 찾아낼 수 있어요',life:'타미플루 같은 약도 이렇게 거꾸로 따져서 값싼 원료에서 시작하는 길을 찾아냈어요.',pre:[20,23,25],
@@ -385,10 +385,10 @@ q:`0|In retrosynthesis, which question do you ask first?|역합성에서 맨 먼
 es:`Plan a synthesis of hexan-3-one from ethyne and any alkyl halides.|ethyne과 alkyl halide로 hexan-3-one을 만드는 계획을 세우세요.|탄소 수를 비교한다;NaNH2와 bromoethane을 두 번 쓴다고 말한다;수화로 ketone이 됨을 말한다|탄소 2개에서 6개로 늘어야 하니 NaNH2와 CH3CH2Br을 두 번 써서 hex-3-yne을 만들어요. 대칭이라 물과 산, 수은 촉매로 수화하면 hexan-3-one 하나만 나와요.`},
 
 // ───────── 8부 2학기 미리보기 ─────────
-{t:['alcohol과 ether','산소가 들어간 분자의 반응이에요','수소 결합과 산성도, 탈수, alcohol 산화(PCC, chromic acid), Williamson ether 합성, epoxide 열기'],pic:'CCOCC',goal:'alcohol을 산화하고 ether를 만드는 시약을 고를 수 있어요',life:'음주 측정기는 예전에 ethanol이 산화되며 chromium의 색이 주황에서 초록으로 바뀌는 것을 이용했어요.',pre:[25,8],
+{t:['alcohol과 ether','산소가 들어간 분자의 반응이에요','수소결합과 산성도, 탈수, alcohol 산화(PCC, chromic acid), Williamson ether 합성, epoxide 열기'],pic:'CCOCC',goal:'alcohol을 산화하고 ether를 만드는 시약을 고를 수 있어요',life:'음주 측정기는 예전에 ethanol이 산화되며 chromium의 색이 주황에서 초록으로 바뀌는 것을 이용했어요.',pre:[25,8],
 k:['1차 → aldehyde(PCC) → acid, 2차 → ketone','3차 alcohol은 산화되지 않는다','alkoxide + 1차 R–X → ether','epoxide: 염기는 덜 붐비는 쪽, 산은 더 치환된 쪽'],
-c:[{h:'alcohol의 두 얼굴',e:'Alcohols',p:'alcohol은 *hydrogen bond*(수소 결합) 때문에 끓는점이 높아요. H를 내놓으면 *alkoxide*가 되어 센 염기이자 친핵체이고, 산 속에서는 물로 떠날 수 있어요.',r:[['pKa','약 16–18'],['+ Na','alkoxide, H2'],['+ H2SO4, 가열','alkene, H2O']],
-st:`alcohol끼리는 O–H의 H가 옆 분자의 O에 살짝 붙어요. 이 *hydrogen bond*(수소 결합) 때문에 끓이기 힘들어요.|CCO!l*2::O에 전자쌍 둘
+c:[{h:'alcohol의 두 얼굴',e:'Alcohols',p:'alcohol은 *hydrogen bond*(수소결합) 때문에 끓는점이 높아요. H를 내놓으면 *alkoxide*가 되어 센 염기이자 친핵체이고, 산 속에서는 물로 떠날 수 있어요.',r:[['pKa','약 16–18'],['+ Na','alkoxide, H2'],['+ H2SO4, 가열','alkene, H2O']],
+st:`alcohol끼리는 O–H의 H가 옆 분자의 O에 살짝 붙어요. 이 *hydrogen bond*(수소결합) 때문에 끓이기 힘들어요.|CCO!l*2::O에 전자쌍 둘
 sodium 금속을 넣으면 H를 내놓고 *alkoxide*, RO⁻가 돼요. 센 염기이자 좋은 친핵체예요.|CC[O-]::ethoxide
 산을 넣고 가열하면 OH가 물이 되어 떠나요. 옆의 H까지 빠지면 alkene이에요. 물이 빠진다고 *dehydration*(탈수)이라고 해요.|CC(C)(C)O::앞&&CC(C)=C::H2O가 빠진 뒤`,ask:['alcohol에 산을 넣고 가열하면 주로?','alkene과 물','alkane과 물','ketone']},
 {h:'alcohol의 산화',e:'Oxidation of alcohols',p:'OH가 붙은 탄소의 H가 몇 개인지가 전부예요. 1차는 *aldehyde*를 거쳐 acid까지, 2차는 *ketone*까지, 3차는 산화되지 않아요. *PCC*는 aldehyde에서 멈춰요.',r:[['1차 + PCC','aldehyde'],['1차 + chromic acid','carboxylic acid'],['2차','ketone'],['3차','반응 없음']],
@@ -410,7 +410,7 @@ q:`1|Which alcohol cannot be oxidized by chromic acid?|chromic acid로 산화되
 2|Which pair makes tert-butyl methyl ether well?|tert-butyl methyl ether를 잘 만드는 짝은 무엇일까요?|tert-Butoxide and CH3Br~tert-butoxide와 CH3Br|CH3O- and (CH3)3CBr~CH3O⁻와 (CH3)3CBr~3차라 E2가 일어나요.|CH3OH and Br2~CH3OH와 Br2~C–O를 못 이어요.|CH3Br and H2O~CH3Br과 물~methanol이 돼요.|SN2를 받을 쪽이 넓어야 해요.|halide가 methyl이라 SN2가 잘 돼요.
 3|CH3O- opens 1,2-epoxypropane. Which carbon does it attack?|CH3O⁻가 1,2-epoxypropane을 열어요. 어느 탄소를 칠까요?|The CH2 end~끝의 CH2|The CH carbon~가운데 CH~산성일 때 더 유리해요.|The CH3 carbon~CH3 탄소~고리 밖이에요.|The oxygen~산소~전자가 많은 곳이에요.|SN2는 넓은 쪽을 좋아해요.|염기성에서는 덜 붐비는 CH2를 쳐요.|CC1CO1
 0|What forms when ethanol reacts with sodium metal?|ethanol이 sodium 금속과 반응하면 무엇이 생길까요?|Sodium ethoxide and H2~sodium ethoxide와 H2|Ethane and NaOH~ethane과 NaOH~C–O는 그대로예요.|Ethene and water~ethene과 물~산과 가열일 때예요.|Ethanal and NaH~ethanal과 NaH~산화가 아니에요.|O–H의 H가 떨어져요.|H가 H2로 나가고 alkoxide가 남아요.|CCO
-0|Why does ethanol boil higher than dimethyl ether?|ethanol은 왜 dimethyl ether보다 높은 온도에서 끓을까요?|It forms hydrogen bonds~수소 결합을 해서|It is heavier~더 무거워서~분자량이 같아요.|It has a double bond~이중결합이 있어서~둘 다 없어요.|It is an ion~이온이라서~둘 다 중성이에요.|O–H가 있는 쪽을 보세요.|O–H끼리 hydrogen bond(수소 결합)를 해요.
+0|Why does ethanol boil higher than dimethyl ether?|ethanol은 왜 dimethyl ether보다 높은 온도에서 끓을까요?|It forms hydrogen bonds~수소결합을 해서|It is heavier~더 무거워서~분자량이 같아요.|It has a double bond~이중결합이 있어서~둘 다 없어요.|It is an ion~이온이라서~둘 다 중성이에요.|O–H가 있는 쪽을 보세요.|O–H끼리 hydrogen bond(수소결합)를 해요.
 1|Cyclohexanol is oxidized. What is the product?|cyclohexanol을 산화해요. 생성물은 무엇일까요?|cyclohexanone~cyclohexanone|cyclohexane~cyclohexane~환원이에요.|cyclohexene~cyclohexene~탈수예요.|hexanoic acid~hexanoic acid~고리는 열리지 않아요.|몇 차 alcohol인가요?|2차라서 ketone이 돼요.|OC1CCCCC1`,
 es:`Why can PCC give an aldehyde while aqueous chromic acid gives a carboxylic acid?|PCC는 aldehyde를 주는데 물 속 chromic acid는 왜 carboxylic acid를 줄까요?|1차 alcohol이 aldehyde를 거침을 말한다;물이 더해짐을 말한다;PCC는 물이 없어 멈춤을 말한다|1차 alcohol은 먼저 aldehyde가 돼요. 물이 있으면 aldehyde에 물이 붙어 OH가 새로 생기고, 이것이 한 번 더 산화돼 acid가 돼요. PCC는 물 없는 용매에서 써서 aldehyde에서 멈춰요.`},
 
@@ -421,10 +421,10 @@ st:`이중결합이 둘인 분자가 *diene*이에요. 둘 사이의 거리가 �
 단일결합 하나만 사이에 있으면 네 탄소의 p orbital이 모두 나란히 이어져요. 전자가 넷에 퍼져요. 이것이 *conjugated*예요.
 그래서 가운데 단일결합이 보통보다 짧고, 수소화열도 예상보다 작아요. 안정하다는 증거예요.
 두 칸 넘게 떨어지면 서로 남남이에요. 보통 alkene 둘과 똑같이 행동해요.|C=CCC=C::떨어져 있음`,ask:['conjugated diene은?','C=C–C=C','C=C–C–C=C','C=C=C']},
-{h:'생성물이 둘 나오는 첨가',e:'1,2- and 1,4-addition',p:'HBr이 붙으면 *allylic carbocation*이 생겨 +가 2번과 4번에 퍼져요. Br⁻는 둘 중 어디든 붙어서 *1,2-addition*(1,2-첨가)과 *1,4-addition*(1,4-첨가)이 함께 나와요.',m:[['CC(Br)C=C','1,2-생성물'],['CC=CCBr','1,4-생성물']],
+{h:'생성물이 둘 나오는 첨가',e:'1,2- and 1,4-addition',p:'HBr이 붙으면 *allylic carbocation*이 생겨 +가 2번과 4번에 퍼져요. Br⁻은 둘 중 어디든 붙어서 *1,2-addition*(1,2-첨가)과 *1,4-addition*(1,4-첨가)이 함께 나와요.',m:[['CC(Br)C=C','1,2-생성물'],['CC=CCBr','1,4-생성물']],
 st:`H⁺가 끝 탄소에 붙으면 +가 바로 옆에 생겨요. 이중결합 옆의 +예요.|C[CH+]C=C!*1::2번에 +
 이중결합 전자가 넘어오면 +는 4번으로 가요. 공명이에요. 이런 +를 *allylic carbocation*이라고 해요.|CC=C[CH2+]!*3::4번에 +
-Br⁻는 2번에도 4번에도 붙을 수 있어요. 그래서 생성물이 둘이에요.|CC(Br)C=C::1,2-첨가&&CC=CCBr::1,4-첨가
+Br⁻은 2번에도 4번에도 붙을 수 있어요. 그래서 생성물이 둘이에요.|CC(Br)C=C::1,2-첨가&&CC=CCBr::1,4-첨가
 1,4로 붙으면 이중결합이 가운데로 옮겨 가 있어요. 이것으로 알아보세요.`,ask:['1,4-첨가 생성물의 이중결합은?','가운데로 옮겨 감','그대로 끝에 있음','없어짐']},
 {h:'빠른 길, 편한 길',e:'Kinetic and thermodynamic control',p:'차가우면 빨리 생기는 1,2가 많고 *kinetic control*(속도론적 조절)이라고 해요. 뜨거우면 되돌아갈 수 있어 더 안정한 1,4가 많고 *thermodynamic control*(열역학적 조절)이라고 해요.',r:[['0°C','1,2, 언덕이 낮음'],['40°C','1,4, 더 안정함']],
 st:`두 생성물 중 어느 쪽이 많을까요? 온도가 정해요.
@@ -447,7 +447,7 @@ q:`0|Which diene is conjugated?|conjugated diene은 무엇일까요?|penta-1,3-d
 es:`Explain why temperature changes the product ratio when HBr adds to buta-1,3-diene.|buta-1,3-diene에 HBr이 붙을 때 온도가 왜 생성물 비율을 바꾸는지 설명하세요.|차가울 때 빠른 1,2를 말한다;뜨거울 때 되돌아감을 말한다;1,4가 더 안정한 이유를 말한다|차가우면 되돌아갈 힘이 없어 언덕이 낮은 1,2가 많아요. 뜨거우면 반응이 되돌아가며 평형을 이뤄, 이중결합에 탄소가 더 많이 붙은 안정한 1,4가 많아져요.`},
 
 {t:['benzene과 방향족','유난히 안정한 육각 고리예요','방향족성, Hückel 규칙, 친전자성 방향족 치환 다섯 가지, 지향기와 활성화'],pic:'Cc1ccccc1',goal:'방향족인지 판단하고 두 번째 가지가 갈 자리를 맞힐 수 있어요',life:'아스피린, 해열제, 합성 섬유, 페트병의 원료가 모두 benzene 고리를 품고 있어요. 석유화학의 중심 물질이에요.',pre:[6,15],
-k:['고리, 평평, 모두 p orbital, 전자 4n+2','benzene은 첨가보다 치환','주는 기는 ortho·para, 당기는 기는 meta','halogen은 느리지만 ortho·para'],
+k:['고리, 평평, 모두 p orbital, 전자 4n+2','benzene은 첨가보다 치환','주는 가지는 ortho·para, 당기는 가지는 meta','halogen은 느리지만 ortho·para'],
 c:[{h:'유난히 편한 고리',e:'Aromaticity',p:'benzene은 이중결합 셋보다 훨씬 안정해요. 이런 성질이 *aromaticity*(방향족성)예요. 고리이고, 평평하고, 모든 원자에 p orbital이 있고, π 전자가 4n+2개여야 해요. 이 수 규칙이 *Hückel rule*이에요.',r:[['2, 6, 10개','aromatic'],['4, 8개','aromatic 아님']],
 st:`benzene에 Br2를 넣어도 alkene처럼 바로 붙지 않아요. 이중결합이 셋이나 있어 보이는데 이상하죠?|c1ccccc1::benzene
 π 전자 여섯 개가 고리 전체에 고르게 퍼져 있어서예요. 이 특별한 안정함이 *aromaticity*(방향족성)예요.
@@ -460,12 +460,12 @@ st:`첨가를 하면 고리의 안정함이 깨져요. 그래서 benzene은 H �
 AlCl3로 탄소를 붙이는 두 가지를 *Friedel–Crafts reaction*이라고 해요.`,ask:['benzene이 Br2와 FeBr3를 만나면?','치환','첨가','제거']},
 {h:'한 걸음씩 보기: benzene의 bromination',e:'Bromination of benzene',s:[
 {p:'고리의 *pi electron*(π 전자)가 사나워진 Br을 잡아요. 여기서는 고리의 두 탄소만 그렸어요.',A:[['HC',70,92],['CH',150,92],['Br',110,34],['Br–FeBr₃',216,34]],B:[[0,1,2],[2,3]],R:[[[0,1],2,-24],[[2,3],3,-22]]},
-{p:'한 탄소가 Br과 H를 함께 가지고 옆에 +가 생겼어요. Br⁻가 H⁺를 떼고 전자가 고리로 돌아와요.',A:[['⁺CH',76,70],['C',160,70],['Br',160,20],['H',160,112],['⁻Br',262,106]],B:[[0,1],[1,2],[1,3]],R:[[4,3,24],[[1,3],[0,1],26]]},
+{p:'한 탄소가 Br과 H를 함께 가지고 옆에 +가 생겼어요. Br⁻이 H⁺를 떼고 전자가 고리로 돌아와요.',A:[['⁺CH',76,70],['C',160,70],['Br',160,20],['H',160,112],['⁻Br',262,106]],B:[[0,1],[1,2],[1,3]],R:[[4,3,24],[[1,3],[0,1],26]]},
 {p:'고리가 다시 방향족이 됐어요. H가 Br로 바뀐 *substitution*(치환)이에요.',A:[['HC',100,74],['C',184,74],['Br',184,24],['HBr',270,74]],B:[[0,1,2],[1,2]]}]},
-{h:'두 번째 가지는 어디로',e:'Directing effects',p:'이미 있는 가지가 다음 자리를 정해요. 전자를 주는 기는 *ortho*와 *para*로, 당기는 기는 *meta*로 보내요. 이런 힘을 *directing effect*(지향 효과)라고 해요.',r:[['OH, OR, NH2, alkyl','ortho·para, 빨라짐'],['Cl, Br, I','ortho·para, 느려짐'],['NO2, C=O, CN, SO3H','meta, 느려짐']],
+{h:'두 번째 가지는 어디로',e:'Directing effects',p:'이미 있는 가지가 다음 자리를 정해요. 전자를 주는 가지는 *ortho*와 *para*로, 당기는 가지는 *meta*로 보내요. 이런 힘을 *directing effect*(지향 효과)라고 해요.',r:[['OH, OR, NH2, alkyl','ortho·para, 빨라짐'],['Cl, Br, I','ortho·para, 느려짐'],['NO2, C=O, CN, SO3H','meta, 느려짐']],
 st:`가지 바로 옆이 *ortho*, 한 칸 건너가 *meta*, 정반대가 *para*예요.|Cc1ccccc1::toluene
-전자를 밀어 주는 기가 있으면 ortho와 para에 +가 올 때 도와줄 수 있어요. 그래서 그 자리로 가요. 고리 전체도 더 활발해요.
-전자를 당기는 기는 바로 옆에 +가 오는 것이 싫어요. 그나마 나은 meta로 보내요. 고리도 느려져요.|O=[N+]([O-])c1ccccc1::nitrobenzene
+전자를 밀어 주는 가지가 있으면 ortho와 para에 +가 올 때 도와줄 수 있어요. 그래서 그 자리로 가요. 고리 전체도 더 활발해요.
+전자를 당기는 가지는 바로 옆에 +가 오는 것이 싫어요. 그나마 나은 meta로 보내요. 고리도 느려져요.|O=[N+]([O-])c1ccccc1::nitrobenzene
 halogen은 별난 녀석이에요. 세게 당겨서 느리게 만들지만, 전자쌍으로 +를 도와줘서 자리는 ortho와 para예요.|Clc1ccccc1::chlorobenzene`,ask:['nitrobenzene에 Br2, FeBr3를 쓰면 Br은 어디로?','meta','ortho와 para','가지 위로']},
 {h:'benzene 옆자리',e:'Benzylic position',p:'고리에 바로 붙은 탄소를 *benzylic position*이라고 해요. 여기에 생긴 +나 radical은 고리로 퍼져 안정해요. KMnO4는 이 자리의 사슬을 COOH로 바꿔요.',m:[['Cc1ccccc1','toluene'],['OC(=O)c1ccccc1','KMnO4 뒤']],
 st:`고리 자체는 튼튼하지만 바로 옆 탄소는 특별히 활발해요. 이 자리가 *benzylic position*이에요.|CCc1ccccc1::고리에 붙은 CH2
@@ -474,8 +474,8 @@ NBS와 빛을 쓰면 benzylic 자리에 Br이 붙어요. KMnO4를 쓰면 사슬 
 q:`0|How many pi electrons does benzene have?|benzene의 π 전자는 몇 개일까요?|6|3~~π 결합이 셋이고 전자는 둘씩이에요.|12~~σ까지 세지 않아요.|4~~4개면 방향족이 아니에요.|π 결합 수에 2를 곱하세요.|3 × 2 = 6, 4n+2에서 n이 1이에요.|c1ccccc1
 1|Why does benzene prefer substitution to addition?|benzene은 왜 첨가보다 치환을 좋아할까요?|It keeps its aromaticity~방향족성을 지켜서|It has no pi electrons~π 전자가 없어서~6개나 있어요.|It is a cation~양이온이라서~중성이에요.|It has sp3 carbons~sp3 탄소라서~모두 sp2예요.|첨가하면 무엇을 잃나요?|치환하면 고리의 특별한 안정함이 그대로 남아요.
 1|Which reagents put a nitro group on benzene?|benzene에 nitro group을 붙이는 시약은 무엇일까요?|HNO3 and H2SO4~질산과 황산|Br2 and FeBr3~Br2와 FeBr3~Br이 붙어요.|SO3 and H2SO4~SO3와 황산~SO3H가 붙어요.|NaNO2 in water~물 속 NaNO2~센 친전자체가 안 생겨요.|질소가 든 센산을 찾으세요.|황산이 질산에서 NO2⁺를 만들어요.
-3|Toluene reacts with HNO3 and H2SO4. Where does NO2 mainly go?|toluene이 질산, 황산과 반응해요. NO2는 주로 어디로 갈까요?|ortho and para~ortho와 para|meta only~meta만~당기는 기가 있을 때예요.|on the CH3 group~CH3에~고리에 붙어요.|it does not react~반응 안 함~benzene보다 빨라요.|CH3는 전자를 주나요?|alkyl은 전자를 주어 ortho와 para로 보내요.|Cc1ccccc1
-3|Which group is a meta director?|meta로 보내는 기는 무엇일까요?|NO2~nitro group|OH~~전자쌍을 주는 기예요.|CH3~~전자를 밀어 주는 기예요.|Cl~~느리지만 ortho와 para로 보내요.|전자를 당기고 전자쌍이 없는 기예요.|NO2는 전자를 세게 당겨 meta로 보내요.
+3|Toluene reacts with HNO3 and H2SO4. Where does NO2 mainly go?|toluene이 질산, 황산과 반응해요. NO2는 주로 어디로 갈까요?|ortho and para~ortho와 para|meta only~meta만~당기는 가지가 있을 때예요.|on the CH3 group~CH3에~고리에 붙어요.|it does not react~반응 안 함~benzene보다 빨라요.|CH3는 전자를 주나요?|alkyl은 전자를 주어 ortho와 para로 보내요.|Cc1ccccc1
+3|Which group is a meta director?|meta로 보내는 가지는 무엇일까요?|NO2~nitro group|OH~~전자쌍을 주는 기예요.|CH3~~전자를 밀어 주는 기예요.|Cl~~느리지만 ortho와 para로 보내요.|전자를 당기고 전자쌍이 없는 기예요.|NO2는 전자를 세게 당겨 meta로 보내요.
 4|Propylbenzene is heated with KMnO4. What is the aromatic product?|propylbenzene을 KMnO4와 가열해요. 방향족 생성물은 무엇일까요?|benzoic acid~benzoic acid|propanoic acid~propanoic acid~고리가 없는 산이에요.|phenol~phenol~C–O가 고리에 붙지 않아요.|benzene~benzene~탄소 하나는 남아요.|사슬 길이와 상관없어요.|benzylic 탄소만 COOH로 남아요.|CCCc1ccccc1
 0|Why is cyclobutadiene not aromatic?|cyclobutadiene은 왜 방향족이 아닐까요?|It has 4 pi electrons~π 전자가 4개라서|It is not a ring~고리가 아니라서~사각 고리예요.|It has no double bonds~이중결합이 없어서~둘 있어요.|It has too much oxygen~산소가 많아서~탄소와 수소뿐이에요.|4n+2에 넣어 보세요.|4는 4n+2가 아니에요.|C1=CC=C1`,
 es:`Why does nitrobenzene react more slowly than benzene and give the meta product?|nitrobenzene은 왜 benzene보다 느리고 meta 생성물을 줄까요?|NO2가 전자를 당김을 말한다;고리가 덜 친핵적이 됨을 말한다;ortho·para의 +가 더 불안정함을 말한다|NO2가 전자를 세게 당겨 고리가 친전자체를 잡는 힘이 약해져요. ortho나 para로 붙으면 +가 NO2 바로 옆에 놓여 아주 불안정하니, 그나마 나은 meta로 가요.`},
@@ -484,14 +484,14 @@ es:`Why does nitrobenzene react more slowly than benzene and give the meta produ
 k:['세 기계: MS는 무게, IR은 작용기, NMR은 이웃','IR: 1700은 C=O, 3300의 넓은 것은 O–H','신호 수 = 서로 다른 자리 수','이웃 H가 n개면 n+1개로 갈라짐','M+2가 1:1이면 Br, 3:1이면 Cl'],
 c:[{h:'세 기계의 역할',e:'Three tools',p:'*mass spectrometry*(질량 분석)는 무게를, *infrared spectroscopy*(적외선 분광법)는 작용기를, *NMR spectroscopy*(핵자기 공명)는 탄소와 수소의 이어진 모습을 알려 줘요.',r:[['MS','분자량과 분자식'],['IR','어떤 작용기가 있나'],['NMR','무엇이 무엇 옆에 있나']],
 st:`눈에 안 보이는 분자를 어떻게 알아낼까요? 성질이 다른 기계 셋에 물어봐요.
-*mass spectrometry*(질량 분석)는 저울이에요. 분자가 전자를 하나 잃고 날아가는 모습에서 무게를 재요. 이 온전한 분자가 *molecular ion*(분자 이온), M⁺예요.
+*mass spectrometry*(질량 분석)는 저울이에요. 분자가 전자를 하나 잃고 날아가는 모습에서 무게를 재요. 이 온전한 분자가 *molecular ion*(분자 이온), M⁺이에요.
 *infrared spectroscopy*(적외선 분광법), IR은 결합이 떨리는 소리를 들어요. 작용기마다 떨림이 달라요.
 *NMR spectroscopy*(핵자기 공명)는 탄소와 수소가 어떤 이웃을 두었는지 알려 줘요. 가장 많은 것을 말해 줘요.`,ask:['어떤 작용기가 있는지 알려 주는 것은?','IR','저울','온도계']},
 {h:'IR에서 꼭 볼 봉우리',e:'Infrared spectrum',p:'두 곳만 먼저 보세요. *1700 cm⁻¹* 근처의 센 봉우리는 C=O, *3300 cm⁻¹* 근처의 넓은 봉우리는 O–H예요. 단위는 *wavenumber*(파수)예요.',r:[['3200–3600, 넓음','O–H alcohol'],['2500–3300, 아주 넓음','O–H carboxylic acid'],['2100–2260','C≡C, C≡N'],['1670–1780, 셈','C=O'],['1640–1680','C=C']],
 st:`결합은 용수철 같아요. 단단할수록, 매달린 원자가 가벼울수록 빨리 떨려요.
 빨리 떨리면 *wavenumber*(파수) 숫자가 커요. 그래서 가벼운 H가 붙은 결합은 3000 근처, 무거운 것끼리는 작은 숫자예요.
 먼저 1700을 보세요. 세고 뾰족하면 C=O가 있어요. 없으면 ketone, ester, acid는 모두 탈락이에요.|CC(C)=O!*1,3::1715 근처
-그다음 3300을 보세요. 넓고 둥근 산이면 O–H예요. 수소 결합 때문에 넓어져요.|CCO!*2::3300 근처, 넓음
+그다음 3300을 보세요. 넓고 둥근 산이면 O–H예요. 수소결합 때문에 넓어져요.|CCO!*2::3300 근처, 넓음
 둘 다 있고 O–H가 2500까지 아주 넓게 퍼졌다면 carboxylic acid예요.`,ask:['1715에 세고 뾰족한 봉우리가 있어요. 무엇일까요?','C=O','O–H','C≡C']},
 {h:'신호는 몇 개일까',e:'Number of signals',p:'서로 바꿔도 똑같은 자리를 *equivalent*(동등한)하다고 해요. 동등한 탄소끼리는 13C NMR에서 한 신호로 겹쳐요. 그래서 신호 수는 서로 다른 탄소의 수예요.',m:[['CCOCC','신호 2개'],['CC(C)=O','신호 2개']],
 st:`대칭인 분자는 왼쪽과 오른쪽이 똑같아요. 기계도 구별하지 못해 한 신호로 보여 줘요.|CCOCC!*0,4::서로 똑같은 탄소

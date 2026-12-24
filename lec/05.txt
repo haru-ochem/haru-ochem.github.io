@@ -64,7 +64,7 @@ W Fischer projection|피셔 투영|십자로 그려 가로는 앞, 세로는 뒤
 ## 13
 = 반응을 보는 법 | How to look at a reaction | after:-1
 - 반응은 전자가 옮겨 가는 이야기 :: 결합은 전자 2개예요. 그러니 결합이 끊어지고 생기는 일은 모두 전자가 자리를 옮기는 일이에요. 그 차례를 하나하나 적은 것이 *mechanism*(반응 메커니즘)이에요. 반응 수백 개를 외우는 대신, 전자가 가는 길 몇 가지를 익히면 돼요.
-X CCBr ; OH⁻ ; CCO ; Br⁻가 떨어져 나감
+X CCBr ; OH⁻ ; CCO ; Br⁻이 떨어져 나감
 - 끊는 방법 둘 :: 결합의 전자 2개를 한쪽이 다 가져가면 *heterolytic* 끊어짐이에요. +와 −가 생겨요. 하나씩 나눠 가지면 *homolytic* 끊어짐이고 *radical* 둘이 생겨요. 이 단원에서는 앞의 것, 25단원에서 뒤의 것을 배워요.
 t 끊는 법|전자|생기는 것|화살표 // heterolytic|한쪽이 2개 모두|+와 −|머리가 둘인 화살표 // homolytic|하나씩|radical 둘|머리가 하나인 화살표
 - 화살표의 머리 :: 머리가 양쪽으로 갈라진 보통 화살표는 전자 2개의 이동이에요. 낚싯바늘처럼 한쪽만 있는 *fishhook* 화살표는 전자 1개예요. 앞으로 25단원 전까지는 모두 전자 2개짜리예요.
@@ -100,7 +100,7 @@ W species|화학종|분자, 이온, radical을 모두 묶어 부르는 말이에
 f C[C+](C)C::3차, 편함 && C[CH+]C::2차 && C[CH2+]::1차, 불안정
 - 옮기는 것은 이웃의 H나 CH3 :: +가 혼자 뛰는 것이 아니에요. 이웃 탄소의 H가 전자쌍을 든 채로 +쪽으로 옮겨 붙어요. 그러면 H를 내준 탄소가 새 +가 돼요. H가 옮기면 *hydride shift*, CH3가 옮기면 *methyl shift*예요.
 X CC(C)[CH+]C ; hydride shift ; C[C+](C)CC ; 2차에서 3차로
-Q hydride shift에서 옮기는 것은? ; 전자쌍을 가진 H ; H⁺ ; 전자만
+Q hydride shift에서 옮기는 것은? ; 전자쌍이 있는 H ; H⁺ ; 전자만
 - 언제 의심할까 :: carbocation이 생기는 반응이면 언제나 바로 옆 탄소를 보세요. 옆이 더 많이 붙은 탄소면 옮긴 생성물이 나와요. carbocation이 안 생기는 반응에서는 자리옮김도 없어요.
 ! carbocation은 바로 옆의 H나 CH3를 받아 더 편한 자리로 옮겨요. 전자쌍과 함께 옮긴다는 점이 중요해요.
 W hydride shift|H가 전자쌍과 함께 옮김|이웃 탄소의 H가 +쪽으로 옮겨 가요.|CC(C)[CH+]C
@@ -108,14 +108,14 @@ W methyl shift|CH3가 전자쌍과 함께 옮김|이웃에 옮길 H가 없을 �
 ## 14
 = 바꿔 끼우기 반응 | What substitution means | after:-1
 - 전구를 갈아 끼우듯 :: 탄소에 붙어 있던 것이 떠나고 그 자리에 다른 것이 들어오는 반응이 *substitution*(치환)이에요. 떠나는 것은 *leaving group*(이탈기), 들어오는 것은 nucleophile, 갈아 끼우는 분자는 *substrate*(기질)예요.
-X CCCBr ; NaCN ; CCCC#N ; Br⁻가 떠남
+X CCCBr ; NaCN ; CCCC#N ; Br⁻이 떠남
 - 등장인물 넷 :: 문제를 보면 이 넷부터 찾으세요. 넷만 찾으면 절반은 푼 거예요.
 t 등장인물|하는 일|위 반응에서 // substrate|갈아 끼울 분자|CH3CH2CH2Br // leaving group|떠남|Br⁻ // nucleophile|들어옴|CN⁻ // solvent|녹여 줌|DMSO
 - 길이 둘 :: 들어오기와 떠나기가 한꺼번에 일어나면 *SN2*, 먼저 떠나고 나중에 들어오면 *SN1*이에요. 같은 결과처럼 보여도 속도, 입체, 잘 되는 분자가 모두 달라요. 이 단원의 목표는 문제를 보고 어느 길인지 고르는 것이에요.
 ! 치환은 이탈기가 떠난 자리에 친핵체가 들어오는 반응이에요. 한꺼번이면 SN2, 따로따로면 SN1이에요.
 = 좋은 이탈기 | Leaving groups | after:0
 - 떠난 뒤가 편해야 떠나요 :: 이탈기는 전자쌍을 들고 떠나요. 떠난 뒤의 모습이 편할수록 잘 떠나요. 편한 음이온이란 곧 약한 염기예요. 그래서 "센 산의 짝염기가 좋은 이탈기"라고 기억하면 돼요. 9단원의 pKa가 여기서 다시 쓰여요.
-t 이탈기|짝산의 pKa|얼마나 잘 떠나나 // I⁻|−10|아주 잘 // Br⁻, Cl⁻|−9, −7|잘 // TsO⁻|약 −3|아주 잘 // F⁻|3|거의 안 됨 // OH⁻, NH2⁻|16, 35|안 됨
+t 이탈기|짝산의 pKa|얼마나 잘 떠나나 // I⁻|−10|아주 잘 // Br⁻, Cl⁻|−9, −7|잘 // TsO⁻|약 −3|아주 잘 // F⁻|3|거의 안 됨 // OH⁻, NH2⁻|16, 36|안 됨
 - OH는 그대로 못 떠나요 :: alcohol의 OH는 떠나면 OH⁻라는 센 염기가 돼요. 그래서 그대로는 안 떠나요. 산을 넣어 OH2⁺로 만들면 물로 떠날 수 있어요. 아니면 TsCl로 OTs, 곧 *tosylate*로 바꿔요. 이탈기에 좋은 신발을 신기는 셈이에요.
 X CCO ; TsCl ; CCOS(=O)(=O)c1ccc(C)cc1 ; pyridine
 Q 가장 좋은 이탈기는? ; I⁻ ; F⁻ ; OH⁻
@@ -124,7 +124,7 @@ W tosylate|OTs, 잘 떠나게 바꾼 OH|alcohol에 TsCl을 넣어 만들어요. 
 = SN2를 좌우하는 넷 | What controls SN2 | after:2
 - 뒤쪽으로만 들어와요 :: 이탈기는 전자를 들고 앞쪽에 있어요. 그래서 친핵체는 반대쪽인 뒤에서만 들어올 수 있어요. 이것이 *backside attack*이에요. 들어오면서 나머지 셋이 우산처럼 뒤집혀요. R이 S처럼 반대 배열로 바뀌는 이 일을 *inversion* 또는 Walden inversion이라고 해요.
 f @back::
-- 하나, 뒤가 막히지 않아야 :: 탄소에 가지가 많으면 뒤쪽이 막혀요. 이렇게 덩치가 길을 막는 것을 *steric hindrance*(입체 방해)라고 해요. 그래서 methyl이 가장 빠르고, 1차, 2차 차례로 느려져요. 3차는 아예 안 돼요.
+- 하나, 뒤가 막히지 않아야 :: 탄소에 가지가 많으면 뒤쪽이 막혀요. 이렇게 덩치가 길을 막는 것을 *steric hindrance*(입체장애)라고 해요. 그래서 methyl이 가장 빠르고, 1차, 2차 차례로 느려져요. 3차는 아예 안 돼요.
 t 기질|상대 속도 // CH3Br|200만 // 1차|4만 // 2차|500 // 3차|1보다 작음, 안 됨
 - 둘, 친핵체가 세야 :: SN2는 친핵체가 직접 밀고 들어오는 반응이라 센 친핵체가 필요해요. −가 있으면 없는 것보다 세요. OH⁻가 H2O보다 세요. 같은 세로줄에서는 아래로 갈수록 세져서 I⁻가 Cl⁻보다 세요.
 t 세기|친핵체 // 아주 셈|CN⁻, HS⁻, I⁻ // 셈|OH⁻, CH3O⁻, N3⁻, Br⁻ // 약함|H2O, CH3OH, CH3CO2H
@@ -133,7 +133,7 @@ t 용매|종류|구조 // methanol|protic|[~CO] // DMSO|aprotic|[CS(C)=O] // DMF
 - 넷, 이탈기가 좋아야 :: SN2와 SN1 모두 이탈기가 떠나는 단계가 느린 단계예요. 그래서 좋은 이탈기는 두 길에 다 좋아요. I가 가장 빠르고 F는 거의 안 돼요.
 Q SN2가 가장 빠른 조합은? ; CH3I와 NaCN, DMSO ; (CH3)3CBr와 H2O ; CH3F와 CH3OH
 ! 뒤가 열린 탄소, 센 친핵체, aprotic 용매, 좋은 이탈기. 이 넷이 맞으면 SN2가 빨라요.
-W steric hindrance|입체 방해|덩치 큰 가지가 길을 막는 것이에요.|~CC(C)(C)Br
+W steric hindrance|입체장애|덩치 큰 가지가 길을 막는 것이에요.|~CC(C)(C)Br
 W nucleophilicity|친핵성|탄소를 얼마나 잘 공격하는지예요.|
 W polar protic|O–H가 있는 극성 용매|물, alcohol처럼 음이온을 붙잡아 두어요.|~CO
 W DMSO|dimethyl sulfoxide, aprotic 용매|O–H가 없어 친핵체를 붙잡지 않아요.|CS(C)=O
@@ -157,6 +157,6 @@ W aprotic|O–H가 없는|음이온을 붙잡지 않아요.|CS(C)=O
 t 견줄 점|SN2|SN1 // 걸음 수|한 걸음|두 걸음 // 속도|k[기질][친핵체]|k[기질] // 좋은 기질|methyl, 1차|3차, benzyl, allyl // 입체|뒤집힘|섞임 // 친핵체|세야 함|약해도 됨 // 용매|aprotic|protic // 자리옮김|없음|있을 수 있음
 - 고르는 차례 :: 문제를 보면 이 차례로 내려가세요.
 F 이탈기가 붙은 탄소가 몇 차인지 세요 > 3차면 SN1, methyl과 1차면 SN2예요 > 2차면 친핵체를 봐요. 세면 SN2, 약하면 SN1이에요 > 용매로 확인해요
-- 시범 문제 :: "(R)-2-bromobutane에 NaCN을 DMSO에서 넣으면?" 2차 탄소이고, CN⁻는 센 친핵체, DMSO는 aprotic이에요. 셋 다 SN2를 가리켜요. 그래서 뒤집혀서 (S)-2-methylbutanenitrile이 나와요.
+- 시범 문제 :: "(R)-2-bromobutane에 NaCN을 DMSO에서 넣으면?" 2차 탄소이고, CN⁻은 센 친핵체, DMSO는 aprotic이에요. 셋 다 SN2를 가리켜요. 그래서 뒤집혀서 (S)-2-methylbutanenitrile이 나와요.
 X C[C@@H](Br)CC ; NaCN ; C[C@H](C#N)CC ; DMSO
 ! 몇 차인지, 친핵체가 센지, 용매가 무엇인지 차례로 보면 SN1과 SN2가 갈려요.

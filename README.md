@@ -11,7 +11,7 @@
 | 어디 | 무엇 | 고쳐도 되나 |
 | --- | --- | --- |
 | 맨 위 폴더 | 폰에서 열리는 앱 | 네. 앱의 기준은 여기 하나예요 |
-| `qb/1.js`~`46.js`, `qbn.js`, `ex.js` | 단계별 문제 3,740개와 개념마다 붙는 예제 296개 | 버전 10에서 `tools/v10`, 13에서 `tools/v13/axial.py`로 다듬음. 고친 뒤 `exopt.py`를 돌려 예제도 맞추기 |
+| `qb/1.js`~`46.js`, `qbn.js`, `ex.js` | 단계별 문제 3,735개와 개념마다 붙는 예제 296개 | 버전 10에서 `tools/v10`, 13에서 `tools/v13/axial.py`로 다듬음. 고친 뒤 `exopt.py`를 돌려 예제도 맞추기 |
 | `vb/1.js`~`46.js`, `vbn.js` | 변형 문제 11,089개(유형 218개)와 유형 표 | 직접 고치지 말고 `tools/v10/var`로 다시 만들기 |
 | `s3/0.js`~`39.js` | 구조 6,900개의 입체 좌표(RDKit ETKDG, MMFF94) | 직접 고치지 않기. 더할 때는 `tools/v10/add3.py` |
 | `xy.js` | 구조식 그림 좌표(RDKit). 변형에만 나오는 것은 `vb/` 안에 있음 | 직접 고치지 않기 |
@@ -24,11 +24,12 @@
 
 - 사이트는 `main`에서 바로 열려요. 2026-12-23에 uosmk.github.io/ochem에서 옮겼어요(자산 앱과 주소를 나누려고). 이 조직에는 다른 앱을 올리지 않아요. `orgo-v7/README.md`의 설명과 달라요.
 - `orgo-v7/orgo_learning_hub_app.html`은 참고용 시안이에요. 앱에는 쓰지 않아요.
-- 되돌릴 곳: 버전 12는 커밋 `2486ff6`, 버전 9는 이 저장소의 커밋 `5205416`, 버전 8은 옛 저장소(uosmk/ochem)의 커밋 `4297864`, 버전 7은 커밋 `9a81751`, 문제은행을 넣기 전 버전 6은 커밋 `0ffe115`예요.
+- 되돌릴 곳: 버전 13은 커밋 `2cf4142`, 버전 12는 커밋 `2486ff6`, 버전 9는 이 저장소의 커밋 `5205416`, 버전 8은 옛 저장소(uosmk/ochem)의 커밋 `4297864`, 버전 7은 커밋 `9a81751`, 문제은행을 넣기 전 버전 6은 커밋 `0ffe115`예요.
 - 버전 10 자료를 다시 만드는 순서: `var/out.py go` → `mkvb.py` → `vfix.py` → `krfix.py`. 문제은행은 `remap` → `hint` → `qmisc` → `head2 go` → `figback go` → `onestep` → `tone` → `broken` → `krfix` → `exopt` → `remap2 go`. `head2`는 한 번만 돌려요.
 - 검사: `tools/v10/test/dev.py 종류 너비 높이 몫/전체`가 앱의 개발자 모드 길을 따라 화면(scr), 수업(les), 문제(q), 변형(v)을 모두 열어 봐요. `site.py`는 인터넷을 끊고, `mig11.py`는 버전 9 기록을 옮겨 확인해요.
-- 찾은 결점과 고친 방법: 버전 10은 `docs/v10-결점과-고친-것.md`, 버전 13은 `docs/v13-결점과-고친-것.md`
+- 찾은 결점과 고친 방법: 버전 10은 `docs/v10-결점과-고친-것.md`, 버전 13은 `docs/v13-결점과-고친-것.md`, 버전 14는 `docs/v14-결점과-고친-것.md`
 - 버전 13의 화면은 탭 넷(오늘, 단원, 연습, 자료)이에요. 스타일 원본은 `tools/v13/style.css`, 전하와 결합 표기는 `draw.js`의 `chg()`, 문제은행의 axial, equatorial 표기는 `tools/v13/axial.py`가 맞춰요. 검사는 `tools/v13/test/`에 있고, `site13.py`는 처음 쓰는 사람처럼 눌러 보고 `mig13.py <커밋> <버전>`은 옛 기록이 이어지는지 봐요. `tools/v13/build.sh`는 버전 12에서 13을 만든 기록이라 다시 돌리지 않아요.
 - `lec/`, `tools/` 안의 폴더 위치는 작업 컴퓨터 기준이에요.
 
 쓴 것: [SmilesDrawer](https://github.com/reymond-group/smilesDrawer)(MIT), [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1, 쓰는 글자만 추림)
+- 버전 14의 문제 고침은 `tools/v14/`에 있어요. `all.sh`가 문제은행(`fix/`, `last.txt`, `last.py`)과 변형(`vfix.py`)을 고쳐 `qb/`, `vb/`를 다시 만들고, `ex14.py`가 예제를 맞춰요. `vbi.py`는 변형 목록에 난이도와 종류를 붙여요. `test/right.py q|v 0/1`은 모든 문제에 정답을 넣고 눌러 맞음이 되는지 보고, `test/fam.py`는 유형마다 하나씩 찍어 물음만 보고 풀 수 있는지 눈으로 확인하게 해요.

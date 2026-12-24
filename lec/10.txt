@@ -25,7 +25,7 @@ W sharp|뾰족한|C=O 봉우리처럼 좁고 긴 모양이에요.|@ir:1715s=C=O
 f @nmr:1.2,3,3,CH3;3.7,4,2,CH2;2.6,1,1,OH::CH3CH2OH
 - 단서 넷 :: 1H NMR 그림 하나에서 네 가지를 읽어요. 하나씩 따로 보고 나중에 합치세요.
 t 단서|보는 곳|알려 주는 것 // 신호의 수|몇 무더기|서로 다른 H의 종류 // *chemical shift*|왼쪽, 오른쪽|옆에 O나 C=O가 있나 // *integration*|넓이|H의 수 // *splitting*|갈라진 줄 수|옆 탄소의 H 수
-- 자리 값은 다섯만 :: 기준은 *TMS*라는 물질의 0 ppm이에요. 전자를 당기는 원자에 가까울수록 커져요. 왼쪽을 *downfield*, 오른쪽을 *upfield*라고 해요.
+- 자리 값은 다섯만 :: 기준은 *TMS*라는 물질의 0 ppm예요. 전자를 당기는 원자에 가까울수록 커져요. 왼쪽을 *downfield*, 오른쪽을 *upfield*라고 해요.
 t ppm|있는 H // 0.9–1.8|보통 CH3, CH2 // 2.0–2.7|C=O 옆 // 3.3–4.5|O나 halogen 옆 // 6.5–8|benzene 고리 // 9.5–10|CHO
 - 줄 수에서 1을 빼요 :: 옆 탄소에 H가 n개면 신호가 n+1줄로 갈라져요. 거꾸로 읽을 때는 줄 수에서 1을 빼면 이웃 H의 수예요. 1줄은 *singlet*, 2줄 *doublet*, 3줄 *triplet*, 4줄 *quartet*이에요.
 t 줄 수|이름|이웃 H // 1|singlet|0 // 2|doublet|1 // 3|triplet|2 // 4|quartet|3
@@ -51,8 +51,8 @@ F 불포화도는 1, 1740은 C=O예요. ester일 거예요 > 세 줄 3H와 네 �
 f ~CC(=O)OCC::답: ethyl acetate
 - 13C NMR은 세기만 해요 :: 13C NMR은 보통 갈라지지 않게 재서, 줄의 수가 서로 다른 탄소의 수예요. 대칭이 있으면 탄소 수보다 적게 나와요. 200 근처면 ketone이나 aldehyde의 C=O, 170 근처면 acid나 ester예요.
 Q acetone의 13C NMR 신호는 몇 개일까요? ; 2개 ; 3개 ; 1개
-- mass에서 볼 것 :: 가장 오른쪽 큰 봉우리가 분자 전체의 무게인 M⁺예요. 옆에 거의 같은 높이의 M+2가 있으면 Br, 3분의 1이면 Cl이 있어요. M⁺가 홀수면 N이 홀수 개 있다는 신호예요. 이것을 *nitrogen rule*이라고 해요.
-t 모습|뜻 // M과 M+2가 1:1|Br 하나 // M과 M+2가 3:1|Cl 하나 // M⁺가 홀수|N이 1개나 3개
+- mass에서 볼 것 :: 가장 오른쪽 큰 봉우리가 분자 전체의 무게인 M⁺이에요. 옆에 거의 같은 높이의 M+2가 있으면 Br, 3분의 1이면 Cl이 있어요. M⁺이 홀수면 N이 홀수 개 있다는 신호예요. 이것을 *nitrogen rule*이라고 해요.
+t 모습|뜻 // M과 M+2가 1:1|Br 하나 // M과 M+2가 3:1|Cl 하나 // M⁺이 홀수|N이 1개나 3개
 ! 불포화도, IR의 C=O, NMR의 무늬 차례로 조각을 만들고 이어 붙여요.
 W M+2 peak|M보다 2 무거운 봉우리|Br이면 1:1, Cl이면 3:1이에요.|
 W nitrogen rule|질소 규칙|분자량이 홀수면 N이 홀수 개라는 규칙이에요.|
@@ -107,12 +107,12 @@ W polyalkylation|alkyl이 여러 번 붙는 일|한 번 붙으면 더 활발해�
 = 순서를 정하는 문제 | Planning the order | after:5
 - 어느 것을 먼저 붙일까 :: 같은 두 가지라도 붙이는 차례가 바뀌면 자리가 달라져요. 목표가 meta면 meta로 보내는 것을 먼저, para면 ortho·para로 보내는 것을 먼저 붙이세요.
 X c1ccccc1 ; HNO3, H2SO4; Br2, FeBr3 ; O=[N+]([O-])c1cccc(Br)c1 ; meta && c1ccccc1 ; Br2, FeBr3; HNO3, H2SO4 ; O=[N+]([O-])c1ccc(Br)cc1 ; para
-- 바꿔 쓰는 기술 셋 :: 붙인 다음 성격을 바꿀 수도 있어요. NO2는 줄여서 NH2로, CH3는 KMnO4로 COOH로, C(=O)R은 줄여서 CH2R로 바꿔요. 바꾸기 전과 후의 보내는 곳이 다르니 언제 바꿀지가 중요해요.
+- 바꿔 쓰는 기술 셋 :: 붙인 다음 성격을 바꿀 수도 있어요. NO2는 환원해서 NH2로, CH3는 KMnO4로 COOH로, C(=O)R은 환원해서 CH2R로 바꿔요. 바꾸기 전과 후의 보내는 곳이 다르니 언제 바꿀지가 중요해요.
 t 있는 것|시약|되는 것|보내는 곳 // NO2|Fe, HCl|NH2|m에서 o·p로 // CH3|KMnO4|COOH|o·p에서 m으로 // C(=O)R|Zn(Hg), HCl|CH2R|m에서 o·p로
-- alkylation 대신 acylation :: Friedel–Crafts alkylation은 자리옮김이 있고 여러 번 붙어요. 곧은 사슬을 붙이려면 acylation을 한 다음 C=O를 줄이세요. acylation은 한 번만 붙고 자리옮김도 없어요.
+- alkylation 대신 acylation :: Friedel–Crafts alkylation은 자리옮김이 있고 여러 번 붙어요. 곧은 사슬을 붙이려면 acylation을 한 다음 C=O를 환원하세요. acylation은 한 번만 붙고 자리옮김도 없어요.
 Q propylbenzene을 만드는 좋은 길은? ; propanoyl chloride로 acylation 한 뒤 환원 ; 1-chloropropane과 AlCl3 ; propene과 산
 ! meta가 목표면 당기는 것 먼저, para가 목표면 주는 것 먼저예요. 곧은 사슬은 acylation 다음 환원이에요.
-W Clemmensen reduction|C=O를 CH2로 줄이는 반응|Zn(Hg)와 HCl을 써요.|CCCc1ccccc1
+W Clemmensen reduction|C=O를 CH2로 환원하는 반응|Zn(Hg)와 HCl을 써요.|CCCc1ccccc1
 W ipso|가지가 붙은 바로 그 자리|나가는 것이 있던 탄소예요.|
 ## 37
 = 환원제 고르기 | Choosing a reducing agent | after:0
@@ -158,9 +158,9 @@ Q aldehyde의 C=O 탄소는 어떤 자리일까요? ; electrophile ; nucleophile
 = 누가 더 활발한가 | Aldehydes versus ketones | after:3
 - 덜 막히고 덜 달래진 쪽 :: aldehyde는 한쪽이 작은 H라 길이 넓어요. ketone은 양쪽이 탄소라 좁고, 두 탄소가 전자를 조금 나눠 줘 δ+도 약해요. 그래서 aldehyde가 더 활발해요. benzaldehyde는 고리가 달래 줘서 조금 덜해요.
 t 차례|구조 // 1. formaldehyde|[C=O] // 2. aldehyde|[~CC=O] // 3. benzaldehyde|[O=Cc1ccccc1] // 4. ketone|[~CC(C)=O]
-- 되돌아가는 것과 안 가는 것 :: 센 염기인 H⁻와 R⁻는 붙으면 다시 안 떨어져요. 물, alcohol, CN⁻처럼 약한 것은 붙었다 떨어졌다 해요. 그래서 이런 반응은 평형이고, 한쪽을 넘치게 넣거나 물을 빼서 밀어 줘야 해요.
+- 되돌아가는 것과 안 가는 것 :: 센 염기인 H⁻와 R⁻은 붙으면 다시 안 떨어져요. 물, alcohol, CN⁻처럼 약한 것은 붙었다 떨어졌다 해요. 그래서 이런 반응은 평형이고, 한쪽을 넘치게 넣거나 물을 빼서 밀어 줘야 해요.
 Q 친핵체의 첨가가 가장 빠른 것은? ; formaldehyde ; acetone ; benzophenone
-! aldehyde가 ketone보다 활발해요. H⁻와 R⁻는 되돌아가지 않고, 물과 alcohol은 평형이에요.
+! aldehyde가 ketone보다 활발해요. H⁻와 R⁻은 되돌아가지 않고, 물과 alcohol은 평형이에요.
 W benzophenone|benzene 둘이 붙은 ketone|양쪽이 막혀 느려요.|O=C(c1ccccc1)c1ccccc1
 W reversible|되돌아갈 수 있는|평형으로 오가는 반응이에요.|
 W irreversible|되돌아가지 않는|H⁻나 R⁻의 첨가가 그래요.|
@@ -179,7 +179,7 @@ W oxime|C=N–OH가 있는 것|hydroxylamine을 붙이면 생겨요.|~CC(C)=NO
 = acetal로 가려 두기 | Acetals as protection | after:2
 - alcohol 둘이 붙어요 :: 산이 있으면 aldehyde나 ketone에 alcohol이 하나 붙어 *hemiacetal*, 또 하나 붙고 물이 빠져 *acetal*이 돼요. 한 탄소에 O 둘이 달린 모습이에요. ethylene glycol을 쓰면 고리 acetal이 돼요.
 X CC(C)=O ; HOCH2CH2OH, H⁺ ; CC1(C)OCCO1+O
-- 염기에는 끄떡없어요 :: acetal은 ether라서 염기, Grignard, LiAlH4를 다 견뎌요. 산과 물에서만 풀려요. 그래서 C=O를 가려 두는 비옷으로 써요. ketone을 acetal로 가리고 ester를 LiAlH4로 줄인 뒤, 산으로 벗기는 문제가 단골이에요.
+- 염기에는 끄떡없어요 :: acetal은 ether라서 염기, Grignard, LiAlH4를 다 견뎌요. 산과 물에서만 풀려요. 그래서 C=O를 가려 두는 비옷으로 써요. ketone을 acetal로 가리고 ester를 LiAlH4로 환원한 뒤, 산으로 벗기는 문제가 단골이에요.
 F ketone만 acetal로 가려요 > LiAlH4로 ester를 alcohol로 바꿔요 > H3O⁺로 acetal을 벗겨 ketone을 되찾아요
 Q acetal이 풀리는 조건은? ; 산과 물 ; 염기 ; Grignard
 ! alcohol 둘이 붙으면 acetal이에요. 염기에는 견디고 산과 물에서 풀려요. C=O를 가릴 때 써요.
@@ -200,6 +200,6 @@ X O=C1CCCCC1 ; mCPBA ; O=C1CCCCCO1
 Q cyclohexanone에 mCPBA를 쓰면? ; 7각 lactone ; epoxide ; alcohol
 ! 친핵체만 바뀔 뿐 첫 걸음은 모두 같아요. mCPBA는 ketone 옆에 산소를 끼워 ester로 만들어요.
 W Baeyer–Villiger oxidation|ketone을 ester로 바꾸는 산화|더 붙은 쪽 탄소와 C=O 사이에 O가 끼어요.|O=C1CCCCCO1
-W Cannizzaro reaction|alpha H 없는 aldehyde끼리의 반응|센 염기에서 하나는 산, 하나는 alcohol이 돼요.|O=Cc1ccccc1
+W Cannizzaro reaction|α-H 없는 aldehyde끼리의 반응|센 염기에서 하나는 산, 하나는 alcohol이 돼요.|O=Cc1ccccc1
 W disproportionation|같은 것끼리 하나는 산화, 하나는 환원|Cannizzaro가 그 예예요.|
-W reductive amination|imine을 거쳐 amine을 만드는 반응|C=O에 amine을 붙이고 바로 줄여요.|~CC(C)NC
+W reductive amination|imine을 거쳐 amine을 만드는 반응|C=O에 amine을 붙이고 바로 환원해요.|~CC(C)NC

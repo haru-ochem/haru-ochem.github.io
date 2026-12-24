@@ -7,9 +7,12 @@ function ringy(g){const n=g.e.length,N=Array.from({length:n},()=>[]);g.b.forEach
   return{e:g.e.map((e,i)=>e+((g.c?.[i]||0)>0?'+':(g.c?.[i]||0)<0?'-':'')),b:g.b.map((x,k)=>hot.has(k)?[x[0],x[1],1.5]:x)}}
 function same(x,y){x=ringy(x);y=ringy(y);const n=x.e.length;if(n!==y.e.length||x.b.length!==y.b.length)return false;const mat=g=>{const m=Array.from({length:n},()=>Array(n).fill(0));for(const[a,b,o]of g.b)m[a][b]=m[b][a]=o;return m},A=mat(x),B=mat(y),map=[],used=Array(n).fill(false),sig=(g,m,i)=>g.e[i]+m[i].filter(Boolean).sort().join('');
   const go=i=>{if(i===n)return true;for(let j=0;j<n;j++)if(!used[j]&&sig(x,A,i)===sig(y,B,j)&&map.every((k,l)=>A[i][l]===B[j][k])){used[j]=true;map.push(j);if(go(i+1))return true;map.pop();used[j]=false}return false};return go(0)}
+// 이어진 조각마다 따로 나눔(생성물이 둘인 문제)
+function parts(g){const C=g.e.map((_,i)=>i);let ch=1;while(ch){ch=0;for(const[a,b]of g.b){const m=Math.min(C[a],C[b]);if(C[a]!==m||C[b]!==m){C[a]=C[b]=m;ch=1}}}return[...new Set(C)].map(k=>{const I=C.flatMap((c,i)=>c===k?[i]:[]),at=new Map(I.map((v,i)=>[v,i]));return{e:I.map(i=>g.e[i]),c:I.map(i=>g.c?.[i]||0),b:g.b.filter(x=>at.has(x[0])).map(([a,b,o])=>[at.get(a),at.get(b),o])}})}
 function judge(g,target,q={}){const KO={C:'탄소',N:'질소',O:'산소',Br:'bromine',Cl:'염소'},t=molG(target),n=g.e.length;if(!n)return{s:0,m:'아직 그린 것이 없어요.'};
   const deg=g.e.map((_,i)=>g.b.reduce((s,[a,b,o])=>s+(a===i||b===i?o:0),0)),mx=i=>VALQ(g.e[i],g.c?.[i]),over=deg.findIndex((d,i)=>d>mx(i));if(over>=0)return{s:0,m:`${KO[g.e[over]]} 하나에 선이 ${deg[over]}개예요. ${KO[g.e[over]]}의 손은 ${mx(over)}개뿐이에요.${g.e[over]==='N'&&!g.c?.[over]?' +를 가진 N이면 전하를 붙이세요.':''}`,at:over};
-  const seen=new Set([0]),st=[0];while(st.length){const i=st.pop();for(const[a,b]of g.b)for(const[p,q]of[[a,b],[b,a]])if(p===i&&!seen.has(q)){seen.add(q);st.push(q)}}if(seen.size<n)return{s:0,m:'그림이 두 조각으로 나뉘어 있어요. 한 분자는 모두 이어져야 해요.'};
+  const GP=parts(g),TP=parts(t);if(TP.length===1&&GP.length>1)return{s:0,m:'그림이 두 조각으로 나뉘어 있어요. 한 분자는 모두 이어져야 해요.'};
+  if(TP.length>1){const L=[...TP];let hit=0;for(const x of GP){const i=L.findIndex(y=>same(x,y));if(i>=0){L.splice(i,1);hit++}}if(hit===TP.length&&GP.length===TP.length)return{s:1,m:'정확해요. 두 생성물이 모두 맞아요.'};if(hit)return{s:.5,m:GP.length<TP.length?'그린 하나는 맞았어요. 생성물이 하나 더 있어요.':'하나는 맞았어요. 나머지 하나를 다시 보세요.'};if(GP.length<TP.length&&!(q.start&&same(g,molG(q.start))))return{s:0,m:'생성물은 둘이에요. 끊어진 두 조각을 따로 그려 보세요.'}}
   if(same(g,t))return{s:1,m:'정확해요. 이어진 순서까지 모두 같아요.'};
   if(q.start&&same(g,molG(q.start)))return{s:0,m:'아직 출발 물질 그대로예요. 시약이 무엇을 바꾸는지 떠올려 보세요.'};for(const[s,m]of q.traps||[])if(same(g,molG(s)))return{s:0,m};
   for(const k of['C','O','N','Br','Cl']){const a=g.e.filter(x=>x===k).length,b=t.e.filter(x=>x===k).length;if(a!==b)return{s:0,m:`${KO[k]} 수가 달라요. ${b}개여야 하는데 ${a}개를 그렸어요.`}}
@@ -21,14 +24,15 @@ const GRID=()=>({DX:38,DY:44,NX:8,NY:innerHeight<700?4:5});
 // 출발 물질을 점판 위에 미리 놓음. 꺾인 각이 120°에 가깝고 서로 떨어진 자리를 고름
 function place(s){const g=molG(s),{DX,DY,NX,NY}=GRID(),pt=(i,j)=>[26+i*DX,22+j*DY+(i%2)*DY/2],P=[];for(let i=0;i<NX;i++)for(let j=0;j<NY;j++)P.push(pt(i,j));
   const D=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]),nbr=P.map((_,a)=>P.map((_,b)=>b).filter(b=>a!==b&&D(a,b)<DY+3)),N=g.e.map((_,i)=>g.b.filter(x=>x[0]===i||x[1]===i).map(x=>[x[0]===i?x[1]:x[0],x[2]])),ord=[],seen=new Set([0]),Q=[0];
-  while(Q.length){const i=Q.shift();ord.push(i);for(const[k]of N[i])if(!seen.has(k)){seen.add(k);Q.push(k)}}
+  for(let r=0;r<N.length;r++){if(r&&!seen.has(r)){seen.add(r);Q.push(r)}while(Q.length){const i=Q.shift();ord.push(i);for(const[k]of N[i])if(!seen.has(k)){seen.add(k);Q.push(k)}}}
   const ang=(c,a,b)=>{const u=Math.atan2(P[a][1]-P[c][1],P[a][0]-P[c][0])-Math.atan2(P[b][1]-P[c][1],P[b][0]-P[c][0]);return Math.round(Math.abs(Math.atan2(Math.sin(u),Math.cos(u)))*180/Math.PI)},mid=[26+(NX-1)*DX/2,22+(NY-.5)*DY/2];
-  let beam=P.map((p,a)=>({m:{[ord[0]]:a},c:Math.hypot(p[0]-mid[0],p[1]-mid[1])/60}));
-  for(const i of ord.slice(1)){const next=[];for(const B of beam){const used=new Set(Object.values(B.m)),par=N[i].filter(([k])=>B.m[k]!=null);for(const a of nbr[B.m[par[0][0]]]){if(used.has(a)||!par.every(([k])=>nbr[a].includes(B.m[k])))continue;let c=B.c;
+  const all=P.map((_,a)=>a),run=W=>{let beam=P.map((p,a)=>({m:{[ord[0]]:a},c:Math.hypot(p[0]-mid[0],p[1]-mid[1])/60}));
+  for(const i of ord.slice(1)){const next=[];for(const B of beam){const used=new Set(Object.values(B.m)),par=N[i].filter(([k])=>B.m[k]!=null);for(const a of par.length?nbr[B.m[par[0][0]]]:all){if(used.has(a)||!par.every(([k])=>nbr[a].includes(B.m[k])))continue;let c=B.c;
         for(const k in B.m)if(!par.some(([q])=>q===+k)&&D(a,B.m[k])<DY+3)c+=3; // 잇지 않은 원자끼리 붙어 보이면 헷갈림
         for(const[k]of par)for(const[z]of N[k])if(z!==i&&B.m[z]!=null){const t=ang(B.m[k],a,B.m[z]),sp=N[k].some(x=>x[1]===3);c+=sp?(t===180?0:4):t===120?0:t===180?2.5:t===60?6:3}
-        next.push({m:{...B.m,[i]:a},c})}}beam=next.sort((x,y)=>x.c-y.c).slice(0,260);if(!beam.length)return null}
-  const m=beam[0].m,o={a:{},b:{},c:{}};g.e.forEach((e,i)=>{o.a[m[i]]=e;if(g.c?.[i])o.c[m[i]]=g.c[i]});for(const[a,b,n]of g.b){const x=m[a],y=m[b];o.b[x<y?x+'-'+y:y+'-'+x]=n}return o}
+        next.push({m:{...B.m,[i]:a},c})}}beam=next.sort((x,y)=>x.c-y.c).slice(0,W);if(!beam.length)return null}return beam};
+  const bm=run(260)||run(4000);if(!bm)return null; // 칠각 고리처럼 자리가 드문 것은 더 넓게 찾음
+  const m=bm[0].m,o={a:{},b:{},c:{}};g.e.forEach((e,i)=>{o.a[m[i]]=e;if(g.c?.[i])o.c[m[i]]=g.c[i]});for(const[a,b,n]of g.b){const x=m[a],y=m[b];o.b[x<y?x+'-'+y:y+'-'+x]=n}return o}
 function sketch(box,st,onchange,locked){const{DX,DY,NX,NY}=GRID(),pt=(i,j)=>[26+i*DX,22+j*DY+(i%2)*DY/2],W=52+(NX-1)*DX,Hh=44+(NY-1)*DY+DY/2,P=[];for(let i=0;i<NX;i++)for(let j=0;j<NY;j++)P.push([i,j,...pt(i,j)]);
   const near=(a,b)=>Math.hypot(P[a][2]-P[b][2],P[a][3]-P[b][3])<DY+3&&a!==b,key=(a,b)=>a<b?a+'-'+b:b+'-'+a;st.a??={};st.b??={};st.c??={};st.el??='C';st.undo??=[];
   const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox',`0 0 ${W} ${Hh}`);v.setAttribute('role','application');v.setAttribute('aria-label','구조 그리기 판. 점에서 이웃한 점으로 끌면 결합이 생기고, 결합을 누르면 줄 수가 바뀌어요');v.style.cssText=`width:100%;display:block;touch-action:none;max-height:${innerHeight>800?300:260}px`;

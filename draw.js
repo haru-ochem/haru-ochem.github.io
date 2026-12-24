@@ -104,8 +104,10 @@ function compose(g,o={}){const{P,E}=g,on=o.on||new Set,k=o.hid?1.42:1,GR=o.GR||[
   const real=P.map(p=>p.c);if(o.qs)P.forEach(p=>{p.c=0});
   const dirs=P.map((p,i)=>E.filter(e=>e.a===i||e.b===i).map(e=>{const q=P[e.a===i?e.b:e.a];return Math.atan2(q.y-p.y,q.x-p.x)}));
   let bg='',h='',top='',box=[1e9,1e9,-1e9,-1e9];const grow=(x0,y0,x1,y1)=>{box=[Math.min(box[0],x0),Math.min(box[1],y0),Math.max(box[2],x1),Math.max(box[3],y1)]},R=[],segs=[],n1=x=>+x.toFixed(1);
+  // radical은 짝 없는 전자를 점으로, 이중결합 둘 사이의 탄소(allene, CO2)는 C를 적어 꼭짓점이 있음을 보임
+  P.forEach((p,i)=>{p.rad=p.e==='C'&&!p.ar&&!real[i]&&p.h!=null&&4-p.n-p.h===1;p.cum=p.e==='C'&&p.d===2&&p.n===4&&E.filter(e=>(e.a===i||e.b===i)&&e.n===2).length===2});
   // 1. 글자 자리: 수소는 비어 있는 쪽에
-  P.forEach((p,i)=>{p.t=p.e!=='C'||o.exp||o.hid||p.c||real[i]||!p.d||!o.bare&&p.d===1?p.e:'';p.box=[];if(!p.t){grow(p.x-2,p.y-2,p.x+2,p.y+2);return}
+  P.forEach((p,i)=>{p.t=p.e!=='C'||o.exp||o.hid||p.c||real[i]||p.rad||p.cum||!p.d||!o.bare&&p.d===1?p.e:'';p.box=[];if(!p.t){grow(p.x-2,p.y-2,p.x+2,p.y+2);return}
     const w=LW[p.t]||F*.7*p.t.length,H=o.exp?0:p.h||0;p.col=COL[p.e.toUpperCase()]||'currentColor';p.box.push([p.x-w/2,p.y-5.6,p.x+w/2,p.y+5.6]);
     if(H){const D=dirs[i],free=a=>D.length?Math.min(...D.map(z=>angd(a,z))):9,hw=10.6+(H>1?6.6:0),c=[[0,'R'],[Math.PI,'L'],[Math.PI/2,'D'],[-Math.PI/2,'U']].map(([a,s])=>[free(a),s]),pickd=c[0][0]>1.0?'R':c[1][0]>1.0?'L':(c.sort((a,b)=>b[0]-a[0]),c[0][1]);p.side=pickd;
       const x=pickd==='R'?p.x+w/2+.6:pickd==='L'?p.x-w/2-.6-hw:p.x-5.3,y=pickd==='D'?p.y+13:pickd==='U'?p.y-13:p.y;p.hx=x;p.hy=y;p.H=H;p.box.push([x,y-5.6,x+hw,y+(H>1?8.4:5.6)])}
@@ -130,6 +132,7 @@ function compose(g,o={}){const{P,E}=g,on=o.on||new Set,k=o.hid?1.42:1,GR=o.GR||[
       if(p.H)top+=`<text x="${n1(p.hx)}" y="${n1(p.hy+5.4)}" font-size="${F}" font-weight="600" fill="${o.hid&&p.e==='C'?'var(--link)':p.col}">H${p.H>1?`<tspan font-size="10.5" dy="3.4">${p.H}</tspan>`:''}</text>`;
       if(p.c){const bx=p.box[1]&&p.side==='R'?p.box[1]:p.box[0],cand=[[bx[2]+5.5,p.y-6.5]],bad=([x,y])=>segs.some(s=>dist(x,y,s)<7)||R.some(b=>rd(x,y,b)<3.4);let[x,y]=cand[0];if(bad(cand[0])){const l=p.box[1]&&p.side==='L'?p.box[1]:p.box[0],alt=[l[0]-5.5,p.y-6.5];if(!bad(alt))[x,y]=alt;else{const s=spot(p,5,13.5,-Math.PI/4);x=s[1];y=s[2]}}
         top+=`<path d="M${n1(x-3.4)} ${n1(y)}H${n1(x+3.4)}${p.c>0?`M${n1(x)} ${n1(y-3.4)}V${n1(y+3.4)}`:''}" stroke="${p.col}" stroke-width="1.7" fill="none"/>`;R.push([x-3.6,y-3.6,x+3.6,y+3.6]);grow(x-5,y-5,x+5,y+5)}
+      if(p.rad){const s=spot(p,3,11.5,dirs[i].length?Math.atan2(-dirs[i].reduce((z,d)=>z+Math.sin(d),0),-dirs[i].reduce((z,d)=>z+Math.cos(d),0)):-Math.PI/2);top+=`<circle cx="${n1(s[1])}" cy="${n1(s[2])}" r="2.6" fill="var(--no)"/>`;R.push([s[1]-4,s[2]-4,s[1]+4,s[2]+4]);grow(s[1]-5,s[2]-5,s[1]+5,s[2]+5)}
       if(o.lp&&('NOSFIBrCl'.includes(p.e)||p.e==='C'&&real[i]<0)){const v={N:5,O:6,C:4,S:6,F:7,Cl:7,Br:7,I:7}[p.e]||0,m=Math.max(0,Math.floor((v-real[i]-p.n-(p.h||0))/2)),D=[...dirs[i]];if(p.H)D.push({R:0,L:Math.PI,D:Math.PI/2,U:-Math.PI/2}[p.side]);
         const opp=D.length?Math.atan2(-D.reduce((z,d)=>z+Math.sin(d),0),-D.reduce((z,d)=>z+Math.cos(d),0)):-Math.PI/2,OF=D.length&&Math.hypot(D.reduce((z,d)=>z+Math.sin(d),0),D.reduce((z,d)=>z+Math.cos(d),0))>.2?[[],[0],[-1,1].map(x=>x*(D.length===1?1.05:.8)),[0,1.57,-1.57]][m]||[]:[];for(let j=0;j<m;j++){const s=spot(p,4,13,OF.length?opp+OF[j]:-Math.PI/2+j*Math.PI),a=s[3];for(const z of[-3,3])top+=`<circle cx="${n1(s[1]-Math.sin(a)*z)}" cy="${n1(s[2]+Math.cos(a)*z)}" r="1.8" fill="${p.col}"/>`;R.push([s[1]-4.5,s[2]-4.5,s[1]+4.5,s[2]+4.5]);grow(s[1]-5,s[2]-5,s[1]+5,s[2]+5)}}}
     if(o.num&&p.e==='C'){const s=spot(p,6,13,dirs[i].length?Math.atan2(-dirs[i].reduce((z,d)=>z+Math.sin(d),0),-dirs[i].reduce((z,d)=>z+Math.cos(d),0)):null),no=P.slice(0,i+1).filter(q=>q.e==='C').length;top+=`<circle cx="${n1(p.x)}" cy="${n1(p.y)}" r="2.8" fill="var(--link)"/><text x="${n1(s[1])}" y="${n1(s[2]+4.6)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--link)">${no}</text>`;grow(s[1]-6,s[2]-7,s[1]+6,s[2]+7)}});
@@ -139,7 +142,9 @@ function compose(g,o={}){const{P,E}=g,on=o.on||new Set,k=o.hid?1.42:1,GR=o.GR||[
   return{html:bg+h+top,box:[box[0]-1.5,box[1]-1.5,box[2]-box[0]+3,box[3]-box[1]+3]}}
 function svgOf(c,z,o={}){const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),b=c.box;v.setAttribute('viewBox',b.map(x=>+x.toFixed(1)).join(' '));v.setAttribute('width',(b[2]*z).toFixed(1));v.setAttribute('height',(b[3]*z).toFixed(1));v.setAttribute('role',o.tap?'group':'img');v.setAttribute('aria-label','분자 구조 그림');v.innerHTML=c.html;return v}
 // 여러 분자는 . 으로 이어 한 줄에. 모두 같은 배율
-function put2d(el,L,max,cap,o){const G=[];for(const s of L){const g=graph(s);if(!g){el.replaceChildren();el.hidden=true;return false}G.push(compose(g,o))}const W=(el.clientWidth||o.w||300)-26*(L.length-1),z=Math.min(cap,W/G.reduce((a,c)=>a+c.box[2],0),max/Math.max(...G.map(c=>c.box[3])));
+function put2d(el,L,max,cap,o){const G=[];for(const s of L){const g=graph(s);if(!g){el.replaceChildren();el.hidden=true;return false}G.push(compose(g,o))}const W=(el.clientWidth||o.w||300)-26*(L.length-1),z0=Math.min(cap,W/G.reduce((a,c)=>a+c.box[2],0),max/Math.max(...G.map(c=>c.box[3]))),
+    // 긴 분자 둘을 나란히 두면 읽을 수 없이 작아지므로, 위아래로 둘 때 훨씬 커지면 쌓음
+    zc=L.length===2?Math.min(cap,(el.clientWidth||o.w||300)/Math.max(...G.map(c=>c.box[2])),(max*1.5-18)/G.reduce((a,c)=>a+c.box[3],0)):0,col=zc>z0*1.3,z=col?zc:z0;el.classList.toggle('mcol',col);
   el.replaceChildren(...G.flatMap((c,i)=>[...(i?[Object.assign(document.createElement('i'),{textContent:'+'})]:[]),svgOf(c,z,o)]));if(L.length>1)el.classList.add('mset');el.hidden=false;return true}
 const known2d=s=>s.split('.').every(x=>Object.hasOwn(XY,x));
 function drawXY(el,s,max,o={}){return known2d(s)&&put2d(el,s.split('.'),max,o.z||(o.big?1.3:1.15),o)}

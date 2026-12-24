@@ -1,0 +1,33 @@
+R('05-03','360° ÷ 3은 120°예요','360° ÷ 3 = 120°예요')
+R('05-26','배치가 있어요','배치예요');R('02-28','180° 직선 기하가 있어요','180°로 곧아요');R('01-69','수소는 1s¹ 배치가 있으므로','수소의 전자 배치는 1s¹이라');R('03-20','같은 분자식이 있는 다른','분자식이 같은 다른');R('03-42','같은 분자식(C3H8O)이 있는 ether','분자식(C3H8O)이 같은 ether')
+F('05-16',ko='모양이 trigonal planar(평면 삼각형, 120°)인 탄소를 모두 누르세요.',y={'*':'단일결합만 있는 sp3 탄소예요. 각도가 109.5°예요.'},e=['평면 삼각형 120°는 방향이 셋인 sp2 탄소의 모양이에요.','C=C를 이루는 두 탄소가 그래요.'])
+F('05-41',q='Tap the only sp-hybridized carbon in penta-2,3-diene (CH3–CH=C=CH–CH3).',y={'1':'이웃이 셋이라 sp2예요.','3':'이웃이 셋이라 sp2예요.','*':'단일결합뿐인 sp3 탄소예요.'},e=['가운데 탄소는 이중결합 둘에 끼어 있지만 이웃은 둘뿐이에요.','방향이 둘이라 sp이고, 180°로 곧아요.'])
+F('05-42',q='Edit ethanol (all sp3) so that oxygen and the carbon bonded to it both become sp2 (acetaldehyde).');R('05-42','한 번 더 클릭해 C=O 이중결합으로 만드세요','C=O 이중결합으로 바꾸세요')
+F('05-43',q='Edit ethylamine (all sp3) so that nitrogen and the carbon bonded to it both become sp (acetonitrile).')
+F('05-59',h='이웃 원자가 셋이고 비공유 전자쌍이 하나예요. 방향은 모두 몇인가요?');F('05-60',h='s orbital과 p orbital 가운데 어느 쪽이 핵에 더 가까운가요?')
+for i in ('05-67','05-69','05-72','05-75','05-77'):F(i,h='π 결합에 끼지 않은 탄소는 sp3, 하나에 끼면 sp2, 둘에 끼면 sp예요.')
+R('05-67',' = 8개 모두 sp²예요',' = 8개예요')
+import re as _r
+for i,n in (('05-67',8),('05-69',2),('05-72',1),('05-75',8),('05-77',4)):R(i,f'따라서 정답은 {n}개예요.','');R(i,'탄소 혼성 빠른 판별: π 0개 → sp³, π 1개 → sp², π 2개 → sp예요.','')
+R('05-69','1-butene-3-yne(','but-1-en-3-yne(');R('05-69','1-buten-3-yne (','but-1-en-3-yne (')
+G0='단일결합만 있는 비공명 원자는 sp³, 이중결합 1개(또는 공명 N/O)는 sp², 삼중결합·누적 이중결합은 sp예요.'
+for i in ('05-82','05-83','05-84','05-87'):R(i,G0,'')
+F('05-82',h='C=O 탄소를 빼면 탄소가 몇 개 남나요?',y={'1':'C=O 탄소는 방향이 셋이라 sp2예요.','*':'산소예요. 탄소만 고르세요.'})
+F('05-83',q='In acetamide, tap the atom whose lone pair spreads into the C=O bond, making the atom sp2.',ko='acetamide(CH3CONH2)에서 비공유 전자쌍이 옆의 C=O로 퍼져 sp2가 된 원자를 누르세요.',h='C=O 바로 옆에 붙어 있고 비공유 전자쌍이 있는 원자를 찾으세요.',y={'0':'sp3 탄소예요. 비공유 전자쌍이 없어요.','1':'C=O 탄소예요. 비공유 전자쌍이 없어요.','2':'이 산소는 전자를 받는 쪽이에요.','*':'다시 골라 보세요.'})
+F('05-84',h='이중결합을 이루는 두 탄소를 빼세요.',y={'*':'이중결합 탄소라 sp2예요.'});F('05-87',h='고리 탄소는 모두 이중결합을 하나씩 끼고 있어요.',y={'0':'산소예요.','1':'CH2OH의 탄소는 단일결합뿐이라 sp3예요.','*':'다시 골라 보세요.'});R('05-87','benzylic alcohol','benzyl alcohol')
+F('05-20',q='CH3CH=CHC≡CCH3 has 2 sp3 carbons. How many sp2 and sp carbons does it have?',ko='CH3CH=CHC≡CCH3에는 sp3 탄소가 2개 있어요. sp2 탄소와 sp 탄소는 각각 몇 개일까요?')
+F('05-61',h='N의 비공유 전자쌍이 바로 옆의 C=O로 퍼질 수 있나요?');F('05-96',h='H⁺를 잃은 뒤 남는 전자쌍이 어떤 orbital에 들어가는지 견주세요.')
+for i in ('P05-01','P05-04'):
+    R(i,'주제 1','1단원') if i=='P05-01' else None
+R('P05-01','(주제 2)','(2단원)');R('P05-04','주제 1에서 중성 질소는 결합 3개와 lone pair 1쌍이 있다고 배웠어요.','중성 질소는 결합 3개를 만들고 lone pair가 1쌍 남아요.');R('P05-04','주제 5의 입체수에 넣으면','입체수로 세면')
+R('P05-04','질소가 σ 결합 3개와 lone pair 1쌍(입체수 4)이 있음','질소는 σ 결합 3개에 lone pair 1쌍이라 입체수가 4');R('P05-04','the nitrogen atom in CH3NH2, which two facts do you need first?','the nitrogen atom in CH3NH2, what do you need to know first?');R('P05-04','먼저 어느 두 가지를 알아야 할까요?','무엇을 먼저 알아야 할까요?')
+F('05-T002',q='In but-2-ynal, which set gives the hybridization of C1, C2, C3 and C4, reading from the CHO end?',ko='but-2-ynal에서 CHO 쪽부터 C1, C2, C3, C4의 혼성은 무엇일까요?',m='CC#CC=O',
+ o=[['sp2, sp, sp, sp3','sp2, sp, sp, sp3',''],['sp2, sp2, sp, sp3','sp2, sp2, sp, sp3','C2는 삼중결합 탄소라 방향이 둘이에요.'],['sp3, sp, sp, sp3','sp3, sp, sp, sp3','C1은 C=O 탄소라 방향이 셋이에요.'],['sp2, sp, sp, sp2','sp2, sp, sp, sp2','C4는 CH3라 방향이 넷이에요.']],a=0,h='탄소마다 이어진 원자의 수를 세세요.',k='',e=['C1은 O, H, C2와 이어져 방향이 셋이라 sp2예요.','C2와 C3은 삼중결합 탄소라 방향이 둘, sp예요.','C4는 CH3라 방향이 넷, sp3예요.'])
+D('P05-34')
+F('P05-22',h='중성 산소 하나에는 전자쌍이 몇 쌍 있나요?');F('P05-24',h='C3H6O의 불포화도는 1이에요. 이중결합이 없다면 무엇이 있어야 할까요?');F('P05-28',h='분자식이 같은 짝부터 고르고, 탄소마다 혼성을 적어 견주세요.');F('P05-29',h='N의 비공유 전자쌍은 옆의 C=O 쪽으로 퍼져요. 그러면 C–N은 어떤 결합을 닮을까요?');F('P05-30',h='질소마다 이웃 원자와 전자쌍을 더해 방향의 수를 세세요.');F('P05-31',h='sp 탄소의 결합각은 몇 도인가요?');F('P05-32',h='탄소 3개 사슬에서 C=O가 놓일 수 있는 서로 다른 자리를 세세요.')
+R('P05-24','allylic alcohol','allyl alcohol')
+F('P05-36',q='Tap EVERY sp3-hybridized carbon in 1-ethyl-4-methylbenzene.',y={'*':'고리 탄소는 모두 sp2예요.'})
+F('P05-37',q='Tap EVERY atom that has a lone pair in methyl carbamate (H2N–C(=O)–OCH3).',y={'*':'탄소는 바깥 전자를 모두 결합에 써서 비공유 전자쌍이 없어요.'},e=['비공유 전자쌍은 N에 1쌍, 두 O에 2쌍씩 있어요.','C=O로 퍼지는 전자쌍도 그 원자의 비공유 전자쌍으로 세요.'])
+F('P05-39',q='Draw a neutral molecule C3H5N that has two sp3 carbons, one sp carbon and one sp nitrogen (propanenitrile).')
+R('P05-14','단순 입체수 3(sp2)인 원자','입체수가 3인 원자')
+R('05-T005','ethane (154 pm)','ethane (153 pm)');R('05-T005','(154 pm)','(153 pm)')

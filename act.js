@@ -28,14 +28,14 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 11~0|all|Tap every chiral center.|chiral center를 모두 누르세요.|CC(O)C(Br)CC|1,3|H가 하나만 붙은 탄소부터 보세요.|두 탄소 모두 서로 다른 네 가지를 가졌어요. 입체 이성질체는 최대 4개예요.|*:같은 H가 둘 이상 붙어 있어요.
 12~2|any|Tap the electrophilic carbon.|친전자체인 탄소를 누르세요.|CCCBr|2|전자를 빼앗긴 쪽을 찾으세요.|Br이 전자를 당겨서 바로 붙은 탄소가 δ+예요.|3:Br은 전자를 당겨 온 쪽이라 δ−예요.;*:Br과 멀어서 거의 중성이에요.
 12~2|any|Tap the atom that gives its electron pair.|전자쌍을 내주는 원자를 누르세요.|CCCN|3|lone pair가 있는 원자예요.|N의 lone pair가 친핵체로 나서요.|*:내줄 lone pair가 없어요.
-13~0|any|Tap the leaving group.|이탈기를 누르세요.|OCCCBr|4|떠난 뒤에 편안한 것이에요.|Br⁻는 약한 염기라 잘 떠나요. OH⁻는 강한 염기라 못 떠나요.|0:OH⁻는 강한 염기라 그대로는 거의 못 떠나요.;*:탄소는 떠나지 않아요.
+13~0|any|Tap the leaving group.|이탈기를 누르세요.|OCCCBr|4|떠난 뒤에 편안한 것이에요.|Br⁻은 약한 염기라 잘 떠나요. OH⁻는 강한 염기라 못 떠나요.|0:OH⁻는 강한 염기라 그대로는 거의 못 떠나요.;*:탄소는 떠나지 않아요.
 13~1|any|Tap the carbon where SN2 is faster.|SN2가 더 빠른 탄소를 누르세요.|BrCCCC(C)(C)Br|1|뒤쪽이 덜 막힌 곳을 찾으세요.|1차 탄소는 뒤쪽이 열려 있어요. 3차는 막혀서 SN2가 거의 안 돼요.|4:3차라서 뒤쪽이 CH3들로 막혀 있어요.;*:이탈기가 붙은 탄소를 고르세요.
 13~3|any|Tap the carbon that forms a carbocation first.|탄소양이온이 먼저 되는 탄소를 누르세요.|BrCCCC(C)(C)Br|4|+를 도와줄 이웃이 많은 쪽이에요.|3차 carbocation이 1차보다 훨씬 안정해서 이쪽 Br이 먼저 떠나요.|1:1차 carbocation은 너무 불안정해서 거의 안 생겨요.;*:이탈기가 붙은 탄소를 고르세요.
-14~0|all|Tap every carbon that carries a beta hydrogen.|beta 수소가 있는 탄소를 모두 누르세요.|CC(Br)CC|0,3|이탈기가 붙은 탄소의 바로 옆이에요.|Br이 붙은 탄소가 alpha, 그 이웃이 beta예요.|1:Br이 붙은 alpha 탄소예요.;4:한 칸 더 떨어져 있어요.;*:탄소가 아니에요.
+14~0|all|Tap every carbon that carries a beta hydrogen.|β-수소가 있는 탄소를 모두 누르세요.|CC(Br)CC|0,3|이탈기가 붙은 탄소의 바로 옆이에요.|Br이 붙은 탄소가 alpha, 그 이웃이 beta예요.|1:Br이 붙은 α-탄소예요.;4:한 칸 더 떨어져 있어요.;*:탄소가 아니에요.
 14~5|any|NaOCH2CH3 causes E2. Tap the carbon that loses H for the major product.|NaOCH2CH3로 E2가 일어나요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|1|더 많이 붙은 alkene이 되는 쪽이에요.|이 탄소가 H를 잃으면 탄소가 셋 붙은 2-methylbut-2-ene이 돼요. Zaitsev rule이에요.|3,4:덜 붙은 alkene이 되어 부생성물이에요.;0:이탈기 옆 탄소가 아니에요.;*:이탈기가 붙은 탄소에는 H가 없어요.
-14~5|any|The base is bulky tert-butoxide. Tap a carbon that loses H for the major product.|염기가 부피 큰 tert-butoxide예요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|3,4|덩치 큰 염기가 쉽게 닿는 H예요.|부피가 커서 바깥쪽 CH3의 H를 떼요. 덜 붙은 2-methylbut-1-ene이 많아요.|1:사슬 안쪽이라 덩치 큰 염기가 닿기 어려워요.;*:beta 탄소가 아니에요.
+14~5|any|The base is bulky tert-butoxide. Tap a carbon that loses H for the major product.|염기가 부피 큰 tert-butoxide예요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|3,4|덩치 큰 염기가 쉽게 닿는 H예요.|부피가 커서 바깥쪽 CH3의 H를 떼요. 덜 붙은 2-methylbut-1-ene이 많아요.|1:사슬 안쪽이라 덩치 큰 염기가 닿기 어려워요.;*:β-탄소가 아니에요.
 15~3|any|HBr adds. Tap the carbon that gets H.|HBr이 붙어요. H가 붙는 탄소를 누르세요.|CC(C)=CC|3|수소가 더 많은 탄소예요.|H는 H 많은 탄소로 가고, +는 탄소가 많이 붙은 쪽에 생겨요.|1:H가 없는 탄소예요. 여기에는 Br이 붙어요.;*:이중결합의 탄소가 아니에요.
-15~3|any|HBr adds. Tap the carbon that gets Br.|HBr이 붙어요. Br이 붙는 탄소를 누르세요.|CCC=C|2|더 안정한 +가 생기는 자리예요.|2차 carbocation이 생기는 탄소에 Br⁻가 붙어요.|3:끝 탄소에는 H가 붙어요.;*:이중결합의 탄소가 아니에요.
+15~3|any|HBr adds. Tap the carbon that gets Br.|HBr이 붙어요. Br이 붙는 탄소를 누르세요.|CCC=C|2|더 안정한 +가 생기는 자리예요.|2차 carbocation이 생기는 탄소에 Br⁻이 붙어요.|3:끝 탄소에는 H가 붙어요.;*:이중결합의 탄소가 아니에요.
 19~1|all|Tap the higher-priority atom on each C=C carbon.|C=C의 탄소마다 순위가 높은 원자를 하나씩 누르세요.|CC(Cl)=CO|2,4|원자 번호를 견주세요.|Cl이 C보다, O가 H보다 원자 번호가 커요.|0:C보다 Cl의 원자 번호가 더 커요.;*:이중결합을 이룬 탄소 자신이에요.
 20~3|any|BH3, then H2O2 and OH⁻. Tap the carbon that gets OH.|BH3, 그다음 H2O2와 OH⁻를 써요. OH가 붙는 탄소를 누르세요.|CCC=C|3|물 첨가와 거꾸로예요.|B가 덜 붐비는 끝 탄소에 붙고, 그 자리가 OH로 바뀌어요.|2:산과 물을 쓸 때 붙는 자리예요.;*:이중결합의 탄소가 아니에요.
 20~4|any|Br2 in water. Tap the carbon that gets OH.|물 속에서 Br2를 써요. OH가 붙는 탄소를 누르세요.|CC=C|1|물은 +를 더 잘 견디는 쪽으로 와요.|bromonium 고리에서 탄소가 많이 붙은 쪽이 δ+가 커서 물이 그쪽을 열어요.|2:이 탄소에는 Br이 남아요.;*:이중결합의 탄소가 아니에요.
@@ -46,15 +46,15 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 24~2|any|Br2 and light. Tap the carbon that loses H most easily.|Br2와 빛을 써요. H를 가장 쉽게 잃는 탄소를 누르세요.|CC(C)CC|1|가장 안정한 radical이 생기는 자리예요.|3차 radical이 가장 안정하고, Br은 까다롭게 그 자리만 골라요.|3:2차 자리예요. 3차가 있으면 Br은 3차를 골라요.;*:1차 자리라 거의 반응하지 않아요.
 24~2|any|Tap the allylic carbon.|allylic 탄소를 누르세요.|C=CCCC|2|이중결합의 바로 옆이에요.|이중결합 바로 옆 sp3 탄소가 allylic이에요. NBS와 빛은 이 자리에 Br을 붙여요.|0,1:이중결합 자신의 탄소는 vinylic이에요.;*:이중결합에서 더 떨어져 있어요.
 25~1|any|Mg in ether. Tap the carbon that becomes a nucleophile.|ether 속에서 Mg를 넣어요. 친핵체가 되는 탄소를 누르세요.|CCCBr|2|Mg가 끼어드는 자리예요.|C–Mg가 되면 탄소가 전자를 더 가져 δ−가 돼요.|3:Br은 Mg와 함께 남아요.;*:Br이 붙어 있던 탄소가 아니에요.
-28~3|all|Tap every atom that can donate H in a hydrogen bond.|수소 결합에서 H를 줄 수 있는 원자를 모두 누르세요.|NCCOCCO|0,6|H가 붙은 N이나 O예요.|H를 주려면 N이나 O에 H가 바로 붙어 있어야 해요.|3:이 O에는 H가 없어요. 받기만 할 수 있어요.;*:C–H는 수소 결합을 거의 하지 않아요.
+28~3|all|Tap every atom that can donate H in a hydrogen bond.|수소결합에서 H를 줄 수 있는 원자를 모두 누르세요.|NCCOCCO|0,6|H가 붙은 N이나 O예요.|H를 주려면 N이나 O에 H가 바로 붙어 있어야 해요.|3:이 O에는 H가 없어요. 받기만 할 수 있어요.;*:C–H는 수소결합을 거의 하지 않아요.
 28~4|any|Tap the tertiary carbon.|3차 탄소를 누르세요.|CC(C)CC(C)(C)C|1|이웃한 탄소가 3개예요.|이웃 탄소가 셋이면 3차, 넷이면 4차예요.|4:이웃 탄소가 넷이라 4차예요.;3:이웃 탄소가 둘이라 2차예요.;*:이웃 탄소가 하나라 1차예요.
 29~1|any|Tap the prochiral carbon.|prochiral 탄소를 누르세요.|CCO|1|H 하나를 D로 바꾸면 chiral이 되는 탄소예요.|H 하나를 바꾸면 H, D, CH3, OH 넷이 모두 달라져요.|0:H가 셋이라 하나를 바꿔도 같은 H가 둘 남아요.;*:탄소가 아니에요.
 30~1|any|PCC is added. Tap the carbon that becomes a ketone.|PCC를 넣어요. ketone이 되는 탄소를 누르세요.|OCCC(O)C|3|OH가 붙은 탄소의 차수를 보세요.|2차 alcohol은 ketone, 1차는 aldehyde가 돼요.|1:1차라서 aldehyde가 돼요.;*:OH가 붙은 탄소가 아니에요.
 30~3|any|NaOCH3 opens this epoxide. Tap the carbon it attacks.|NaOCH3가 이 epoxide를 열어요. 공격받는 탄소를 누르세요.|CC1(C)CO1|3|센 친핵체는 SN2처럼 들어와요.|염기성 조건에서는 덜 붐비는 탄소로 들어가요.|1:붐벼서 들어가기 어려워요. 산성 조건이면 이쪽이에요.;4:친핵체는 탄소를 공격해요.;*:고리의 탄소가 아니에요.
 30~3|any|CH3OH and acid open this epoxide. Tap the carbon that is attacked.|CH3OH와 산이 이 epoxide를 열어요. 공격받는 탄소를 누르세요.|CC1(C)CO1|1|+를 더 잘 견디는 쪽이에요.|산이 O에 붙으면 C–O가 늘어나며 3차 탄소가 +를 더 많이 가져요. 약한 친핵체는 그쪽으로 가요.|3:염기성 조건에서 공격받는 자리예요.;4:친핵체는 탄소를 공격해요.;*:고리의 탄소가 아니에요.
 31~1|all|H⁺ has added to one end of buta-1,3-diene. Tap both carbons that share the +.|buta-1,3-diene의 한쪽 끝에 H⁺가 붙었어요. +를 나눠 가진 탄소 둘을 누르세요.|C[CH+]C=C|1,3|π 전자를 한 칸 옮겨 보세요.|allylic carbocation이라 2번과 4번 탄소가 +를 나눠요. 그래서 1,2와 1,4 생성물이 나와요.|2:가운데 탄소는 +를 갖지 않아요.;*:H⁺가 붙은 탄소예요.
-32~3|all|HNO3 and H2SO4. Tap every position where NO2 mainly goes.|HNO3와 H2SO4를 써요. NO2가 주로 가는 자리를 모두 누르세요.|CC1=CC=CC=C1|2,4,6|CH3는 전자를 주는 기예요.|CH3는 ortho와 para로 보내요. ortho가 둘, para가 하나예요.|3,5:meta 자리예요. 전자를 당기는 기가 있을 때 가요.;1:이미 CH3가 붙어 H가 없어요.;*:고리의 탄소가 아니에요.
-32~3|all|Br2 and FeBr3. Tap every position where Br mainly goes.|Br2와 FeBr3를 써요. Br이 주로 가는 자리를 모두 누르세요.|OC(=O)C1=CC=CC=C1|5,7|COOH는 전자를 당기는 기예요.|COOH는 meta로 보내요. meta 자리는 둘이에요.|4,8,6:ortho나 para 자리예요. 전자를 주는 기가 있을 때 가요.;3:이미 COOH가 붙어 H가 없어요.;*:고리의 탄소가 아니에요.
+32~3|all|HNO3 and H2SO4. Tap every position where NO2 mainly goes.|HNO3와 H2SO4를 써요. NO2가 주로 가는 자리를 모두 누르세요.|CC1=CC=CC=C1|2,4,6|CH3는 전자를 주는 기예요.|CH3는 ortho와 para로 보내요. ortho가 둘, para가 하나예요.|3,5:meta 자리예요. 전자를 당기는 가지가 있을 때 가요.;1:이미 CH3가 붙어 H가 없어요.;*:고리의 탄소가 아니에요.
+32~3|all|Br2 and FeBr3. Tap every position where Br mainly goes.|Br2와 FeBr3를 써요. Br이 주로 가는 자리를 모두 누르세요.|OC(=O)C1=CC=CC=C1|5,7|COOH는 전자를 당기는 기예요.|COOH는 meta로 보내요. meta 자리는 둘이에요.|4,8,6:ortho나 para 자리예요. 전자를 주는 가지가 있을 때 가요.;3:이미 COOH가 붙어 H가 없어요.;*:고리의 탄소가 아니에요.
 32~4|any|Hot KMnO4. Tap the carbon that becomes COOH.|뜨거운 KMnO4를 써요. COOH가 되는 탄소를 누르세요.|CCC1=CC=CC=C1|1|고리 바로 옆 탄소예요.|benzylic 탄소만 남아 COOH가 되고, 나머지 사슬은 잘려 나가요.|0:잘려서 CO2로 나가요.;*:고리는 그대로 남아요.
 33~3|any|Tap the carbon whose H signal is a quartet.|H 신호가 네 줄(quartet)인 탄소를 누르세요.|CCC(=O)C|1|이웃 H가 3개인 탄소예요.|옆 CH3의 H 3개 때문에 3 + 1 = 4줄이에요.|0:이웃이 CH2라 2 + 1 = 3줄이에요.;4:이웃에 H가 없어 한 줄이에요.;*:H가 없어요.
 33~3|any|Tap the carbon whose H signal is farthest downfield.|H 신호가 가장 왼쪽(ppm이 큰 쪽)에 나오는 탄소를 누르세요.|CCC(=O)OC|5|전기음성도가 큰 원자에 바로 붙은 탄소예요.|O에 붙은 CH3는 약 3.7 ppm이에요.|1:C=O 옆이라 약 2.3 ppm이에요.;0:약 1.1 ppm이에요.;*:H가 없어요.
@@ -62,17 +62,17 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 35~2|any|Tap the basic nitrogen.|염기로 일하는 질소를 누르세요.|C1=CN=CN1|2|전자쌍이 방향족 전자 6개에 끼지 않는 N이에요.|이중결합에 낀 N의 전자쌍은 고리 밖을 향해 H⁺를 받을 수 있어요.|4:이 N의 전자쌍은 방향족 전자 6개에 쓰여서 내주기 어려워요.;*:탄소예요.
 36~0|any|NaBH4 is added. Tap the carbon it attacks.|NaBH4를 넣어요. 공격받는 탄소를 누르세요.|O=CCCC(=O)OC|1|NaBH4는 순한 시약이에요.|NaBH4는 aldehyde와 ketone만 줄여요. ester는 그대로예요.|4:ester는 더 센 LiAlH4가 있어야 줄어요.;*:C=O의 탄소가 아니에요.
 36~3|any|Tap the atom that holds the more acidic H.|더 산성인 H가 있는 원자를 누르세요.|OCC1=CC=C(O)C=C1|6|−가 고리로 퍼질 수 있는 쪽이에요.|phenol의 O⁻는 고리로 퍼져서 pKa 약 10이에요. 보통 alcohol은 약 16이에요.|0:사이에 CH2가 있어 −가 고리로 퍼지지 못해요.;*:산소에 붙은 H를 견주세요.
-37~3|any|Tap the C=O carbon that a nucleophile attacks faster.|친핵체가 더 빨리 공격하는 C=O 탄소를 누르세요.|O=CCCC(C)=O|1|덜 붐비고 δ+가 큰 쪽이에요.|aldehyde는 한쪽이 H라 덜 붐비고 전자도 덜 받아 더 잘 반응해요.|4:ketone은 양쪽이 탄소라 더 붐비고 덜 배고파요.;*:C=O의 탄소가 아니에요.
-38~4|any|(CH3)2CuLi, then H3O⁺. Tap the carbon that gets CH3.|(CH3)2CuLi, 그다음 H3O⁺를 써요. CH3가 붙는 탄소를 누르세요.|CC(=O)C=C|4|구리 시약은 두 칸 건너에 붙어요.|R2CuLi는 1,4 첨가를 해서 beta 탄소에 붙어요.|1:CH3Li를 쓸 때 붙는 자리예요.;3:H⁺를 받는 alpha 탄소예요.;*:공격받지 않아요.
+37~3|any|Tap the C=O carbon that a nucleophile attacks faster.|친핵체가 더 빨리 공격하는 C=O 탄소를 누르세요.|O=CCCC(C)=O|1|덜 붐비고 δ+가 큰 쪽이에요.|aldehyde는 한쪽이 H라 덜 붐비고 전자도 덜 받아 더 잘 반응해요.|4:ketone은 양쪽이 탄소라 더 붐비고 δ+가 작아요.;*:C=O의 탄소가 아니에요.
+38~4|any|(CH3)2CuLi, then H3O⁺. Tap the carbon that gets CH3.|(CH3)2CuLi, 그다음 H3O⁺를 써요. CH3가 붙는 탄소를 누르세요.|CC(=O)C=C|4|구리 시약은 두 칸 건너에 붙어요.|R2CuLi는 1,4 첨가를 해서 β-탄소에 붙어요.|1:CH3Li를 쓸 때 붙는 자리예요.;3:H⁺를 받는 α-탄소예요.;*:공격받지 않아요.
 38~4|any|CH3Li, then H3O⁺. Tap the carbon that gets CH3.|CH3Li, 그다음 H3O⁺를 써요. CH3가 붙는 탄소를 누르세요.|CC(=O)C=C|1|세고 급한 친핵체는 C=O를 바로 쳐요.|RLi는 1,2 첨가를 해서 C=O 탄소에 붙어요.|4:(CH3)2CuLi를 쓸 때 붙는 자리예요.;*:공격받지 않아요.
 39~4|any|CH3MgBr is added. Tap the carbon it attacks.|CH3MgBr을 넣어요. 공격받는 탄소를 누르세요.|CCC#N|2|N이 전자를 당긴 탄소예요.|C≡N의 탄소가 δ+라서 Grignard 시약이 붙고, 물을 넣으면 ketone이 돼요.|3:N은 δ−예요.;*:δ+가 아니에요.
 40~2|any|One mole of CH3OH is added. Tap the carbon it attacks first.|CH3OH를 1몰 넣어요. 먼저 공격받는 탄소를 누르세요.|COC(=O)CCC(=O)Cl|6|더 활발한 식구를 찾으세요.|acid chloride가 ester보다 훨씬 활발해요.|2:ester는 공명으로 편안해져서 덜 활발해요.;*:C=O의 탄소가 아니에요.
 41~0|any|NaOH splits this ester. Tap the atom that leaves with the ethyl group.|NaOH가 이 ester를 쪼개요. ethyl과 함께 떠나는 원자를 누르세요.|CC(=O)OCC|3|C=O 탄소와 O 사이가 끊어져요.|OH⁻가 C=O에 붙었다가 C–O가 끊기며 ethoxide가 떠나요.|2:C=O의 산소는 생성물에 남아요.;*:산소를 찾으세요.
 42~2|any|Tap the carbon with the most acidic C–H.|C–H가 가장 산성인 탄소를 누르세요.|CC(=O)CC(=O)OCC|3|두 C=O 사이를 보세요.|−가 양쪽 C=O로 퍼져서 pKa가 약 11이에요.|0:C=O 하나 옆이라 pKa가 약 20이에요.;7,8:C=O 옆이 아니에요.;*:H가 없어요.
-42~0|all|Tap every alpha carbon.|alpha 탄소를 모두 누르세요.|CC(=O)CC|0,3|C=O 바로 옆 탄소예요. 양쪽을 보세요.|C=O의 왼쪽과 오른쪽이 모두 alpha예요.|4:한 칸 더 떨어진 beta 탄소예요.;1:carbonyl 탄소예요.;*:산소예요.
-43~3|all|An aldol reaction made this. Tap the two carbons joined by the new C–C bond.|aldol 반응으로 만든 분자예요. 새 C–C 결합으로 이어진 탄소 둘을 누르세요.|CC(O)CC=O|1,3|OH가 붙은 탄소와 alpha 탄소 사이예요.|OH가 붙은 탄소는 원래 C=O였고, alpha 탄소가 그곳을 공격했어요.|4:남은 C=O예요.;*:새 결합의 탄소가 아니에요.
-44~2|any|An enolate adds 1,4. Tap the carbon it attacks.|enolate가 1,4 첨가를 해요. 공격받는 탄소를 누르세요.|O=C1CCCC=C1|5|C=O에서 두 칸 건너예요.|beta 탄소가 δ+를 나눠 가져서 Michael 반응이 일어나요.|1:1,2 첨가가 일어나는 자리예요.;6:alpha 탄소예요. 여기는 H⁺를 받아요.;*:공격받지 않아요.
-44~0|all|A Claisen condensation made this. Tap the two carbons joined by the new C–C bond.|Claisen 축합으로 만든 분자예요. 새 C–C 결합으로 이어진 탄소 둘을 누르세요.|CC(=O)CC(=O)OCC|1,3|ketone의 탄소와 그 옆 CH2 사이예요.|한 ester의 alpha 탄소가 다른 ester의 C=O를 공격하고 ethoxide가 떠났어요.|*:새 결합의 탄소가 아니에요.
+42~0|all|Tap every alpha carbon.|α-탄소를 모두 누르세요.|CC(=O)CC|0,3|C=O 바로 옆 탄소예요. 양쪽을 보세요.|C=O의 왼쪽과 오른쪽이 모두 alpha예요.|4:한 칸 더 떨어진 β-탄소예요.;1:carbonyl 탄소예요.;*:산소예요.
+43~3|all|An aldol reaction made this. Tap the two carbons joined by the new C–C bond.|aldol 반응으로 만든 분자예요. 새 C–C 결합으로 이어진 탄소 둘을 누르세요.|CC(O)CC=O|1,3|OH가 붙은 탄소와 α-탄소 사이예요.|OH가 붙은 탄소는 원래 C=O였고, α-탄소가 그곳을 공격했어요.|4:남은 C=O예요.;*:새 결합의 탄소가 아니에요.
+44~2|any|An enolate adds 1,4. Tap the carbon it attacks.|enolate가 1,4 첨가를 해요. 공격받는 탄소를 누르세요.|O=C1CCCC=C1|5|C=O에서 두 칸 건너예요.|β-탄소가 δ+를 나눠 가져서 Michael 반응이 일어나요.|1:1,2 첨가가 일어나는 자리예요.;6:α-탄소예요. 여기는 H⁺를 받아요.;*:공격받지 않아요.
+44~0|all|A Claisen condensation made this. Tap the two carbons joined by the new C–C bond.|Claisen 축합으로 만든 분자예요. 새 C–C 결합으로 이어진 탄소 둘을 누르세요.|CC(=O)CC(=O)OCC|1,3|ketone의 탄소와 그 옆 CH2 사이예요.|한 ester의 α-탄소가 다른 ester의 C=O를 공격하고 ethoxide가 떠났어요.|*:새 결합의 탄소가 아니에요.
 45~1|any|Tap the most basic nitrogen.|가장 센 염기인 질소를 누르세요.|NCC1=CC=C(N)C=C1|0|전자쌍이 고리로 퍼지지 않는 쪽이에요.|CH2에 붙은 N은 전자쌍을 그대로 내줄 수 있어요. 고리에 붙은 N의 전자쌍은 고리로 퍼져요.|6:전자쌍이 benzene 고리로 퍼져서 내주기 어려워요.;*:질소가 아니에요.
 45~1|any|Tap the nitrogen that takes H⁺.|H⁺를 받는 질소를 누르세요.|NC(=O)CCN|5|C=O 옆이 아닌 N이에요.|amide의 N은 전자쌍이 C=O로 퍼져서 염기가 아니에요.|0:전자쌍이 C=O로 퍼져서 H⁺를 거의 받지 않아요.;*:질소가 아니에요.`.split('\n').forEach((l,n)=>{const[h,need,question,ko,code,want,hint,solution,why]=l.split('|'),[t,card]=h.split('~').map(Number),w=kv(why),W={};for(const k in w)for(const i of k.split(','))W[i]=w[k];act(t,{g:'xt',type:'tap',key:'tap'+n,question,ko,code,need,want:want.split(',').map(Number),hint,solution,why:W,card})});
 
@@ -102,7 +102,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 23~2|NaNH2; CH3CH2Br|CC#C|CC#CCC|CC#CC::탄소가 하나 모자라요. CH3CH2가 통째로 붙어요.|끝 alkyne에 탄소 2개를 이으세요.|acetylide가 SN2로 ethyl과 이어져요.
 24~2|Br2, light|CC(C)C|CC(C)(C)Br|CC(C)CBr::Br은 까다로워서 3차 자리를 골라요.|가장 안정한 radical을 떠올리세요.|3차 radical이 가장 안정해서 그 자리에 Br이 붙어요.
 24~2|NBS, light|C1=CCCCC1|BrC1CCCC=C1|BrC1CCC=CC1::이중결합에서 한 칸 더 떨어졌어요. 바로 옆이 allylic이에요.;;BrC1CCCCC1Br::첨가가 아니라 치환이에요. 이중결합은 남아요.|이중결합의 바로 옆이에요.|allylic radical이 공명으로 안정해서 그 자리에 Br이 붙고 이중결합은 남아요.
-25~0|PBr3|CCC(C)O|CCC(C)Br||OH 자리만 바꾸세요.|OH가 좋은 이탈기로 바뀐 뒤 Br⁻가 SN2로 들어와요.
+25~0|PBr3|CCC(C)O|CCC(C)Br||OH 자리만 바꾸세요.|OH가 좋은 이탈기로 바뀐 뒤 Br⁻이 SN2로 들어와요.
 25~2|Mg; H2O|CCCBr|CCC|CCCO::물의 OH가 아니라 H가 붙어요.|Grignard의 탄소는 H⁺를 떼어 가요.|RMgX의 탄소가 물의 H를 떼어 alkane이 돼요.
 25~3|(CH3)2CuLi|CCCBr|CCCC||탄소 하나를 이으세요.|Gilman 시약의 CH3가 Br 자리에 들어와 C–C가 이어져요.
 26~1|tert-butoxide|CCCCBr|CCC=C|CC=CC::자리가 옮겨졌어요. Br 옆 탄소의 H만 빠져요.|1차 halide라도 덩치 큰 염기면 달라요.|부피 큰 염기는 SN2를 못 해서 E2로 가요.
@@ -120,7 +120,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 36~0|NaBH4; H3O⁺|CCC(C)=O|CCC(C)O||C=O에 H 둘을 더하세요.|H⁻가 탄소에, H⁺가 산소에 붙어 2차 alcohol이 돼요.
 36~1|CH3MgBr; H3O⁺|CCC=O|CCC(C)O|CCC(C)=O::O는 H⁺를 받아 OH가 돼요.|C=O 탄소에 CH3를 붙이세요.|aldehyde에 Grignard를 쓰면 2차 alcohol이에요.
 36~1|CH3MgBr; H3O⁺|CC(C)=O|CC(C)(C)O||C=O 탄소에 CH3를 붙이세요.|ketone에 Grignard를 쓰면 3차 alcohol이에요.
-37~4|HCN|CCC=O|CCC(O)C#N||C=O 탄소에 CN이 붙어요.|CN⁻가 C=O 탄소에 붙고 O는 OH가 돼요. cyanohydrin이에요.
+37~4|HCN|CCC=O|CCC(O)C#N||C=O 탄소에 CN이 붙어요.|CN⁻이 C=O 탄소에 붙고 O는 OH가 돼요. cyanohydrin이에요.
 38~0|CH3NH2, H⁺|CC(C)=O|CC(C)=NC|CC(C)NC::NaBH4까지 써야 이렇게 돼요. 여기서는 C=N이 남아요.|O가 물로 빠지고 N이 들어와요.|1차 amine은 C=O를 C=N으로 바꿔 imine을 만들어요.
 38~3|Ph3P=CH2|CCC(C)=O|CCC(C)=C||O 자리에 CH2를 넣으세요.|Wittig 반응은 C=O를 C=C로 바꿔요.
 38~1|N2H4, KOH, heat|CCC(C)=O|CCCC|CCC(C)O::O가 남아 있어요. 이 반응은 O를 통째로 지워요.|O를 통째로 지우세요.|Wolff–Kishner 반응은 C=O를 CH2로 바꿔요.
@@ -131,11 +131,11 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 40~5|NH3|CCC(=O)Cl|CCC(N)=O||Cl 자리에 NH2를 넣으세요.|NH3가 C=O에 붙었다가 Cl이 떠나 amide가 돼요.
 41~1|DIBAH, −78 °C; H3O⁺|CCC(=O)OC|CCC=O|CCCO::LiAlH4를 쓸 때예요. DIBAH는 차갑게 한 번에서 멈춰요.|한 번만 줄어요.|ester가 aldehyde에서 멈춰요.
 41~2|LiAlH4; H2O|CCC(N)=O|CCCN|CCCO::N은 떠나지 않고 남아요.|O가 떠나고 N은 남아요.|amide의 C=O가 CH2가 되어 amine이에요.
-42~4|LDA; CH3I|CC(C)=O|CCC(C)=O|CC(C)(C)O::CH3I는 C=O가 아니라 alpha 탄소와 만나요.|alpha 탄소에 CH3를 붙이세요.|LDA가 alpha H를 떼고, enolate가 SN2로 CH3와 이어져요.
+42~4|LDA; CH3I|CC(C)=O|CCC(C)=O|CC(C)(C)O::CH3I는 C=O가 아니라 α-탄소와 만나요.|α-탄소에 CH3를 붙이세요.|LDA가 alpha H를 떼고, enolate가 SN2로 CH3와 이어져요.
 42~1|Br2, PBr3; H2O|CCC(=O)O|CC(Br)C(=O)O|BrCCC(=O)O::beta 자리예요. COOH의 바로 옆이에요.|COOH 바로 옆이에요.|Hell–Volhard–Zelinskii 반응은 alpha 자리에 Br을 붙여요.
-43~1|NaOH, cold|CC=O|CC(O)CC=O|CC=CC=O::가열했을 때의 생성물이에요.|같은 분자 둘을 이으세요.|한쪽의 alpha 탄소가 다른 쪽의 C=O에 붙어 OH와 CHO를 함께 가져요.
+43~1|NaOH, cold|CC=O|CC(O)CC=O|CC=CC=O::가열했을 때의 생성물이에요.|같은 분자 둘을 이으세요.|한쪽의 α-탄소가 다른 쪽의 C=O에 붙어 OH와 CHO를 함께 가져요.
 43~2|NaOH, heat|CC=O|CC=CC=O|CC(O)CC=O::여기서 멈추지 않아요. 가열하면 물이 빠져요.|aldol이 된 뒤 물이 빠져요.|물이 빠져 C=C와 C=O가 이어진 enone이 돼요.
-44~0|NaOCH2CH3; H3O⁺|CC(=O)OCC|CC(=O)CC(=O)OCC||같은 ester 둘을 잇고 OCH2CH3 하나를 떼세요.|alpha 탄소가 다른 ester의 C=O를 공격하고 ethoxide가 떠나 beta-keto ester가 돼요.
+44~0|NaOCH2CH3; H3O⁺|CC(=O)OCC|CC(=O)CC(=O)OCC||같은 ester 둘을 잇고 OCH2CH3 하나를 떼세요.|α-탄소가 다른 ester의 C=O를 공격하고 ethoxide가 떠나 beta-keto ester가 돼요.
 45~3|Br2, NaOH|CCC(N)=O|CCN|CCCN::탄소 수가 그대로예요. C=O의 탄소가 CO2로 빠져요.|탄소가 하나 줄어요.|Hofmann 자리옮김이에요. C=O의 탄소가 CO2로 나가요.
 45~2|CH3NH2; NaBH4|CC(C)=O|CC(C)NC|CC(C)=NC::imine까지는 맞아요. NaBH4가 C=N을 환원해요.|C=N이 된 뒤 H가 붙어요.|reductive amination이에요. imine이 줄어 2차 amine이 돼요.`.split('\n').forEach((l,n)=>{const[h,rx,start,target,tr,hint,solution,own]=l.split('|'),[t,card]=h.split('~').map(Number),[qe,qk]=(own||'').split('='),traps=(tr||'').split(';;').filter(Boolean).map(x=>x.split('::'));
   act(t,{g:'xd',type:'draw',key:'rx'+n,rx,start,target,traps,question:qe||`Edit the structure into the major product with ${rx.replaceAll(';',', then')}.`,ko:qk||`${rx.replaceAll(';',', 그다음')}와 반응했을 때의 주생성물로 그림을 고치세요.`,hint,solution,card})});
@@ -147,7 +147,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 30~1|Turn propene into propanal.|propene을 propanal로 바꾸세요.|CC=C|CCC=O|BH3, then H2O2 ; PCC|H3O⁺ ; H2CrO4|C=O가 사슬 끝에 있어야 해요.|OH를 끝 탄소에 붙인 뒤, PCC로 aldehyde에서 멈춰요.
 30~1|Turn propene into propanone.|propene을 propanone으로 바꾸세요.|CC=C|CC(C)=O|H3O⁺ ; H2CrO4|BH3, then H2O2 ; H2, Pd|OH가 가운데에 있어야 해요.|물을 Markovnikov 자리에 붙여 2차 alcohol을 만들고 산화해요.
 30~2|Turn ethanol into ethyl methyl ether.|ethanol을 ethyl methyl ether로 바꾸세요.|CCO|CCOC|Na ; CH3Br|H2SO4 ; PCC|먼저 alkoxide를 만드세요.|Na로 ethoxide를 만들고 CH3Br과 SN2를 해요. Williamson ether 합성이에요.
-35~5|Turn benzene into m-bromonitrobenzene.|benzene을 m-bromonitrobenzene으로 바꾸세요.|C1=CC=CC=C1|BrC1=CC([N+]([O-])=O)=CC=C1|HNO3, H2SO4 ; Br2, FeBr3|Fe, HCl ; KMnO4|meta로 보내는 기를 먼저 붙이세요.|NO2가 먼저 있어야 Br을 meta로 보내요. Br을 먼저 붙이면 ortho와 para가 돼요.
+35~5|Turn benzene into m-bromonitrobenzene.|benzene을 m-bromonitrobenzene으로 바꾸세요.|C1=CC=CC=C1|BrC1=CC([N+]([O-])=O)=CC=C1|HNO3, H2SO4 ; Br2, FeBr3|Fe, HCl ; KMnO4|meta로 보내는 가지를 먼저 붙이세요.|NO2가 먼저 있어야 Br을 meta로 보내요. Br을 먼저 붙이면 ortho와 para가 돼요.
 35~5|Turn toluene into p-nitrobenzoic acid.|toluene을 p-nitrobenzoic acid로 바꾸세요.|CC1=CC=CC=C1|OC(=O)C1=CC=C([N+]([O-])=O)C=C1|HNO3, H2SO4 ; KMnO4|Br2, FeBr3 ; H2, Pd|CH3가 para로 보내는 동안 붙이세요.|CH3가 있을 때 NO2를 para에 붙이고, 그다음 CH3를 COOH로 산화해요.
 35~5|Turn benzene into butylbenzene without rearrangement.|benzene을 자리옮김 없이 butylbenzene으로 바꾸세요.|C1=CC=CC=C1|CCCCC1=CC=CC=C1|CH3CH2CH2COCl, AlCl3 ; H2, Pd|CH3(CH2)3Cl, AlCl3 ; KMnO4|acylation으로 사슬을 붙이세요.|acyl로 붙이면 자리옮김이 없고, C=O는 H2와 Pd로 CH2가 돼요.
 36~1|Turn bromoethane into propan-1-ol.|bromoethane을 propan-1-ol로 바꾸세요.|CCBr|CCCO|Mg, ether ; CH2=O ; H3O⁺|H2O ; CH3CHO|탄소가 하나 늘어야 해요.|Grignard 시약을 만들어 formaldehyde에 붙이고, 마지막에 산을 넣어요.
@@ -174,12 +174,12 @@ const MECHS=[];{const EN={'양성자 이동':'a proton transfer','HBr 첨가':'H
   add(30,3,'epoxide 열기','base-promoted epoxide opening',{p:'OH⁻가 덜 붐비는 CH₂를 공격하고, C–O 결합의 전자가 O로 가며 고리가 열려요.',A:[['HO⁻',50,100],['CH₂',140,88],['CHCH₃',222,88],['O',178,32]],B:[[1,2],[1,3],[2,3]],R:[[0,1,24],[[1,3],3,-20]]},{p:'생긴 O⁻가 물의 H를 받아 OH가 돼요.',A:[['HOCH₂',70,92],['CHCH₃',152,92],['O⁻',152,34],['H',216,34],['OH',274,34]],B:[[0,1],[1,2],[3,4]],R:[[2,3,-20],[[3,4],4,-20]]});
   add(31,3,'Diels–Alder 반응','the Diels–Alder reaction',{p:'화살표 셋이 동그랗게 돌아요. 새 σ 결합 둘과 가운데 새 π 결합이 한꺼번에 생겨요.',A:[['CH₂',92,20],['CH',52,44],['CH',52,84],['CH₂',92,108],['CH₂',188,92],['CH₂',188,36]],B:[[0,1,2],[1,2],[2,3,2],[4,5,2]],R:[[[0,1],[1,2],-18],[[2,3],4,22],[[4,5],0,24]],alt:[[[[2,3],[1,2]],[[0,1],5],[[4,5],3]]]});
   add(36,0,'NaBH₄ 환원','reduction of acetone by NaBH4',{p:'B–H 결합의 전자가 H를 데리고 C=O 탄소로 가고, π 전자는 O로 올라가요.',A:[['H₃B⁻',44,78],['H',104,78],['C(CH₃)₂',196,78],['O',196,22]],B:[[0,1],[2,3,2]],R:[[[0,1],2,-26],[[2,3],3,20]]},{p:'O⁻가 물의 H를 받아 alcohol이 돼요.',A:[['(CH₃)₂CH',90,92],['O⁻',90,34],['H',166,34],['OH',226,34]],B:[[0,1],[2,3]],R:[[1,2,-20],[[2,3],3,-20]]});
-  add(37,4,'cyanohydrin 만들기','cyanohydrin formation',{p:'CN⁻의 탄소 쪽 전자쌍이 C=O 탄소를 공격하고 π 전자는 O로 가요.',A:[['⁻CN',64,88],['CHCH₃',168,88],['O',168,28]],B:[[1,2,2]],R:[[0,1,24],[[1,2],2,20]]},{p:'O⁻가 HCN의 H를 받고 CN⁻가 다시 나와요.',A:[['NCCHCH₃',88,92],['O⁻',88,34],['H',166,34],['CN',228,34]],B:[[0,1],[2,3]],R:[[1,2,-20],[[2,3],3,-20]]});
+  add(37,4,'cyanohydrin 만들기','cyanohydrin formation',{p:'CN⁻의 탄소 쪽 전자쌍이 C=O 탄소를 공격하고 π 전자는 O로 가요.',A:[['⁻CN',64,88],['CHCH₃',168,88],['O',168,28]],B:[[1,2,2]],R:[[0,1,24],[[1,2],2,20]]},{p:'O⁻가 HCN의 H를 받고 CN⁻이 다시 나와요.',A:[['NCCHCH₃',88,92],['O⁻',88,34],['H',166,34],['CN',228,34]],B:[[0,1],[2,3]],R:[[1,2,-20],[[2,3],3,-20]]});
   add(40,1,'acid chloride와 물의 반응','attack of water on acetyl chloride',{p:'물의 lone pair가 C=O 탄소를 공격하고 π 전자는 O로 가요.',A:[['H₂O',58,84],['C',156,84],['O',156,24],['Cl',220,84],['CH₃',156,118]],B:[[1,2,2],[1,3],[1,4]],R:[[0,1,24],[[1,2],2,20]]},{p:'O⁻의 전자쌍이 내려와 C=O가 되살아나고 Cl이 떠나요.',A:[['⁺OH₂',92,84],['C',156,84],['O⁻',156,24],['Cl',220,84],['CH₃',156,118]],B:[[0,1],[1,2],[1,3],[1,4]],R:[[2,[1,2],20],[[1,3],3,-22]]});
   add(41,0,'비누화','saponification of an ester',{p:'OH⁻가 C=O 탄소를 공격하고 π 전자는 O로 올라가요.',A:[['HO⁻',56,84],['C',150,84],['O',150,24],['OCH₃',218,84],['CH₃',150,118]],B:[[1,2,2],[1,3],[1,4]],R:[[0,1,24],[[1,2],2,20]]},{p:'C=O가 되살아나며 OCH₃가 떠나요.',A:[['HO',92,84],['C',150,84],['O⁻',150,24],['OCH₃',218,84],['CH₃',150,118]],B:[[0,1],[1,2],[1,3],[1,4]],R:[[2,[1,2],20],[[1,3],3,-24]]},{p:'떠난 OCH₃⁻가 산의 H를 떼어 가요. 이 단계는 되돌아가지 않아서 끝까지 가요.',A:[['CH₃O⁻',70,62],['H',150,62],['O',206,62],['COCH₃',264,62]],B:[[1,2],[2,3]],R:[[0,1,-24],[[1,2],2,-20]]});
   add(42,2,'enolate 만들기','enolate formation at the oxygen',{p:'염기가 alpha H를 떼고, C–H 전자가 C=C로, π 전자가 O로 가요. −가 산소에 머무는 그림이에요.',A:[['HO⁻',38,30],['H',100,30],['CH₂',146,88],['C',212,88],['CH₃',274,88],['O',212,28]],B:[[1,2],[2,3],[3,4],[3,5,2]],R:[[0,1,-20],[[1,2],[2,3],22],[[3,5],5,20]]});
   add(44,0,'Claisen 축합','the Claisen condensation',{p:'enolate의 탄소가 다른 ester의 C=O 탄소를 공격하고 π 전자는 O로 가요.',A:[['EtO₂CCH₂⁻',66,84],['C',174,84],['O',174,24],['OEt',238,84],['CH₃',174,118]],B:[[1,2,2],[1,3],[1,4]],R:[[0,1,24],[[1,2],2,20]]},{p:'C=O가 되살아나며 ethoxide가 떠나요. 여기가 aldol과 다른 점이에요.',A:[['EtO₂CCH₂',76,84],['C',160,84],['O⁻',160,24],['OEt',224,84],['CH₃',160,118]],B:[[0,1],[1,2],[1,3],[1,4]],R:[[2,[1,2],20],[[1,3],3,-24]]});
-  add(44,2,'Michael 반응','a Michael addition',{p:'enolate가 beta 탄소를 공격하고, C=C 전자가 한 칸 옮겨 가고, C=O 전자가 O로 가요. 화살표는 셋이에요.',A:[['Nu⁻',44,44],['CH₂',112,84],['CH',172,84],['C',232,84],['CH₃',292,84],['O',232,24]],B:[[1,2,2],[2,3],[3,4],[3,5,2]],R:[[0,1,-18],[[1,2],[2,3],-24],[[3,5],5,20]]});
+  add(44,2,'Michael 반응','a Michael addition',{p:'enolate가 β-탄소를 공격하고, C=C 전자가 한 칸 옮겨 가고, C=O 전자가 O로 가요. 화살표는 셋이에요.',A:[['Nu⁻',44,44],['CH₂',112,84],['CH',172,84],['C',232,84],['CH₃',292,84],['O',232,24]],B:[[1,2,2],[2,3],[3,4],[3,5,2]],R:[[0,1,-18],[[1,2],[2,3],-24],[[3,5],5,20]]});
   add(45,2,'amine의 alkylation','alkylation of ammonia',{p:'N의 lone pair가 CH₃를 뒤쪽에서 공격하고 Br이 떠나요.',A:[['H₃N',90,62],['CH₃',180,62],['Br',246,62]],B:[[1,2]],R:[[0,1,-26],[[1,2],2,-22]]},{p:'남아 있던 다른 NH₃가 H⁺를 떼면 amine이 돼요.',A:[['CH₃⁺NH₂',92,62],['H',164,62],['NH₃',238,62]],B:[[0,1]],R:[[2,1,24],[[0,1],0,22]]})}
 const mechQ=m=>{const n=m.ids.length,k=m.ids.reduce((a,i)=>a+ARW[i].st.R.length,0);return{g:'xm',type:'arrow',key:'mech'+m.ids[0],arw:m.ids[0],ids:m.ids,question:n>1?`Draw every step of ${m.en} with curved arrows.`:/resonance/.test(m.en)?`Draw the curved arrow${k>1?'s':''} that lead${k>1?'':'s'} to ${m.en}.`:`Draw the ${k>1?k+' ':''}curved arrow${k>1?'s':''} for ${m.en}.`,ko:/공명/.test(m.name)?`다른 공명 구조로 가는 굽은 화살표를 그리세요. (${m.name})`:`${m.name}의 ${n>1?`${n}단계를 처음부터 끝까지`:'전자 이동을'} 굽은 화살표로 그리세요.`,terms:[],hint:'전자가 있는 곳, 곧 lone pair나 결합에서 출발하세요.',solution:ARW[m.ids.at(-1)].st.p.replaceAll('*',''),card:Math.min(m.c,C[m.t].length-1),smiles:'',page:''}};
 MECHS.forEach(m=>act(m.t,mechQ(m)));

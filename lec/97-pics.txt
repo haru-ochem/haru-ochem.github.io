@@ -12,7 +12,7 @@
 3.3.2 f ~CC(C)CCC!*1::2번에 붙임 && ~CCC(C)CC!*2::3번에 붙임
 4.0.2 f @over:sigma::첫째 줄 && @over:pi::둘째 줄
 4.1.3 f ~CC=C::propene && ~CC#C::propyne
-4.2.1 f @bar:C–C,154;C=C,134;C≡C,120|pm
+4.2.1 f @bar:C–C,153;C=C,134;C≡C,120|pm
 4.2.2 f @bar:C–C,377;C=C,728;C≡C,965|::kJ/mol
 4.2.3 X CC=C ; HBr ; CC(Br)C ; π가 열리고 σ는 남음
 4.6.2 f @bar:σ 하나,377;π 하나,350|::C=C 728을 나눠 보면
@@ -124,7 +124,7 @@
 17.1.1 f @ep:20,출발;70,언덕;-20,도착::도착이 낮으면 ΔG는 −
 17.1.2 f @bar:C–C,377;C–H,421;O–H,440|::끊는 데 드는 kJ/mol
 17.1.3 F 끊는 결합의 값을 더해요 > 생기는 결합의 값을 더해요 > 앞에서 뒤를 빼요
-17.2.1 f @ep:20,출발;80,전이 상태;-10,도착
+17.2.1 f @ep:20,출발;80,전이상태;-10,도착
 17.2.2 f @ep:20,출발;80,언덕;-10,도착::출발에서 꼭대기까지
 17.2.3 f @ep:20,출발;80,촉매 없이;-10,도착 && @ep:20,출발;50,촉매로;-10,도착
 17.3.1 f @ep:0,출발;80,TS 1;45,중간체;60,TS 2;-15,도착
@@ -190,8 +190,8 @@
 23.7.0 f ~C#CCBr!!2=propargyl::삼중결합 옆
 24.0.1 f @hyb:sp::s가 반, 핵에 가까움
 24.0.2 f CC#[C-]::전자쌍이 핵 곁에 있어 덜 불안
-24.0.3 f @pka:H2O,16;HC≡CH,25;NH3,35;CH4,50
-24.1.0 f @pka:H2O,16;HC≡CH,25;NH3,35
+24.0.3 f @pka:H2O,16;HC≡CH,25;NH3,36;CH4,50
+24.1.0 f @pka:H2O,16;HC≡CH,25;NH3,36
 24.1.1 f @eq:HC≡CH, pKa 25|H2O, pKa 16|l
 24.3.0 X CC#[C-] + CBr ; SN2 ; CC#CC ; 뼈대가 커짐
 24.3.3 X CC#[C-] + CCBr ; SN2 ; CC#CCC ; alkylation
@@ -261,7 +261,7 @@
 30.5.2 f @mir:H,OH,CH3,CO2H::한쪽만 만들어짐
 31.2.3 f ~CCOCC::diethyl ether && ~C1CCOC1::THF
 32.0.1 f ~C=CC=C::네 탄소의 p가 나란히
-32.0.2 f @bar:C–C 보통,154;diene 가운데,147;C=C,134|pm
+32.0.2 f @bar:C–C 보통,153;diene 가운데,147;C=C,134|pm
 32.1.3 X C=CC=C ; HBr ; CC=CCBr ; 이중결합이 가운데로
 32.2.0 t 온도|많이 생기는 것 // 차가움|1,2 // 뜨거움|1,4
 32.2.1 f @ep:20,출발;55,낮은 언덕;5,찬 곳의 생성물::빨리 생기는 쪽
@@ -327,11 +327,11 @@
 38.6.1 f @angle:120::평평한 C=O
 38.0.2 X CCCO ; PCC ; CCC=O && CC(O)C ; H2CrO4 ; CC(C)=O
 38.1.1 f @m:39:2::붙는 순간 π 전자가 O로
-38.1.3 f CC(C)=[OH+]::H⁺가 붙은 C=O는 더 배고픔
+38.1.3 f CC(C)=[OH+]::H⁺가 붙은 C=O는 δ+가 더 큼
 38.3.1 f ~CC=O::가지 하나 && ~CC(C)=O::가지 둘, 더 막힘
 38.3.2 X CCC=O ; Ag+, NH3 ; CCC(=O)O ; 은거울이 생김
 38.3.3 t 물질|Tollens reagent // aldehyde|은거울이 생김 // ketone|그대로
-38.8.0 t 말|뜻 // cuprate|R2CuLi // electrophilicity|공격받는 정도 // enolization|alpha H를 떼는 일
+38.8.0 t 말|뜻 // cuprate|R2CuLi // electrophilicity|공격받는 정도 // enolization|α-H를 떼는 일
 38.4.3 X CC(O)C#N ; 물, 산, 가열 ; CC(O)C(=O)O && CC(O)C#N ; LiAlH4 ; CC(O)CN
 38.5.0 X CC=O ; CH3MgBr, 그다음 산 ; CC(C)O
 38.5.2 t 붙은 것|다시 나가나 // H⁻, R⁻|못 나감 // CN⁻, 물|나갈 수 있음
@@ -364,7 +364,7 @@
 41.1.2 f @m:41:2::먼저 붙고 && @m:42:2::그다음 떠남
 41.2.0 F Y가 잘 떠나나 > Y가 전자를 나눠 주나 > 둘을 합쳐 순서를 정해요
 41.2.1 f CC(=O)Cl::가장 활발함
-41.2.3 F acid chloride > 산 무수물 > ester > amide
+41.2.3 F acid chloride > acid anhydride > ester > amide
 41.4.0 X CC(=O)O ; CH3OH, H+ ; CC(=O)OC ; 물이 떠남
 41.4.3 X CC(=O)O + CN ; DCC ; CC(=O)NC ; 물을 DCC가 가져감
 41.8.0 t 이름|모양 // acetyl|CH3CO // propionyl|C2H5CO // benzoyl|C6H5CO
@@ -380,7 +380,7 @@
 42.4.1 f ~OC(=O)CCCCC(=O)O::adipic acid && ~NCCCCCCN::hexanediamine
 42.4.2 t 이름|재료 // nylon 66|탄소 6개 둘 // nylon 6|고리 하나
 42.5.0 f @bar:acid chloride,1800;ester,1735;amide,1650|
-42.5.1 f @bar:acid chloride,1800;산 무수물,1820;ester,1735;amide,1650|
+42.5.1 f @bar:acid chloride,1800;acid anhydride,1820;ester,1735;amide,1650|
 42.5.2 f @ir:1820s=C=O;1760s=C=O
 43.0.1 X CC(C)=O ; H+ 또는 HO− ; CC(O)=C ; enol
 43.0.3 F enol이 쓰여요 > keto가 다시 enol로 바뀌어요 > 끝까지 이어져요

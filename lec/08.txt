@@ -23,7 +23,7 @@ W 9-BBN|덩치 큰 borane|끝 alkyne에 한 번만 붙어 aldehyde로 가게 해
 W Sia2BH|덩치 큰 borane|disiamylborane이에요. 9-BBN과 하는 일이 같아요.|
 W keto|C=O가 있는 모습|enol의 짝이에요. 거의 언제나 이쪽이 편해요.|~CC(C)=O
 W tautomerization|H와 이중결합이 자리를 바꾸는 일|enol이 keto로 바뀌는 것이 대표예요.|~CC(C)=O
-= alkyne을 줄이는 세 길 | Three reductions | after:3
+= alkyne을 환원하는 세 길 | Three reductions | after:3
 - 어디서 멈출지 고를 수 있어요 :: 보통 Pd로 H2를 붙이면 alkane까지 단숨에 가요. *Lindlar catalyst*는 일부러 약하게 만든 Pd라 cis alkene에서 멈춰요. Na와 액체 NH3는 전자를 하나씩 주는 다른 길이라 trans alkene이 나와요.
 t 시약|멈추는 곳|모습 // H2, Pd/C|alkane|[~CCCC] // H2, Lindlar|cis alkene|[C/C=C\C] // Na, NH3|trans alkene|[C/C=C/C]
 Q but-2-yne에서 trans-but-2-ene을 얻으려면? ; Na, NH3 ; H2, Lindlar ; H2, Pd/C
@@ -32,10 +32,10 @@ W Lindlar|약하게 만든 Pd 촉매|alkyne을 cis alkene에서 멈추게 해요
 ## 24
 = 탄소 사슬을 늘리는 기술 | Making C–C bonds | after:-1
 - 가장 귀한 반응 :: 지금까지의 반응은 탄소 뼈대를 그대로 두고 옆만 바꿨어요. 이번에는 탄소와 탄소를 새로 이어요. 큰 분자를 만들려면 이것이 꼭 필요해요. 첫 번째 도구가 끝 alkyne이에요.
-X CC#C ; NaNH2 ; CC#[C-] ; acetylide && CC#[C-] ; CH3CH2Br ; CC#CCC ; Br⁻가 떠남
+X CC#C ; NaNH2 ; CC#[C-] ; acetylide && CC#[C-] ; CH3CH2Br ; CC#CCC ; Br⁻이 떠남
 - 왜 끝 H가 떨어질까 :: 끝 alkyne의 C–H는 pKa가 25예요. 보통 C–H가 50인 것에 견주면 아주 센 산이에요. 탄소가 sp라서 s의 몫이 50%, 남은 전자쌍이 핵 가까이 붙잡혀 편하기 때문이에요. 9단원의 O에 해당해요.
 f @bar:alkane C–H,50;alkene C–H,44;alkyne C–H,25|::pKa, 작을수록 센 산
-- 염기는 충분히 세야 :: OH⁻는 짝산이 16이라 25짜리를 못 떼요. *NaNH2*는 짝산이 35라 완전히 떼요. NaH도 돼요. alcohol이나 물이 섞여 있으면 거기부터 떼니 반드시 마른 용매를 써요.
+- 염기는 충분히 세야 :: OH⁻는 짝산이 16이라 25짜리를 못 떼요. *NaNH2*는 짝산이 36이라 완전히 떼요. NaH도 돼요. alcohol이나 물이 섞여 있으면 거기부터 떼니 반드시 마른 용매를 써요.
 Q 끝 alkyne을 acetylide로 만드는 염기는? ; NaNH2 ; NaOH ; NaHCO3
 ! 끝 alkyne의 H(pKa 25)를 NaNH2로 떼면 탄소 친핵체인 acetylide가 돼요. 1차 halide에 SN2로 이어 사슬을 늘려요.
 = 어떤 halide가 되나 | Limits of alkylation | after:3
@@ -48,16 +48,16 @@ X CC=C ; Br2 ; CC(Br)CBr && CC(Br)CBr ; NaNH2, 넘치게 ; CC#C
 Q acetylide와 2-bromo-2-methylpropane을 섞으면? ; 2-methylpropene ; 새 alkyne ; 반응 없음
 ! acetylide는 methyl과 1차 halide에만 이어져요. 2차와 3차에서는 E2가 일어나요.
 W deprotonation|H⁺를 떼는 일|염기가 하는 일이에요.|C#[C-]
-W alkylate|알킬기를 붙이다|탄소 조각을 새로 이어 붙이는 일이에요.|~CC#CCC
+W alkylate|alkyl group을 붙이다|탄소 조각을 새로 이어 붙이는 일이에요.|~CC#CCC
 W quantitatively|거의 남김없이|100%에 가깝게 진행된다는 뜻이에요.|
 ## 25
 = 전자가 하나씩 움직이는 세계 | One electron at a time | after:-1
-- 짝을 잃은 전자 :: 결합이 끊어질 때 전자를 하나씩 나눠 가지면 짝 없는 전자를 가진 조각이 둘 생겨요. 이것이 *radical*이에요. 전하는 없지만 짝을 찾으려고 아주 급하게 반응해요. 빛이나 열, peroxide가 시작을 도와줘요.
+- 짝을 잃은 전자 :: 결합이 끊어질 때 전자를 하나씩 나눠 가지면 짝 없는 전자가 있는 조각이 둘 생겨요. 이것이 *radical*이에요. 전하는 없지만 짝을 찾으려고 아주 급하게 반응해요. 빛이나 열, peroxide가 시작을 도와줘요.
 t 견줄 점|ion 반응|radical 반응 // 움직이는 전자|둘씩|하나씩 // 화살표|머리 둘|낚싯바늘, 머리 하나 // 시작|산, 염기|빛, 열, ROOR
 - 편한 차례는 carbocation과 같아요 :: radical도 전자가 7개라 모자라요. 그래서 이웃 탄소가 많을수록, 공명이 될수록 편해요. allyl과 benzyl이 가장 편하고 3차, 2차, 1차 차례예요.
 f @bar:CH3–H,439;1차 C–H,421;2차 C–H,410;3차 C–H,400;allyl C–H,370|::끊는 에너지, 작을수록 편한 radical
 Q 가장 편한 radical은? ; allyl ; 3차 ; 1차
-! radical은 짝 없는 전자 하나를 가져요. 편한 차례는 allyl·benzyl, 3차, 2차, 1차예요.
+! radical은 짝 없는 전자 하나가 있어요. 편한 차례는 allyl·benzyl, 3차, 2차, 1차예요.
 = 꼬리를 무는 세 단계 | Chain reaction | after:1
 - 시작, 이어짐, 끝 :: CH4와 Cl2에 빛을 쪼이면 시작돼요. 이어지는 단계에서 radical 하나가 쓰이고 하나가 새로 생겨서 수천 번 되풀이돼요. radical 둘이 만나면 끝나요.
 t 단계|radical의 수|예 // *initiation*|0에서 2로|Cl2가 빛에 끊어짐 // *propagation*|1에서 1로|Cl이 H를 뗌, CH3가 Cl2를 만남 // *termination*|2에서 0으로|radical 둘이 붙음
@@ -118,7 +118,7 @@ W Suzuki–Miyaura reaction|Pd로 고리를 잇는 반응|boronic acid와 halide
 W boronic acid|B(OH)2가 붙은 것|Suzuki 반응의 한쪽 재료예요.|OB(O)c1ccccc1
 ## 27
 = 네 길 가운데 하나 | Choosing among four paths | after:-1
-- 같은 재료, 네 가지 결말 :: halide에 무언가를 넣으면 SN1, SN2, E1, E2 네 가지가 모두 가능해요. 그중 무엇이 주로 일어나는지 고르는 것이 이 단원예요. 볼 것은 셋이에요. 기질이 몇 차인지, 시약이 어떤 성격인지, 온도와 용매예요.
+- 같은 재료, 네 가지 결말 :: halide에 무언가를 넣으면 SN1, SN2, E1, E2 네 가지가 모두 가능해요. 그중 무엇이 주로 일어나는지 고르는 것이 이 단원이에요. 볼 것은 셋이에요. 기질이 몇 차인지, 시약이 어떤 성격인지, 온도와 용매예요.
 F 이탈기가 붙은 탄소가 몇 차인지 세요 > 시약이 센 염기인지, 센 친핵체인지 봐요 > 덩치가 큰지 봐요 > 가열했으면 제거 쪽으로 기울어요
 - 시약을 네 무리로 :: 염기로 센 것과 친핵체로 센 것은 달라요. 두 가지를 따로 보면 네 무리로 나뉘어요. 이 표를 눈에 익히면 절반은 끝이에요.
 t 무리|예|주로 하는 일 // 센 친핵체, 약한 염기|I⁻, Br⁻, CN⁻, N3⁻, RS⁻|SN2 // 센 친핵체, 센 염기|OH⁻, CH3O⁻, CH3CH2O⁻|SN2나 E2 // 약한 친핵체, 센 염기|t-BuOK, DBU|E2 // 둘 다 약함|H2O, CH3OH, CH3CO2H|SN1, E1

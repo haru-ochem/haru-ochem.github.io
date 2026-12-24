@@ -7,7 +7,7 @@ for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.txt')).sort()){let t=nul
     if(m=l.match(/^## (\d+)$/)){t=+m[1]-1;T[t]??={add:[],rep:{}};co=null;mode='t';return}
     if(m=l.match(/^## course (\w+) \| (.+)$/)){const[a,b,c]=m[2].split('|').map(x=>x.trim());co=CO[m[1]]={t:a,d:b,m:c,L:[]};mode='c';return}
     if(l.startsWith('## pics')){mode='g';return}
-    if(mode==='g'&&!l.startsWith('##')){const a=l.match(/^(\d+)\.(\d+)\.(\d+) ([fXtF]) (.+)$/);if(!a)return bad(f,n,l);const v=a[5],o=a[4]==='f'?figs(v):a[4]==='X'?v.split('&&').map(x=>x.split(';').map(y=>y.trim())):a[4]==='t'?row(v):v.split(' > ').map(x=>x.trim());if(a[4]==='t'&&o.some(r=>r.length!==o[0].length))bad(f,n,'표 칸');PX.push([+a[1]-1,+a[2],+a[3],a[4],o]);return}
+    if(mode==='g'&&!l.startsWith('##')){const a=l.match(/^(\d+)\.(\d+)\.(\d+) ([fXtF]) (.+)$/);if(!a)return bad(f,n,l);const v=a[5],o=a[4]==='f'?figs(v):a[4]==='X'?v.split('&&').map(x=>x.trim().split(' ; ').map(y=>y.trim())):a[4]==='t'?row(v):v.split(' > ').map(x=>x.trim());if(a[4]==='t'&&o.some(r=>r.length!==o[0].length))bad(f,n,'표 칸');PX.push([+a[1]-1,+a[2],+a[3],a[4],o]);return}
     if(l.startsWith('## charge')){mode='h';return}
     if(mode==='h'&&!l.startsWith('##')){const a=l.split('|');if(a.length!==3)bad(f,n,l);CH.push([+a[0],a[1],a[2]]);return}
     if(l.startsWith('## lexicon')){mode='x';return}
@@ -24,7 +24,7 @@ for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.txt')).sort()){let t=nul
     if(k==='!'){card.p=v;return}if(k==='m'){card.m=figs(v);return}if(k==='R'){card.r=row(v);return}if(k==='T'){card.t=row(v);return}
     if(!pg)return bad(f,n,'쪽이 없음 '+l.slice(0,40));
     if(k==='f')pg.f=figs(v);else if(k==='t'){pg.t=row(v);if(pg.t.some(r=>r.length!==pg.t[0].length))bad(f,n,'표 칸 수가 다름 '+pg.t.map(r=>r.length))}
-    else if(k==='X')pg.X=v.split('&&').map(x=>x.split(';').map(y=>y.trim()));else if(k==='F')pg.F=v.split(' > ').map(x=>x.trim());else if(k==='N')pg[co?'name':'N']=v;else if(k==='r')pg.r=row(v);
+    else if(k==='X')pg.X=v.split('&&').map(x=>x.trim().split(' ; ').map(y=>y.trim()));else if(k==='F')pg.F=v.split(' > ').map(x=>x.trim());else if(k==='N')pg[co?'name':'N']=v;else if(k==='r')pg.r=row(v);
     else if(k==='Q'){const a=v.split(';').map(x=>x.trim());if(a.length<3)bad(f,n,'보기 부족');pg.ask=a}else if(k==='P'){pg.tap=v.split(';').map(x=>x.trim())}else if(k==='D')pg.deck=v;else if(k==='w')pg.w=row(v);else bad(f,n,'모르는 줄 '+l.slice(0,40))})}
 // 작은 화면(360×640)에서 넘치는 쪽은 둘로 나눔. split.json은 화면 검사로 만든 목록
 const SP=new Set(JSON.parse(fs.readFileSync(D+'split.json','utf8')));let cutN=0;

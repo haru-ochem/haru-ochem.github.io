@@ -26,7 +26,7 @@ triple bond|세 줄로 이어진 결합이에요. σ 하나와 π 둘이에요.|
 alkene|C=C가 있는 분자예요. 이름이 -ene으로 끝나요.|~CC=C
 alkyne|C≡C가 있는 분자예요. 이름이 -yne으로 끝나요.|~CC#C
 alkane|단일결합만 있는 탄화수소예요. 이름이 -ane으로 끝나요.|~CCC
-bond length|결합한 두 원자핵 사이의 거리예요. 줄이 많을수록 짧아요.|@bar:C–C,154;C=C,134;C≡C,120|pm
+bond length|결합한 두 원자핵 사이의 거리예요. 줄이 많을수록 짧아요.|@bar:C–C,153;C=C,134;C≡C,120|pm
 bond strength|결합을 끊는 데 드는 에너지예요. 줄이 많을수록 커요.|@bar:C–C,377;C=C,728;C≡C,965|
 orbital|전자가 들어 있는 방이에요. 하나에 둘까지 들어가요.|@orb:p
 hybridization|s와 p 방을 섞어 똑같은 방으로 만드는 것이에요.|@hyb:sp3
@@ -90,7 +90,7 @@ curved arrow|전자 2개가 가는 길을 그린 화살표예요.|
 nucleophile|전자쌍을 내주며 공격하는 쪽이에요. OH⁻, CN⁻ 같은 것이에요.|[OH-]
 electrophile|전자쌍을 받는 쪽이에요. δ+인 탄소나 H⁺예요.|@dip:C,Br
 mechanism|반응이 일어나는 차례를 전자의 길로 적은 것이에요.|@back
-nucleophilic attack|전자쌍을 가진 쪽이 탄소에 붙는 일이에요.|@back
+nucleophilic attack|전자쌍이 있는 쪽이 탄소에 붙는 일이에요.|@back
 loss of leaving group|이탈기가 결합 전자를 들고 떠나는 걸음이에요.|
 proton transfer|H⁺를 주고받는 걸음이에요. 아주 빨라요.|
 rearrangement|이웃의 H나 CH3가 옮겨 와 더 편한 carbocation이 되는 일이에요.|C[C+](C)C
@@ -100,7 +100,7 @@ substrate|공격을 받아 바뀌는 분자예요.|~CCBr
 backside attack|이탈기의 반대쪽에서 들어오는 공격이에요.|@back
 inversion|우산이 뒤집히듯 배열이 반대로 바뀌는 것이에요.|@back
 primary|이웃 탄소가 1개인 자리예요. 1°로도 적어요.|~CCBr!*1
-transition state|언덕 꼭대기의 순간 모습이에요. 잡을 수 없어요.|@ep:20,출발;80,전이 상태;-10,도착
+transition state|언덕 꼭대기의 순간 모습이에요. 잡을 수 없어요.|@ep:20,출발;80,전이상태;-10,도착
 carbocation|탄소에 +가 있는 이온이에요. 3차가 가장 편해요.|C[C+](C)C
 racemization|R과 S가 섞이는 일이에요. SN1에서 일어나요.|@flat:+
 solvent|반응물을 녹이는 액체예요.|~CO
@@ -161,7 +161,7 @@ acetylide anion|끝 H를 잃어 탄소가 −인 이온이에요. 탄소 친핵�
 sodium amide|NaNH2예요. 끝 alkyne의 H를 떼는 아주 센 염기예요.|[NH2-]
 acetylide|끝 H를 잃은 alkyne이에요. 1차 halide에 이어 붙여요.|CC#[C-]
 alkylation|탄소 가지를 새로 붙이는 반응이에요.|~CC#CCC
-radical|짝 없는 전자 하나를 가진 조각이에요.|
+radical|짝 없는 전자 하나가 있는 조각이에요.|
 homolysis|전자를 하나씩 나눠 가지며 끊어지는 것이에요.|
 initiation|radical이 처음 생기는 단계예요.|
 propagation|radical 하나가 쓰이고 하나가 생기며 이어지는 단계예요.|
