@@ -25,7 +25,7 @@
 - 사이트는 `main`에서 바로 열려요. 2026-12-23에 uosmk.github.io/ochem에서 옮겼어요(자산 앱과 주소를 나누려고). 이 조직에는 다른 앱을 올리지 않아요. `orgo-v7/README.md`의 설명과 달라요.
 - `orgo-v7/orgo_learning_hub_app.html`은 참고용 시안이에요. 앱에는 쓰지 않아요.
 - 되돌릴 곳: 버전 9는 이 저장소의 커밋 `5205416`, 버전 8은 옛 저장소(uosmk/ochem)의 커밋 `4297864`, 버전 7은 커밋 `9a81751`, 문제은행을 넣기 전 버전 6은 커밋 `0ffe115`예요.
-- 버전 10 자료를 다시 만드는 순서: `var/out.py go` → `mkvb.py` → `vfix.py` → `krfix.py`. 문제은행은 `remap` → `hint` → `qmisc` → `head2 go` → `figback go` → `onestep` → `tone` → `broken` → `krfix` → `exopt`. `head2`는 한 번만 돌려요.
+- 버전 10 자료를 다시 만드는 순서: `var/out.py go` → `mkvb.py` → `vfix.py` → `krfix.py`. 문제은행은 `remap` → `hint` → `qmisc` → `head2 go` → `figback go` → `onestep` → `tone` → `broken` → `krfix` → `exopt` → `remap2 go`. `head2`는 한 번만 돌려요.
 - 검사: `tools/v10/test/dev.py 종류 너비 높이 몫/전체`가 앱의 개발자 모드 길을 따라 화면(scr), 수업(les), 문제(q), 변형(v)을 모두 열어 봐요. `site.py`는 인터넷을 끊고, `mig11.py`는 버전 9 기록을 옮겨 확인해요.
 - 버전 10에서 찾은 결점과 고친 방법: `docs/v10-결점과-고친-것.md`
 - `lec/`, `tools/` 안의 폴더 위치는 작업 컴퓨터 기준이에요.
