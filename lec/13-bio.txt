@@ -1,0 +1,822 @@
+## 47
+= 당을 나누는 법 | Classifying carbohydrates
+- 탄소와 물처럼 생긴 이름 :: *carbohydrate*(탄수화물)는 분자식이 C6H12O6처럼 탄소와 물을 더한 꼴이라 붙은 이름이에요. 실제로 물이 붙어 있는 것은 아니에요. OH가 여럿이고 C=O가 하나 있는 분자예요.
+f O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO!*0::D-glucose의 열린 사슬. C=O는 하나
+- 몇 개로 쪼개지나 :: 더 작은 당으로 쪼개지지 않으면 *monosaccharide*(단당류)예요. 둘이 이어지면 *disaccharide*(이당류), 아주 많이 이어지면 *polysaccharide*(다당류)예요.
+t 이름|단당의 수|보기 // monosaccharide|1|glucose, fructose // disaccharide|2|설탕, 젖당 // polysaccharide|수백에서 수천|녹말, 셀룰로스
+- C=O의 자리와 탄소 수로 이름 붙이기 :: C=O가 끝에 있으면 *aldose*, 사슬 안에 있으면 *ketose*예요. 탄소 수는 tri, tetr, pent, hex로 적어요. 둘을 이어 aldohexose, ketohexose처럼 불러요.
+f O=C[C@H](O)[C@H](O)[C@H](O)CO::aldopentose, D-ribose && O=C(CO)[C@@H](O)[C@H](O)[C@H](O)CO::ketohexose, D-fructose
+Q 탄소 5개이고 CHO가 있는 당은? ; aldopentose ; ketopentose ; aldohexose
+! 당은 C=O 하나와 여러 OH로 된 분자예요. C=O의 자리로 aldose와 ketose를, 탄소 수로 pentose와 hexose를 나눠요.
+W carbohydrate|탄수화물|OH가 여럿 달린 aldehyde나 ketone, 그리고 그것이 이어진 분자예요.|
+W monosaccharide|단당류|더 작은 당으로 쪼개지지 않는 당이에요.|O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO
+W aldose|CHO가 있는 당|C1이 CHO예요.|O=C[C@H](O)[C@H](O)[C@H](O)CO
+W ketose|사슬 안에 C=O가 있는 당|대개 C2가 C=O예요.|O=C(CO)[C@@H](O)[C@H](O)[C@H](O)CO
+= Fischer 그림 읽기 | Fischer projections
+- 십자가 하나가 입체중심이에요 :: 당은 입체중심이 여럿이라 쐐기로 그리면 복잡해요. *Fischer projection*은 십자 모양으로 줄여 그려요. 가로줄은 나를 향해 앞으로, 세로줄은 뒤로 가요. 가운데 만나는 점이 탄소예요.
+f @fis:CHO|H,OH|CH2OH::십자로 그린 것 && O=C[C@H](O)CO::쐐기로 그린 같은 분자
+- 돌려도 되는 것, 안 되는 것 :: 종이 위에서 180° 돌리면 가로는 가로, 세로는 세로라 같은 분자예요. 90° 돌리면 앞뒤가 바뀌어 거울상이 돼요. 종이에서 들어 뒤집는 것도 안 돼요.
+r 180° 돌리기|같은 분자 // 90° 돌리기|거울상 // 두 가지를 한 번 맞바꾸기|거울상 // 두 번 맞바꾸기|같은 분자
+- R과 S를 바로 읽기 :: 가장 낮은 순위(대개 H)가 가로줄에 있으면 앞을 보고 있어요. 그래서 1, 2, 3을 따라 돌린 방향의 반대로 읽어요. 세로줄에 있으면 보이는 대로 읽어요.
+F 네 가지에 순위를 매겨요 > 1, 2, 3을 따라 도는 방향을 봐요 > H가 가로줄이면 결과를 뒤집어요 > 오른쪽 돌기는 R, 왼쪽 돌기는 S예요
+- D-glyceraldehyde로 해 보기 :: OH가 1, CHO가 2, CH2OH가 3이에요. 오른쪽 OH에서 위의 CHO, 아래의 CH2OH로 가면 왼쪽으로 돌아요. H가 가로줄이라 뒤집으면 R이에요.
+f @fis:CHO|H,OH|CH2OH::OH, CHO, CH₂OH 차례
+Q Fischer 그림에서 앞으로 나온 줄은? ; 가로줄 ; 세로줄 ; 둘 다 평평하다
+! 가로는 앞, 세로는 뒤예요. H가 가로줄에 있으면 읽은 방향을 뒤집어요.
+W Fischer projection|십자 모양 투영|가로줄은 앞, 세로줄은 뒤로 가는 그림이에요.|@fis:CHO|H,OH|CH2OH
+= D 당과 L 당 | D and L sugars
+- 맨 아래 십자 하나만 봐요 :: 사슬을 C=O가 위로 오게 세워요. C=O에서 가장 먼 입체중심의 OH가 오른쪽이면 *D sugar*, 왼쪽이면 *L sugar*예요. 자연의 당은 거의 모두 D예요.
+f @fis:CHO|H,OH|HO,H|H,OH|H,OH|CH2OH|4::D-glucose && @fis:CHO|HO,H|H,OH|HO,H|HO,H|CH2OH|4::L-glucose
+- 거울상은 모두 뒤집어요 :: L-glucose는 D-glucose의 거울상이에요. 맨 아래만 바꾼 것이 아니라 네 자리를 모두 뒤집은 것이에요. 맨 아래 하나만 바꾸면 다른 이름의 당(L-idose)이 돼요.
+- D는 빛의 방향이 아니에요 :: D와 L은 모양을 부르는 이름이에요. 빛을 오른쪽으로 돌리면 (+), 왼쪽이면 (−)로 따로 적어요. D-glucose는 (+), D-fructose는 (−)예요.
+Q 맨 아래 입체중심의 OH가 왼쪽이면? ; L 당 ; D 당 ; (−) 당
+! C=O에서 가장 먼 입체중심의 OH가 오른쪽이면 D예요. 빛을 돌리는 방향과는 관계없어요.
+W D sugar|맨 아래 입체중심의 OH가 오른쪽인 당|자연의 당은 거의 이쪽이에요.|@fis:CHO|H,OH|CH2OH
+W L sugar|맨 아래 입체중심의 OH가 왼쪽인 당|D 당의 거울상이에요.|@fis:CHO|HO,H|CH2OH
+= aldose 가족 | The aldose family
+- 입체중심의 수로 세어요 :: aldohexose는 C2, C3, C4, C5가 입체중심이라 2⁴ = 16가지예요. 그 가운데 D 당이 8, L 당이 8이에요. aldopentose는 셋이라 8가지, 그중 D 당은 4가지예요.
+t 종류|입체중심|모두|D 당 // aldotetrose|2|4|2 // aldopentose|3|8|4 // aldohexose|4|16|8
+- 꼭 알아 둘 셋 :: D-ribose는 OH가 모두 오른쪽이에요. D-glucose는 왼쪽이 C3 하나뿐이에요. D-galactose는 여기서 C4까지 왼쪽이에요.
+f @fis:CHO|H,OH|H,OH|H,OH|CH2OH::D-ribose && @fis:CHO|H,OH|HO,H|H,OH|H,OH|CH2OH::D-glucose && @fis:CHO|H,OH|HO,H|HO,H|H,OH|CH2OH::D-galactose
+- 딱 한 자리만 다르면 epimer :: 입체중심이 여럿인데 한 자리만 다른 두 분자를 *epimer*라고 해요. mannose는 glucose의 C2 epimer, galactose는 C4 epimer예요. 거울상이 아니니 녹는점도 맛도 달라요.
+f @fis:CHO|H,OH|HO,H|H,OH|H,OH|CH2OH|1::D-glucose && @fis:CHO|HO,H|HO,H|H,OH|H,OH|CH2OH|1::D-mannose
+Q D-glucose와 D-galactose는 어떤 사이? ; C4 epimer ; 거울상 ; 구조 이성질체
+! aldohexose는 16가지예요. 한 자리만 다른 것끼리는 epimer예요. mannose는 C2, galactose는 C4가 glucose와 달라요.
+W epimer|입체중심 하나만 다른 이성질체|diastereomer 가운데 한 자리만 다른 짝이에요.|
+W D-galactose|glucose의 C4 epimer|젖당의 반쪽이에요.|O=C[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO
+W D-mannose|glucose의 C2 epimer|OH 하나의 방향만 달라요.|O=C[C@@H](O)[C@@H](O)[C@H](O)[C@H](O)CO
+= 고리로 닫히기 | Cyclic hemiacetals
+- 제 OH로 제 C=O를 붙들어요 :: alcohol은 aldehyde에 붙어 hemiacetal이 돼요. 당은 한 분자 안에 둘 다 있어서 스스로 고리로 닫혀요. glucose는 C5의 OH가 C1에 붙어 육각 고리가 돼요.
+X OCC(O)C(O)C(O)C(O)C=O ; 스스로 ; OCC1OC(O)C(O)C(O)C1O
+- 육각은 pyranose, 오각은 furanose :: 고리 안에 O가 하나 들어가요. 육각 고리 당을 *pyranose*, 오각 고리 당을 *furanose*라고 해요. 물속의 glucose는 거의 모두 pyranose이고 열린 사슬은 0.1%도 안 돼요.
+f OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O::pyranose, 육각 && OC[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O::furanose, 오각
+- C1에 새 입체중심이 생겨요 :: 평평하던 C1에 OH가 위나 아래로 놓일 수 있어요. 이 탄소를 *anomeric center*, 여기만 다른 두 고리를 *anomer*라고 해요. D 당에서 C1의 OH가 CH2OH와 반대쪽이면 α, 같은 쪽이면 β예요.
+f OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O::α: OH가 반대쪽 && OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O::β: OH가 같은 쪽
+- anomeric 탄소를 찾는 법 :: 산소 둘과 붙은 탄소를 찾으세요. 고리의 O와 OH(또는 OR)가 함께 붙은 탄소는 그 하나뿐이에요.
+Q 고리 당에서 산소 둘과 붙은 탄소는? ; anomeric 탄소 ; C5 ; CH2OH의 탄소
+! 당은 스스로 hemiacetal이 되어 고리로 닫혀요. 이때 C1이 새 입체중심이 되어 α와 β로 나뉘어요.
+W pyranose|육각 고리 당|고리에 C 다섯과 O 하나가 있어요.|OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O
+W furanose|오각 고리 당|고리에 C 넷과 O 하나가 있어요.|OC[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O
+W anomeric center|고리가 닫히며 새로 생긴 입체중심|산소 둘과 붙은 탄소예요. aldose는 C1, ketose는 C2예요.|
+W anomer|anomeric center만 다른 두 고리|α와 β로 불러요.|OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O
+= 물속에서 바뀌는 α와 β | Mutarotation
+- 열렸다 다시 닫혀요 :: 순수한 α를 물에 녹이면 빛을 돌리는 각도가 서서히 바뀌다가 멈춰요. 고리가 열려 사슬이 되고, 다시 닫힐 때 α나 β가 되기 때문이에요. 이것을 *mutarotation*이라고 해요.
+F α 고리에서 C1의 hemiacetal이 열려요 > C1이 평평한 CHO가 돼요 > C5의 OH가 위나 아래에서 붙어요 > α와 β가 섞인 평형이 돼요
+- glucose의 숫자 :: α의 회전은 +112.2, β는 +18.7이에요. 어느 쪽에서 시작해도 +52.6에서 멈춰요. 이때 α가 37%, β가 63%예요. β가 더 많은 까닭은 다음 수업에서 나와요.
+t |[α]D|평형에서의 비율 // α|+112.2|37% // β|+18.7|63% // 섞인 것|+52.6|100%
+- 비율은 이렇게 구해요 :: α의 비율을 x라고 하면 112.2x + 18.7(1 − x) = 52.6이에요. 풀면 x = 0.36쯤이에요. 두 값 사이에서 어디쯤인지를 보는 것뿐이에요.
+Q 순수한 β를 물에 녹이면? ; α가 생겨 섞인다 ; 그대로 β만 있다 ; L 당이 된다
+! 물속에서 고리는 열렸다 닫히며 α와 β가 섞여요. glucose는 β가 63%예요.
+W mutarotation|α와 β가 서로 바뀌며 회전 각도가 변하는 일|hemiacetal이 열렸다 다시 닫히며 일어나요.|
+= 의자로 본 glucose | Chair forms of sugars
+- 큰 가지가 모두 옆으로 :: 육각 고리 당도 cyclohexane처럼 의자 모양이에요. β-D-glucopyranose는 OH 넷과 CH2OH가 모두 equatorial이에요. 그래서 aldohexose 가운데 가장 편하고 자연에 가장 많아요.
+f @chs:eeee::β-D-glucopyranose. 모두 equatorial && @chs:aeee::α-D-glucopyranose. C1의 OH만 axial
+- 하나씩 바꿔 보기 :: glucose를 기준으로 외우면 나머지는 한 자리만 고치면 돼요. axial이 되는 자리만 기억하세요.
+t 당|axial인 OH // β-D-glucose|없음 // α-D-glucose|C1 // β-D-mannose|C2 // β-D-galactose|C4
+- 그래서 β가 더 많아요 :: α는 C1의 OH가 axial이라 조금 불편해요. 물속에서 β가 63%인 까닭이에요. 평평한 고리 그림에서는 안 보이고 의자를 그려야 보여요.
+f @chs:eaee::β-D-mannose && @chs:eeea::β-D-galactose
+Q β-D-galactopyranose에서 axial인 OH는? ; C4 ; C1 ; 없다
+! β-D-glucopyranose는 큰 가지가 모두 equatorial이라 가장 편해요. 다른 당은 여기서 다른 자리만 axial이에요.
+W beta-D-glucopyranose|모두 equatorial인 glucose|셀룰로스를 이루는 단위예요.|@chs:eeee
+= 문제에 나오는 말 | Words you will meet
+- 당 문제의 말 :: 이름 끝이 -ose면 당이에요. pyran과 furan은 고리의 크기를, D와 L은 맨 아래 자리를 말해요.
+t 말|뜻 // hexose|탄소 6개인 당 // pentose|탄소 5개인 당 // open-chain form|열린 사슬 모습 // hemiacetal carbon|OH와 OR이 함께 붙은 탄소 // haworth projection|고리를 납작하게 눕혀 그린 그림
+! -ose는 당, pyranose는 육각, furanose는 오각이에요.
+## 48
+= OH가 하는 일 | Esters and ethers of sugars
+- alcohol처럼 반응해요 :: 당의 OH는 보통 alcohol과 같아요. acetic anhydride와 pyridine을 넉넉히 쓰면 모든 OH가 acetate ester가 돼요. C1의 OH도 함께 바뀌어요.
+X OCC1OC(O)C(O)C(O)C1O ; (CH3CO)2O, pyridine ; CC(=O)OCC1OC(OC(C)=O)C(OC(C)=O)C(OC(C)=O)C1OC(C)=O ; OH 다섯이 모두
+- ether로 막을 때는 순하게 :: CH3I와 Ag2O를 쓰면 모든 OH가 OCH3가 돼요. 센 염기를 쓰면 당이 부서지기 쉬워 약한 Ag2O를 써요.
+- 왜 바꾸나 :: OH가 여럿이면 물에만 녹고 결정이 잘 안 돼요. ester나 ether로 바꾸면 유기 용매에 녹아 다루기 쉬워요.
+Q glucose 고리에 acetyl group은 몇 개까지 붙을까요? ; 5개 ; 4개 ; 6개
+! 당의 OH는 alcohol이라 acetic anhydride로 ester, CH3I와 Ag2O로 ether가 돼요.
+W Ag2O|순한 염기 노릇을 하는 산화 은|당의 OH를 ether로 바꿀 때 CH3I와 함께 써요.|
+= C1에 이음매 만들기: glycoside | Glycosides
+- hemiacetal에서 acetal로 :: 당에 alcohol과 산을 넣으면 C1의 OH만 OR로 바뀌어요. 이렇게 생긴 acetal을 *glycoside*라고 해요. 다른 OH는 그대로예요.
+X OCC1OC(O)C(O)C(O)C1O ; CH3OH, HCl ; COC1OC(CO)C(O)C(O)C1O ; C1만
+- 왜 C1만일까 :: C1의 OH가 물로 떠나면 옆에 있는 고리 O가 전자를 내줘 +를 붙들어 줘요. 다른 탄소에는 그런 O가 없어요.
+F 산이 C1의 OH에 H⁺를 붙여요 > 물이 떠나고 고리 O가 +를 나눠 가져요 > CH3OH가 C1에 붙어요 > H⁺가 떨어지면 glycoside예요
+- 잠긴 문 :: glycoside는 acetal이라 중성이나 염기에서 열리지 않아요. mutarotation도 없고 Tollens 시약과도 반응하지 않아요. 묽은 산이나 효소가 다시 당과 alcohol로 쪼개요.
+- 원하는 이음매를 고를 때 :: *Koenigs–Knorr reaction*은 C1에 Br을 둔 acetyl glucose와 alcohol을 Ag2O로 이어요. 옆 C2의 acetate가 아래쪽을 먼저 막아 주어 β glycoside가 나와요.
+Q glycoside는 어떤 작용기? ; acetal ; hemiacetal ; ester
+! C1의 OH만 OR로 바뀐 acetal이 glycoside예요. 산이나 효소가 있어야 다시 열려요.
+W glycoside|C1이 OR로 막힌 당|당의 acetal이에요. 식물의 색소와 약에 많아요.|CO[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O
+W Koenigs–Knorr reaction|C1의 Br을 OR로 바꾸는 반응|β glycoside를 골라 만들어요.|
+= CHO의 환원과 산화 | Reduction and oxidation
+- 고리인데 왜 CHO 반응을 하나 :: 열린 사슬은 아주 조금뿐이에요. 하지만 그것이 반응해 없어지면 평형이 다시 채워 줘요. 그래서 결국 모두 반응해요.
+- 줄이면 alditol :: NaBH4는 CHO를 CH2OH로 바꿔요. 이렇게 생긴 polyalcohol을 *alditol*이라고 해요. D-glucose의 alditol은 껌에 쓰는 sorbitol이에요.
+X OCC(O)C(O)C(O)C(O)C=O ; NaBH4, H2O ; OCC(O)C(O)C(O)C(O)CO ; sorbitol
+- 산화는 세기에 따라 두 가지 :: 물에 녹인 Br2는 약해서 CHO만 COOH로 바꿔요. 따뜻한 묽은 HNO3는 양 끝을 모두 COOH로 바꿔요. 몸속 효소는 거꾸로 CH2OH만 COOH로 바꾸기도 해요.
+t 시약|바뀌는 곳|생기는 것 // NaBH4|CHO → CH2OH|alditol // Br2, H2O|CHO → COOH|aldonic acid // HNO3, 데움|양 끝 모두 COOH|aldaric acid // 효소|CH2OH → COOH|uronic acid
+- 대칭이 되면 빛을 안 돌려요 :: 양 끝이 같아지면 가운데에 거울면이 생길 수 있어요. D-galactose를 HNO3로 산화하면 meso라 빛을 돌리지 않아요. 이것으로 어떤 당인지 가려내요.
+f @fis:CHO|H,OH|HO,H|HO,H|H,OH|CH2OH::D-galactose && @fis:COOH|H,OH|HO,H|HO,H|H,OH|COOH::양 끝이 같아 meso
+Q CHO만 COOH로 바꾸는 것은? ; Br2, H2O ; HNO3 ; NaBH4
+! NaBH4는 alditol, Br2 물은 aldonic acid, HNO3는 양 끝이 COOH인 aldaric acid를 줘요.
+W alditol|CHO가 CH2OH가 된 당|sorbitol처럼 끝이 모두 CH2OH예요.|OCC(O)C(O)C(O)C(O)CO
+W aldonic acid|CHO만 COOH가 된 당|약한 산화제 Br2로 만들어요.|OCC(O)C(O)C(O)C(O)C(=O)O
+W aldaric acid|양 끝이 COOH인 당|HNO3로 만들어요.|OC(=O)C(O)C(O)C(O)C(O)C(=O)O
+W uronic acid|CH2OH만 COOH가 된 당|몸속에서 효소가 만들어요.|O=CC(O)C(O)C(O)C(O)C(=O)O
+= 환원당 | Reducing sugars
+- 은거울을 만드는 당 :: Tollens 시약의 Ag⁺를 은으로 환원하는 당을 *reducing sugar*(환원당)라고 해요. 당은 산화되고 상대를 환원해요. 열려서 CHO를 내놓을 수 있어야 해요.
+- 판단은 하나만 :: 분자 안에 OH와 OR이 함께 붙은 탄소, 곧 hemiacetal이 있나요? 있으면 환원당, 모두 OR 둘로 막혀 있으면 아니에요.
+f OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O::hemiacetal이 있음: 환원당 && CO[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O::acetal뿐: 아님
+- ketose도 환원당이에요 :: fructose에는 CHO가 없지만 Tollens 시약은 염기성이에요. 염기 속에서 enol을 거쳐 C=O가 C1로 옮겨 가 aldose가 돼요. 그래서 양성으로 나와요.
+F 염기가 fructose의 C1 H를 떼요 > C1과 C2에 OH가 달린 enediol이 돼요 > H⁺가 C2로 가면 C1이 CHO가 돼요
+Q 환원당이 아닌 것은? ; methyl glucoside ; glucose ; fructose
+! hemiacetal이 남아 있으면 환원당이에요. fructose도 염기에서 enediol을 거쳐 반응해요.
+W reducing sugar|환원당|Tollens 시약에서 은거울을 만드는 당이에요.|
+W enediol|C=C의 두 탄소에 OH가 하나씩 달린 것|ketose와 aldose가 서로 바뀔 때 거쳐요.|OC=C(O)C
+= 사슬 늘리고 줄이기 | Changing chain length
+- 하나 늘리기: Kiliani–Fischer :: CHO에 HCN을 붙이면 탄소가 하나 늘어요. CN을 imine으로 줄이고 물로 바꾸면 새 CHO예요. 원래 C1은 새 입체중심이 되어 C2 epimer 둘이 함께 나와요.
+F HCN이 CHO에 붙어 cyanohydrin이 돼요 > H2와 Pd가 C≡N을 C=NH로 바꿔요 > 물이 C=NH를 CHO로 바꿔요 > 탄소가 하나 긴 aldose 둘이 나와요
+- D-arabinose에서는 :: D-arabinose를 하나 늘리면 D-glucose와 D-mannose가 함께 나와요. 둘은 C2만 달라요. 새 CN이 C=O의 양쪽에서 붙기 때문이에요.
+f @fis:CHO|HO,H|H,OH|H,OH|CH2OH::D-arabinose && @fis:CHO|H,OH|HO,H|H,OH|H,OH|CH2OH|1::D-glucose && @fis:CHO|HO,H|HO,H|H,OH|H,OH|CH2OH|1::D-mannose
+- 하나 줄이기: Wohl :: *Wohl degradation*은 거꾸로예요. CHO를 cyanohydrin으로 만든 뒤 염기로 HCN을 떼요. C1이 사라지고 C2가 새 CHO가 돼요. C2만 다른 두 당은 같은 당을 줘요.
+r Kiliani–Fischer|탄소 +1, epimer 둘 // Wohl|탄소 −1, 하나
+Q D-glucose를 Wohl로 줄이면? ; D-arabinose ; D-ribose ; D-galactose
+! Kiliani–Fischer는 HCN을 붙여 하나 늘리고 C2 epimer 둘을 줘요. Wohl은 HCN을 떼어 하나 줄여요.
+W Kiliani–Fischer synthesis|당의 사슬을 하나 늘리는 방법|HCN을 붙이고 CN을 CHO로 바꿔요.|
+W Wohl degradation|당의 사슬을 하나 줄이는 방법|cyanohydrin에서 HCN을 떼요.|
+= 이당류의 이음매 | Disaccharides
+- 읽는 법: 어디서 어디로, 위인가 아래인가 :: 한 당의 C1과 다른 당의 OH가 이어져요. β-1,4라고 하면 C1의 방향이 β이고 상대의 C4에 붙었다는 뜻이에요.
+t 이당류|이루는 당|이음매|환원당 // maltose|glucose 둘|α-1,4|맞음 // cellobiose|glucose 둘|β-1,4|맞음 // lactose|galactose + glucose|β-1,4|맞음 // sucrose|glucose + fructose|C1과 C2|아님
+- maltose와 cellobiose :: 둘 다 glucose 둘이고 C1의 방향만 달라요. maltose는 녹말을, cellobiose는 셀룰로스를 쪼갤 때 나와요. 우리 몸의 효소는 α만 쪼개요.
+f OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O::maltose, α && OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O::cellobiose, β
+- 설탕이 특별한 까닭 :: *sucrose*(설탕)는 glucose의 C1과 fructose의 C2가 이어졌어요. 두 anomeric 탄소가 모두 막혀 환원당이 아니에요. 산으로 쪼개면 빛의 방향이 (+)에서 (−)로 바뀌어 invert sugar라고 불러요.
+f OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O::sucrose
+Q glucose 둘이 β-1,4로 이어진 것은? ; cellobiose ; maltose ; sucrose
+! 이음매는 C1의 방향과 붙은 자리로 읽어요. sucrose만 두 anomeric 탄소가 서로 막혀 환원당이 아니에요.
+W maltose|glucose 둘이 α-1,4로 이어진 당|녹말을 쪼갤 때 나와요.|OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O
+W cellobiose|glucose 둘이 β-1,4로 이어진 당|셀룰로스를 쪼갤 때 나와요.|OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O
+W lactose|젖당|galactose가 glucose의 C4에 β로 붙었어요.|OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O
+W sucrose|설탕|glucose와 fructose의 anomeric 탄소끼리 이어졌어요.|OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O
+= 다당류와 그 밖의 당 | Polysaccharides and other sugars
+- 똑같은 재료, 다른 이음매 :: *cellulose*(셀룰로스)는 glucose가 β-1,4로 수천 개 이어져 곧게 뻗어요. 옆 사슬과 수소결합으로 묶여 나무와 면이 돼요. *starch*(녹말)는 α-1,4라 휘어져 감기고 잘 풀려요.
+t 다당류|이음매|하는 일 // cellulose|β-1,4|식물의 벽 // amylose (녹말의 20%)|α-1,4|식물의 저장 // amylopectin (80%)|α-1,4와 가지 α-1,6|식물의 저장 // glycogen|가지가 더 많음|동물의 저장
+- 여러 번 이으려면 보호가 필요해요 :: OH가 여럿이라 그냥 섞으면 아무 데나 붙어요. *glycal*(C1과 C2가 C=C인 당)을 epoxide로 바꾼 뒤, 자유로운 OH가 하나뿐인 다른 당으로 열어 하나씩 이어요.
+- OH가 빠지거나 바뀐 당 :: OH가 H로 바뀌면 *deoxy sugar*, NH2로 바뀌면 *amino sugar*예요. DNA의 2-deoxyribose와 게 껍데기의 N-acetylglucosamine이 보기예요.
+f OC[C@H]1O[C@@H](O)C[C@@H]1O::2-deoxyribose && CC(=O)N[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@H]1O::N-acetylglucosamine
+- 세포의 이름표 :: 세포 겉의 단백질에는 짧은 당 사슬이 달려 있어요. 혈액형 A, B, O는 이 사슬 끝의 당 하나가 달라서 생겨요.
+- 몸에 꼭 필요한 여덟 :: 몸은 단당 여덟 가지를 써요. 모두 glucose에서 만들 수 있어 꼭 먹어야 하는 것은 아니에요.
+t 여덟 단당|특징 // glucose, galactose, mannose, xylose|보통의 aldose // fucose|C6의 OH가 없는 deoxy 당 // N-acetylglucosamine, N-acetylgalactosamine|C2가 NHCOCH3 // N-acetylneuraminic acid|탄소 9개에 COOH
+Q 셀룰로스의 이음매는? ; β-1,4 ; α-1,4 ; α-1,6
+! 셀룰로스는 β-1,4라 곧고 단단하고, 녹말은 α-1,4라 감기고 잘 쪼개져요.
+W cellulose|셀룰로스|glucose가 β-1,4로 이어진 식물의 벽이에요.|
+W starch|녹말|glucose가 α-1,4로 이어진 식물의 저장물이에요.|
+W glycogen|동물의 저장 다당류|녹말보다 가지가 많아요.|
+W deoxy sugar|OH 하나가 H로 바뀐 당|DNA의 당이 여기 들어가요.|OC[C@H]1O[C@@H](O)C[C@@H]1O
+W amino sugar|OH 하나가 NH2로 바뀐 당|게 껍데기를 이루는 당이에요.|N[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@H]1O
+W glycal|C1과 C2가 C=C인 당|다당류를 하나씩 이을 때 써요.|OCC1OC=CC(O)C1O
+= 문제에 나오는 말 | Words you will meet
+- 당 반응의 말 :: glyc-는 당을 뜻해요. 이음매를 말할 때는 link, 끝이 열리는 쪽은 reducing end라고 해요.
+t 말|뜻 // glycosidic link|당과 당을 잇는 acetal 결합 // reducing end|hemiacetal이 남은 쪽 끝 // invert sugar|설탕을 쪼갠 glucose와 fructose의 섞인 것 // chain extension|사슬을 하나 늘리기 // chain shortening|사슬을 하나 줄이기
+! glycosidic link는 acetal이고, reducing end는 열릴 수 있는 끝이에요.
+## 49
+= 아미노산의 뼈대 | Structures of amino acids
+- 가운데 탄소 하나에 넷 :: *amino acid*(아미노산)는 COOH 옆 탄소, 곧 α 탄소에 NH2가 붙은 산이에요. 그 탄소에 H와 *side chain*(곁사슬) R도 달려요. 스무 가지는 R만 달라요.
+f C[C@H](N)C(=O)O::alanine, R = CH₃ && N[C@@H](CO)C(=O)O::serine, R = CH₂OH
+- 모두 L이에요 :: glycine은 R이 H라 입체중심이 없어요. 나머지 19가지는 α 탄소가 입체중심이고 모두 L이에요. Fischer 그림에서 COOH를 위로 두면 NH2가 왼쪽이에요.
+f @fis:COOH|H2N,H|R::L 아미노산
+- L은 대개 S예요 :: 순위가 N, COOH, R, H 차례면 S예요. cysteine만 R이에요. R에 있는 S 원자가 COOH의 O보다 무거워 순위가 바뀌기 때문이에요. 모양은 똑같아요.
+f C[C@H](N)C(=O)O::L-alanine, S && N[C@@H](CS)C(=O)O::L-cysteine, R
+- 고리로 묶인 하나 :: proline만 2차 amine이에요. 곁사슬이 N에 다시 붙어 오각 고리가 됐어요. 그래서 사슬이 여기서 꺾여요.
+f O=C(O)[C@@H]1CCCN1::proline
+Q 입체중심이 없는 아미노산은? ; glycine ; alanine ; proline
+! 아미노산은 α 탄소에 NH2, COOH, H, R이 붙은 분자예요. glycine만 빼고 모두 L이에요.
+W amino acid|아미노산|NH2와 COOH가 같은 탄소에 붙은 분자예요.|C[C@H](N)C(=O)O
+W side chain|곁사슬|아미노산마다 다른 R 부분이에요.|
+W glycine|R이 H인 아미노산|유일하게 입체중심이 없어요.|NCC(=O)O
+W proline|고리로 묶인 2차 amine 아미노산|사슬이 꺾이는 자리예요.|O=C(O)[C@@H]1CCCN1
+= 곁사슬로 나누기 | Side chains
+- 네 무리로 나눠요 :: 중성 pH에서 곁사슬의 전하로 나누면 쉬워요. 산성 둘은 −, 염기성 셋은 + 쪽, 나머지 열다섯은 중성이에요.
+t 무리|아미노산 // 기름 같은 것|Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro // 극성, 중성|Ser, Thr, Cys, Tyr, Asn, Gln // 산성 (−)|Asp, Glu // 염기성 (+)|Lys, Arg, His
+- 산성 둘 :: aspartic acid와 glutamic acid는 곁사슬에 COOH가 하나 더 있어요. 중성에서 COO⁻예요. asparagine과 glutamine은 그 amide라 중성이에요.
+f N[C@@H](CC(=O)O)C(=O)O::Asp && NC(=O)C[C@H](N)C(=O)O::Asn, 그 amide
+- 염기성 셋 :: lysine은 NH2, arginine은 guanidine, histidine은 imidazole을 가져요. arginine이 가장 센 염기예요. 짝산의 +가 N 셋에 고르게 퍼져요.
+f NCCCC[C@H](N)C(=O)O::Lys && N=C(N)NCCC[C@H](N)C(=O)O::Arg && N[C@@H](CC1=CNC=N1)C(=O)O::His
+- 먹어야 하는 것 :: 몸이 스스로 못 만들어 꼭 먹어야 하는 것을 *essential amino acid*(필수 아미노산)라고 해요. 콩에는 Met이, 곡식에는 Lys가 적어서 함께 먹으면 서로 채워 줘요.
+Q 중성에서 곁사슬이 −인 것은? ; glutamic acid ; lysine ; leucine
+! 산성은 Asp와 Glu, 염기성은 Lys, Arg, His예요. 나머지는 중성이에요.
+W aspartic acid|곁사슬에 COOH가 있는 아미노산|Asp, D로 적어요.|N[C@@H](CC(=O)O)C(=O)O
+W lysine|곁사슬에 NH2가 있는 아미노산|Lys, K로 적어요.|NCCCC[C@H](N)C(=O)O
+W arginine|guanidine이 있는 아미노산|가장 센 염기 곁사슬이에요.|N=C(N)NCCC[C@H](N)C(=O)O
+W histidine|imidazole이 있는 아미노산|pKa가 6이라 효소에서 H⁺를 주고받아요.|N[C@@H](CC1=CNC=N1)C(=O)O
+W essential amino acid|필수 아미노산|몸이 만들지 못해 먹어야 해요.|
+= pH와 전하, 등전점 | Isoelectric point
+- 제 안에서 주고받아요 :: COOH는 산, NH2는 염기예요. 그래서 물속에서 H⁺가 옮겨 가 H3N⁺–CHR–COO⁻가 돼요. +와 −를 함께 가진 이 모습을 *zwitterion*이라고 해요. 소금처럼 녹는점이 높고 물에 잘 녹아요.
+f C[C@H]([NH3+])C(=O)[O-]::alanine의 zwitterion
+- pH에 따라 세 모습 :: 센 산에서는 둘 다 H⁺를 가져 +1, 센 염기에서는 둘 다 잃어 −1이에요. 가운데서는 0이에요.
+t pH|모습|전하 // 낮음|H3N⁺–CHR–COOH|+1 // 가운데|H3N⁺–CHR–COO⁻|0 // 높음|H2N–CHR–COO⁻|−1
+- 전하가 0인 pH :: 전체 전하가 0이 되는 pH를 *isoelectric point*, pI라고 해요. 중성 아미노산은 두 pKa의 평균이에요. alanine은 (2.34 + 9.69) ÷ 2 = 6.01이에요.
+- 산성과 염기성은 가까운 둘만 :: pKa가 셋이면 전하 0인 모습을 사이에 둔 두 값을 평균 내요. 산성은 낮은 둘, 염기성은 높은 둘이에요. aspartic acid는 (1.88 + 3.65) ÷ 2 = 2.77이에요.
+r 중성 (Ala)|6.01 // 산성 (Asp)|2.77 // 염기성 (Lys)|9.74
+- 전기로 갈라요 :: *electrophoresis*(전기영동)는 종이나 젤에 전기를 걸어 나누는 방법이에요. pH가 pI보다 높으면 −라 (+)극으로, 낮으면 +라 (−)극으로 가요. 같으면 그 자리에 있어요.
+Q pI 6.01인 alanine은 pH 9에서 어느 극으로? ; (+)극 ; (−)극 ; 움직이지 않는다
+! pI는 전하가 0인 pH예요. pH가 그보다 낮으면 +, 높으면 −예요.
+W zwitterion|한 분자에 +와 −가 함께 있는 것|중성에서 아미노산의 모습이에요.|C[C@H]([NH3+])C(=O)[O-]
+W isoelectric point|등전점, pI|전체 전하가 0이 되는 pH예요.|
+W electrophoresis|전기영동|전하의 차이로 나누는 방법이에요.|
+= 아미노산 만들기 | Making amino acids
+- α 자리에 N 붙이기 :: 산의 α 탄소에 Br을 붙이고(Br2와 PBr3) 넘치는 NH3로 바꾸면 돼요. 앞에서 배운 Hell–Volhard–Zelinskii와 SN2를 이은 것이에요.
+X CC(C)CCC(=O)O ; 1. Br2, PBr3 2. H2O 3. NH3 ; CC(C)CC(N)C(=O)O ; leucine
+- malonic ester의 친척: amidomalonate :: diethyl acetamidomalonate는 이미 N을 달고 있어요. 염기로 H를 떼고 RX를 붙인 뒤 산에 끓이면 CO2가 빠지며 아미노산이 돼요. R만 바꿔 쓰면 돼요.
+F NaOEt가 가운데 H를 떼요 > enolate가 RX에 SN2로 붙어요 > H3O⁺와 열이 ester와 amide를 끊어요 > COOH 하나가 CO2로 떠나 아미노산이 돼요
+X CCOC(=O)C(NC(C)=O)C(=O)OCC ; 1. NaOEt 2. C6H5CH2Br 3. H3O⁺, 열 ; NC(Cc1ccccc1)C(=O)O ; phenylalanine
+- α-keto acid에서 :: C=O에 NH3와 NaBH4를 쓰면 *reductive amination*으로 NH2가 돼요. 몸도 같은 길을 써요.
+X CC(=O)C(=O)O ; NH3, NaBH4 ; CC(N)C(=O)O ; alanine
+- 한쪽 손만 만들려면 :: 위의 방법은 모두 R과 S가 섞인 racemic을 줘요. chiral한 촉매로 C=C에 H2를 붙이면 한쪽만 얻어요. 파킨슨병 약 L-dopa를 이렇게 만들어요.
+Q amidomalonate 합성에서 leucine을 얻으려면 RX는? ; (CH3)2CHCH2Br ; CH3Br ; C6H5CH2Br
+! α-Br을 NH3로 바꾸기, amidomalonate에 R 붙이기, keto acid의 reductive amination이 세 가지 길이에요.
+W amidomalonate synthesis|N이 달린 malonic ester로 아미노산을 만드는 방법|R을 붙이고 CO2를 빼요.|CCOC(=O)C(NC(C)=O)C(=O)OCC
+W enantioselective synthesis|한쪽 거울상만 만드는 합성|chiral한 촉매를 써요.|
+= peptide와 읽는 순서 | Peptides
+- amide로 이어요 :: 한 아미노산의 COOH와 다음 것의 NH2가 amide로 이어진 것이 *peptide*예요. 이 이음매를 *peptide bond*, 이어진 아미노산 하나하나를 *residue*라고 해요.
+f C[C@H](N)C(=O)N[C@@H](CO)C(=O)O::Ala-Ser && C[C@H](NC(=O)[C@@H](N)CO)C(=O)O::Ser-Ala
+- 왼쪽이 N, 오른쪽이 C :: 자유로운 NH3⁺가 있는 끝을 왼쪽에 두고 *N-terminal*, 오른쪽 끝을 *C-terminal*이라고 해요. 읽는 방향이 바뀌면 다른 분자예요. N–CH–CO가 되풀이되는 뼈대를 *backbone*이라고 해요.
+- 평평한 이음매 :: N의 전자쌍이 C=O로 퍼져 C–N이 거의 이중결합 같아요. 그래서 돌지 않고 평평해요. N–H와 O는 서로 반대쪽을 봐요.
+f CC(=O)NC::그대로 && CC([O-])=[NH+]C::전자쌍이 퍼진 모습
+- 두 번째 이음매: disulfide :: cysteine 둘의 SH가 산화되면 S–S로 이어져요. *disulfide bond*예요. 떨어진 두 자리를 묶어 줘요. 머리카락을 파마할 때 끊고 다시 잇는 것이 이 결합이에요.
+Q Gly-Ala-Ser의 N-terminal은? ; Gly ; Ala ; Ser
+! peptide는 amide로 이어지고 N 쪽 끝을 왼쪽에 두고 읽어요. cysteine끼리는 S–S로 한 번 더 이어져요.
+W peptide|아미노산이 amide로 이어진 사슬|50개 아래면 대개 peptide, 더 길면 단백질이라 불러요.|C[C@H](N)C(=O)N[C@@H](CO)C(=O)O
+W peptide bond|아미노산을 잇는 amide 결합|평평하고 돌지 않아요.|
+W residue|사슬 속의 아미노산 하나|물이 빠지고 남은 몫이라는 뜻이에요.|
+W backbone|N–CH–CO가 되풀이되는 뼈대|곁사슬은 여기서 옆으로 나와요.|
+W N-terminal amino acid|자유로운 NH3⁺가 있는 끝|왼쪽에 적어요.|
+W C-terminal amino acid|자유로운 COO⁻가 있는 끝|오른쪽에 적어요.|
+W disulfide bond|S–S 결합|cysteine 둘이 산화되어 이어져요.|CSSC
+= 순서 알아내기 | Sequencing
+- 먼저 무엇이 몇 개인지 :: peptide를 6 M HCl에 끓이면 amide가 모두 끊겨요. *ninhydrin*을 쓰면 아미노산이 보라색이 되어 종류와 개수를 셀 수 있어요. 순서는 아직 몰라요.
+- 앞에서 하나씩 떼기: Edman :: *Edman degradation*은 phenyl isothiocyanate(C6H5–N=C=S)를 N-terminal에 붙여 그 아미노산 하나만 떼어 내요. 나머지 사슬은 그대로라 되풀이하면 순서가 나와요. 50개쯤까지 할 수 있어요.
+F N-terminal의 NH2가 PhN=C=S에 붙어요 > 산이 첫 아미노산만 고리로 떼어 내요 > 떨어진 조각을 보고 무엇인지 알아요 > 하나 짧아진 사슬로 다시 해요
+- 긴 것은 먼저 잘라요 :: 효소는 정해진 자리만 끊어요. 자르는 자리가 다른 두 효소를 쓰고, 조각의 겹치는 부분을 맞추면 전체 순서가 나와요.
+t 효소|자르는 자리 // trypsin|Lys, Arg의 C 쪽 // chymotrypsin|Phe, Tyr, Trp의 C 쪽
+- 겹쳐 맞추기 :: 조각이 Val-Pro, Gly-Val, Pro-Leu라면 겹치는 글자끼리 포개요. Gly-Val, Val-Pro, Pro-Leu가 이어져 Gly-Val-Pro-Leu예요.
+Q trypsin이 Ala-Lys-Gly-Phe를 자르면? ; Ala-Lys와 Gly-Phe ; Ala와 Lys-Gly-Phe ; 잘리지 않는다
+! Edman은 앞에서 하나씩 떼고, 효소는 정해진 자리를 끊어요. 조각은 겹치는 곳으로 이어 붙여요.
+W Edman degradation|N 끝에서 아미노산을 하나씩 떼는 방법|phenyl isothiocyanate를 써요.|S=C=Nc1ccccc1
+W trypsin|Lys와 Arg 뒤를 자르는 효소|염기성 곁사슬의 C 쪽이에요.|
+W chymotrypsin|Phe, Tyr, Trp 뒤를 자르는 효소|방향족 곁사슬의 C 쪽이에요.|
+W ninhydrin|아미노산을 보라색으로 바꾸는 시약|지문을 볼 때도 써요.|O=C1c2ccccc2C(=O)C1(O)O
+= 단백질의 네 단계 | Levels of protein structure
+- 1차: 순서 :: *primary structure*는 아미노산이 놓인 순서예요. 이것만 정해지면 나머지 모양이 거의 저절로 정해져요.
+- 2차: 감기거나 펼치거나 :: 뼈대의 N–H와 C=O가 수소결합을 해서 규칙적인 모양이 돼요. 오른쪽으로 감긴 *alpha helix*는 한 바퀴에 3.6개, 펼친 사슬이 나란히 놓인 *beta-pleated sheet*가 대표예요.
+f @prot:helix::α helix, 한 사슬 안에서 && @prot:sheet::β sheet, 옆 사슬과
+- 3차: 전체가 접힌 모양 :: *tertiary structure*는 곁사슬이 정해요. 기름 같은 것은 물을 피해 속으로, 전하가 있는 것은 겉으로 가요. +와 −가 만난 salt bridge와 S–S 결합도 붙들어 줘요.
+- 4차: 여럿이 모임 :: *quaternary structure*는 접힌 사슬이 여럿 모인 것이에요. hemoglobin은 네 사슬이 모여요.
+t 단계|무엇|붙드는 힘 // 1차|순서|amide 결합 // 2차|helix, sheet|뼈대의 수소결합 // 3차|한 사슬의 전체 모양|곁사슬끼리의 힘, S–S // 4차|여러 사슬의 모임|곁사슬끼리의 힘
+- 풀리면 일을 못 해요 :: 열이나 pH로 2차와 3차가 풀리는 것을 *denaturation*(변성)이라고 해요. 달걀을 익히면 굳는 것이 이것이에요. 순서인 1차는 그대로예요.
+Q α helix를 붙드는 힘은? ; 뼈대의 수소결합 ; S–S 결합 ; 새 amide 결합
+! 순서, 감김, 전체 접힘, 모임이 1차부터 4차예요. 변성은 1차를 빼고 모양만 풀어요.
+W primary structure|1차 구조|아미노산의 순서예요.|
+W secondary structure|2차 구조|뼈대의 수소결합이 만든 규칙적인 모양이에요.|
+W tertiary structure|3차 구조|한 사슬 전체가 접힌 모양이에요.|
+W quaternary structure|4차 구조|여러 사슬이 모인 모양이에요.|
+W alpha helix|오른쪽으로 감긴 나선|네 칸 뒤의 아미노산과 수소결합을 해요.|@prot:helix
+W beta-pleated sheet|펼친 사슬이 나란히 놓인 판|옆 사슬과 수소결합을 해요.|@prot:sheet
+W denaturation|변성|모양이 풀려 일을 못 하게 되는 것이에요. 순서는 그대로예요.|
+W fibrous protein|긴 실 모양 단백질|collagen처럼 튼튼하고 물에 안 녹아요.|
+W globular protein|둥글게 접힌 단백질|효소처럼 물에 녹아 움직여요.|
+= 문제에 나오는 말 | Words you will meet
+- 아미노산 문제의 말 :: 세 글자 줄임말이 자주 나와요. 앞 글자를 따온 것이 많아 금방 익숙해져요.
+t 말|뜻 // dipeptide|아미노산 둘 // tripeptide|아미노산 셋 // hydrophobic|물을 싫어하는 // hydrophilic|물을 좋아하는 // net charge|모두 더한 전하 // salt bridge|+ 곁사슬과 − 곁사슬의 끌림
+! 숫자 접두사는 아미노산의 수예요. net charge는 +와 −를 모두 더한 값이에요.
+## 50
+= 왜 가려야 하나 | Why protect
+- 그냥 섞으면 네 가지 :: Ala과 Leu을 섞어 이으면 Ala-Ala, Ala-Leu, Leu-Ala, Leu-Leu이 모두 나와요. 원하는 것만 얻으려면 쓰지 않을 손을 *protecting group*(보호기)으로 가려야 해요.
+- 앞은 NH2, 뒤는 COOH :: Ala-Leu을 만들려면 Ala의 COOH와 Leu의 NH2가 만나야 해요. 그러니 Ala은 NH2를, Leu은 COOH를 가려요.
+f C[C@H](NC(=O)OC(C)(C)C)C(=O)O::Boc-Ala, NH₂를 가림 && COC(=O)[C@@H](N)CC(C)C::Leu-OCH₃, COOH를 가림
+- 가리는 시약 :: NH2는 (t-BuOCO)2O로 *Boc*을, 또는 *Fmoc*을 붙여 carbamate로 만들어요. 전자쌍이 C=O로 퍼져 친핵체 노릇을 못 해요. COOH는 methyl이나 benzyl ester로 바꿔요.
+t 가리는 곳|보호기|떼는 방법 // NH2|Boc|CF3CO2H // NH2|Fmoc|염기(piperidine) // COOH|methyl ester|NaOH // COOH|benzyl ester|H2, Pd
+Q Leu-Ala을 만들 때 Leu에서 가릴 곳은? ; NH2 ; COOH ; 곁사슬
+! 앞에 올 아미노산은 NH2를, 뒤에 올 것은 COOH를 가려요. 떼는 조건이 서로 달라야 해요.
+W protecting group|보호기|반응하면 안 되는 자리를 잠깐 가려 줘요.|
+W Boc|NH2를 가리는 보호기|t-BuO–C=O예요. CF3CO2H로 떼요.|CC(C)(C)OC(=O)NC
+W Fmoc|NH2를 가리는 보호기|염기로 떼요. 자동 합성에 많이 써요.|
+= 잇고 벗기기 | Coupling with DCC
+- DCC가 COOH를 깨워요 :: COOH와 NH2를 그냥 섞으면 염이 될 뿐이에요. *DCC*가 COOH의 O에 붙어 좋은 이탈기로 만들어 주면 NH2가 들어와 amide가 돼요. DCC는 물을 받아 urea가 되어 떨어져요.
+f C1CCC(CC1)N=C=NC1CCCCC1::DCC && O=C(NC1CCCCC1)NC1CCCCC1::다 쓰고 난 뒤의 urea
+- 다섯 걸음 :: 차례를 보면 단순해요. 가리고, 가리고, 잇고, 벗기고, 벗겨요.
+F Ala의 NH2를 Boc으로 가려요 > Leu의 COOH를 methyl ester로 가려요 > DCC로 둘을 이어요 > CF3CO2H로 Boc을 떼요 > NaOH로 ester를 떼면 Ala-Leu이에요
+- 더 길게 하려면 :: Boc만 떼고 다음 Boc-아미노산을 다시 이어요. C 쪽 끝은 그대로 두고 N 쪽으로 자라요.
+Q DCC가 하는 일은? ; COOH를 활발하게 만든다 ; NH2를 가린다 ; ester를 끊는다
+! 보호, 보호, DCC로 잇기, Boc 떼기, ester 떼기의 다섯 걸음이에요.
+W DCC|dicyclohexylcarbodiimide|COOH의 OH를 좋은 이탈기로 바꿔 amide를 만들어 줘요.|C1CCC(CC1)N=C=NC1CCCCC1
+W coupling|두 조각을 잇는 일|보호된 두 아미노산을 amide로 이어요.|
+= 구슬에 묶어 만들기 | Solid-phase synthesis
+- Merrifield의 생각 :: 자라는 사슬을 녹지 않는 고분자 구슬에 묶어 두면 어떨까요? 시약은 녹아 있으니 씻으면 사라지고 사슬만 남아요. *solid-phase synthesis*예요.
+- 네 동작의 되풀이 :: C 끝 아미노산을 구슬에 ester로 묶고 시작해요. 그다음은 같은 동작만 되풀이해요.
+F 구슬에 C 끝 아미노산을 묶어요 > N의 보호기를 떼고 씻어요 > 다음 보호된 아미노산을 DCC로 잇고 씻어요 > 끝나면 HF나 산으로 구슬에서 떼어 내요
+- 기계가 해요 :: 단계마다 거르고 씻기만 하면 되니 자동으로 할 수 있어요. 아미노산 20개짜리를 몇 시간 만에 만들어요. 1984년 노벨상을 받은 방법이에요.
+Q 처음 구슬에 묶는 아미노산은? ; C-terminal ; N-terminal ; 가운데 것
+! C 끝을 구슬에 묶고, 보호기 떼기와 잇기를 되풀이하며 N 쪽으로 자라요.
+W solid-phase synthesis|고체상 합성|녹지 않는 구슬에 사슬을 묶고 이어 가요.|
+W resin|사슬을 묶는 고분자 구슬|polystyrene을 많이 써요.|
+= 효소는 어떻게 빠르게 할까 | How enzymes speed reactions
+- 언덕을 낮추는 단백질 :: *enzyme*(효소)은 몸속 반응의 촉매예요. 도착점과 평형상수는 그대로 두고 활성화 에너지만 낮춰요. 백만 배 빨라지는 일은 흔해요.
+- 꼭 맞는 하나만 :: 효소가 붙드는 상대를 *substrate*(기질), 붙드는 오목한 자리를 *active site*(활성 자리)라고 해요. 대개 한 가지 분자의 한 가지 반응만 도와요.
+F 효소와 기질이 만나 E·S가 돼요 > 활성 자리에서 반응해 E·P가 돼요 > 생성물이 떠나고 효소는 처음으로 돌아와요
+- 가장 중요한 비밀 :: 효소는 기질보다 *transition state*(전이상태)를 훨씬 세게 붙들어요. 가장 힘든 순간을 편하게 해 주니 언덕이 낮아져요. 산과 염기 곁사슬을 알맞은 자리에 두는 것도 도와요.
+- 얼마나 빠른가 :: 효소 하나가 1초에 바꾸는 기질의 수를 *turnover number*라고 해요. 보통 1,000쯤이고 carbonic anhydrase는 60만이나 돼요.
+Q 효소가 바꾸지 못하는 것은? ; 평형상수 ; 활성화 에너지 ; 반응 속도
+! 효소는 전이상태를 가장 세게 붙들어 활성화 에너지를 낮춰요. 평형은 그대로예요.
+W enzyme|효소|몸속 반응의 촉매로 일하는 단백질이에요.|
+W substrate|기질|효소가 붙들어 바꾸는 분자예요.|
+W active site|활성 자리|기질이 들어가 반응하는 효소의 오목한 곳이에요.|
+W turnover number|효소 하나가 1초에 바꾸는 기질의 수|클수록 빨라요.|
+= 여섯 무리와 도우미 | Enzyme classes and cofactors
+- 하는 일로 여섯 무리 :: 이름은 대개 -ase로 끝나요. 무슨 반응을 돕는지로 여섯 무리로 나눠요.
+t 무리|돕는 반응 // oxidoreductase|산화와 환원 // transferase|한 분자에서 다른 분자로 옮기기 // hydrolase|물로 끊기 // lyase|작은 분자를 떼거나 붙이기 // isomerase|이성질체로 바꾸기 // ligase|ATP를 써서 둘을 잇기
+- 도우미가 필요해요 :: 많은 효소는 단백질이 아닌 *cofactor*(보조인자)가 있어야 일해요. Zn²⁺ 같은 금속 이온이거나, 작은 유기 분자인 *coenzyme*(조효소)이에요.
+- 비타민이 하는 일 :: 비타민은 몸이 못 만드는 조효소의 재료예요. 그래서 조금이라도 꼭 먹어야 해요.
+t 조효소|하는 일|재료 비타민 // NAD⁺|H⁻를 받음(산화)|niacin // FAD|H 둘을 받음|riboflavin (B2) // coenzyme A|acyl group을 나름|pantothenic acid (B5) // pyridoxal phosphate|아미노산의 NH2를 다룸|B6 // thiamin diphosphate|CO2를 뗌|B1
+Q ester를 물로 끊는 효소의 무리는? ; hydrolase ; isomerase ; ligase
+! 효소는 하는 일에 따라 여섯 무리예요. 조효소는 효소를 돕는 작은 분자이고 비타민에서 와요.
+W thiamin diphosphate|TPP, 비타민 B1의 조효소|α-keto acid에서 CO2를 떼는 일을 도와요.|
+W pyridoxal phosphate|PLP, 비타민 B6의 조효소|CHO가 imine을 만들어 NH2를 날라요.|
+W cofactor|보조인자|효소를 돕는, 단백질이 아닌 조각이에요.|
+W coenzyme|조효소|작은 유기 분자인 보조인자예요. NAD⁺가 여기 들어가요.|
+W oxidoreductase|산화와 환원을 돕는 효소|NAD⁺나 FAD를 함께 써요.|
+W transferase|무리 하나를 옮기는 효소|kinase는 phosphate를 옮겨요.|
+W hydrolase|물로 끊는 효소|소화 효소가 대개 여기예요.|
+W lyase|작은 분자를 떼거나 붙이는 효소|물이나 CO2를 다뤄요.|
+W isomerase|이성질체로 바꾸는 효소|분자식은 그대로예요.|
+W ligase|둘을 잇는 효소|ATP의 에너지를 써요.|
+= 효소 하나를 들여다보기 | Citrate synthase
+- 하는 일은 aldol과 같아요 :: *citrate synthase*는 acetyl CoA의 α 탄소를 oxaloacetate의 C=O에 붙여 citrate를 만들어요. 실험실에서 배운 aldol 첨가와 같은 일이에요. 센 염기 없이 중성에서 해내요.
+f CC(=O)SC::acetyl CoA (CoA는 짧게) && O=C(CC(=O)[O-])C(=O)[O-]::oxaloacetate && OC(CC(=O)[O-])(CC(=O)[O-])C(=O)[O-]::citrate
+- 곁사슬이 나눠 맡아요 :: 염기 하나로 H를 떼는 대신, 염기인 aspartate와 산인 histidine이 양쪽에서 함께 일해요. H를 떼면서 O에는 H를 줘서 enol을 만들어요.
+F Asp의 COO⁻가 acetyl CoA의 α-H를 떼고 His가 O에 H⁺를 줘요 > enol이 생겨요 > enol이 oxaloacetate의 C=O를 공격해요 > 물이 thioester를 끊어 citrate와 CoA가 나와요
+- 순서도 정해 줘요 :: oxaloacetate가 먼저 들어와야 효소의 모양이 바뀌어 acetyl CoA의 자리가 생겨요. 이렇게 기질이 들어오며 모양이 맞춰지는 것을 *induced fit*이라고 해요.
+Q citrate synthase의 첫 단계에서 생기는 것은? ; enol ; carbocation ; radical
+! 효소는 산과 염기 곁사슬을 양쪽에 두어 중성에서도 enol을 만들고 aldol을 해내요.
+W oxaloacetate|회로의 처음이자 끝|acetyl CoA를 받는 C4 분자예요.|O=C(CC(=O)[O-])C(=O)[O-]
+W citrate|회로의 첫 생성물|레몬의 신맛이에요.|OC(CC(=O)[O-])(CC(=O)[O-])C(=O)[O-]
+W citrate synthase|citrate를 만드는 효소|acetyl CoA와 oxaloacetate를 이어요.|
+W induced fit|기질이 들어오며 효소의 모양이 맞춰지는 일|장갑에 손을 넣는 것과 비슷해요.|
+= 문제에 나오는 말 | Words you will meet
+- 합성과 효소 문제의 말 :: 보호를 붙이는 일은 protect, 떼는 일은 deprotect예요.
+t 말|뜻 // deprotection|보호기를 떼는 일 // Boc₂O|Boc을 붙이는 시약 // specificity|정해진 상대만 고르는 성질 // rate acceleration|빨라진 정도 // apoenzyme|보조인자가 빠진 단백질만의 효소
+! deprotection은 가린 손을 다시 드러내는 일이에요.
+## 51
+= 지방과 기름 | Waxes, fats, and oils
+- 지질은 녹는 성질로 묶어요 :: *lipid*(지질)는 물에 안 녹고 ether 같은 용매에 녹는 몸속 분자예요. ester가 있어 NaOH로 쪼개지는 것과, 그렇지 않은 것으로 나눠요.
+t 쪼개지는 것|쪼개지지 않는 것 // 왁스|terpenoid // 지방과 기름|steroid // 인지질|prostaglandin
+- 왁스와 지방 :: *wax*(왁스)는 긴 산과 긴 alcohol 하나씩으로 된 ester예요. 지방과 기름은 glycerol에 긴 산 셋이 붙은 *triacylglycerol*이에요. 이때의 긴 산을 *fatty acid*(지방산)라고 해요.
+X CCCC(=O)OCC(COC(=O)CCC)OC(=O)CCC ; 1. NaOH, H2O 2. H3O⁺ ; OCC(O)CO+CCCC(O)=O ; 산은 3분자
+- 지방산의 모습 :: 갈라지지 않은 사슬이고 탄소 수가 짝수(대개 12–20)예요. 몸이 탄소 둘씩 이어 만들기 때문이에요. 이중결합은 거의 모두 cis예요.
+t 지방산|탄소 : C=C|녹는점 // stearic acid|18 : 0|69 °C // oleic acid|18 : 1|13 °C // linoleic acid|18 : 2|−9 °C // linolenic acid|18 : 3|−17 °C
+- 왜 버터는 굳고 기름은 흐를까 :: 포화 사슬은 곧아서 차곡차곡 쌓여요. cis가 있으면 꺾여서 틈이 생겨요. 틈이 많을수록 녹는점이 낮아 상온에서 액체예요.
+f CCCCCCCCCCCCCCCCCC(=O)O::포화: 곧은 사슬 && CCCCCCCC/C=C\CCCCCCCC(=O)O::cis: 꺾인 사슬
+- 기름을 굳히기 :: 식물 기름의 C=C에 H2를 붙이면 굳어요. 마가린을 만드는 방법이에요. 이때 일부 cis가 trans로 바뀌어 trans 지방이 생겨요.
+Q 상온에서 액체일 것 같은 지방은? ; cis 결합이 많은 것 ; 모두 포화인 것 ; trans만 있는 것
+! 지방과 기름은 glycerol의 triester예요. cis 결합이 많을수록 사슬이 꺾여 녹는점이 낮아요.
+W lipid|지질|물에 안 녹고 유기 용매에 녹는 몸속 분자예요.|
+W wax|왁스|긴 산과 긴 alcohol의 ester예요.|
+W fatty acid|지방산|긴 사슬 끝에 COOH가 있어요. 탄소 수가 짝수예요.|CCCCCCCCCCCCCCCCCC(=O)O
+W polyunsaturated fatty acid|이중결합이 여럿인 지방산|linoleic acid와 linolenic acid가 보기예요.|CCCCC/C=C\C/C=C\CCCCCCCC(=O)O
+W omega-3 fatty acid|CH3 끝에서 세 번째에 C=C가 시작하는 지방산|생선 기름에 많아요.|
+= 비누 | Soap
+- 지방을 염기로 쪼개면 :: 지방을 NaOH와 끓이면 glycerol과 지방산의 Na 염이 나와요. 이 염이 비누예요. 염기로 ester를 쪼개는 이 일을 saponification이라고 배웠죠.
+- 머리와 꼬리 :: COO⁻ 머리는 물을 좋아하고(*hydrophilic*), 긴 꼬리는 물을 싫어해요(*hydrophobic*). 그래서 물속에서 꼬리끼리 모이고 머리는 밖을 향한 공 모양, *micelle*이 돼요. 기름때는 가운데로 들어가요.
+f @lip:micelle::micelle. 꼬리가 안으로 모여요
+- 센물에서는 거품이 안 나요 :: Ca²⁺나 Mg²⁺가 많은 물에서는 비누가 녹지 않는 찌꺼기가 돼요. 합성 세제는 COO⁻ 대신 SO3⁻를 써서 이런 찌꺼기가 생기지 않아요.
+Q micelle의 바깥을 향한 것은? ; COO⁻ 머리 ; 탄화수소 꼬리 ; glycerol
+! 비누는 지방산의 염이에요. 꼬리로 기름을 잡고 머리로 물에 떠요.
+W soap|비누|지방산의 Na나 K 염이에요.|CCCCCCCCCCCCCCCCCC(=O)[O-]
+W micelle|꼬리를 안으로 모은 공 모양|가운데에 기름을 담아요.|@lip:micelle
+W hydrophilic|물을 좋아하는|이온이나 OH처럼 물과 잘 어울려요.|
+W hydrophobic|물을 싫어하는|긴 탄화수소 사슬이 그래요.|
+= 인지질과 세포막 | Phospholipids
+- 지방의 한 자리를 인산으로 :: glycerol에 지방산 둘과 인산 하나가 붙은 것이 *phospholipid*(인지질)예요. 인산에는 choline 같은 작은 alcohol이 더 달려 전하를 띤 머리가 돼요.
+t |glycerol에 붙은 것 // 지방|지방산 셋 // 인지질|지방산 둘 + 인산 하나
+- 막이 되는 까닭 :: 꼬리가 둘이라 뚱뚱해서 공보다 판이 편해요. 꼬리끼리 마주 보고 두 겹으로 늘어선 것이 *lipid bilayer*예요. 두께는 5 nm쯤이고, 세포막이 바로 이것이에요.
+f @lip:bilayer::이중층. 머리는 양쪽 물을 향해요
+- 이온은 못 지나가요 :: 가운데가 기름 같아서 Na⁺나 당은 그냥 지나가지 못해요. 그래서 막에는 문 노릇을 하는 단백질이 박혀 있어요. sphingomyelin은 glycerol 대신 sphingosine을 뼈대로 한 인지질로, 신경을 감싸요.
+Q 이중층의 가운데에 모인 것은? ; 꼬리 ; 인산 머리 ; 물
+! 인지질은 꼬리 둘에 머리 하나예요. 꼬리를 마주 보고 두 겹으로 서서 세포막이 돼요.
+W phospholipid|인지질|지방산 둘과 인산 하나가 붙었어요. 막을 이뤄요.|
+W lipid bilayer|인지질 이중층|꼬리를 마주 보고 두 겹으로 선 막이에요.|@lip:bilayer
+= prostaglandin | Prostaglandins and eicosanoids
+- 탄소 20개에서 나온 식구 :: *eicosanoid*는 탄소 20개인 arachidonic acid에서 만들어지는 물질이에요. 오각 고리에 긴 사슬 둘이 달린 것이 *prostaglandin*이에요. 아주 적은 양으로 염증, 열, 피의 굳음을 조절해요.
+f CCCCC/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)O::arachidonic acid && CCCCC[C@H](O)/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1C/C=C\CCCC(=O)O::PGE₂
+- 이름 읽기 :: PGE₂에서 PG는 prostaglandin, E는 고리에 달린 산소의 모양, 아래 2는 C=C의 수예요. 육각 고리에 O가 있으면 thromboxane(TX), 고리가 없으면 leukotriene(LT)이에요.
+- 아스피린이 듣는 까닭 :: COX라는 효소가 arachidonic acid에 O2 둘을 붙여 고리를 만들어요. aspirin은 이 효소의 serine에 acetyl group을 넘겨 못 쓰게 만들어요. 그래서 열과 통증이 줄어요.
+F arachidonic acid의 H 하나가 radical로 떨어져요 > O2가 붙고 고리가 닫혀 PGG2가 돼요 > OOH가 OH로 줄어 PGH2가 돼요 > 다른 효소가 PGE2 등으로 바꿔요
+Q PGE₂의 2가 뜻하는 것은? ; C=C의 수 ; 고리의 수 ; 산소의 수
+! prostaglandin은 arachidonic acid에서 오고, 오각 고리에 긴 사슬 둘이 달려 있어요.
+W prostaglandin|오각 고리에 긴 사슬 둘이 달린 탄소 20개 지질|염증과 열을 조절해요.|CCCCC[C@H](O)/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1C/C=C\CCCC(=O)O
+W eicosanoid|탄소 20개 지방산에서 나온 물질들|eicosa-는 20이에요.|
+W arachidonic acid|C=C가 넷인 탄소 20개 산|prostaglandin의 재료예요.|CCCCC/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)O
+= terpenoid와 isoprene 규칙 | Terpenoids
+- 다섯 개씩 끊어 보기 :: *terpenoid*는 식물의 향기와 색을 내는 지질이에요. 탄소 수가 5의 배수이고, 가지 달린 탄소 5개짜리 *isoprene* 조각으로 나눌 수 있어요.
+f C=CC(C)=C::isoprene, 탄소 5개 && C=C(C)C1CC=C(C)CC1::limonene, 조각 둘
+- 이름은 열 개씩 :: 탄소 10개를 mono로 세어요. 5개짜리 조각으로는 둘이에요.
+t 이름|탄소|조각|보기 // monoterpenoid|10|2|limonene, menthol // sesquiterpenoid|15|3|farnesol // diterpenoid|20|4|비타민 A // triterpenoid|30|6|lanosterol // tetraterpenoid|40|8|beta-carotene
+- 몸은 isoprene을 쓰지 않아요 :: 진짜 재료는 *isopentenyl diphosphate*(IPP)와 그 이성질체 DMAPP예요. acetyl CoA 셋이 Claisen과 aldol로 이어져 mevalonate가 되고, 여기서 IPP가 나와요.
+- 머리와 꼬리로 이어요 :: DMAPP에서 diphosphate가 떠나 allylic carbocation이 생겨요. IPP의 C=C가 이것을 공격하면 탄소 10개짜리가 돼요. SN1과 alkene의 반응을 이은 것이에요.
+F DMAPP에서 diphosphate가 떠나요 > allylic carbocation이 생겨요 > IPP의 C=C가 공격해 C–C가 생겨요 > H⁺가 떨어져 geranyl diphosphate(C10)가 돼요
+Q 탄소 15개인 terpenoid는? ; sesquiterpenoid ; monoterpenoid ; diterpenoid
+! terpenoid는 탄소 5개 조각이 이어진 것이에요. 10개가 mono, 15개가 sesqui, 20개가 di예요.
+W terpenoid|탄소 5개 조각이 이어진 지질|식물의 향과 색에 많아요.|C=C(C)C1CC=C(C)CC1
+W isoprene|2-methylbuta-1,3-diene|terpenoid를 나누는 탄소 5개짜리 단위예요.|C=CC(C)=C
+W isopentenyl diphosphate|IPP|몸속에서 terpenoid를 만드는 진짜 재료예요.|CC(=C)CCOP(=O)([O-])OP(=O)([O-])[O-]
+= steroid | Steroids
+- 고리 넷의 뼈대 :: *steroid*는 육각 셋(A, B, C)과 오각 하나(D)가 붙은 뼈대예요. 고리들이 서로 맞물려 있어 의자가 뒤집히지 못해요. 그래서 axial과 equatorial이 정해져 있어요.
+f CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C::cholesterol. OH가 붙은 고리부터 A, B, C, D
+- 고리의 이음 :: 두 고리가 붙은 자리의 H나 CH3가 반대쪽이면 *trans*, 같은 쪽이면 *cis*로 이어진 거예요. 대부분 B–C와 C–D는 trans라 납작해요. A–B는 둘 다 있어요.
+- 하는 일 :: 많은 steroid가 호르몬이에요. 피를 타고 다니며 세포에 신호를 줘요.
+t 무리|보기|특징 // androgen|testosterone|남성 호르몬 // estrogen|estradiol|여성 호르몬, A 고리가 방향족 // progestin|progesterone|임신을 준비 // 부신 호르몬|hydrocortisone|혈당과 염증 조절
+f C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@]43C)[C@@H]1CC[C@@H]2O::testosterone && C[C@]12CC[C@@H]3C4=C(C=C(O)C=C4)CC[C@H]3[C@@H]1CC[C@@H]2O::estradiol
+- 몸은 squalene에서 시작해요 :: 탄소 30개짜리 사슬 squalene이 epoxide가 된 뒤, 산이 epoxide를 열면 C=C들이 차례로 공격해 고리 넷이 한꺼번에 닫혀요. 마지막에 H와 CH3가 자리를 옮겨 lanosterol이 되고, 다시 cholesterol이 돼요.
+F squalene의 끝 C=C가 epoxide가 돼요 > 산이 epoxide를 열어요 > 이웃 C=C가 잇달아 공격해 고리 넷이 생겨요 > H와 CH3가 1,2-이동을 하고 H⁺가 떨어져 lanosterol이 돼요
+Q steroid의 고리는? ; 육각 셋, 오각 하나 ; 육각 넷 ; 오각 둘, 육각 둘
+! steroid는 고리 넷이 붙은 단단한 뼈대예요. cholesterol에서 여러 호르몬이 나와요.
+W steroid|고리 넷이 붙은 지질|육각 셋과 오각 하나예요.|CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C
+W hormone|호르몬|피를 타고 가서 신호를 주는 물질이에요.|
+W androgen|남성 호르몬|testosterone이 대표예요.|C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@]43C)[C@@H]1CC[C@@H]2O
+W estrogen|여성 호르몬|A 고리가 방향족이에요.|C[C@]12CC[C@@H]3C4=C(C=C(O)C=C4)CC[C@H]3[C@@H]1CC[C@@H]2O
+W lanosterol|steroid의 첫 고리 분자|squalene이 닫혀 생기는 C30 분자예요.|CC(C)=CCC[C@@H](C)[C@H]1CC[C@@]2(C)C3=C(CC[C@]12C)[C@@]1(C)CC[C@H](O)C(C)(C)[C@@H]1CC3
+= 문제에 나오는 말 | Words you will meet
+- 지질 문제의 말 :: 숫자 접두사와 끝말이 뜻을 담고 있어요. -ase는 효소, eicosa-는 20이에요.
+t 말|뜻 // saturated|이중결합이 없는 // unsaturated|이중결합이 있는 // hydrogenation|H2를 붙이기 // glycerol backbone|glycerol 뼈대 // detergent|합성 세제 // isoprene unit|탄소 5개짜리 조각
+! saturated는 곧고 굳는 쪽, unsaturated는 꺾이고 흐르는 쪽이에요.
+## 52
+= 세 조각으로 된 단위 | Nucleotides
+- 당, 염기, 인산 :: 당과 염기가 붙은 것이 *nucleoside*, 여기에 인산까지 붙은 것이 *nucleotide*예요. 이것이 길게 이어진 것이 *nucleic acid*(핵산), 곧 DNA와 RNA예요.
+r 염기 + 당|nucleoside // 염기 + 당 + 인산|nucleotide // nucleotide가 이어짐|DNA, RNA
+- 당 하나가 두 핵산을 갈라요 :: RNA의 당은 ribose, DNA의 당은 C2′의 OH가 없는 2-deoxyribose예요. 당의 탄소에는 1′, 2′처럼 ′(prime)을 붙여 염기의 번호와 구별해요.
+f OC[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O::ribose, RNA && OC[C@H]1O[C@@H](O)C[C@@H]1O::2-deoxyribose, DNA
+- 고리가 둘인 염기 :: 고리 둘이 붙은 뼈대를 purine이라고 해요. A와 G가 여기 들어가요.
+f NC1=C2NC=NC2=NC=N1::A, adenine && NC1=NC2=C(NC=N2)C(=O)N1::G, guanine
+- 고리가 하나인 염기 :: 뼈대는 pyrimidine이에요. C, T, U가 여기 들어가요. T는 DNA에만, U는 RNA에만 있어요. U에 CH3를 달면 T예요.
+f NC1=NC(=O)NC=C1::C, cytosine && CC1=CNC(=O)NC1=O::T, thymine && O=C1C=CNC(=O)N1::U, uracil
+- 사슬의 방향 :: 인산이 한 당의 3′ OH와 다음 당의 5′ OH를 이어요. 그래서 한쪽 끝은 5′, 다른 끝은 3′이에요. 순서는 늘 5′에서 3′로 적어요.
+F 5′ 끝의 인산 > 당 (3′) – 인산 – 당 (5′)이 되풀이돼요 > 3′ 끝의 OH
+Q DNA에만 있고 RNA에는 없는 염기는? ; T ; U ; A
+! nucleotide는 당, 염기, 인산이에요. DNA는 deoxyribose와 T, RNA는 ribose와 U를 써요.
+W nucleic acid|핵산|nucleotide가 이어진 긴 분자, DNA와 RNA예요.|
+W nucleoside|당 + 염기|인산이 없어요.|NC1=C2N=CN([C@@H]3O[C@H](CO)[C@@H](O)[C@H]3O)C2=NC=N1
+W nucleotide|당 + 염기 + 인산|핵산의 한 단위예요.|NC1=C2N=CN([C@@H]3O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]3O)C2=NC=N1
+W DNA|deoxyribonucleic acid|유전 정보를 담아 두는 핵산이에요.|
+W RNA|ribonucleic acid|정보를 옮기고 단백질을 만드는 핵산이에요.|
+W purine|고리 둘짜리 염기의 뼈대|A와 G가 여기 들어가요.|C1=NC=C2NC=NC2=N1
+W pyrimidine|고리 하나짜리 염기의 뼈대|C, T, U가 여기 들어가요.|C1=CN=CN=C1
+= 짝이 되는 규칙 | Base pairing
+- A는 T, G는 C :: Watson과 Crick은 두 가닥이 서로 감긴 *double helix*(이중 나선)를 밝혔어요. 안쪽에서 A는 T와 수소결합 둘, G는 C와 셋으로 짝이 돼요.
+f @dna:GATC::굵은 점선이 수소결합. G–C는 셋
+- 큰 것과 작은 것의 짝 :: 늘 고리 둘짜리(purine)와 하나짜리(pyrimidine)가 만나요. 그래서 나선의 폭이 어디서나 같아요. 폭은 2.0 nm이고 한 바퀴에 염기쌍 10개예요.
+- 비율로 푸는 문제 :: A와 T의 양이 같고 G와 C의 양이 같아요. A가 30%면 T도 30%, 남은 40%를 G와 C가 20%씩 나눠요.
+- 반대 방향 :: 두 가닥은 서로 거꾸로 달려요. (5′) GATC (3′)의 짝은 (3′) CTAG (5′)예요. 5′부터 다시 적으면 GATC가 돼요.
+F 순서를 5′부터 적어요 > 글자마다 짝을 아래에 적어요 (A–T, G–C) > 아래 가닥은 왼쪽이 3′이에요 > 5′부터 적으려면 뒤집어 읽어요
+Q (5′) AAGC (3′)의 짝을 5′부터 적으면? ; GCTT ; TTCG ; CGAA
+! A–T는 수소결합 2개, G–C는 3개예요. 두 가닥은 방향이 반대예요.
+W double helix|이중 나선|두 가닥이 서로 감긴 DNA의 모양이에요.|
+W complementary|짝이 맞는|A–T, G–C로 서로를 정해 주는 두 가닥이에요.|
+W base pair|염기쌍|수소결합으로 묶인 두 염기예요.|@dna:GA
+= 똑같이 베끼기 | Replication
+- 풀고, 각각을 틀로 :: 세포가 나뉘기 전에 DNA를 똑같이 베껴요. *replication*(복제)이에요. 나선이 풀리면 드러난 염기마다 짝이 되는 nucleotide가 와서 붙어요.
+- 반씩 물려받아요 :: 새로 생긴 나선 둘은 저마다 옛 가닥 하나와 새 가닥 하나로 되어 있어요. 그래서 *semiconservative*(반보존적) 복제라고 해요.
+- 한 방향으로만 자라요 :: DNA polymerase라는 효소는 새 가닥을 5′에서 3′로만 늘려요. 자라는 끝의 3′ OH가 들어오는 nucleotide의 인산을 공격하고 diphosphate가 떠나요. 그래서 한 가닥은 쭉, 다른 가닥은 짧은 조각으로 만들어 이어요.
+F 나선이 풀려 두 가닥이 드러나요 > 짝이 되는 nucleoside triphosphate가 와요 > 3′ OH가 인산을 공격해 diphosphate가 떠나요 > 되풀이해 똑같은 나선 둘이 돼요
+Q 새 DNA 가닥이 자라는 방향은? ; 5′ → 3′ ; 3′ → 5′ ; 양쪽으로
+! 풀린 가닥마다 틀이 되어 새 가닥이 5′→3′로 자라요. 나선마다 옛 가닥이 하나씩 들어가요.
+W replication|복제|DNA를 똑같이 베끼는 일이에요.|
+W DNA polymerase|DNA를 이어 가는 효소|새 가닥을 5′에서 3′로 늘려요.|
+W semiconservative|반보존적|새 나선에 옛 가닥이 하나씩 들어가요.|
+= mRNA로 옮겨 적기 | Transcription
+- 원본은 두고 사본만 :: DNA의 필요한 부분을 RNA로 옮겨 적는 일이 *transcription*(전사)이에요. 이렇게 생긴 *messenger RNA*(mRNA)가 단백질을 만드는 곳으로 가요.
+- 세 가지 RNA :: 일을 나눠 맡아요.
+t RNA|하는 일 // mRNA|순서를 전해 줌 // tRNA|아미노산을 데려옴 // rRNA|단백질을 만드는 ribosome을 이룸
+- 어느 가닥을 읽나 :: 유전자가 적힌 가닥이 *sense strand*, 그 짝이 *antisense strand*예요. mRNA는 antisense를 틀로 만들어져요. 짝의 짝이니 결국 sense와 같고, T만 U로 바뀌어요.
+t |순서 // sense (5′→3′)|GAT GCC // antisense (3′→5′)|CTA CGG // mRNA (5′→3′)|GAU GCC
+- 잘라 내고 이어요 :: 사람의 유전자는 중간중간 쓰지 않는 *intron*이 끼어 있어요. 옮겨 적은 뒤 intron을 잘라 내고 *exon*만 이어요.
+Q sense 가닥이 ATG일 때 mRNA는? ; AUG ; TAC ; UAC
+! mRNA는 sense 가닥에서 T만 U로 바꾼 것과 같아요. intron은 잘려 나가요.
+W transcription|전사|DNA의 순서를 RNA로 옮겨 적는 일이에요.|
+W messenger RNA|mRNA|단백질의 순서를 전해 주는 RNA예요.|
+W transfer RNA|tRNA|아미노산을 데려오는 RNA예요.|
+W ribosomal RNA|rRNA|단백질을 만드는 ribosome을 이루는 RNA예요.|
+W sense strand|유전자가 적힌 가닥|mRNA와 T, U만 달라요. coding strand라고도 해요.|
+W antisense strand|mRNA의 틀이 되는 가닥|sense와 짝이에요.|
+W exon|남아서 쓰이는 부분|단백질의 순서를 담아요.|
+W intron|잘려 나가는 부분|유전자 중간에 끼어 있어요.|
+= 유전 암호 읽기 | The genetic code
+- 세 글자가 한 낱말 :: 글자는 넷인데 아미노산은 스무 가지예요. 두 글자면 4 × 4 = 16이라 모자라고, 세 글자면 64라 넉넉해요. mRNA의 세 글자 묶음을 *codon*이라고 해요.
+- 표를 읽는 법 :: 첫 글자를 고르고, 둘째 글자를 고르고, 셋째 글자를 찾아요. 한 아미노산에 codon이 여럿인 일이 많고, 대개 셋째 글자만 달라요.
+F 순서를 셋씩 끊어요 > 첫 글자로 표를 골라요 > 둘째 글자로 줄을 골라요 > 셋째 글자로 아미노산을 읽어요
+- 첫 글자가 U인 codon :: 멈춤 셋(UAA, UAG, UGA)이 모두 여기 있어요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Phe|Phe|Leu|Leu // C|Ser|Ser|Ser|Ser // A|Tyr|Tyr|멈춤|멈춤 // G|Cys|Cys|멈춤|Trp
+- 첫 글자가 C인 codon :: 둘째가 C면 셋째와 상관없이 Pro예요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Leu|Leu|Leu|Leu // C|Pro|Pro|Pro|Pro // A|His|His|Gln|Gln // G|Arg|Arg|Arg|Arg
+- 첫 글자가 A인 codon :: AUG는 Met이면서 시작 신호예요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Ile|Ile|Ile|Met // C|Thr|Thr|Thr|Thr // A|Asn|Asn|Lys|Lys // G|Ser|Ser|Arg|Arg
+- 첫 글자가 G인 codon :: 산성 아미노산 Asp와 Glu가 여기 있어요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Val|Val|Val|Val // C|Ala|Ala|Ala|Ala // A|Asp|Asp|Glu|Glu // G|Gly|Gly|Gly|Gly
+- 함께 읽어 봐요 :: mRNA가 AUG GCU AAA UAG라면 Met, Ala, Lys, 멈춤이에요. 그래서 Met-Ala-Lys가 생겨요.
+Q UUU가 뜻하는 아미노산은? ; Phe ; Leu ; Ser
+! codon은 세 글자예요. AUG에서 시작하고 UAA, UAG, UGA에서 멈춰요.
+W codon|mRNA의 세 글자 묶음|아미노산 하나 또는 멈춤을 뜻해요.|
+W genetic code|유전 암호|codon과 아미노산을 짝지은 표예요. 거의 모든 생물이 같아요.|
+W stop codon|멈춤 신호|UAA, UAG, UGA 셋이에요.|
+W start codon|시작 신호 AUG|Met을 뜻하기도 해요.|
+= 단백질로 번역하기 | Translation
+- ribosome에서 이어요 :: mRNA의 순서를 따라 아미노산을 잇는 일이 *translation*(번역)이에요. ribosome이 mRNA를 잡고 codon을 하나씩 지나가요.
+- tRNA가 짝을 맞춰요 :: *tRNA*는 한쪽 끝에 아미노산을 ester로 달고, 다른 쪽에 *anticodon* 세 글자를 갖고 있어요. anticodon이 codon과 짝이 되면 그 아미노산이 놓여요.
+t codon (5′→3′)|anticodon (3′→5′)|5′부터 적으면|아미노산 // UUC|AAG|GAA|Phe // AUG|UAC|CAU|Met
+- 이음매가 생기는 반응 :: 새로 온 아미노산의 NH2가, 자라던 사슬의 ester C=O를 공격해요. ester에서 amide로 내려가는 nucleophilic acyl substitution이에요. 멈춤 codon을 만나면 사슬이 떨어져요.
+F 첫 tRNA가 AUG에 놓여요 > 다음 codon에 맞는 tRNA가 옆에 와요 > 새 NH2가 앞 사슬의 C=O를 공격해 amide가 돼요 > ribosome이 한 칸 가고, 멈춤에서 끝나요
+- DNA에서 단백질까지 한 번에 :: sense 가닥이 (5′) CTA GCG (3′)이면 mRNA는 CUA GCG이고, 표에서 Leu-Ala이에요.
+Q codon AAA와 짝이 되는 anticodon은? ; UUU ; AAA ; TTT
+! tRNA의 anticodon이 codon과 짝을 맞춰 아미노산을 놓고, NH2가 ester를 공격해 이어요.
+W translation|번역|mRNA의 순서를 아미노산의 순서로 바꾸는 일이에요.|
+W anticodon|codon과 짝이 되는 tRNA의 세 글자|방향은 codon과 반대예요.|
+W ribosome|단백질을 만드는 곳|rRNA와 단백질로 되어 있어요.|
+= DNA를 읽고 만들고 늘리기 | Sequencing, synthesis, and PCR
+- 먼저 정해진 자리를 잘라요 :: *restriction enzyme*은 정해진 순서에서만 DNA를 끊어요. 그런 순서는 짝을 5′부터 읽어도 같은 palindrome이에요. AGCT가 보기예요.
+- 읽기: Sanger dideoxy :: 3′ OH가 없는 ddNTP를 아주 조금 섞어 베껴요. 이것이 붙으면 다음을 이을 OH가 없어 사슬이 멈춰요. 길이가 다른 조각이 모두 생기고, 끝의 색을 짧은 것부터 읽으면 순서가 나와요.
+F primer에서 시작해 베껴요 > 가끔 색을 단 ddNTP가 붙어 멈춰요 > 전기영동으로 길이 차례로 늘어놓아요 > 짧은 것부터 색을 읽어요
+- 만들기 :: 짧은 DNA는 peptide처럼 고체 위에서 만들어요. 5′ OH는 DMT ether, 염기의 NH2는 amide로 가려요. DMT 떼기, 잇기, 산화를 되풀이해요. DMT는 안정한 양이온으로 떨어져 나가 약한 산에도 떼어져요.
+- 늘리기: PCR :: *polymerase chain reaction*은 DNA를 두 배씩 늘려요. 데워서 풀고, 식혀서 primer를 붙이고, 효소가 채워요. n번이면 2ⁿ배예요.
+t 단계|온도|일어나는 일 // 풀기|95 °C|두 가닥이 떨어짐 // 붙이기|37–50 °C|primer가 짝을 찾음 // 채우기|72 °C|Taq polymerase가 이어 감
+Q PCR을 10번 되풀이하면 DNA는 약 몇 배? ; 1,000배 ; 20배 ; 10배
+! ddNTP는 사슬을 멈춰 순서를 읽게 하고, PCR은 되풀이할 때마다 두 배로 늘려요.
+W restriction endonuclease|제한 효소|정해진 순서에서 DNA를 자르는 효소예요.|
+W dideoxy method|ddNTP로 사슬을 멈춰 순서를 읽는 방법|Sanger 방법이라고도 해요.|
+W primer|시작점이 되는 짧은 가닥|polymerase는 여기서부터 이어 가요.|
+W polymerase chain reaction|PCR|DNA를 두 배씩 되풀이해 늘려요.|
+= 문제에 나오는 말 | Words you will meet
+- 핵산 문제의 말 :: 방향을 꼭 확인하세요. 아무 말이 없으면 왼쪽이 5′이에요.
+t 말|뜻 // 5′ end|인산 쪽 끝 // 3′ end|OH 쪽 끝 // template|틀이 되는 가닥 // coding strand|sense 가닥 // palindrome|짝을 5′부터 읽어도 같은 순서 // oligonucleotide|짧은 핵산 조각 // dNTP|염기마다의 deoxynucleoside triphosphate
+! 순서는 왼쪽이 5′이에요. template은 틀, coding strand는 sense 가닥이에요.
+## 53
+= 에너지를 옮기는 돈, ATP | Metabolism and ATP
+- 부수기와 만들기 :: 몸속 반응을 모두 합쳐 *metabolism*(대사)이라고 해요. 큰 분자를 부수며 에너지를 내는 쪽이 *catabolism*(이화), 에너지를 써서 만드는 쪽이 *anabolism*(동화)이에요.
+F 음식이 소화되어 당, 지방산, 아미노산이 돼요 > 모두 acetyl CoA로 바뀌어요 > citric acid cycle에서 CO2가 돼요 > 모인 전자가 O2로 가며 ATP가 생겨요
+- ATP는 인산 이음매 둘 :: *ATP*(adenosine triphosphate)는 인산 셋이 이어져 있어요. 인산끼리의 이음매는 acid anhydride와 같아 끊어지면 에너지가 나와요. ATP가 ADP가 될 때 약 30 kJ/mol이에요.
+f @atp:3::ATP. 끝 인산이 떠나면 ADP
+- 어려운 반응에 묶어 써요 :: glucose에 인산을 그냥 붙이는 일은 저절로 안 돼요. ATP가 쪼개지는 일과 묶으면 전체가 내리막이 돼요. 이렇게 묶는 것을 *coupled reaction*이라고 해요.
+t 반응|ΔG°′ // glucose + 인산 → glucose 6-phosphate|+13.8 kJ/mol // ATP + 물 → ADP + 인산|−30.5 // 둘을 합치면|−16.7
+Q 큰 분자를 작게 부수며 에너지를 내는 쪽은? ; catabolism ; anabolism ; replication
+! catabolism은 부수고 anabolism은 만들어요. ATP의 이음매가 끊기며 어려운 반응을 밀어 줘요.
+W citric acid cycle|시트르산 회로|Krebs cycle, TCA cycle이라고도 해요.|
+W metabolism|대사|몸속에서 일어나는 모든 반응이에요.|
+W catabolism|이화|부수어 에너지를 내는 쪽이에요.|
+W anabolism|동화|에너지를 써서 만드는 쪽이에요.|
+W ATP|adenosine triphosphate|몸속에서 에너지를 옮기는 분자예요.|
+W coupled reaction|짝지은 반응|내리막 반응이 오르막 반응을 밀어 줘요.|
+= 지방산 자르기: β-oxidation | Beta-oxidation
+- 네 걸음이 한 바퀴 :: 지방산은 먼저 coenzyme A와 thioester가 돼요. 그다음 네 걸음을 되풀이하며 탄소 둘씩 *acetyl CoA*로 떨어져 나와요. C3, 곧 β 탄소가 산화되어서 *β-oxidation*이에요.
+F FAD가 α와 β의 H를 가져가 C=C가 생겨요 > 물이 β 탄소에 붙어요(conjugate addition) > NAD⁺가 OH를 C=O로 산화해요 > CoA의 SH가 β C=O를 공격해 acetyl CoA가 떨어져요
+- 마지막은 거꾸로 Claisen :: β-keto thioester의 C=O를 CoA–SH가 공격하고, α와 β 사이의 C–C가 끊겨요. Claisen condensation을 거꾸로 돌린 *retro-Claisen*이에요.
+X CCCC(=O)CC(=O)SC ; HSCoA ; CCCC(=O)SC+CC(=O)SC ; SCH3은 CoA를 짧게 그린 것
+- 몇 바퀴 도나 :: 탄소 16개면 acetyl CoA는 8개예요. 자르는 횟수는 하나 적은 7번이에요. 마지막 한 번에 둘이 나오니까요.
+Q 탄소 18개 지방산에서 나오는 acetyl CoA는? ; 9개 ; 8개 ; 18개
+! 산화, 물 첨가, 산화, 자르기의 네 걸음으로 탄소 둘씩 acetyl CoA가 돼요.
+W beta-oxidation|지방산을 둘씩 자르는 길|β 탄소가 C=O로 산화돼요.|
+W acetyl CoA|acetyl group을 단 coenzyme A|활발한 thioester예요. 모든 길이 여기서 만나요.|CC(=O)SC
+W retro-Claisen|Claisen의 거꾸로|C=O를 공격하고 C–C가 끊겨요.|
+= 지방산 만들기 | Fatty acid biosynthesis
+- 거꾸로 같지만 다른 길 :: 만드는 길도 탄소 둘씩이에요. 하지만 재료가 *malonyl*이고, 도우미도 NADPH로 달라요. 분해와 합성을 따로 조절하려고 길을 나눈 거예요.
+- CO2가 밀어 줘요 :: acetyl CoA에 CO2를 붙여 malonyl CoA를 만들어요. 이것이 CO2를 잃으면서 enolate처럼 상대 C=O를 공격해요. 실험실의 Claisen과 malonic ester를 합친 셈이에요.
+F malonyl이 CO2를 잃으며 acetyl의 C=O를 공격해요(Claisen) > NADPH가 C=O를 OH로 줄여요 > 물이 빠져 C=C가 돼요 > NADPH가 C=C를 줄여 탄소 둘이 늘어요
+- 이것도 네 걸음 :: 붙이기, 환원, 물 빼기, 환원이에요. β-oxidation의 자르기, 산화, 물 붙이기, 산화를 뒤집은 순서예요. 일곱 바퀴면 탄소 16개인 palmitic acid가 돼요.
+t 분해|합성 // C=C로 산화(FAD)|C=C를 환원(NADPH) // 물 첨가|물 제거 // OH를 산화(NAD⁺)|C=O를 환원(NADPH) // retro-Claisen|Claisen
+Q 지방산을 만들 때 탄소 둘을 대 주는 것은? ; malonyl ; pyruvate ; citrate
+! malonyl이 CO2를 잃으며 Claisen으로 붙고, 환원, 탈수, 환원을 거쳐 탄소 둘이 늘어요.
+W malonyl CoA|CO2가 하나 더 붙은 acetyl CoA|지방산을 늘리는 재료예요.|CSC(=O)CC(=O)[O-]
+W NADPH|H⁻를 주는 조효소|만드는 길에서 환원을 맡아요.|
+= glucose 쪼개기: glycolysis | Glycolysis
+- 열 걸음, pyruvate 둘 :: *glycolysis*(해당 과정)는 glucose 하나를 *pyruvate* 둘로 쪼개요. 산소가 없어도 되고, ATP 둘과 NADH 둘을 벌어요. 앞의 다섯 걸음은 쪼개기, 뒤의 다섯은 거두기예요.
+f O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO::glucose, C₆ && CC(=O)C(=O)[O-]::pyruvate, C₃가 둘
+- 앞의 다섯 걸음: 쪼갤 준비 :: 인산을 붙이고, aldose를 ketose로 바꾸고, 다시 인산을 붙인 뒤 반으로 갈라요.
+F ATP가 C6 OH에 인산을 붙여요 > enediol을 거쳐 fructose 6-phosphate가 돼요 > ATP가 C1에도 인산을 붙여요 > retro-aldol로 C3 둘이 돼요 > 하나가 다른 하나로 바뀌어 같은 것 둘이 돼요
+- 왜 ketose로 바꾸나 :: retro-aldol은 C=O의 β 자리에 OH가 있어야 해요. C=O가 C2로 옮겨 가면 끊기는 곳이 C3–C4, 정확히 가운데가 돼요.
+- 뒤의 다섯 걸음: 거두기 :: 산화로 활발한 acyl phosphate를 만들고, 그 인산을 ADP에 넘겨 ATP를 벌어요. 물을 빼 enol phosphate로 만든 뒤 한 번 더 넘기면 pyruvate예요.
+F NAD⁺가 CHO를 산화해 acyl phosphate가 돼요 > 인산을 ADP에 넘겨 ATP가 생겨요 > 인산이 C3에서 C2로 옮겨요 > 물이 빠져 enol phosphate가 돼요 > 인산을 넘기고 enol이 keto로 바뀌어 pyruvate가 돼요
+Q fructose 1,6-bisphosphate가 C3 둘로 갈라지는 반응은? ; retro-aldol ; retro-Claisen ; 가수분해
+! glycolysis는 인산을 붙이고 ketose로 바꿔 retro-aldol로 가른 뒤, ATP를 거두며 pyruvate 둘을 줘요.
+W glycolysis|해당 과정|glucose를 pyruvate 둘로 쪼개는 열 걸음이에요.|
+W pyruvate|CH3COCOO⁻|glycolysis의 끝이에요.|CC(=O)C(=O)[O-]
+W retro-aldol|aldol의 거꾸로|β-hydroxy C=O의 C–C가 끊겨요.|
+W kinase|인산을 옮기는 효소|ATP와 짝지어 일해요.|
+= pyruvate에서 acetyl CoA로 | Pyruvate to acetyl CoA
+- 갈림길 :: pyruvate의 앞길은 산소에 달렸어요. 산소가 모자라면 근육에서는 lactate, 효모에서는 ethanol이 돼요. 넉넉하면 CO2를 잃고 acetyl CoA가 돼요.
+t 조건|생기는 것 // 산소 부족, 근육|lactate // 산소 부족, 효모|ethanol + CO2 // 산소 충분|acetyl CoA + CO2
+- α-keto acid는 그냥 안 떨어져요 :: CO2가 떠나려면 남는 전자를 받아 줄 자리가 β에 있어야 해요. pyruvate의 C=O는 한 칸 가까워요. 그래서 비타민 B1에서 온 *thiamin diphosphate*(TPP)가 C=O에 붙어 C=N⁺를 알맞은 자리에 놓아 줘요.
+F TPP의 탄소 음이온이 pyruvate의 C=O에 붙어요 > C=N⁺가 전자를 받으며 CO2가 떠나요 > 남은 조각이 lipoamide의 S로 옮겨 가요 > CoA의 SH가 받아 acetyl CoA가 돼요
+- 이름은 산화적 탈카복실화 :: CO2가 떠나고 ketone이던 탄소가 thioester로 산화돼요. 빠진 전자는 FAD를 거쳐 NADH로 가요.
+Q TPP가 돕는 일은? ; CO2 떼기 ; 인산 붙이기 ; 물 빼기
+! pyruvate는 TPP의 도움으로 CO2를 잃고 acetyl CoA가 돼요. 산소가 없으면 lactate나 ethanol이 돼요.
+W lactate|CH3CH(OH)COO⁻|산소가 모자랄 때 pyruvate가 줄어 생겨요.|CC(O)C(=O)[O-]
+W oxidative decarboxylation|CO2가 떠나며 산화되는 일|pyruvate가 acetyl CoA가 될 때예요.|
+= 한 바퀴 도는 citric acid cycle | The citric acid cycle
+- acetyl 둘이 CO2 둘로 :: *citric acid cycle*(시트르산 회로)은 oxaloacetate(C4)에 acetyl(C2)을 붙여 citrate(C6)를 만들고, CO2 둘을 내보내며 다시 oxaloacetate로 돌아와요. 그래서 회로예요.
+f @cyc:oxaloacetate C4,citrate C6,isocitrate C6,α-ketoglutarate C5,succinyl CoA C4,succinate C4,fumarate C4,malate C4::시계 방향으로 돌아요
+- 앞의 네 걸음 :: citrate의 OH는 3차라 산화되지 않아요. 물을 뺐다 다시 붙여 2차 alcohol로 자리를 옮긴 뒤 산화해요. 그러면 β-keto acid가 되어 CO2가 쉽게 떠나요.
+F acetyl CoA가 aldol처럼 붙어 citrate가 돼요 > 물이 빠졌다 붙어 isocitrate가 돼요 > 산화되고 CO2가 떠나 α-ketoglutarate가 돼요 > 한 번 더 산화되고 CO2가 떠나 succinyl CoA가 돼요
+- 뒤의 네 걸음 :: succinate가 malate를 거쳐 oxaloacetate로 돌아와요. 산화해서 C=C, 물을 붙여 OH, 다시 산화해서 C=O예요. β-oxidation의 앞 세 걸음과 똑같아요.
+F thioester가 끊기며 GTP가 생겨 succinate가 돼요 > FAD가 H 둘을 가져가 fumarate가 돼요 > 물이 붙어 malate가 돼요 > NAD⁺가 산화해 oxaloacetate로 돌아와요
+- 한 바퀴의 벌이 :: NADH 셋, FADH2 하나, GTP(ATP와 같은 값) 하나, 그리고 CO2 둘이에요. NADH와 FADH2의 전자는 O2로 가며 ATP를 아주 많이 만들어요.
+Q citric acid cycle 한 바퀴에서 나오는 CO2는? ; 2개 ; 1개 ; 6개
+! acetyl 탄소 둘을 붙이고 CO2 둘을 내보내며 제자리로 돌아와요. 벌이는 주로 NADH예요.
+= glucose 다시 만들기 | Gluconeogenesis
+- 굶을 때 하는 일 :: 뇌는 glucose를 좋아해요. 굶거나 오래 뛰면 간은 lactate, 아미노산, glycerol로 glucose를 새로 만들어요. *gluconeogenesis*(포도당 신생)예요.
+- 거의 거꾸로, 세 곳만 돌아가요 :: glycolysis를 거꾸로 가지만, 너무 가파른 세 걸음은 되돌릴 수 없어 다른 길을 써요. pyruvate에 CO2를 붙였다 떼며 올라가고, 인산은 ADP에 돌려주지 않고 물로 떼요.
+F pyruvate에 CO2가 붙어 oxaloacetate가 돼요 > CO2가 떠나며 phosphoenolpyruvate가 돼요 > glycolysis를 거꾸로 올라가요 > 인산을 물로 떼어 glucose가 돼요
+- 가운데 만나는 반응은 aldol :: 내려갈 때 retro-aldol이었으니 올라갈 때는 aldol이에요. C3 둘이 이어져 C6가 돼요.
+Q gluconeogenesis에서 C3 둘을 잇는 반응은? ; aldol ; Claisen ; SN2
+! gluconeogenesis는 glycolysis를 거의 거꾸로 가며 glucose를 만들어요. 가파른 세 걸음만 다른 길로 가요.
+W gluconeogenesis|glucose를 새로 만드는 길|굶을 때 간에서 일어나요.|
+W phosphoenolpyruvate|enol에 인산이 붙은 pyruvate|인산을 아주 쉽게 넘겨요.|C=C(OP(=O)([O-])[O-])C(=O)[O-]
+= 아미노산 분해와 큰 그림 | Transamination and the big picture
+- NH2를 넘겨요 :: 아미노산을 태우려면 먼저 NH2를 떼야 해요. *transamination*은 NH2를 α-ketoglutarate에 넘기고 자기는 α-keto acid가 되는 반응이에요. 받은 쪽은 glutamate가 돼요.
+X CC(N)C(=O)O ; α-ketoglutarate ; CC(=O)C(=O)O ; alanine이 pyruvate로
+- 비타민 B6가 도와요 :: *pyridoxal phosphate*(PLP)의 CHO가 NH2와 imine을 만들어요. C=N이 자리를 옮긴 뒤 물로 끊으면 NH2가 PLP에 남아요. imine과 tautomer의 화학이에요.
+F 아미노산의 NH2가 PLP의 CHO와 imine이 돼요 > H⁺가 옮겨 가 C=N의 자리가 바뀌어요 > 물이 끊어 α-keto acid가 나와요 > PLP가 가진 NH2를 다른 keto acid에 넘겨요
+- 남은 N은 :: glutamate에 모인 N은 NH4⁺로 떨어지고, 사람은 이것을 urea로 바꿔 내보내요. 남은 탄소 뼈대는 citric acid cycle로 들어가요.
+- 큰 그림 :: 당, 지방, 아미노산이 모두 acetyl CoA와 citric acid cycle에서 만나요. 단계마다 쓰인 반응은 이 앱에서 이미 배운 것이에요.
+t 몸속의 걸음|배운 이름 // 지방산을 둘씩 자르기|retro-Claisen // citrate 만들기|aldol // glucose 가르기|retro-aldol // NH2 넘기기|imine과 tautomer // NAD⁺의 산화|H⁻ 떼기
+Q alanine이 transamination을 하면? ; pyruvate ; lactate ; glutamate
+! 아미노산은 PLP의 도움으로 NH2를 넘기고 α-keto acid가 돼요. 모든 길이 acetyl CoA와 회로에서 만나요.
+W transamination|NH2를 넘기는 반응|아미노산과 keto acid가 서로 바뀌어요.|
+W glutamate|NH2를 모아 받는 아미노산|α-ketoglutarate가 NH2를 받은 모습이에요.|
+W deamination|NH2를 떼는 일|아미노산 분해의 첫걸음이에요.|
+= 문제에 나오는 말 | Words you will meet
+- 대사 문제의 말 :: 효소 이름의 앞부분이 하는 일을 말해 줘요. dehydrogenase는 H를 떼는 산화 효소예요.
+t 말|뜻 // dehydrogenase|H⁻를 떼는 산화 효소 // phosphorylation|인산을 붙이는 일 // thioester|C(=O)–S 이음매 // intermediate|중간에 거치는 분자 // aerobic|산소가 있는 // anaerobic|산소가 없는
+! dehydrogenase는 산화, kinase는 인산 옮기기, aldolase는 aldol이에요.
+## 54
+= 한 번에 도는 반응 | Pericyclic reactions
+- 중간체가 없어요 :: *pericyclic reaction*은 고리 모양 전이상태를 거쳐 결합이 한꺼번에 끊기고 생기는 반응이에요. 양이온도 음이온도 radical도 없어요. Diels–Alder가 대표예요.
+- 세 식구 :: 무엇이 바뀌는지로 셋으로 나눠요.
+t 식구|하는 일 // electrocyclic|π 하나가 σ가 되며 고리가 닫히거나 열림 // cycloaddition|두 분자가 만나 고리가 됨 // sigmatropic|σ 하나가 π 위로 자리를 옮김
+X C=CC=C+C=C ; 열 ; C1=CCCCC1 ; cycloaddition
+- 용매도 촉매도 거의 상관없어요 :: 이온이 없으니 용매를 바꿔도 속도가 별로 안 달라져요. 열이냐 빛이냐, 그리고 전자쌍이 몇이냐가 중요해요.
+Q pericyclic 반응에 없는 것은? ; carbocation 중간체 ; 전이상태 ; 새 σ 결합
+! 고리 모양 전이상태로 한 번에 일어나요. electrocyclic, cycloaddition, sigmatropic의 세 식구예요.
+W electrocyclic reaction|사슬 끝이 이어져 고리가 되거나 열리는 반응|π 하나가 σ로 바뀌어요.|
+W cycloaddition|두 분자가 만나 고리가 되는 반응|[4 + 2]처럼 전자 수로 불러요.|
+W sigmatropic rearrangement|σ가 π 사슬을 따라 옮겨 가는 반응|[1,5], [3,3]처럼 적어요.|
+W pericyclic reaction|고리 모양 전이상태로 한 번에 일어나는 반응|중간체가 없어요.|
+W concerted|여러 결합이 한꺼번에 바뀌는|SN2, E2도 이렇게 일어나요.|
+= orbital의 부호 읽기 | Molecular orbital symmetry
+- p가 n개면 분자 orbital도 n개 :: conjugated 분자의 p들이 섞이면 같은 수의 분자 orbital이 생겨요. 아래일수록 이웃끼리 부호가 같고, 위로 갈수록 부호가 바뀌는 자리(*node*)가 하나씩 늘어요.
+f @pi:4,1::ψ₁ 마디 0 && @pi:4,2::ψ₂ 마디 1 && @pi:4,3::ψ₃ 마디 2
+- HOMO와 LUMO만 보면 돼요 :: 전자는 아래부터 둘씩 차요. 전자가 든 것 가운데 가장 높은 것이 HOMO, 빈 것 가운데 가장 낮은 것이 LUMO예요. 반응은 이 둘, *frontier orbital*이 정해요.
+t 분자|π 전자|열에서의 HOMO // 1,3-diene|4|ψ₂ // 1,3,5-triene|6|ψ₃
+- 끝의 부호가 핵심 :: 양 끝에서 위쪽 lobe의 부호가 같은지 다른지만 보세요. ψ₁과 ψ₃은 같고(대칭), ψ₂와 ψ₄는 달라요(반대칭).
+f @pi:4,2::diene의 HOMO: 끝이 반대 && @pi:6,3::triene의 HOMO: 끝이 같음
+- 빛을 받으면 :: 전자 하나가 한 칸 올라가요. 그러면 원래의 LUMO가 새 HOMO가 되고, 끝 부호의 관계가 뒤집혀요.
+Q 1,3-diene의 바닥상태 HOMO는? ; ψ₂ ; ψ₁ ; ψ₃
+! HOMO 양 끝의 부호를 봐요. diene은 반대, triene은 같아요. 빛을 받으면 뒤집혀요.
+W frontier orbital|HOMO와 LUMO|반응을 정하는 두 orbital이에요.|
+W node|부호가 바뀌는 자리|위로 갈수록 하나씩 늘어요.|@pi:4,2
+W excited state|빛을 받아 전자가 올라간 상태|HOMO가 한 칸 위로 바뀌어요.|
+= 닫히고 열리는 고리 | Electrocyclic reactions
+- 양 끝이 이어져요 :: *electrocyclic reaction*은 conjugated 사슬의 양 끝이 새 σ로 이어져 고리가 되거나, 그 반대로 열리는 반응이에요. π 하나가 σ로 바뀌어요.
+X C=CC=CC=C ; 열 ; C1=CC=CCC1 ; triene이 cyclohexadiene으로
+- 어느 쪽이 편할까 :: 육각 고리는 닫힌 쪽이, 사각 고리는 무리가 커서 열린 쪽이 많아요. cyclobutene은 데우면 열려 diene이 돼요.
+X C1=CCC1 ; 열 ; C=CC=C ; 고리가 열림
+- 끝 탄소가 돌아야 해요 :: p의 lobe끼리 마주 보려면 끝 탄소가 90° 돌아야 해요. 둘이 같은 방향으로 돌면 *conrotatory*, 서로 반대로 돌면 *disrotatory*예요.
+f @rot:con::conrotatory: 둘 다 같은 방향 && @rot:dis::disrotatory: 서로 반대
+- 부호가 방향을 정해요 :: 끝의 부호가 반대면 같은 방향으로 돌아야 같은 부호가 만나요(con). 끝의 부호가 같으면 서로 반대로 돌아야 해요(dis).
+Q 두 끝이 같은 방향으로 도는 것은? ; conrotatory ; disrotatory ; suprafacial
+! 사슬의 양 끝이 돌며 이어져요. 같은 방향이면 conrotatory, 반대 방향이면 disrotatory예요.
+W conrotatory|두 끝이 같은 방향으로 도는|둘 다 시계 방향이거나 둘 다 반대예요.|@rot:con
+W disrotatory|두 끝이 서로 반대로 도는|책을 덮듯 마주 보고 돌아요.|@rot:dis
+= 열과 빛, 그리고 입체 | Thermal and photochemical rules
+- 표 하나로 끝 :: 전자쌍의 수와 열·빛만 알면 돼요. 외울 줄은 하나예요. 열에 짝수 쌍이면 con. 나머지는 하나가 바뀔 때마다 뒤집으면 돼요.
+t 전자쌍|열|빛 // 짝수 (2, 4)|conrotatory|disrotatory // 홀수 (1, 3)|disrotatory|conrotatory
+- 짝수 쌍의 보기: cyclobutene :: cis-3,4-dimethylcyclobutene을 데우면 con으로 열려 (2E,4Z)-hexadiene이 돼요. trans는 (2E,4E)가 돼요. 전자는 4개, 2쌍이에요.
+X C[C@H]1C=C[C@H]1C ; 열, con ; C/C=C/C=C\C ; cis에서 E,Z
+- 홀수 쌍의 보기: triene :: (2E,4Z,6E)-octatriene을 데우면 dis로 닫혀 두 CH3가 cis가 돼요. 같은 것에 빛을 쪼이면 con이라 trans가 돼요. 전자는 6개, 3쌍이에요.
+X C/C=C/C=C\C=C\C ; 열, dis ; C[C@H]1C=CC=C[C@H]1C ; cis && C/C=C/C=C\C=C\C ; 빛, con ; C[C@H]1C=CC=C[C@@H]1C ; trans
+- 풀어 가는 차례 :: 이 네 가지만 차례로 물으면 틀리지 않아요.
+F 고리에 끼는 전자쌍을 세요 > 열인가 빛인가 봐요 > 표에서 con인지 dis인지 찾아요 > 끝 가지를 그만큼 돌려 cis, trans를 정해요
+Q 6개의 전자가 열로 닫히면? ; disrotatory ; conrotatory ; 둘 다
+! 열 + 짝수 쌍 = con이에요. 쌍이 홀수가 되거나 열이 빛으로 바뀌면 그때마다 뒤집혀요.
+W photochemical reaction|빛으로 일어나는 반응|HOMO가 바뀌어 입체가 열과 반대예요.|
+W thermal reaction|열로 일어나는 반응|바닥상태의 HOMO가 정해요.|
+= 둘이 만나 고리로 | Cycloadditions
+- 탄소가 아니라 전자를 세어요 :: *cycloaddition*은 두 π 분자가 만나 σ 둘을 만들며 고리가 되는 반응이에요. 전자 수로 [4 + 2]처럼 불러요. Diels–Alder가 [4 + 2]예요.
+- 한쪽 면끼리 만나기 :: 두 끝이 상대의 같은 면에서 만나면 *suprafacial*, 서로 다른 면이면 *antarafacial*이에요. 작은 고리에서는 비틀리기 어려워 suprafacial만 쉽게 돼요.
+f @fac:supra::suprafacial: 같은 면 && @fac:antara::antarafacial: 다른 면
+- 하나의 HOMO와 다른 하나의 LUMO :: 두 분자가 만날 때는 한쪽의 HOMO와 다른 쪽의 LUMO 부호를 맞춰요. [4 + 2]는 열에서 부호가 양 끝 모두 맞아요. [2 + 2]는 열에서 한쪽이 어긋나고, 빛에서 맞아요.
+t 반응|쌍|열|빛 // [4 + 2] 반응|3|잘 됨 (supra)|어려움 // [2 + 2] 반응|2|어려움|잘 됨 (supra)
+X C=C+C=C ; 빛 ; C1CCC1 ; [2 + 2]
+- 몸속의 [2 + 2] :: 자외선을 받은 DNA에서 이웃한 thymine 둘이 [2 + 2]로 붙어 사각 고리가 생겨요. 피부암의 원인이 되는 손상이에요. 선크림이 이 빛을 막아 줘요.
+Q alkene 둘이 사각 고리가 되려면 필요한 것은? ; 빛 ; 열 ; 산
+! [4 + 2]는 열로, [2 + 2]는 빛으로 돼요. 한쪽의 HOMO와 다른 쪽의 LUMO가 부호가 맞아야 해요.
+W suprafacial|같은 면에서 만나는|작은 고리는 거의 이렇게 만나요.|@fac:supra
+W antarafacial|서로 다른 면에서 만나는|비틀려야 해서 작은 고리에서는 어려워요.|@fac:antara
+= 자리를 옮기는 σ | Sigmatropic rearrangements
+- σ 하나가 건너가요 :: *sigmatropic rearrangement*는 σ 결합 하나가 π 사슬을 따라 새 자리로 옮겨 가는 반응이에요. 옮겨 간 자리를 [1,5]나 [3,3]처럼 적어요. 끊긴 결합의 양쪽에서 각각 몇 번째 원자에 새 결합이 생겼는지예요.
+F 끊어질 σ의 두 원자를 각각 1번이라 해요 > 양쪽으로 번호를 매겨요 > 새 σ가 생긴 번호를 적어요 > 양쪽 다 3번이면 [3,3]이에요
+- [1,5] H 이동 :: cyclopentadiene의 H는 상온에서도 고리를 돌아다녀요. 전자 6개, 3쌍이라 열에서 같은 면으로 옮기는 것이 허용돼요. [1,3]은 2쌍이라 열에서 어려워요.
+X C=CC=CC ; [1,5] H ; CC=CC=C ; H가 끝에서 끝으로
+- [3,3]: Cope와 Claisen :: 1,5-diene을 데우면 가운데 σ가 끊기고 양 끝이 이어져요. *Cope rearrangement*예요. 사슬에 O가 하나 끼어 있으면 *Claisen rearrangement*예요.
+X C=CC(C)CC=C ; 열, Cope ; CC=CCCC=C ; 가지가 많은 alkene 쪽 && C=CCOC=C ; 열, Claisen ; C=CCCC=O ; C=O가 생겨 편함
+- allyl phenyl ether :: benzene이 끼어도 돼요. allyl이 ortho로 옮겨 가고 H가 O로 가면 o-allylphenol이에요. allyl의 끝 탄소가 붙으니 앞뒤가 뒤집혀요.
+X C=CCOc1ccccc1 ; 약 200 °C ; C=CCc1ccccc1O ; ortho 자리로
+Q 1,5-diene이 데울 때 하는 반응은? ; Cope ; aldol ; Diels–Alder
+! [3,3]은 1,5-diene의 Cope와 allyl vinyl ether의 Claisen이에요. 여섯 원자가 의자처럼 모여 한 번에 바뀌어요.
+W Cope rearrangement|1,5-diene의 [3,3] 자리옮김|탄소만으로 되어 있어요.|C=CCCC=C
+W Claisen rearrangement|allyl ether의 [3,3] 자리옮김|C=O가 생겨서 앞으로 가요.|C=CCOC=C
+= 문제에 나오는 말 | Words you will meet
+- 이 단원 문제의 말 :: 기호 Δ는 열, hν는 빛이에요. symmetry-allowed는 부호가 맞아 쉽게 된다는 뜻이에요.
+t 말|뜻 // Δ|열 // hν|빛 // symmetry-allowed|부호가 맞아 쉬운 // symmetry-disallowed|부호가 어긋나 어려운 // ground state|빛을 받기 전의 상태 // stereospecific|출발 물질의 입체가 생성물을 정하는
+! Δ는 열, hν는 빛이에요. allowed는 부호가 맞아 한 번에 갈 수 있다는 뜻이에요.
+## 55
+= 끝에서 자라는 고분자 | Chain-growth polymers
+- 하나씩 끝에 붙어요 :: *monomer*(단량체)가 자라는 끝에 하나씩 붙어 이어지는 것이 *chain-growth polymer*예요. C=C의 π가 새 σ로 바뀌며 이어져요.
+F 개시제가 C=C에 붙어 활발한 끝을 만들어요 > 활발한 끝이 다음 monomer에 붙어요 > 수천 번 되풀이돼요 > 끝이 사라지면 멈춰요
+- 끝의 모습이 셋 :: 끝이 radical이면 radical 중합, 양이온이면 *cationic*, 음이온이면 *anionic* 중합이에요. 어느 것이 되는지는 가지가 정해요.
+t 끝|잘 맞는 가지|보기 // radical|거의 모두|ethylene, styrene // 양이온|전자를 주는 것(alkyl, OR)|2-methylpropene // 음이온|전자를 당기는 것(CN, CO2R, NO2)|acrylonitrile
+- 순간접착제 :: superglue의 cyanoacrylate는 CN과 CO2R이 함께 달려 음이온을 아주 잘 붙들어요. 그래서 공기나 피부의 물만으로도 음이온 중합이 시작돼 순식간에 굳어요.
+f COC(=O)C(=C)C#N::methyl cyanoacrylate
+- 살아 있는 끝 :: 음이온 중합은 막을 것이 없으면 멈추지 않아요. monomer를 다 써도 끝이 살아 있어 *living polymer*라고 해요. 다른 monomer를 넣으면 이어서 자라요.
+Q 음이온 중합에 가장 잘 맞는 것은? ; CH2=CHCN ; CH2=C(CH3)2 ; CH2=CHOCH3
+! 활발한 끝에 하나씩 붙어 자라요. 주는 가지는 양이온, 당기는 가지는 음이온 중합에 맞아요.
+W monomer|단량체|고분자를 이루는 작은 분자예요.|C=C
+W chain-growth polymer|끝에서 하나씩 자라는 고분자|C=C가 이음매가 돼요.|
+W cationic polymerization|양이온이 끝인 중합|전자를 주는 가지가 있어야 해요.|
+W anionic polymerization|음이온이 끝인 중합|전자를 당기는 가지가 있어야 해요.|
+W initiator|개시제|첫 활발한 끝을 만들어요.|
+W living polymer|끝이 살아 있는 고분자|음이온 중합에서 멈추게 할 것이 없을 때예요.|
+= 가지의 줄 세우기 | Stereochemistry and Ziegler–Natta catalysts
+- 한 칸 걸러 입체중심 :: propylene을 이으면 한 칸 걸러 CH3가 달려요. 사슬을 쭉 펴고 CH3가 어느 쪽을 보는지 살펴요.
+f @tac:iso::isotactic: 모두 같은 쪽 && @tac:syn::syndiotactic: 번갈아
+- 가지런해야 단단해요 :: 가지가 한쪽(*isotactic*)이거나 번갈아(*syndiotactic*) 놓이면 사슬이 잘 쌓여 단단하고 녹는점이 높아요. 제멋대로인 *atactic*은 부드럽고 끈적해요.
+f @tac:ata::atactic: 제멋대로
+- 촉매가 줄을 세워요 :: *Ziegler–Natta catalyst*는 Ti 화합물과 Al 화합물을 섞은 촉매예요. monomer를 Ti와 사슬 사이에 끼워 넣어 늘 같은 방향으로 이어요. 가지도 거의 생기지 않아요.
+t polyethylene|만드는 법|사슬|쓰임 // LDPE|높은 압력, radical|가지 많음|비닐봉지 // HDPE|Ziegler–Natta|곧음|통, 파이프
+Q CH3가 모두 같은 쪽인 polypropylene은? ; isotactic ; syndiotactic ; atactic
+! 가지가 가지런할수록 잘 쌓여 단단해요. Ziegler–Natta 촉매가 곧고 가지런한 사슬을 만들어요.
+W isotactic|가지가 모두 같은 쪽인|잘 쌓여 단단해요.|@tac:iso
+W syndiotactic|가지가 번갈아 놓인|이것도 가지런해요.|@tac:syn
+W atactic|가지가 제멋대로인|부드럽고 결정이 적어요.|@tac:ata
+W Ziegler–Natta catalyst|Ti와 Al로 된 중합 촉매|곧고 가지런한 사슬을 줘요.|
+= 섞어서 만들기 | Copolymers
+- 두 가지를 함께 :: 한 가지로만 된 것은 homopolymer, 둘 이상을 함께 이은 것은 *copolymer*(공중합체)예요. 성질을 원하는 대로 맞출 수 있어 쓰임이 넓어요.
+t copolymer|재료|쓰임 // Saran|vinylidene chloride + vinyl chloride|식품 랩 // SBR|styrene + butadiene|타이어 // ABS|acrylonitrile + butadiene + styrene|장난감 블록
+- 놓이는 모습 넷 :: 제멋대로면 random, 번갈아면 alternating, 덩어리로 이어지면 *block*, 옆으로 심으면 *graft*예요.
+f @cop:ran::random && @cop:alt::alternating
+- 덩어리와 접붙이기 :: block은 A가 이어진 뒤 B가 이어지고, graft는 A 사슬의 옆구리에 B 사슬이 자라요.
+f @cop:blk::block && @cop:gra::graft
+- block을 만드는 법 :: living polymer를 쓰면 쉬워요. 한 monomer를 다 이은 뒤, 살아 있는 끝에 다른 monomer를 넣으면 두 번째 덩어리가 이어져요.
+Q 한 사슬의 옆에 다른 사슬을 심은 것은? ; graft copolymer ; block copolymer ; homopolymer
+! 두 monomer를 섞으면 copolymer예요. 덩어리로 잇는 block과 옆에 심는 graft가 대표예요.
+W copolymer|공중합체|두 가지 이상의 monomer로 된 고분자예요.|
+W homopolymer|한 가지 monomer로 된 고분자|polyethylene이 보기예요.|
+W block copolymer|덩어리로 이어진 copolymer|AAAA–BBBB 꼴이에요.|@cop:blk
+W graft copolymer|옆으로 심은 copolymer|A 사슬에 B 가지가 달려요.|@cop:gra
+= 두 손이 만나는 고분자 | Step-growth polymers
+- 아무 끝이나 만나요 :: *step-growth polymer*는 작용기가 둘씩 있는 분자들이 만나 이어진 것이에요. 끝에서만 자라지 않고 짧은 조각끼리도 이어져요. 대개 물이나 HCl이 빠져요.
+t 고분자|이음매|재료 // polyamide (nylon)|amide|diamine + diacid // polyester (PET)|ester|diol + diester // polycarbonate|carbonate|diphenol + carbonate // polyurethane|urethane|diol + diisocyanate
+- nylon과 PET :: nylon 6,6은 탄소 6개짜리 diamine과 6개짜리 diacid예요. PET는 ethylene glycol과 terephthalic acid의 ester라 페트병과 옷감이 돼요.
+f NCCCCCCN::hexane-1,6-diamine && OC(=O)CCCCC(=O)O::hexanedioic acid
+- polyurethane :: alcohol이 *isocyanate*(R–N=C=O)의 탄소에 붙으면 urethane(carbamate)이에요. 떨어지는 것이 없어요. 물을 조금 넣으면 CO2가 생겨 부풀고, 침대의 스펀지가 돼요.
+X CO+O=C=Nc1ccccc1 ; 섞기 ; COC(=O)Nc1ccccc1 ; urethane 이음매
+Q polyurethane이 생길 때 빠져나오는 것은? ; 없다 ; 물 ; HCl
+! 양쪽에 손이 있는 분자끼리 만나 이어져요. 이음매의 이름이 곧 고분자의 이름이에요.
+W step-growth polymer|작용기끼리 만나 이어진 고분자|nylon과 polyester가 여기 들어가요.|
+W polycarbonate|carbonate로 이어진 고분자|투명하고 질겨 안경과 방탄유리에 써요.|
+W polyurethane|urethane으로 이어진 고분자|스펀지와 신발 밑창에 써요.|COC(=O)Nc1ccccc1
+W isocyanate|R–N=C=O|alcohol을 만나면 urethane이 돼요.|O=C=Nc1ccccc1
+= 짝 바꾸기: olefin metathesis | Olefin metathesis
+- C=C가 짝을 바꿔요 :: *olefin metathesis*는 alkene 둘이 이중결합의 짝을 서로 바꾸는 반응이에요. Ru나 Mo에 C=가 달린 촉매(Grubbs 촉매)가 해요. metathesis는 자리를 바꾼다는 뜻이에요.
+X C=CC+C=CC ; Grubbs 촉매 ; CC=CC+C=C ; 짝이 바뀜
+- 사각 고리를 거쳐요 :: 금속의 M=C와 alkene의 C=C가 [2 + 2]처럼 사각 고리를 만들었다가, 다른 쪽으로 갈라져요.
+F M=C와 C=C가 만나 사각 고리가 돼요 > 반대쪽으로 갈라져 새 C=C가 나와요 > 새 M=C가 다음 alkene을 만나요
+- 고분자를 만드는 두 길 :: 무리가 있는 고리 alkene을 열어 이으면 *ROMP*, 양 끝에 C=C가 있는 diene을 이으며 ethylene을 날리면 *ADMET*이에요. 둘 다 사슬에 C=C가 남아요.
+X C1=CC2CCC1C2 ; Grubbs 촉매, ROMP ; C=CC1CCC(C=C)C1 ; 고리가 열린 단위
+- 고리도 닫아요 :: 한 분자 안의 두 C=C가 만나면 고리가 닫히고 ethylene이 나와요. *ring-closing metathesis*(RCM)예요. 큰 고리를 만드는 데 아주 좋아요.
+X C=CCCCCC=C ; Grubbs 촉매, RCM ; C1=CCCCC1+C=C ; ethylene이 빠짐
+Q ring-closing metathesis에서 빠져나오는 것은? ; ethylene ; 물 ; CO2
+! metathesis는 C=C의 짝을 바꿔요. 고리를 열면 고분자, 한 분자 안에서 하면 고리가 돼요.
+W olefin metathesis|alkene이 짝을 바꾸는 반응|2005년 노벨상을 받았어요.|
+W ring-opening metathesis polymerization|ROMP|고리 alkene을 열어 이어요.|C1=CC2CCC1C2
+W ring-closing metathesis|RCM|한 분자의 두 C=C로 고리를 닫아요.|C=CCCCCC=C
+= 구조가 정하는 쓰임 | Polymer structure and properties
+- 가지런한 곳이 단단해요 :: 고분자는 사슬이 나란히 쌓인 *crystallite*(결정 부분)와 뒤엉킨 부분이 섞여 있어요. 결정이 많을수록 단단하고 불투명해요. 결정이 녹는 온도가 *Tm*이에요.
+- 유리가 되는 온도 :: 뒤엉킨 부분은 식히면 어느 온도에서 유리처럼 딱딱해져요. *glass transition temperature*, *Tg*예요. 고무는 Tg가 상온보다 훨씬 낮아서 말랑해요.
+r Tm|결정 부분이 녹는 온도 // Tg|엉킨 부분이 말랑해지기 시작하는 온도
+- 네 무리로 나눠요 :: 데울 때와 당길 때 어떻게 되는지로 나눠요.
+t 무리|특징|보기 // thermoplastic|Tg가 높아 상온에서 딱딱, 데우면 말랑|polystyrene, PVC // fiber|한 방향으로 뽑아 결정이 많음|nylon, PET // elastomer|늘어났다 돌아옴, 교차결합 조금|고무 // thermosetting resin|교차결합이 많아 녹지 않음|Bakelite
+f @net:few::elastomer: 드문 교차결합 && @net:many::thermoset: 빽빽한 교차결합
+- 말랑하게 하는 것 :: *plasticizer*(가소제)는 사슬 사이에 끼어 미끄러지게 하는 작은 분자예요. PVC에 넣으면 딱딱한 파이프 재료가 부드러운 호스가 돼요.
+Q 한 번 굳으면 다시 녹지 않는 것은? ; thermosetting resin ; thermoplastic ; elastomer
+! 결정이 많으면 단단하고, 교차결합이 조금이면 고무, 많으면 녹지 않는 수지예요.
+W crystallite|결정 부분|사슬이 가지런히 쌓인 곳이에요.|
+W Tm|결정이 녹는 온도|melt transition temperature예요.|
+W Tg|glass transition temperature|엉킨 부분이 유리처럼 굳는 온도예요.|
+W thermoplastic|데우면 말랑해지는 고분자|다시 녹여 모양을 바꿀 수 있어요.|
+W fiber|섬유|한 방향으로 뽑아 사슬을 나란히 세웠어요.|
+W elastomer|고무처럼 늘어나는 고분자|교차결합이 조금 있어 제자리로 돌아와요.|@net:few
+W thermosetting resin|굳으면 녹지 않는 고분자|교차결합이 그물처럼 많아요.|@net:many
+W plasticizer|가소제|사슬 사이에 끼어 말랑하게 해요.|
+= 문제에 나오는 말 | Words you will meet
+- 고분자 문제의 말 :: 되풀이되는 단위는 repeating unit이라고 하고 괄호와 n으로 적어요.
+t 말|뜻 // repeating unit|되풀이되는 한 단위 // cross-link|사슬끼리 옆으로 이은 결합 // branching|사슬에서 가지가 자란 것 // tacticity|가지가 놓인 규칙 // vulcanization|고무 사슬을 S로 잇는 일
+! repeating unit은 한 칸, cross-link는 사슬 사이의 다리예요.

@@ -1,0 +1,119 @@
+T 고리 모양 전이상태의 반응 | 전자가 한 바퀴 돌며 한 번에 끝나요 | 분자 orbital의 부호, electrocyclic 반응, 열과 빛, cycloaddition, sigmatropic 자리옮김, Claisen과 Cope
+pic C1=CC=CC1
+goal 전자쌍의 수와 열·빛만으로 입체가 어떻게 나올지 맞힐 수 있어요
+life 햇빛을 받은 피부에서 비타민 D가 생기는 일이 바로 이 단원의 반응이에요.
+pre 31,19,30
+ch 30
+a 지금까지는 양이온, 음이온, radical이 나왔어요. 이 단원의 반응에는 아무것도 없어요. 여러 결합이 고리를 이루며 한 번에 바뀌어요. 그래서 용매나 촉매보다 orbital의 부호가 모든 것을 정해요. 표 하나로 정리되니 겁먹지 않아도 돼요.
+x 전자의 수로 세어요 | 표에서는 전자쌍의 수로 세어요. 전자 4개면 2쌍(짝수), 6개면 3쌍(홀수)이에요.
+x 빛으로 해도 입체가 같다고 봐요 | 빛을 받으면 전자가 하나 올라가 HOMO가 바뀌어요. 그래서 결과가 열과 정반대가 돼요.
+k pericyclic 반응은 중간체 없이 고리 모양 전이상태로 한 번에 일어나요
+k 끝 lobe의 같은 부호끼리 만나야 결합이 돼요
+k 열 + 짝수 쌍은 conrotatory, 열 + 홀수 쌍은 disrotatory예요
+k 빛은 열의 결과를 뒤집어요
+k Claisen은 allyl ether를, Cope는 1,5-diene을 [3,3]으로 바꿔요
+es Explain why light reverses the stereochemistry of an electrocyclic reaction. | 빛을 쓰면 electrocyclic 반응의 입체가 열과 반대가 되는 까닭을 설명하세요. | 고리를 닫는 데는 HOMO의 끝 lobe 부호가 중요하다는 점;빛이 전자 하나를 LUMO로 올린다는 점;새 HOMO는 끝 부호의 관계가 반대라는 점 | 고리가 닫히려면 HOMO의 양 끝에서 같은 부호의 lobe가 만나야 해요. 빛을 받으면 전자 하나가 위로 올라가 원래의 LUMO가 새 HOMO가 돼요. 이웃한 두 orbital은 끝 부호의 관계가 서로 반대라 도는 방향도 반대가 돼요.
+= 한 번에 도는 반응 | Pericyclic reactions
+- 중간체가 없어요 :: *pericyclic reaction*은 고리 모양 전이상태를 거쳐 결합이 한꺼번에 끊기고 생기는 반응이에요. 양이온도 음이온도 radical도 없어요. Diels–Alder가 대표예요.
+- 세 식구 :: 무엇이 바뀌는지로 셋으로 나눠요.
+t 식구|하는 일 // electrocyclic|π 하나가 σ가 되며 고리가 닫히거나 열림 // cycloaddition|두 분자가 만나 고리가 됨 // sigmatropic|σ 하나가 π 위로 자리를 옮김
+X C=CC=C + C=C ; 열 ; C1=CCCCC1 ; cycloaddition
+- 용매도 촉매도 거의 상관없어요 :: 이온이 없으니 용매를 바꿔도 속도가 별로 안 달라져요. 열이냐 빛이냐, 그리고 전자쌍이 몇이냐가 중요해요.
+Q pericyclic 반응에 없는 것은? ; carbocation 중간체 ; 전이상태 ; 새 σ 결합
+! 고리 모양 전이상태로 한 번에 일어나요. electrocyclic, cycloaddition, sigmatropic의 세 식구예요.
+W electrocyclic reaction|사슬 끝이 이어져 고리가 되거나 열리는 반응|π 하나가 σ로 바뀌어요.|
+W cycloaddition|두 분자가 만나 고리가 되는 반응|[4 + 2]처럼 전자 수로 불러요.|
+W sigmatropic rearrangement|σ가 π 사슬을 따라 옮겨 가는 반응|[1,5], [3,3]처럼 적어요.|
+W pericyclic reaction|고리 모양 전이상태로 한 번에 일어나는 반응|중간체가 없어요.|
+W concerted|여러 결합이 한꺼번에 바뀌는|SN2, E2도 이렇게 일어나요.|
+Y 화살표를 그리면 머리가 꼬리를 물고 한 바퀴 돌아요. 어느 쪽으로 돌려 그려도 답이 같아요. 누가 주고 누가 받는지가 없다는 뜻이라, 친핵체와 친전자체로 생각하던 습관을 잠시 내려놓아야 해요.
+q Diels–Alder는 세 식구 가운데? ; cycloaddition ; electrocyclic~분자 하나 안의 일이에요. ; sigmatropic~σ가 옮겨 가는 것이에요. :: diene과 dienophile 두 분자가 만나요.
+q 용매를 바꿔도 속도가 거의 같은 까닭은? ; 이온이 생기지 않아서 ; 촉매가 있어서~촉매가 필요 없어요. ; 기체라서~액체에서도 그래요. :: 용매가 붙들어 줄 전하가 없어요.
+K 이 반응들에는 왜 친핵체와 친전자체의 구별이 없을까요? :: 전자가 고리를 따라 한꺼번에 돌아 누가 주고 누가 받는지가 따로 없기 때문이에요.
+= orbital의 부호 읽기 | Molecular orbital symmetry
+- p가 n개면 분자 orbital도 n개 :: conjugated 분자의 p들이 섞이면 같은 수의 분자 orbital이 생겨요. 아래일수록 이웃끼리 부호가 같고, 위로 갈수록 부호가 바뀌는 자리(*node*)가 하나씩 늘어요.
+f @pi:4,1::ψ₁ 마디 0 && @pi:4,2::ψ₂ 마디 1 && @pi:4,3::ψ₃ 마디 2
+- HOMO와 LUMO만 보면 돼요 :: 전자는 아래부터 둘씩 차요. 전자가 든 것 가운데 가장 높은 것이 HOMO, 빈 것 가운데 가장 낮은 것이 LUMO예요. 반응은 이 둘, *frontier orbital*이 정해요.
+t 분자|π 전자|열에서의 HOMO // 1,3-diene|4|ψ₂ // 1,3,5-triene|6|ψ₃
+- 끝의 부호가 핵심 :: 양 끝에서 위쪽 lobe의 부호가 같은지 다른지만 보세요. ψ₁과 ψ₃은 같고(대칭), ψ₂와 ψ₄는 달라요(반대칭).
+f @pi:4,2::diene의 HOMO: 끝이 반대 && @pi:6,3::triene의 HOMO: 끝이 같음
+- 빛을 받으면 :: 전자 하나가 한 칸 올라가요. 그러면 원래의 LUMO가 새 HOMO가 되고, 끝 부호의 관계가 뒤집혀요.
+Q 1,3-diene의 바닥상태 HOMO는? ; ψ₂ ; ψ₁ ; ψ₃
+! HOMO 양 끝의 부호를 봐요. diene은 반대, triene은 같아요. 빛을 받으면 뒤집혀요.
+W frontier orbital|HOMO와 LUMO|반응을 정하는 두 orbital이에요.|
+W node|부호가 바뀌는 자리|위로 갈수록 하나씩 늘어요.|@pi:4,2
+W excited state|빛을 받아 전자가 올라간 상태|HOMO가 한 칸 위로 바뀌어요.|
+Y 부호는 전하가 아니에요. 파도의 마루와 골 같은 것이에요. 마루와 마루가 만나면 커져 결합이 되고, 마루와 골이 만나면 지워져 결합이 안 돼요. 그래서 같은 부호끼리 만나야 해요.
+q 1,3,5-hexatriene의 π 전자는 6개예요. HOMO는? ; ψ₃ ; ψ₂~4개일 때예요. ; ψ₆~가장 높은 빈 orbital이에요. :: 둘씩 채우면 셋째까지 차요.
+q 빛을 받은 1,3-diene의 HOMO는? ; ψ₃ ; ψ₂~바닥상태의 HOMO예요. ; ψ₁~가장 낮아요. :: 전자 하나가 한 칸 올라가요.
+K 분자 orbital이 여러 개인데 왜 HOMO만 볼까요? :: 가장 바깥에 있어 움직이기 쉬운 전자가 거기 있고, 그 끝의 부호가 새 결합이 될 수 있는지를 정하기 때문이에요.
+= 닫히고 열리는 고리 | Electrocyclic reactions
+- 양 끝이 이어져요 :: *electrocyclic reaction*은 conjugated 사슬의 양 끝이 새 σ로 이어져 고리가 되거나, 그 반대로 열리는 반응이에요. π 하나가 σ로 바뀌어요.
+X C=CC=CC=C ; 열 ; C1=CC=CCC1 ; triene이 cyclohexadiene으로
+- 어느 쪽이 편할까 :: 육각 고리는 닫힌 쪽이, 사각 고리는 무리가 커서 열린 쪽이 많아요. cyclobutene은 데우면 열려 diene이 돼요.
+X C1=CCC1 ; 열 ; C=CC=C ; 고리가 열림
+- 끝 탄소가 돌아야 해요 :: p의 lobe끼리 마주 보려면 끝 탄소가 90° 돌아야 해요. 둘이 같은 방향으로 돌면 *conrotatory*, 서로 반대로 돌면 *disrotatory*예요.
+f @rot:con::conrotatory: 둘 다 같은 방향 && @rot:dis::disrotatory: 서로 반대
+- 부호가 방향을 정해요 :: 끝의 부호가 반대면 같은 방향으로 돌아야 같은 부호가 만나요(con). 끝의 부호가 같으면 서로 반대로 돌아야 해요(dis).
+Q 두 끝이 같은 방향으로 도는 것은? ; conrotatory ; disrotatory ; suprafacial
+! 사슬의 양 끝이 돌며 이어져요. 같은 방향이면 conrotatory, 반대 방향이면 disrotatory예요.
+W conrotatory|두 끝이 같은 방향으로 도는|둘 다 시계 방향이거나 둘 다 반대예요.|@rot:con
+W disrotatory|두 끝이 서로 반대로 도는|책을 덮듯 마주 보고 돌아요.|@rot:dis
+Y 도는 방향이 눈에 보이는 까닭은 끝에 달린 가지 때문이에요. 두 끝의 가지가 어느 쪽으로 넘어갔는지에 따라 cis나 trans 생성물이 나와요. 그래서 생성물의 입체를 보면 어떻게 돌았는지 거꾸로 알 수 있어요.
+q 1,3,5-triene이 닫히면 π 결합은? ; 하나 줄어든다 ; 그대로다~하나가 σ로 바뀌어요. ; 셋이 모두 사라진다~둘은 남아요. :: 셋에서 둘이 돼요.
+q 데우면 cyclobutene이 열리는 까닭은? ; 사각 고리의 무리가 풀려서 ; 이온이 생겨서~이온은 없어요. ; 산화되어서~전자를 잃지 않아요. :: 고리 무리가 사라져 편해져요.
+K 사슬의 두 끝은 왜 꼭 돌아야만 이어질까요? :: p의 lobe가 사슬의 위아래를 향해 있어, 90° 돌아야 서로 마주 보고 σ로 겹칠 수 있기 때문이에요.
+= 열과 빛, 그리고 입체 | Thermal and photochemical rules
+- 표 하나로 끝 :: 전자쌍의 수와 열·빛만 알면 돼요. 외울 줄은 하나예요. 열에 짝수 쌍이면 con. 나머지는 하나가 바뀔 때마다 뒤집으면 돼요.
+t 전자쌍|열|빛 // 짝수 (2, 4)|conrotatory|disrotatory // 홀수 (1, 3)|disrotatory|conrotatory
+- 짝수 쌍의 보기: cyclobutene :: cis-3,4-dimethylcyclobutene을 데우면 con으로 열려 (2E,4Z)-hexadiene이 돼요. trans는 (2E,4E)가 돼요. 전자는 4개, 2쌍이에요.
+X C[C@H]1C=C[C@H]1C ; 열, con ; C/C=C/C=C\C ; cis에서 E,Z
+- 홀수 쌍의 보기: triene :: (2E,4Z,6E)-octatriene을 데우면 dis로 닫혀 두 CH3가 cis가 돼요. 같은 것에 빛을 쪼이면 con이라 trans가 돼요. 전자는 6개, 3쌍이에요.
+X C/C=C/C=C\C=C\C ; 열, dis ; C[C@H]1C=CC=C[C@H]1C ; cis && C/C=C/C=C\C=C\C ; 빛, con ; C[C@H]1C=CC=C[C@@H]1C ; trans
+- 풀어 가는 차례 :: 이 네 가지만 차례로 물으면 틀리지 않아요.
+F 고리에 끼는 전자쌍을 세요 > 열인가 빛인가 봐요 > 표에서 con인지 dis인지 찾아요 > 끝 가지를 그만큼 돌려 cis, trans를 정해요
+Q 6개의 전자가 열로 닫히면? ; disrotatory ; conrotatory ; 둘 다
+! 열 + 짝수 쌍 = con이에요. 쌍이 홀수가 되거나 열이 빛으로 바뀌면 그때마다 뒤집혀요.
+W photochemical reaction|빛으로 일어나는 반응|HOMO가 바뀌어 입체가 열과 반대예요.|
+W thermal reaction|열로 일어나는 반응|바닥상태의 HOMO가 정해요.|
+Y 비타민 D가 이 표의 보기예요. 피부의 7-dehydrocholesterol이 자외선을 받아 육각 고리가 열리고(빛, 3쌍, con), 이어서 H가 자리를 옮기는 [1,7] 이동으로 비타민 D3가 돼요. 겨울에 해를 못 보면 모자라는 까닭이에요.
+q 전자 4개가 빛으로 닫히면? ; disrotatory ; conrotatory~열일 때예요. :: 2쌍은 짝수이고 빛이라 dis예요.
+q (2E,4Z,6E)-octa-2,4,6-triene을 데우면 두 CH3는? ; cis ; trans~빛을 쪼였을 때예요. :: 3쌍, 열이면 dis라 두 CH3가 같은 쪽이에요.
+K 표를 통째로 외우지 않으려면 무엇 하나만 기억하면 될까요? :: 열에 짝수 쌍이면 conrotatory예요. 쌍이 홀수가 되거나 빛으로 바뀔 때마다 뒤집으면 나머지가 다 나와요.
+= 둘이 만나 고리로 | Cycloadditions
+- 탄소가 아니라 전자를 세어요 :: *cycloaddition*은 두 π 분자가 만나 σ 둘을 만들며 고리가 되는 반응이에요. 전자 수로 [4 + 2]처럼 불러요. Diels–Alder가 [4 + 2]예요.
+- 한쪽 면끼리 만나기 :: 두 끝이 상대의 같은 면에서 만나면 *suprafacial*, 서로 다른 면이면 *antarafacial*이에요. 작은 고리에서는 비틀리기 어려워 suprafacial만 쉽게 돼요.
+f @fac:supra::suprafacial: 같은 면 && @fac:antara::antarafacial: 다른 면
+- 하나의 HOMO와 다른 하나의 LUMO :: 두 분자가 만날 때는 한쪽의 HOMO와 다른 쪽의 LUMO 부호를 맞춰요. [4 + 2]는 열에서 부호가 양 끝 모두 맞아요. [2 + 2]는 열에서 한쪽이 어긋나고, 빛에서 맞아요.
+t 반응|쌍|열|빛 // [4 + 2] 반응|3|잘 됨 (supra)|어려움 // [2 + 2] 반응|2|어려움|잘 됨 (supra)
+X C=C + C=C ; 빛 ; C1CCC1 ; [2 + 2]
+- 몸속의 [2 + 2] :: 자외선을 받은 DNA에서 이웃한 thymine 둘이 [2 + 2]로 붙어 사각 고리가 생겨요. 피부암의 원인이 되는 손상이에요. 선크림이 이 빛을 막아 줘요.
+Q alkene 둘이 사각 고리가 되려면 필요한 것은? ; 빛 ; 열 ; 산
+! [4 + 2]는 열로, [2 + 2]는 빛으로 돼요. 한쪽의 HOMO와 다른 쪽의 LUMO가 부호가 맞아야 해요.
+W suprafacial|같은 면에서 만나는|작은 고리는 거의 이렇게 만나요.|@fac:supra
+W antarafacial|서로 다른 면에서 만나는|비틀려야 해서 작은 고리에서는 어려워요.|@fac:antara
+Y Diels–Alder가 입체를 그대로 지키는 까닭이 이것이에요. 두 끝이 같은 면에서 한꺼번에 붙으니 dienophile의 cis는 고리에서도 cis예요. 앞에서 외웠던 규칙의 뿌리가 orbital의 부호였어요.
+q ethylene 둘을 그냥 데우면 cyclobutane이 잘 안 되는 까닭은? ; 한쪽 끝의 부호가 어긋나서 ; 사각 고리는 존재하지 않아서~존재해요. ; 전자가 없어서~π 전자가 있어요. :: 열에서 supra–supra [2 + 2]는 허용되지 않아요.
+q [4 + 2]의 4와 2는? ; 각 분자가 내는 π 전자의 수 ; 탄소의 전체 수~전자를 세요. ; 온도와 압력~조건이 아니에요. :: diene이 4개, dienophile이 2개예요.
+K 왜 Diels–Alder는 데우기만 해도 되는데 alkene 둘은 빛이 필요할까요? :: HOMO와 LUMO의 끝 부호가 [4 + 2]는 열에서 양쪽 다 맞고, [2 + 2]는 빛으로 HOMO가 바뀌어야 맞기 때문이에요.
+= 자리를 옮기는 σ | Sigmatropic rearrangements
+- σ 하나가 건너가요 :: *sigmatropic rearrangement*는 σ 결합 하나가 π 사슬을 따라 새 자리로 옮겨 가는 반응이에요. 옮겨 간 자리를 [1,5]나 [3,3]처럼 적어요. 끊긴 결합의 양쪽에서 각각 몇 번째 원자에 새 결합이 생겼는지예요.
+F 끊어질 σ의 두 원자를 각각 1번이라 해요 > 양쪽으로 번호를 매겨요 > 새 σ가 생긴 번호를 적어요 > 양쪽 다 3번이면 [3,3]이에요
+- [1,5] H 이동 :: cyclopentadiene의 H는 상온에서도 고리를 돌아다녀요. 전자 6개, 3쌍이라 열에서 같은 면으로 옮기는 것이 허용돼요. [1,3]은 2쌍이라 열에서 어려워요.
+X C=CC=CC ; [1,5] H ; CC=CC=C ; H가 끝에서 끝으로
+- [3,3]: Cope와 Claisen :: 1,5-diene을 데우면 가운데 σ가 끊기고 양 끝이 이어져요. *Cope rearrangement*예요. 사슬에 O가 하나 끼어 있으면 *Claisen rearrangement*예요.
+X C=CC(C)CC=C ; 열, Cope ; CC=CCCC=C ; 가지가 많은 alkene 쪽 && C=CCOC=C ; 열, Claisen ; C=CCCC=O ; C=O가 생겨 편함
+- allyl phenyl ether :: benzene이 끼어도 돼요. allyl이 ortho로 옮겨 가고 H가 O로 가면 o-allylphenol이에요. allyl의 끝 탄소가 붙으니 앞뒤가 뒤집혀요.
+X C=CCOc1ccccc1 ; 약 200 °C ; C=CCc1ccccc1O ; ortho 자리로
+Q 1,5-diene이 데울 때 하는 반응은? ; Cope ; aldol ; Diels–Alder
+! [3,3]은 1,5-diene의 Cope와 allyl vinyl ether의 Claisen이에요. 여섯 원자가 의자처럼 모여 한 번에 바뀌어요.
+W Cope rearrangement|1,5-diene의 [3,3] 자리옮김|탄소만으로 되어 있어요.|C=CCCC=C
+W Claisen rearrangement|allyl ether의 [3,3] 자리옮김|C=O가 생겨서 앞으로 가요.|C=CCOC=C
+Y Claisen이 한쪽으로만 가는 까닭은 C=O가 생기기 때문이에요. C=C 하나가 훨씬 튼튼한 C=O로 바뀌니 되돌아가지 않아요. Cope는 양쪽이 비슷해서 더 치환된 alkene 쪽으로 기울어진 평형이에요. ester의 Claisen condensation과는 이름만 같아요.
+q allyl vinyl ether를 데우면 생기는 것은? ; γ,δ-불포화 aldehyde ; alcohol~C=O가 생겨요. ; ether~C–O가 끊겨요. :: 새 C–C와 C=O가 생겨요.
+q ortho 두 자리에 모두 CH3가 있으면 allyl은? ; para로 간다 ; ortho에 그대로 남는다~H가 없어 방향족으로 못 돌아가요. ; 떨어져 나간다~한 번 더 옮겨 가요. :: ortho에서 다시 [3,3]이 일어나 para에 닿아요.
+K Claisen 자리옮김은 왜 되돌아가지 않을까요? :: C=C 하나가 훨씬 튼튼한 C=O로 바뀌어 에너지가 크게 내려가기 때문이에요.
+= 문제에 나오는 말 | Words you will meet
+- 이 단원 문제의 말 :: 기호 Δ는 열, hν는 빛이에요. symmetry-allowed는 부호가 맞아 쉽게 된다는 뜻이에요.
+t 말|뜻 // Δ|열 // hν|빛 // symmetry-allowed|부호가 맞아 쉬운 // symmetry-disallowed|부호가 어긋나 어려운 // ground state|빛을 받기 전의 상태 // stereospecific|출발 물질의 입체가 생성물을 정하는
+! Δ는 열, hν는 빛이에요. allowed는 부호가 맞아 한 번에 갈 수 있다는 뜻이에요.

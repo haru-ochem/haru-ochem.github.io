@@ -1,0 +1,150 @@
+T 핵산과 유전 암호 | 네 글자로 단백질의 순서를 적어요 | nucleotide, DNA의 염기쌍, 복제, 전사, 유전 암호와 번역, DNA 읽기와 만들기, PCR
+pic {2'-deoxyadenosine}
+goal DNA의 순서에서 mRNA를 적고, 유전 암호표로 아미노산 순서를 읽을 수 있어요
+life 코로나 검사에 쓴 PCR과 mRNA 백신이 모두 이 단원의 내용이에요.
+pre 46,32,40
+ch 28
+a 핵산도 새 분자가 아니에요. 당과 방향족 염기, 인산 ester가 이어진 것이에요. 가장 중요한 힘은 수소결합이에요. 순서를 읽는 규칙 몇 가지만 익히면 유전 암호를 직접 풀 수 있어요.
+x 두 가닥이 같은 방향이라고 봐요 | 짝이 되는 가닥은 반대 방향이에요. 한쪽이 5′→3′이면 상대는 3′→5′예요.
+x RNA에도 T를 적어요 | RNA에는 T 대신 U를 써요. DNA의 A와 짝이 되는 것도 U예요.
+k nucleotide는 당 + 염기 + 인산이에요
+k A는 T(RNA에서는 U)와 수소결합 2개, G는 C와 3개예요
+k 두 가닥은 서로 반대 방향이고, 순서는 5′에서 3′로 적어요
+k mRNA는 sense 가닥에서 T를 U로 바꾼 것과 같아요
+k codon 세 글자가 아미노산 하나예요. 64개 중 61개는 아미노산, 3개는 멈춤이에요
+es Explain why both strands of DNA carry the same information. | DNA의 두 가닥이 같은 정보를 담고 있다고 말하는 까닭을 설명하세요. | A–T, G–C로만 짝이 된다는 점;한 가닥의 순서가 상대 가닥을 정한다는 점;복제 때 각 가닥이 새 가닥의 틀이 된다는 점 | A는 T와, G는 C와만 짝이 돼요. 그래서 한 가닥의 순서를 알면 상대 가닥의 순서가 하나로 정해져요. 복제할 때 두 가닥이 풀리면 각각이 틀이 되어 똑같은 이중 나선 둘이 생겨요.
+= 세 조각으로 된 단위 | Nucleotides
+- 당, 염기, 인산 :: 당과 염기가 붙은 것이 *nucleoside*, 여기에 인산까지 붙은 것이 *nucleotide*예요. 이것이 길게 이어진 것이 *nucleic acid*(핵산), 곧 DNA와 RNA예요.
+r 염기 + 당|nucleoside // 염기 + 당 + 인산|nucleotide // nucleotide가 이어짐|DNA, RNA
+- 당 하나가 두 핵산을 갈라요 :: RNA의 당은 ribose, DNA의 당은 C2′의 OH가 없는 2-deoxyribose예요. 당의 탄소에는 1′, 2′처럼 ′(prime)을 붙여 염기의 번호와 구별해요.
+f {beta-D-ribofuranose}::ribose, RNA && {2-deoxy-beta-D-ribofuranose}::2-deoxyribose, DNA
+- 고리가 둘인 염기 :: 고리 둘이 붙은 뼈대를 purine이라고 해요. A와 G가 여기 들어가요.
+f {adenine}::A, adenine && {guanine}::G, guanine
+- 고리가 하나인 염기 :: 뼈대는 pyrimidine이에요. C, T, U가 여기 들어가요. T는 DNA에만, U는 RNA에만 있어요. U에 CH3를 달면 T예요.
+f {cytosine}::C, cytosine && {thymine}::T, thymine && {uracil}::U, uracil
+- 사슬의 방향 :: 인산이 한 당의 3′ OH와 다음 당의 5′ OH를 이어요. 그래서 한쪽 끝은 5′, 다른 끝은 3′이에요. 순서는 늘 5′에서 3′로 적어요.
+F 5′ 끝의 인산 > 당 (3′) – 인산 – 당 (5′)이 되풀이돼요 > 3′ 끝의 OH
+Q DNA에만 있고 RNA에는 없는 염기는? ; T ; U ; A
+! nucleotide는 당, 염기, 인산이에요. DNA는 deoxyribose와 T, RNA는 ribose와 U를 써요.
+W nucleic acid|핵산|nucleotide가 이어진 긴 분자, DNA와 RNA예요.|
+W nucleoside|당 + 염기|인산이 없어요.|{adenosine}
+W nucleotide|당 + 염기 + 인산|핵산의 한 단위예요.|{adenosine 5'-monophosphate}
+W DNA|deoxyribonucleic acid|유전 정보를 담아 두는 핵산이에요.|
+W RNA|ribonucleic acid|정보를 옮기고 단백질을 만드는 핵산이에요.|
+W purine|고리 둘짜리 염기의 뼈대|A와 G가 여기 들어가요.|{purine}
+W pyrimidine|고리 하나짜리 염기의 뼈대|C, T, U가 여기 들어가요.|{pyrimidine}
+Y DNA에 2′ OH가 없는 까닭은 오래 버텨야 하기 때문이에요. RNA의 2′ OH는 바로 옆 인산 ester를 공격해 사슬을 끊을 수 있어요. 잠깐 쓰고 버리는 RNA에는 괜찮지만 정보를 보관하는 DNA에는 곤란해요.
+q nucleoside에 무엇을 더하면 nucleotide가 되나요? ; 인산 ; 염기~이미 있어요. ; 아미노산~단백질의 재료예요. :: 당의 5′ OH에 인산이 ester로 붙어요.
+q 염기 가운데 고리가 둘인 것은? ; G ; C~고리가 하나예요. ; U~고리가 하나예요. :: A와 G가 purine이에요.
+K 염기의 번호와 당의 번호를 어떻게 구별할까요? :: 당의 탄소에는 1′, 3′, 5′처럼 ′을 붙여요. 그래서 5′ 끝, 3′ 끝은 당의 자리를 말해요.
+= 짝이 되는 규칙 | Base pairing
+- A는 T, G는 C :: Watson과 Crick은 두 가닥이 서로 감긴 *double helix*(이중 나선)를 밝혔어요. 안쪽에서 A는 T와 수소결합 둘, G는 C와 셋으로 짝이 돼요.
+f @dna:GATC::굵은 점선이 수소결합. G–C는 셋
+- 큰 것과 작은 것의 짝 :: 늘 고리 둘짜리(purine)와 하나짜리(pyrimidine)가 만나요. 그래서 나선의 폭이 어디서나 같아요. 폭은 2.0 nm이고 한 바퀴에 염기쌍 10개예요.
+- 비율로 푸는 문제 :: A와 T의 양이 같고 G와 C의 양이 같아요. A가 30%면 T도 30%, 남은 40%를 G와 C가 20%씩 나눠요.
+- 반대 방향 :: 두 가닥은 서로 거꾸로 달려요. (5′) GATC (3′)의 짝은 (3′) CTAG (5′)예요. 5′부터 다시 적으면 GATC가 돼요.
+F 순서를 5′부터 적어요 > 글자마다 짝을 아래에 적어요 (A–T, G–C) > 아래 가닥은 왼쪽이 3′이에요 > 5′부터 적으려면 뒤집어 읽어요
+Q (5′) AAGC (3′)의 짝을 5′부터 적으면? ; GCTT ; TTCG ; CGAA
+! A–T는 수소결합 2개, G–C는 3개예요. 두 가닥은 방향이 반대예요.
+W double helix|이중 나선|두 가닥이 서로 감긴 DNA의 모양이에요.|
+W complementary|짝이 맞는|A–T, G–C로 서로를 정해 주는 두 가닥이에요.|
+W base pair|염기쌍|수소결합으로 묶인 두 염기예요.|@dna:GA
+Y G–C가 많은 DNA가 잘 안 풀리는 까닭은 수소결합이 하나 더 있고 염기끼리 쌓이는 힘도 더 크기 때문이에요. 한 짝의 힘은 약해도 수천 개가 모이면 튼튼하고, 필요할 때는 지퍼처럼 차례로 풀 수 있어요.
+q 어떤 DNA에서 G가 22%면 A는? ; 28% ; 22%~G와 같은 것은 C예요. ; 78%~A와 T가 나눠 가져요. :: G + C = 44%, 남은 56%의 반이 28%예요.
+q (5′) CCT (3′)의 짝을 5′부터 적으면? ; AGG ; GGA~방향을 뒤집어야 해요. ; TCC~같은 가닥을 거꾸로 적었어요. :: 짝은 (3′) GGA (5′)이고 뒤집으면 AGG예요.
+K 왜 A는 늘 T하고만, G는 늘 C하고만 짝이 될까요? :: 수소를 주는 자리와 받는 자리가 맞물리고, 큰 고리와 작은 고리가 만나야 나선의 폭이 맞기 때문이에요.
+= 똑같이 베끼기 | Replication
+- 풀고, 각각을 틀로 :: 세포가 나뉘기 전에 DNA를 똑같이 베껴요. *replication*(복제)이에요. 나선이 풀리면 드러난 염기마다 짝이 되는 nucleotide가 와서 붙어요.
+- 반씩 물려받아요 :: 새로 생긴 나선 둘은 저마다 옛 가닥 하나와 새 가닥 하나로 되어 있어요. 그래서 *semiconservative*(반보존적) 복제라고 해요.
+- 한 방향으로만 자라요 :: DNA polymerase라는 효소는 새 가닥을 5′에서 3′로만 늘려요. 자라는 끝의 3′ OH가 들어오는 nucleotide의 인산을 공격하고 diphosphate가 떠나요. 그래서 한 가닥은 쭉, 다른 가닥은 짧은 조각으로 만들어 이어요.
+F 나선이 풀려 두 가닥이 드러나요 > 짝이 되는 nucleoside triphosphate가 와요 > 3′ OH가 인산을 공격해 diphosphate가 떠나요 > 되풀이해 똑같은 나선 둘이 돼요
+Q 새 DNA 가닥이 자라는 방향은? ; 5′ → 3′ ; 3′ → 5′ ; 양쪽으로
+! 풀린 가닥마다 틀이 되어 새 가닥이 5′→3′로 자라요. 나선마다 옛 가닥이 하나씩 들어가요.
+W replication|복제|DNA를 똑같이 베끼는 일이에요.|
+W DNA polymerase|DNA를 이어 가는 효소|새 가닥을 5′에서 3′로 늘려요.|
+W semiconservative|반보존적|새 나선에 옛 가닥이 하나씩 들어가요.|
+Y 3′ 쪽으로만 자라는 까닭은 공격하는 OH가 3′에 있고, 떠날 diphosphate는 들어오는 nucleotide가 들고 오기 때문이에요. 이탈기를 새 손님이 가져오니, 잘못 붙은 것을 떼고 다시 붙일 수도 있어요.
+q 복제가 끝난 나선 하나에서 옛 가닥은? ; 한 가닥 ; 두 가닥~새 가닥이 하나 들어가요. ; 없다~하나는 남아요. :: 반씩 물려받아요.
+q 새 nucleotide가 붙을 때 떠나는 것은? ; diphosphate ; 물~인산의 결합이 끊겨요. ; 염기~염기는 남아요. :: 3′ OH가 가장 안쪽 인산을 공격해요.
+K 세포는 어떻게 DNA를 틀리지 않고 두 벌로 만들까요? :: 두 가닥이 각각 틀이 되고, A–T와 G–C만 짝이 되어 순서가 저절로 정해지기 때문이에요.
+= mRNA로 옮겨 적기 | Transcription
+- 원본은 두고 사본만 :: DNA의 필요한 부분을 RNA로 옮겨 적는 일이 *transcription*(전사)이에요. 이렇게 생긴 *messenger RNA*(mRNA)가 단백질을 만드는 곳으로 가요.
+- 세 가지 RNA :: 일을 나눠 맡아요.
+t RNA|하는 일 // mRNA|순서를 전해 줌 // tRNA|아미노산을 데려옴 // rRNA|단백질을 만드는 ribosome을 이룸
+- 어느 가닥을 읽나 :: 유전자가 적힌 가닥이 *sense strand*, 그 짝이 *antisense strand*예요. mRNA는 antisense를 틀로 만들어져요. 짝의 짝이니 결국 sense와 같고, T만 U로 바뀌어요.
+t |순서 // sense (5′→3′)|GAT GCC // antisense (3′→5′)|CTA CGG // mRNA (5′→3′)|GAU GCC
+- 잘라 내고 이어요 :: 사람의 유전자는 중간중간 쓰지 않는 *intron*이 끼어 있어요. 옮겨 적은 뒤 intron을 잘라 내고 *exon*만 이어요.
+Q sense 가닥이 ATG일 때 mRNA는? ; AUG ; TAC ; UAC
+! mRNA는 sense 가닥에서 T만 U로 바꾼 것과 같아요. intron은 잘려 나가요.
+W transcription|전사|DNA의 순서를 RNA로 옮겨 적는 일이에요.|
+W messenger RNA|mRNA|단백질의 순서를 전해 주는 RNA예요.|
+W transfer RNA|tRNA|아미노산을 데려오는 RNA예요.|
+W ribosomal RNA|rRNA|단백질을 만드는 ribosome을 이루는 RNA예요.|
+W sense strand|유전자가 적힌 가닥|mRNA와 T, U만 달라요. coding strand라고도 해요.|
+W antisense strand|mRNA의 틀이 되는 가닥|sense와 짝이에요.|
+W exon|남아서 쓰이는 부분|단백질의 순서를 담아요.|
+W intron|잘려 나가는 부분|유전자 중간에 끼어 있어요.|
+Y 원본을 직접 쓰지 않고 사본을 만드는 까닭은 DNA를 지키기 위해서예요. 사본은 여러 장 만들어 한꺼번에 일을 시키고, 다 쓰면 버리면 돼요. mRNA 백신도 잠깐 쓰이고 사라지는 이 사본을 넣는 거예요.
+q antisense가 (3′) TAC (5′)일 때 mRNA는? ; (5′) AUG (3′) ; (5′) UAC (3′)~짝을 적어야 해요. ; (5′) ATG (3′)~RNA에는 T가 없어요. :: T–A, A–U, C–G로 짝을 적어요.
+q 아미노산을 데려오는 RNA는? ; tRNA ; mRNA~순서를 전해요. ; rRNA~ribosome을 이뤄요. :: transfer는 옮긴다는 뜻이에요.
+K mRNA를 적을 때 왜 sense 가닥을 그대로 베끼고 T만 U로 바꾸면 될까요? :: mRNA는 antisense의 짝이고, antisense는 sense의 짝이라 짝의 짝은 처음과 같기 때문이에요.
+= 유전 암호 읽기 | The genetic code
+- 세 글자가 한 낱말 :: 글자는 넷인데 아미노산은 스무 가지예요. 두 글자면 4 × 4 = 16이라 모자라고, 세 글자면 64라 넉넉해요. mRNA의 세 글자 묶음을 *codon*이라고 해요.
+- 표를 읽는 법 :: 첫 글자를 고르고, 둘째 글자를 고르고, 셋째 글자를 찾아요. 한 아미노산에 codon이 여럿인 일이 많고, 대개 셋째 글자만 달라요.
+F 순서를 셋씩 끊어요 > 첫 글자로 표를 골라요 > 둘째 글자로 줄을 골라요 > 셋째 글자로 아미노산을 읽어요
+- 첫 글자가 U인 codon :: 멈춤 셋(UAA, UAG, UGA)이 모두 여기 있어요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Phe|Phe|Leu|Leu // C|Ser|Ser|Ser|Ser // A|Tyr|Tyr|멈춤|멈춤 // G|Cys|Cys|멈춤|Trp
+- 첫 글자가 C인 codon :: 둘째가 C면 셋째와 상관없이 Pro예요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Leu|Leu|Leu|Leu // C|Pro|Pro|Pro|Pro // A|His|His|Gln|Gln // G|Arg|Arg|Arg|Arg
+- 첫 글자가 A인 codon :: AUG는 Met이면서 시작 신호예요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Ile|Ile|Ile|Met // C|Thr|Thr|Thr|Thr // A|Asn|Asn|Lys|Lys // G|Ser|Ser|Arg|Arg
+- 첫 글자가 G인 codon :: 산성 아미노산 Asp와 Glu가 여기 있어요.
+t 둘째|셋째 U|셋째 C|셋째 A|셋째 G // U|Val|Val|Val|Val // C|Ala|Ala|Ala|Ala // A|Asp|Asp|Glu|Glu // G|Gly|Gly|Gly|Gly
+- 함께 읽어 봐요 :: mRNA가 AUG GCU AAA UAG라면 Met, Ala, Lys, 멈춤이에요. 그래서 Met-Ala-Lys가 생겨요.
+Q UUU가 뜻하는 아미노산은? ; Phe ; Leu ; Ser
+! codon은 세 글자예요. AUG에서 시작하고 UAA, UAG, UGA에서 멈춰요.
+W codon|mRNA의 세 글자 묶음|아미노산 하나 또는 멈춤을 뜻해요.|
+W genetic code|유전 암호|codon과 아미노산을 짝지은 표예요. 거의 모든 생물이 같아요.|
+W stop codon|멈춤 신호|UAA, UAG, UGA 셋이에요.|
+W start codon|시작 신호 AUG|Met을 뜻하기도 해요.|
+Y 64개 가운데 61개가 아미노산 스무 가지를 나눠 맡아요. 셋째 글자가 바뀌어도 같은 아미노산인 일이 많아서, 베끼다 하나 틀려도 단백질은 그대로일 때가 있어요. 실수에 버티는 똑똑한 표예요.
+q mRNA GCA UGG은 무엇을 뜻하나요? ; Ala-Trp ; Ala-멈춤~멈춤은 UGA예요. ; Gly-Trp~GG로 시작해야 Gly예요. :: GCA는 Ala, UGG는 Trp이에요.
+q 아미노산 100개짜리 단백질을 적는 데 필요한 글자는?(멈춤은 빼고) ; 300 ; 100~한 아미노산에 셋이에요. ; 33~곱해야 해요. :: 100 × 3이에요.
+K 왜 두 글자가 아니라 세 글자가 한 아미노산일까요? :: 네 글자로 두 칸이면 16가지뿐이라 스무 가지를 다 적을 수 없고, 세 칸이면 64가지라 넉넉하기 때문이에요.
+= 단백질로 번역하기 | Translation
+- ribosome에서 이어요 :: mRNA의 순서를 따라 아미노산을 잇는 일이 *translation*(번역)이에요. ribosome이 mRNA를 잡고 codon을 하나씩 지나가요.
+- tRNA가 짝을 맞춰요 :: *tRNA*는 한쪽 끝에 아미노산을 ester로 달고, 다른 쪽에 *anticodon* 세 글자를 갖고 있어요. anticodon이 codon과 짝이 되면 그 아미노산이 놓여요.
+t codon (5′→3′)|anticodon (3′→5′)|5′부터 적으면|아미노산 // UUC|AAG|GAA|Phe // AUG|UAC|CAU|Met
+- 이음매가 생기는 반응 :: 새로 온 아미노산의 NH2가, 자라던 사슬의 ester C=O를 공격해요. ester에서 amide로 내려가는 nucleophilic acyl substitution이에요. 멈춤 codon을 만나면 사슬이 떨어져요.
+F 첫 tRNA가 AUG에 놓여요 > 다음 codon에 맞는 tRNA가 옆에 와요 > 새 NH2가 앞 사슬의 C=O를 공격해 amide가 돼요 > ribosome이 한 칸 가고, 멈춤에서 끝나요
+- DNA에서 단백질까지 한 번에 :: sense 가닥이 (5′) CTA GCG (3′)이면 mRNA는 CUA GCG이고, 표에서 Leu-Ala이에요.
+Q codon AAA와 짝이 되는 anticodon은? ; UUU ; AAA ; TTT
+! tRNA의 anticodon이 codon과 짝을 맞춰 아미노산을 놓고, NH2가 ester를 공격해 이어요.
+W translation|번역|mRNA의 순서를 아미노산의 순서로 바꾸는 일이에요.|
+W anticodon|codon과 짝이 되는 tRNA의 세 글자|방향은 codon과 반대예요.|
+W ribosome|단백질을 만드는 곳|rRNA와 단백질로 되어 있어요.|
+Y 아미노산을 tRNA에 ester로 달아 두는 까닭은 amide보다 활발하기 때문이에요. 활발한 쪽에서 얌전한 쪽으로는 저절로 내려가요. 산 유도체의 계단이 몸속에서도 똑같이 쓰여요.
+q sense 가닥 (5′) GGT TTC (3′)에서 나오는 것은? ; Gly-Phe ; Gly-Leu~UUC는 Phe예요. ; Pro-Lys~짝을 읽었어요. sense는 T만 U로 바꿔요. :: mRNA는 GGU UUC예요.
+q 단백질이 만들어질 때 새 결합은 어떤 반응으로 생기나요? ; NH2가 ester의 C=O를 공격 ; SN2~sp2 탄소라 다른 반응이에요. ; radical 첨가~전자쌍이 움직여요. :: nucleophilic acyl substitution이에요.
+K tRNA는 어떻게 맞는 아미노산만 데려다 놓을까요? :: 아미노산마다 정해진 tRNA가 있고, 그 anticodon이 mRNA의 codon과 짝이 맞을 때만 자리에 놓이기 때문이에요.
+= DNA를 읽고 만들고 늘리기 | Sequencing, synthesis, and PCR
+- 먼저 정해진 자리를 잘라요 :: *restriction enzyme*은 정해진 순서에서만 DNA를 끊어요. 그런 순서는 짝을 5′부터 읽어도 같은 palindrome이에요. AGCT가 보기예요.
+- 읽기: Sanger dideoxy :: 3′ OH가 없는 ddNTP를 아주 조금 섞어 베껴요. 이것이 붙으면 다음을 이을 OH가 없어 사슬이 멈춰요. 길이가 다른 조각이 모두 생기고, 끝의 색을 짧은 것부터 읽으면 순서가 나와요.
+F primer에서 시작해 베껴요 > 가끔 색을 단 ddNTP가 붙어 멈춰요 > 전기영동으로 길이 차례로 늘어놓아요 > 짧은 것부터 색을 읽어요
+- 만들기 :: 짧은 DNA는 peptide처럼 고체 위에서 만들어요. 5′ OH는 DMT ether, 염기의 NH2는 amide로 가려요. DMT 떼기, 잇기, 산화를 되풀이해요. DMT는 안정한 양이온으로 떨어져 나가 약한 산에도 떼어져요.
+- 늘리기: PCR :: *polymerase chain reaction*은 DNA를 두 배씩 늘려요. 데워서 풀고, 식혀서 primer를 붙이고, 효소가 채워요. n번이면 2ⁿ배예요.
+t 단계|온도|일어나는 일 // 풀기|95 °C|두 가닥이 떨어짐 // 붙이기|37–50 °C|primer가 짝을 찾음 // 채우기|72 °C|Taq polymerase가 이어 감
+Q PCR을 10번 되풀이하면 DNA는 약 몇 배? ; 1,000배 ; 20배 ; 10배
+! ddNTP는 사슬을 멈춰 순서를 읽게 하고, PCR은 되풀이할 때마다 두 배로 늘려요.
+W restriction endonuclease|제한 효소|정해진 순서에서 DNA를 자르는 효소예요.|
+W dideoxy method|ddNTP로 사슬을 멈춰 순서를 읽는 방법|Sanger 방법이라고도 해요.|
+W primer|시작점이 되는 짧은 가닥|polymerase는 여기서부터 이어 가요.|
+W polymerase chain reaction|PCR|DNA를 두 배씩 되풀이해 늘려요.|
+Y ddNTP가 사슬을 멈추는 까닭은 복제에서 본 대로 3′ OH가 다음 인산을 공격해야 하기 때문이에요. OH가 없으면 이을 손이 없어요. 바이러스 약 가운데에도 이렇게 3′ OH를 없앤 가짜 nucleoside가 많아요.
+q ddNTP에 없는 것은? ; 3′ OH ; 염기~있어야 짝이 돼요. ; 인산~있어야 붙어요. :: 2′과 3′의 OH가 모두 없어요.
+q PCR에 열에 강한 Taq polymerase를 쓰는 까닭은? ; 95 °C에서도 망가지지 않아서 ; 값이 싸서~가장 큰 까닭이 아니에요. ; primer가 필요 없어서~필요해요. :: 돌 때마다 95 °C로 데우니까요.
+K PCR은 어떻게 DNA 한 가닥을 하룻밤도 안 되어 수억 개로 만들까요? :: 풀고 붙이고 채우기를 한 번 할 때마다 두 배가 되어, 30번이면 2³⁰, 곧 10억 배쯤이 되기 때문이에요.
+= 문제에 나오는 말 | Words you will meet
+- 핵산 문제의 말 :: 방향을 꼭 확인하세요. 아무 말이 없으면 왼쪽이 5′이에요.
+t 말|뜻 // 5′ end|인산 쪽 끝 // 3′ end|OH 쪽 끝 // template|틀이 되는 가닥 // coding strand|sense 가닥 // palindrome|짝을 5′부터 읽어도 같은 순서 // oligonucleotide|짧은 핵산 조각 // dNTP|염기마다의 deoxynucleoside triphosphate
+! 순서는 왼쪽이 5′이에요. template은 틀, coding strand는 sense 가닥이에요.

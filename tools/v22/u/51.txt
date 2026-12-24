@@ -1,0 +1,122 @@
+T 지질 | 물보다 기름에 잘 녹는 분자들이에요 | 왁스, 지방과 기름, 비누, 인지질, prostaglandin, terpenoid, steroid
+pic {oleic acid}
+goal 지질을 네 무리로 나누고, 지방산의 cis 결합이 녹는점을 어떻게 바꾸는지 말할 수 있어요
+life 버터는 굳고 올리브유는 흐르는 까닭, 비누가 때를 빼는 까닭이 모두 이 단원에 있어요.
+pre 41,28,21
+ch 27
+a 지금까지는 작용기로 분자를 묶었어요. 지질은 달라요. 물에 안 녹고 ether 같은 용매에 녹는 것을 모두 모은 이름이에요. 그래서 생김새가 제각각이에요. ester인 것과 아닌 것으로 먼저 나누면 편해요.
+x 지방산의 cis 결합이 녹는점을 높인다고 봐요 | cis에서 사슬이 꺾여 차곡차곡 쌓이지 못해요. 그래서 녹는점이 낮아져 기름이 돼요.
+x cholesterol도 지방산의 ester라고 생각해요 | steroid는 고리 넷이 붙은 뼈대예요. ester 이음매가 없어 NaOH로 쪼개지지 않아요.
+k 지방과 기름은 glycerol에 지방산 셋이 붙은 triester예요
+k 포화면 곧아서 굳고, cis가 있으면 꺾여서 흘러요
+k 비누는 지방산의 염이고 micelle로 기름을 감싸요
+k 인지질은 꼬리 둘과 머리 하나라 이중층을 만들어요
+k terpenoid는 탄소 5개짜리 isoprene 조각이 이어진 것이에요
+k steroid는 육각 셋과 오각 하나가 붙은 네 고리예요
+es Explain how soap removes grease from cloth. | 비누가 옷의 기름때를 빼는 원리를 설명하세요. | 머리는 이온이라 물을, 꼬리는 기름을 좋아한다는 점;꼬리가 기름 속으로 들어가고 머리가 밖을 향한다는 점;micelle이 되어 물에 씻겨 나간다는 점 | 비누는 긴 탄화수소 꼬리와 COO⁻ 머리를 가져요. 꼬리는 기름 속으로 파고들고 머리는 물 쪽을 향해 기름방울을 둘러싸요. 이렇게 생긴 micelle은 겉이 이온이라 물에 떠서 함께 씻겨 나가요.
+= 지방과 기름 | Waxes, fats, and oils
+- 지질은 녹는 성질로 묶어요 :: *lipid*(지질)는 물에 안 녹고 ether 같은 용매에 녹는 몸속 분자예요. ester가 있어 NaOH로 쪼개지는 것과, 그렇지 않은 것으로 나눠요.
+t 쪼개지는 것|쪼개지지 않는 것 // 왁스|terpenoid // 지방과 기름|steroid // 인지질|prostaglandin
+- 왁스와 지방 :: *wax*(왁스)는 긴 산과 긴 alcohol 하나씩으로 된 ester예요. 지방과 기름은 glycerol에 긴 산 셋이 붙은 *triacylglycerol*이에요. 이때의 긴 산을 *fatty acid*(지방산)라고 해요.
+X CCCC(=O)OCC(COC(=O)CCC)OC(=O)CCC ; 1. NaOH, H2O 2. H3O⁺ ; OCC(O)CO + CCCC(O)=O ; 산은 3분자
+- 지방산의 모습 :: 갈라지지 않은 사슬이고 탄소 수가 짝수(대개 12–20)예요. 몸이 탄소 둘씩 이어 만들기 때문이에요. 이중결합은 거의 모두 cis예요.
+t 지방산|탄소 : C=C|녹는점 // stearic acid|18 : 0|69 °C // oleic acid|18 : 1|13 °C // linoleic acid|18 : 2|−9 °C // linolenic acid|18 : 3|−17 °C
+- 왜 버터는 굳고 기름은 흐를까 :: 포화 사슬은 곧아서 차곡차곡 쌓여요. cis가 있으면 꺾여서 틈이 생겨요. 틈이 많을수록 녹는점이 낮아 상온에서 액체예요.
+f {stearic acid}::포화: 곧은 사슬 && {oleic acid}::cis: 꺾인 사슬
+- 기름을 굳히기 :: 식물 기름의 C=C에 H2를 붙이면 굳어요. 마가린을 만드는 방법이에요. 이때 일부 cis가 trans로 바뀌어 trans 지방이 생겨요.
+Q 상온에서 액체일 것 같은 지방은? ; cis 결합이 많은 것 ; 모두 포화인 것 ; trans만 있는 것
+! 지방과 기름은 glycerol의 triester예요. cis 결합이 많을수록 사슬이 꺾여 녹는점이 낮아요.
+W lipid|지질|물에 안 녹고 유기 용매에 녹는 몸속 분자예요.|
+W wax|왁스|긴 산과 긴 alcohol의 ester예요.|
+W fatty acid|지방산|긴 사슬 끝에 COOH가 있어요. 탄소 수가 짝수예요.|{stearic acid}
+W polyunsaturated fatty acid|이중결합이 여럿인 지방산|linoleic acid와 linolenic acid가 보기예요.|{linoleic acid}
+W omega-3 fatty acid|CH3 끝에서 세 번째에 C=C가 시작하는 지방산|생선 기름에 많아요.|
+Y 녹는점이 쌓임으로 정해지는 까닭은 사슬끼리 붙드는 힘이 dispersion force뿐이기 때문이에요. 이 힘은 닿는 넓이가 클수록 커요. 곧은 사슬은 길게 닿고, 꺾인 사슬은 드문드문 닿아요.
+q 지방산의 탄소 수가 대개 짝수인 까닭은? ; 탄소 둘씩 이어 만들어서 ; 홀수는 안정하지 않아서~홀수도 존재해요. ; COOH가 탄소 둘이라서~하나예요. :: acetyl CoA에서 둘씩 더해져요.
+q 18:2라고 적힌 지방산은? ; 탄소 18개, C=C 2개 ; 탄소 18개, COOH 2개~COOH는 하나예요. ; 탄소 20개~18이 전체 탄소 수예요. :: 앞은 탄소 수, 뒤는 이중결합 수예요.
+K 올리브유는 왜 냉장고에 넣기 전까지 흐를까요? :: cis 이중결합에서 사슬이 꺾여 차곡차곡 쌓이지 못하고, 그래서 붙드는 힘이 약해 녹는점이 낮아요.
+= 비누 | Soap
+- 지방을 염기로 쪼개면 :: 지방을 NaOH와 끓이면 glycerol과 지방산의 Na 염이 나와요. 이 염이 비누예요. 염기로 ester를 쪼개는 이 일을 saponification이라고 배웠죠.
+- 머리와 꼬리 :: COO⁻ 머리는 물을 좋아하고(*hydrophilic*), 긴 꼬리는 물을 싫어해요(*hydrophobic*). 그래서 물속에서 꼬리끼리 모이고 머리는 밖을 향한 공 모양, *micelle*이 돼요. 기름때는 가운데로 들어가요.
+f @lip:micelle::micelle. 꼬리가 안으로 모여요
+- 센물에서는 거품이 안 나요 :: Ca²⁺나 Mg²⁺가 많은 물에서는 비누가 녹지 않는 찌꺼기가 돼요. 합성 세제는 COO⁻ 대신 SO3⁻를 써서 이런 찌꺼기가 생기지 않아요.
+Q micelle의 바깥을 향한 것은? ; COO⁻ 머리 ; 탄화수소 꼬리 ; glycerol
+! 비누는 지방산의 염이에요. 꼬리로 기름을 잡고 머리로 물에 떠요.
+W soap|비누|지방산의 Na나 K 염이에요.|CCCCCCCCCCCCCCCCCC(=O)[O-]
+W micelle|꼬리를 안으로 모은 공 모양|가운데에 기름을 담아요.|@lip:micelle
+W hydrophilic|물을 좋아하는|이온이나 OH처럼 물과 잘 어울려요.|
+W hydrophobic|물을 싫어하는|긴 탄화수소 사슬이 그래요.|
+Y 꼬리가 모이는 까닭은 꼬리끼리 특별히 좋아해서가 아니에요. 물 분자끼리 붙들려는 힘이 세서 꼬리를 밀어내는 셈이에요. 모이면 물과 닿는 넓이가 줄어 물이 편해져요.
+q 지방 1분자를 비누로 다 바꾸려면 NaOH는? ; 3당량 ; 1당량~ester가 셋이에요. ; 2당량~ester의 수를 세세요. :: ester 하나에 하나씩이에요.
+q 합성 세제가 센물에서도 잘 듣는 까닭은? ; SO3⁻의 Ca 염이 녹아서 ; 꼬리가 없어서~꼬리는 있어요. ; 이온이 아니라서~SO3⁻는 이온이에요. :: 찌꺼기로 가라앉지 않아요.
+K 물과 기름은 안 섞이는데 비누는 어떻게 둘을 이을까요? :: 한 분자에 물을 좋아하는 머리와 기름을 좋아하는 꼬리가 함께 있어, 기름을 감싸고 물에 떠요.
+= 인지질과 세포막 | Phospholipids
+- 지방의 한 자리를 인산으로 :: glycerol에 지방산 둘과 인산 하나가 붙은 것이 *phospholipid*(인지질)예요. 인산에는 choline 같은 작은 alcohol이 더 달려 전하를 띤 머리가 돼요.
+t |glycerol에 붙은 것 // 지방|지방산 셋 // 인지질|지방산 둘 + 인산 하나
+- 막이 되는 까닭 :: 꼬리가 둘이라 뚱뚱해서 공보다 판이 편해요. 꼬리끼리 마주 보고 두 겹으로 늘어선 것이 *lipid bilayer*예요. 두께는 5 nm쯤이고, 세포막이 바로 이것이에요.
+f @lip:bilayer::이중층. 머리는 양쪽 물을 향해요
+- 이온은 못 지나가요 :: 가운데가 기름 같아서 Na⁺나 당은 그냥 지나가지 못해요. 그래서 막에는 문 노릇을 하는 단백질이 박혀 있어요. sphingomyelin은 glycerol 대신 sphingosine을 뼈대로 한 인지질로, 신경을 감싸요.
+Q 이중층의 가운데에 모인 것은? ; 꼬리 ; 인산 머리 ; 물
+! 인지질은 꼬리 둘에 머리 하나예요. 꼬리를 마주 보고 두 겹으로 서서 세포막이 돼요.
+W phospholipid|인지질|지방산 둘과 인산 하나가 붙었어요. 막을 이뤄요.|
+W lipid bilayer|인지질 이중층|꼬리를 마주 보고 두 겹으로 선 막이에요.|@lip:bilayer
+Y 비누는 공이 되고 인지질은 판이 되는 까닭은 모양 때문이에요. 꼬리가 하나면 머리 쪽이 넓은 고깔이라 공으로 모이고, 둘이면 위아래 폭이 비슷한 기둥이라 나란히 서서 판이 돼요.
+q 인지질을 NaOH와 끓이면 ester는? ; 모두 끊긴다 ; 끊기지 않는다~보통 ester와 같아요. ; 인산 쪽만 남는다~인산 ester도 끊겨요. :: carboxylic ester와 인산 ester가 모두 쪼개져요.
+q 세포막을 그냥 지나가기 가장 어려운 것은? ; Na⁺ ; O2~작고 전하가 없어요. ; 작은 지용성 분자~기름 같은 곳을 잘 지나요. :: 전하가 있으면 기름 같은 가운데를 못 지나요.
+K 세포막은 왜 저절로 만들어질까요? :: 꼬리는 물을 피해 안으로 마주 보고, 머리는 양쪽 물을 향하면 가장 편하기 때문이에요.
+= prostaglandin | Prostaglandins and eicosanoids
+- 탄소 20개에서 나온 식구 :: *eicosanoid*는 탄소 20개인 arachidonic acid에서 만들어지는 물질이에요. 오각 고리에 긴 사슬 둘이 달린 것이 *prostaglandin*이에요. 아주 적은 양으로 염증, 열, 피의 굳음을 조절해요.
+f {arachidonic acid}::arachidonic acid && {prostaglandin E2}::PGE₂
+- 이름 읽기 :: PGE₂에서 PG는 prostaglandin, E는 고리에 달린 산소의 모양, 아래 2는 C=C의 수예요. 육각 고리에 O가 있으면 thromboxane(TX), 고리가 없으면 leukotriene(LT)이에요.
+- 아스피린이 듣는 까닭 :: COX라는 효소가 arachidonic acid에 O2 둘을 붙여 고리를 만들어요. aspirin은 이 효소의 serine에 acetyl group을 넘겨 못 쓰게 만들어요. 그래서 열과 통증이 줄어요.
+F arachidonic acid의 H 하나가 radical로 떨어져요 > O2가 붙고 고리가 닫혀 PGG2가 돼요 > OOH가 OH로 줄어 PGH2가 돼요 > 다른 효소가 PGE2 등으로 바꿔요
+Q PGE₂의 2가 뜻하는 것은? ; C=C의 수 ; 고리의 수 ; 산소의 수
+! prostaglandin은 arachidonic acid에서 오고, 오각 고리에 긴 사슬 둘이 달려 있어요.
+W prostaglandin|오각 고리에 긴 사슬 둘이 달린 탄소 20개 지질|염증과 열을 조절해요.|{prostaglandin E2}
+W eicosanoid|탄소 20개 지방산에서 나온 물질들|eicosa-는 20이에요.|
+W arachidonic acid|C=C가 넷인 탄소 20개 산|prostaglandin의 재료예요.|{arachidonic acid}
+Y 이 분자들이 멀리 가지 않고 만들어진 곳 근처에서만 일하는 까닭은 금방 분해되기 때문이에요. 호르몬이 온몸에 보내는 편지라면 prostaglandin은 옆방에 건네는 쪽지예요.
+q arachidonic acid의 탄소와 C=C는? ; 20개, 4개 ; 18개, 2개~linoleic acid예요. ; 20개, 1개~C=C가 넷이에요. :: 5, 8, 11, 14번에 C=C가 있어요.
+q aspirin이 COX에 하는 일은? ; acetyl group을 붙인다 ; O2를 없앤다~효소 자체를 막아요. ; C=C를 환원한다~환원이 아니에요. :: 활성 자리의 serine을 ester로 만들어 막아요.
+K aspirin 한 알이 왜 열과 통증을 함께 줄일까요? :: 둘 다 prostaglandin이 일으키는데, aspirin이 그것을 만드는 효소를 막기 때문이에요.
+= terpenoid와 isoprene 규칙 | Terpenoids
+- 다섯 개씩 끊어 보기 :: *terpenoid*는 식물의 향기와 색을 내는 지질이에요. 탄소 수가 5의 배수이고, 가지 달린 탄소 5개짜리 *isoprene* 조각으로 나눌 수 있어요.
+f C=CC(C)=C::isoprene, 탄소 5개 && {limonene}::limonene, 조각 둘
+- 이름은 열 개씩 :: 탄소 10개를 mono로 세어요. 5개짜리 조각으로는 둘이에요.
+t 이름|탄소|조각|보기 // monoterpenoid|10|2|limonene, menthol // sesquiterpenoid|15|3|farnesol // diterpenoid|20|4|비타민 A // triterpenoid|30|6|lanosterol // tetraterpenoid|40|8|beta-carotene
+- 몸은 isoprene을 쓰지 않아요 :: 진짜 재료는 *isopentenyl diphosphate*(IPP)와 그 이성질체 DMAPP예요. acetyl CoA 셋이 Claisen과 aldol로 이어져 mevalonate가 되고, 여기서 IPP가 나와요.
+- 머리와 꼬리로 이어요 :: DMAPP에서 diphosphate가 떠나 allylic carbocation이 생겨요. IPP의 C=C가 이것을 공격하면 탄소 10개짜리가 돼요. SN1과 alkene의 반응을 이은 것이에요.
+F DMAPP에서 diphosphate가 떠나요 > allylic carbocation이 생겨요 > IPP의 C=C가 공격해 C–C가 생겨요 > H⁺가 떨어져 geranyl diphosphate(C10)가 돼요
+Q 탄소 15개인 terpenoid는? ; sesquiterpenoid ; monoterpenoid ; diterpenoid
+! terpenoid는 탄소 5개 조각이 이어진 것이에요. 10개가 mono, 15개가 sesqui, 20개가 di예요.
+W terpenoid|탄소 5개 조각이 이어진 지질|식물의 향과 색에 많아요.|{limonene}
+W isoprene|2-methylbuta-1,3-diene|terpenoid를 나누는 탄소 5개짜리 단위예요.|C=CC(C)=C
+W isopentenyl diphosphate|IPP|몸속에서 terpenoid를 만드는 진짜 재료예요.|CC(=C)CCOP(=O)([O-])OP(=O)([O-])[O-]
+Y diphosphate가 자주 나오는 까닭은 몸속의 좋은 이탈기이기 때문이에요. 실험실의 tosylate와 같은 일을 해요. 음전하가 넓게 퍼져 편하게 떠나고, 떠난 자리에 양이온이 생겨요.
+q beta-carotene은 C40이에요. isoprene 조각은? ; 8개 ; 4개~40을 5로 나누세요. ; 10개~한 조각은 탄소 5개예요. :: 40 ÷ 5 = 8이에요.
+q 몸속에서 IPP의 C=C가 공격하는 것은? ; allylic carbocation ; radical~전자쌍이 움직여요. ; C=O~이 단계에는 C=O가 없어요. :: DMAPP에서 이탈기가 떠나 생긴 양이온이에요.
+K 처음 보는 분자가 terpenoid인지 어떻게 짐작할까요? :: 탄소 수가 5의 배수이고, 가지 달린 탄소 5개짜리 조각으로 빠짐없이 나눌 수 있는지 보면 돼요.
+= steroid | Steroids
+- 고리 넷의 뼈대 :: *steroid*는 육각 셋(A, B, C)과 오각 하나(D)가 붙은 뼈대예요. 고리들이 서로 맞물려 있어 의자가 뒤집히지 못해요. 그래서 axial과 equatorial이 정해져 있어요.
+f {cholesterol}::cholesterol. OH가 붙은 고리부터 A, B, C, D
+- 고리의 이음 :: 두 고리가 붙은 자리의 H나 CH3가 반대쪽이면 *trans*, 같은 쪽이면 *cis*로 이어진 거예요. 대부분 B–C와 C–D는 trans라 납작해요. A–B는 둘 다 있어요.
+- 하는 일 :: 많은 steroid가 호르몬이에요. 피를 타고 다니며 세포에 신호를 줘요.
+t 무리|보기|특징 // androgen|testosterone|남성 호르몬 // estrogen|estradiol|여성 호르몬, A 고리가 방향족 // progestin|progesterone|임신을 준비 // 부신 호르몬|hydrocortisone|혈당과 염증 조절
+f {testosterone}::testosterone && {estradiol}::estradiol
+- 몸은 squalene에서 시작해요 :: 탄소 30개짜리 사슬 squalene이 epoxide가 된 뒤, 산이 epoxide를 열면 C=C들이 차례로 공격해 고리 넷이 한꺼번에 닫혀요. 마지막에 H와 CH3가 자리를 옮겨 lanosterol이 되고, 다시 cholesterol이 돼요.
+F squalene의 끝 C=C가 epoxide가 돼요 > 산이 epoxide를 열어요 > 이웃 C=C가 잇달아 공격해 고리 넷이 생겨요 > H와 CH3가 1,2-이동을 하고 H⁺가 떨어져 lanosterol이 돼요
+Q steroid의 고리는? ; 육각 셋, 오각 하나 ; 육각 넷 ; 오각 둘, 육각 둘
+! steroid는 고리 넷이 붙은 단단한 뼈대예요. cholesterol에서 여러 호르몬이 나와요.
+W steroid|고리 넷이 붙은 지질|육각 셋과 오각 하나예요.|{cholesterol}
+W hormone|호르몬|피를 타고 가서 신호를 주는 물질이에요.|
+W androgen|남성 호르몬|testosterone이 대표예요.|{testosterone}
+W estrogen|여성 호르몬|A 고리가 방향족이에요.|{estradiol}
+W lanosterol|steroid의 첫 고리 분자|squalene이 닫혀 생기는 C30 분자예요.|{lanosterol}
+Y 고리 넷이 한꺼번에 닫히는 일이 놀라워 보여도 배운 것뿐이에요. 양이온을 이웃 C=C가 공격하고, 새로 생긴 양이온을 또 다음 C=C가 공격해요. 효소는 사슬을 알맞게 접어 줄 뿐이에요.
+q cholesterol의 의자 고리가 뒤집히지 않는 까닭은? ; 고리들이 서로 붙어 있어서 ; 가지가 없어서~가지는 있어요. ; sp2 탄소뿐이라서~대부분 sp3예요. :: trans로 붙은 고리는 뒤집힐 수 없어요.
+q testosterone과 estradiol의 가장 큰 차이는? ; estradiol의 A 고리가 방향족 ; 고리의 수~둘 다 넷이에요. ; estradiol에는 OH가 없다~둘 다 OH가 있어요. :: estradiol은 phenol이에요.
+K 긴 사슬 하나가 어떻게 한 번에 고리 넷이 될까요? :: epoxide가 열리며 생긴 양이온을 이웃한 C=C들이 차례로 공격해, 고리가 줄줄이 닫히기 때문이에요.
+= 문제에 나오는 말 | Words you will meet
+- 지질 문제의 말 :: 숫자 접두사와 끝말이 뜻을 담고 있어요. -ase는 효소, eicosa-는 20이에요.
+t 말|뜻 // saturated|이중결합이 없는 // unsaturated|이중결합이 있는 // hydrogenation|H2를 붙이기 // glycerol backbone|glycerol 뼈대 // detergent|합성 세제 // isoprene unit|탄소 5개짜리 조각
+! saturated는 곧고 굳는 쪽, unsaturated는 꺾이고 흐르는 쪽이에요.

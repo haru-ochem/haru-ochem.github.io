@@ -6,10 +6,12 @@ for(const f of ALL){const t=T.length;T.push(f.t);PIC.push(f.pic);GOAL.push(f.goa
   BANK.push(f.q.split('\n').map((l,i)=>({...line2q(l,`${t}x${i}`),smiles:l.split('|')[9]||''})));
   const[q,ko,r,model]=f.es.split('|');ESSAY.push({q,ko,rubric:r.split(';'),model});
   f.c.forEach((c,i)=>(c.s||[]).forEach((st,k)=>{if(st.R?.length)ARW.push({t,c:i,st,name:c.h.split(': ')[1]||c.h,k})}))}
+// 47단원부터: 개념은 모두 lec/13-bio.txt에 있고, 여기서는 자리만 만듦(bio1.js, bio2.js)
+for(const f of BIO){T.push(f.t);PIC.push(f.pic);GOAL.push(f.goal);LIFE.push(f.life);PRE[T.length-1]=f.pre;K.push(f.k);C.push([]);BANK.push([]);ESSAY.push(f.es)}
 U.push(['5부 에너지와 입체','2/16–3/1',16,20],['6부 alkene과 alkyne','3/2–3/21',20,25],['7부 halide와 합성','3/22–4/4',25,28],['8부 분자의 힘과 깊은 입체','4/5–4/11',28,30],
-['9부 산소, 방향족, 분석','',30,35],['10부 carbonyl의 시작','',35,39],['11부 carboxylic acid 식구','',39,42],['12부 α-탄소와 amine','',42,46]);
+['9부 산소, 방향족, 분석','',30,35],['10부 carbonyl의 시작','',35,39],['11부 carboxylic acid 식구','',39,42],['12부 α-탄소와 amine','',42,46],['13부 당과 단백질','',46,50],['14부 지질, 핵산, 대사','',50,53],['15부 고리 전이상태와 고분자','',53,55]);
 // 원서 장 번호(McMurry 10판)
-const CH=['1','1','3','1','1','2','2','3','2','3, 7','3, 4','5','6','11','11','7','6','4','5','7','8','8','9','9','8, 10','10, 17','11','9, 11','1, 2, 3','4, 5, 8, 9, 11','17, 18','14','15, 16','12, 13',...REST.map(x=>x.ch)];
+const CH=['1','1','3','1','1','2','2','3','2','3, 7','3, 4','5','6','11','11','7','6','4','5','7','8','8','9','9','8, 10','10, 17','11','9, 11','1, 2, 3','4, 5, 8, 9, 11','17, 18','14','15, 16','12, 13',...REST.map(x=>x.ch),...BIO.map(x=>x.ch)];
 // 앱이 계산해서 내는 문제
 // 서로 바꿔도 같은 탄소끼리 묶기: 이웃을 거듭 견주어 이름표를 붙임
 function carbonKinds(s){const A=chem(s).A;let L=A.map(a=>a.e+a.h);for(let i=0;i<A.length;i++)L=A.map((a,k)=>L[k]+'('+a.b.map(([j,o])=>o+L[j]).sort().join(',')+')').map((x,_,all)=>String([...new Set(all)].sort().indexOf(x)));return new Set(L.filter((_,i)=>A[i].e==='C')).size}

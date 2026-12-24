@@ -20,6 +20,10 @@ for d in('qb','vb','s3'):
     shutil.rmtree(o+d,ignore_errors=True);shutil.copytree(src+'/'+d,o+d);L=sorted(os.listdir(o+d),key=lambda x:int(x[:-3]))
     D[d]=['ochem'+d+'-'+hashlib.sha256(b''.join(open(o+d+'/'+f,'rb').read() for f in L)).hexdigest()[:10],[d+'/'+f for f in L]]
 H=open(o+'index.html').read().replace('window.VER='+v,'window.VER='+v+';window.NDATA='+str(sum(len(x[1]) for x in D.values())));open(o+'index.html','w').write(H)
+# 이 사이트의 파일만 돌게 함(CSP). 글 속에 쓴 스크립트는 내용 표식으로만 허락
+import base64
+H=open(o+'index.html').read();HS=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',H,re.S))
+H=H.replace('<meta name="robots"','<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' '+HS+'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\'; connect-src \'self\'; worker-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="robots"',1);assert 'Content-Security-Policy' in H;open(o+'index.html','w').write(H)
 # 이제 쓰지 않는 옛 파일 치우기
 for f in os.listdir(o):
     if f.endswith('.js') and f not in js+['own.js','seed.js','sw.js']: os.remove(o+f);print('지움',f)
@@ -33,7 +37,7 @@ addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.f
 const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n);for(const f of L)if(!await c.match(f))await c.add(new Request(f,{{cache:'reload'}}))}}}};let filling;
 addEventListener('message',e=>{{const K=e.data==='all'?['qb','vb','s3']:e.data==='qb'?['qb']:null;if(K)e.waitUntil(filling=(filling||Promise.resolve()).then(()=>fill(K)).catch(()=>{{}}))}});
 addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('version.json')||u.pathname.includes('/orgo-v7/'))return;const d=u.pathname.match(/\\/(qb|vb|s3)\\/\\d+\\.js$/)?.[1];
-  e.respondWith(caches.open(d?D[d][0]:N).then(async c=>{{const r=await c.match(e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(d&&n.ok)c.put(e.request,n.clone());return n}}))}});
+  e.respondWith(caches.open(d?D[d][0]:N).then(async c=>{{const r=await c.match(e.request.mode==='navigate'&&/^\\/(index\\.html)?$/.test(u.pathname)?'./':e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(d&&n.ok)c.put(e.request,n.clone());return n}}))}});
 """)
 M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#fbfcfe',theme_color='#fbfcfe',categories=['education']);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
 # 2026-12-23 이사: 원본 폴더에 옛 주소가 남아 있어도 나가는 파일은 늘 새 주소로 (자산 앱과 주소를 나눔)

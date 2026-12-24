@@ -18,6 +18,7 @@ def one(s):
         h=Chem.AddHs(m);n=1 if m.GetNumHeavyAtoms()<4 else 6
         ids=list(AllChem.EmbedMultipleConfs(h,n,randomSeed=11));
         if not ids:ids=list(AllChem.EmbedMultipleConfs(h,n,randomSeed=11,useRandomCoords=True))
+        if not ids:ids=list(AllChem.EmbedMultipleConfs(h,12,randomSeed=11,useRandomCoords=True,useBasicKnowledge=False,useExpTorsionAnglePrefs=False)) # 큰 고리 속 삼중결합
         if not ids:return s,None
         how='M'
         if AllChem.MMFFHasAllMoleculeParams(h):r=AllChem.MMFFOptimizeMoleculeConfs(h,maxIters=2000)

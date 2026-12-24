@@ -1,0 +1,115 @@
+T peptide 합성과 효소 | 원하는 순서로 잇고, 효소가 일하는 법을 봐요 | 보호기와 DCC, Merrifield 고체상 합성, 효소와 보조인자, 효소의 여섯 무리, citrate synthase
+pic {L-aspartyl-L-phenylalanine methyl ester}
+goal 두 아미노산을 원하는 순서로 잇는 차례를 짜고, 효소가 반응을 빠르게 하는 까닭을 말할 수 있어요
+life 인슐린처럼 짧은 단백질 약은 아미노산을 하나씩 차례로 이어 만들 수 있어요.
+pre 48,40,43
+ch 26
+a 앞 단원에서 peptide를 읽었으니 이제 만들어요. 아미노산은 양쪽에 손이 있어 그냥 섞으면 아무렇게나 이어져요. 한쪽 손을 잠깐 가리는 것이 이 단원의 전부예요. 그다음 자연이 쓰는 효소를 봐요.
+x NH2와 COOH를 한꺼번에 가려요 | 이을 손은 남겨야 해요. 앞에 올 아미노산은 NH2를, 뒤에 올 것은 COOH를 가려요.
+x 효소가 평형을 바꾼다고 봐요 | 효소는 언덕을 낮춰 빨리 가게 할 뿐이에요. 도착점과 평형상수는 그대로예요.
+k 앞 아미노산은 NH2를 Boc이나 Fmoc으로, 뒤는 COOH를 ester로 가려요
+k Boc은 CF3CO2H, Fmoc은 염기, ester는 NaOH로 떼요
+k DCC는 COOH를 활발하게 만들어 amide로 이어 줘요
+k Merrifield 방법은 C 끝을 구슬에 묶고 N 쪽으로 이어 가요
+k 효소는 전이상태를 붙들어 활성화 에너지를 낮춰요
+es Explain why Merrifield solid-phase synthesis makes long peptides easier to prepare. | Merrifield 고체상 합성이 긴 peptide를 만들기 쉽게 하는 까닭을 설명하세요. | 사슬이 녹지 않는 구슬에 묶여 있다는 점;남은 시약을 씻어 버리면 된다는 점;단계마다 분리하지 않아 손실이 적고 자동으로 된다는 점 | 자라는 사슬이 녹지 않는 구슬에 붙어 있어요. 단계마다 남은 시약과 부산물을 씻어 버리면 되니 따로 분리하지 않아도 돼요. 손실이 적고 같은 네 동작을 되풀이하므로 기계가 자동으로 할 수 있어요.
+= 왜 가려야 하나 | Why protect
+- 그냥 섞으면 네 가지 :: Ala과 Leu을 섞어 이으면 Ala-Ala, Ala-Leu, Leu-Ala, Leu-Leu이 모두 나와요. 원하는 것만 얻으려면 쓰지 않을 손을 *protecting group*(보호기)으로 가려야 해요.
+- 앞은 NH2, 뒤는 COOH :: Ala-Leu을 만들려면 Ala의 COOH와 Leu의 NH2가 만나야 해요. 그러니 Ala은 NH2를, Leu은 COOH를 가려요.
+f {N-(tert-butoxycarbonyl)-L-alanine}::Boc-Ala, NH₂를 가림 && {methyl L-leucinate}::Leu-OCH₃, COOH를 가림
+- 가리는 시약 :: NH2는 (t-BuOCO)2O로 *Boc*을, 또는 *Fmoc*을 붙여 carbamate로 만들어요. 전자쌍이 C=O로 퍼져 친핵체 노릇을 못 해요. COOH는 methyl이나 benzyl ester로 바꿔요.
+t 가리는 곳|보호기|떼는 방법 // NH2|Boc|CF3CO2H // NH2|Fmoc|염기(piperidine) // COOH|methyl ester|NaOH // COOH|benzyl ester|H2, Pd
+Q Leu-Ala을 만들 때 Leu에서 가릴 곳은? ; NH2 ; COOH ; 곁사슬
+! 앞에 올 아미노산은 NH2를, 뒤에 올 것은 COOH를 가려요. 떼는 조건이 서로 달라야 해요.
+W protecting group|보호기|반응하면 안 되는 자리를 잠깐 가려 줘요.|
+W Boc|NH2를 가리는 보호기|t-BuO–C=O예요. CF3CO2H로 떼요.|CC(C)(C)OC(=O)NC
+W Fmoc|NH2를 가리는 보호기|염기로 떼요. 자동 합성에 많이 써요.|
+Y Boc이 약한 산에 떨어지는 까닭은 t-butyl 쪽이 안정한 3차 양이온으로 나갈 수 있어서예요. amide는 그 조건에서 멀쩡해요. 좋은 보호기는 붙이기 쉽고, 버틸 때 버티고, 뗄 때 다른 곳을 건드리지 않아요.
+q Boc은 어떤 작용기인가요? ; carbamate ; ester~N에도 붙어 있어요. ; ether~C=O가 있어요. :: O–C(=O)–N이에요.
+q 보호하지 않고 서로 다른 둘을 섞으면 dipeptide는 몇 가지? ; 4 ; 1~순서와 짝이 여럿이에요. ; 2~같은 것끼리도 이어져요. :: 앞자리 둘, 뒷자리 둘이라 2 × 2예요.
+K 이으려는 손이 아니라 왜 다른 손을 가릴까요? :: 가린 손은 반응하지 못하니, 남겨 둔 COOH와 NH2 하나씩만 만나 원하는 순서 하나만 생겨요.
+= 잇고 벗기기 | Coupling with DCC
+- DCC가 COOH를 깨워요 :: COOH와 NH2를 그냥 섞으면 염이 될 뿐이에요. *DCC*가 COOH의 O에 붙어 좋은 이탈기로 만들어 주면 NH2가 들어와 amide가 돼요. DCC는 물을 받아 urea가 되어 떨어져요.
+f C1CCC(CC1)N=C=NC1CCCCC1::DCC && O=C(NC1CCCCC1)NC1CCCCC1::다 쓰고 난 뒤의 urea
+- 다섯 걸음 :: 차례를 보면 단순해요. 가리고, 가리고, 잇고, 벗기고, 벗겨요.
+F Ala의 NH2를 Boc으로 가려요 > Leu의 COOH를 methyl ester로 가려요 > DCC로 둘을 이어요 > CF3CO2H로 Boc을 떼요 > NaOH로 ester를 떼면 Ala-Leu이에요
+- 더 길게 하려면 :: Boc만 떼고 다음 Boc-아미노산을 다시 이어요. C 쪽 끝은 그대로 두고 N 쪽으로 자라요.
+Q DCC가 하는 일은? ; COOH를 활발하게 만든다 ; NH2를 가린다 ; ester를 끊는다
+! 보호, 보호, DCC로 잇기, Boc 떼기, ester 떼기의 다섯 걸음이에요.
+W DCC|dicyclohexylcarbodiimide|COOH의 OH를 좋은 이탈기로 바꿔 amide를 만들어 줘요.|C1CCC(CC1)N=C=NC1CCCCC1
+W coupling|두 조각을 잇는 일|보호된 두 아미노산을 amide로 이어요.|
+Y DCC가 필요한 까닭은 COOH의 OH가 나쁜 이탈기이고, NH2가 먼저 H⁺를 받아 버리기 때문이에요. acid chloride를 써도 이어지지만 너무 활발해 옆 입체중심이 뒤집히기 쉬워요.
+q peptide를 DCC로 이을 때 떨어지는 것은? ; dicyclohexylurea ; CO2~나오지 않아요. ; HCl~acid chloride를 쓸 때예요. :: DCC가 물 한 분자 몫을 받아요.
+q Boc-Ala과 Leu-OCH3를 DCC로 이은 뒤 자유로운 NH2를 얻으려면? ; CF3CO2H ; NaOH~ester를 끊어요. ; H2, Pd~benzyl에 써요. :: Boc은 산에 떨어져요.
+K COOH와 NH2를 섞기만 하면 왜 amide가 안 될까요? :: 산과 염기라 H⁺만 주고받아 염이 되고, OH는 나쁜 이탈기라 떠나지 않기 때문이에요. DCC가 이탈기를 만들어 줘요.
+= 구슬에 묶어 만들기 | Solid-phase synthesis
+- Merrifield의 생각 :: 자라는 사슬을 녹지 않는 고분자 구슬에 묶어 두면 어떨까요? 시약은 녹아 있으니 씻으면 사라지고 사슬만 남아요. *solid-phase synthesis*예요.
+- 네 동작의 되풀이 :: C 끝 아미노산을 구슬에 ester로 묶고 시작해요. 그다음은 같은 동작만 되풀이해요.
+F 구슬에 C 끝 아미노산을 묶어요 > N의 보호기를 떼고 씻어요 > 다음 보호된 아미노산을 DCC로 잇고 씻어요 > 끝나면 HF나 산으로 구슬에서 떼어 내요
+- 기계가 해요 :: 단계마다 거르고 씻기만 하면 되니 자동으로 할 수 있어요. 아미노산 20개짜리를 몇 시간 만에 만들어요. 1984년 노벨상을 받은 방법이에요.
+Q 처음 구슬에 묶는 아미노산은? ; C-terminal ; N-terminal ; 가운데 것
+! C 끝을 구슬에 묶고, 보호기 떼기와 잇기를 되풀이하며 N 쪽으로 자라요.
+W solid-phase synthesis|고체상 합성|녹지 않는 구슬에 사슬을 묶고 이어 가요.|
+W resin|사슬을 묶는 고분자 구슬|polystyrene을 많이 써요.|
+Y 보통 합성에서 힘든 것은 반응보다 분리예요. 한 단계마다 95%씩만 건져도 40단계면 13%만 남아요. 씻기만 하면 되니 반응을 넘치는 시약으로 끝까지 밀 수 있는 것도 큰 장점이에요.
+q 고체상 합성에서 남은 시약을 없애는 방법은? ; 구슬을 씻는다 ; 증류한다~사슬은 끓지 않아요. ; 매번 결정으로 만든다~그럴 필요가 없어요. :: 녹은 것은 모두 씻겨 나가요.
+q 단계마다 98%씩 되면 두 단계 뒤에는? ; 약 96% ; 98%~한 단계 몫이에요. ; 약 49%~반씩 줄지 않아요. :: 0.98 × 0.98 = 0.96이에요.
+K 사슬을 구슬에 묶으면 무엇이 쉬워질까요? :: 녹아 있는 시약과 부산물을 씻어 버리기만 하면 되어, 단계마다 분리할 필요가 없어요.
+= 효소는 어떻게 빠르게 할까 | How enzymes speed reactions
+- 언덕을 낮추는 단백질 :: *enzyme*(효소)은 몸속 반응의 촉매예요. 도착점과 평형상수는 그대로 두고 활성화 에너지만 낮춰요. 백만 배 빨라지는 일은 흔해요.
+- 꼭 맞는 하나만 :: 효소가 붙드는 상대를 *substrate*(기질), 붙드는 오목한 자리를 *active site*(활성 자리)라고 해요. 대개 한 가지 분자의 한 가지 반응만 도와요.
+F 효소와 기질이 만나 E·S가 돼요 > 활성 자리에서 반응해 E·P가 돼요 > 생성물이 떠나고 효소는 처음으로 돌아와요
+- 가장 중요한 비밀 :: 효소는 기질보다 *transition state*(전이상태)를 훨씬 세게 붙들어요. 가장 힘든 순간을 편하게 해 주니 언덕이 낮아져요. 산과 염기 곁사슬을 알맞은 자리에 두는 것도 도와요.
+- 얼마나 빠른가 :: 효소 하나가 1초에 바꾸는 기질의 수를 *turnover number*라고 해요. 보통 1,000쯤이고 carbonic anhydrase는 60만이나 돼요.
+Q 효소가 바꾸지 못하는 것은? ; 평형상수 ; 활성화 에너지 ; 반응 속도
+! 효소는 전이상태를 가장 세게 붙들어 활성화 에너지를 낮춰요. 평형은 그대로예요.
+W enzyme|효소|몸속 반응의 촉매로 일하는 단백질이에요.|
+W substrate|기질|효소가 붙들어 바꾸는 분자예요.|
+W active site|활성 자리|기질이 들어가 반응하는 효소의 오목한 곳이에요.|
+W turnover number|효소 하나가 1초에 바꾸는 기질의 수|클수록 빨라요.|
+Y 기질을 너무 세게 붙들면 오히려 느려져요. 편한 골짜기를 더 깊게 파는 셈이라 언덕이 높아 보이거든요. 그래서 좋은 효소는 언덕 꼭대기에서 가장 잘 맞아요. 이것을 흉내 낸 분자는 훌륭한 약이 돼요.
+q 효소를 넣으면 생성물의 비율(평형)은? ; 그대로다 ; 늘어난다~빨리 이를 뿐이에요. ; 줄어든다~평형은 바뀌지 않아요. :: 양쪽 방향을 똑같이 빠르게 해요.
+q 효소가 가장 세게 붙드는 것은? ; 전이상태 ; 기질~그러면 언덕이 높아져요. ; 생성물~떠나지 못하면 멈춰요. :: 전이상태가 편해져야 빨라져요.
+K 효소는 무엇을 붙들기에 반응이 빨라질까요? :: 기질보다 전이상태를 더 세게 붙들어, 가장 높은 언덕을 낮추기 때문이에요.
+= 여섯 무리와 도우미 | Enzyme classes and cofactors
+- 하는 일로 여섯 무리 :: 이름은 대개 -ase로 끝나요. 무슨 반응을 돕는지로 여섯 무리로 나눠요.
+t 무리|돕는 반응 // oxidoreductase|산화와 환원 // transferase|한 분자에서 다른 분자로 옮기기 // hydrolase|물로 끊기 // lyase|작은 분자를 떼거나 붙이기 // isomerase|이성질체로 바꾸기 // ligase|ATP를 써서 둘을 잇기
+- 도우미가 필요해요 :: 많은 효소는 단백질이 아닌 *cofactor*(보조인자)가 있어야 일해요. Zn²⁺ 같은 금속 이온이거나, 작은 유기 분자인 *coenzyme*(조효소)이에요.
+- 비타민이 하는 일 :: 비타민은 몸이 못 만드는 조효소의 재료예요. 그래서 조금이라도 꼭 먹어야 해요.
+t 조효소|하는 일|재료 비타민 // NAD⁺|H⁻를 받음(산화)|niacin // FAD|H 둘을 받음|riboflavin (B2) // coenzyme A|acyl group을 나름|pantothenic acid (B5) // pyridoxal phosphate|아미노산의 NH2를 다룸|B6 // thiamin diphosphate|CO2를 뗌|B1
+Q ester를 물로 끊는 효소의 무리는? ; hydrolase ; isomerase ; ligase
+! 효소는 하는 일에 따라 여섯 무리예요. 조효소는 효소를 돕는 작은 분자이고 비타민에서 와요.
+W thiamin diphosphate|TPP, 비타민 B1의 조효소|α-keto acid에서 CO2를 떼는 일을 도와요.|
+W pyridoxal phosphate|PLP, 비타민 B6의 조효소|CHO가 imine을 만들어 NH2를 날라요.|
+W cofactor|보조인자|효소를 돕는, 단백질이 아닌 조각이에요.|
+W coenzyme|조효소|작은 유기 분자인 보조인자예요. NAD⁺가 여기 들어가요.|
+W oxidoreductase|산화와 환원을 돕는 효소|NAD⁺나 FAD를 함께 써요.|
+W transferase|무리 하나를 옮기는 효소|kinase는 phosphate를 옮겨요.|
+W hydrolase|물로 끊는 효소|소화 효소가 대개 여기예요.|
+W lyase|작은 분자를 떼거나 붙이는 효소|물이나 CO2를 다뤄요.|
+W isomerase|이성질체로 바꾸는 효소|분자식은 그대로예요.|
+W ligase|둘을 잇는 효소|ATP의 에너지를 써요.|
+Y 조효소를 따로 쓰는 까닭은 스무 가지 곁사슬만으로는 못 하는 일이 있기 때문이에요. 곁사슬에는 H⁻를 받을 자리도, 전자를 하나씩 다룰 자리도 거의 없어요. 그 일을 할 도구를 밖에서 빌려 오는 셈이에요.
+q alcohol을 aldehyde로 바꾸는 효소는? ; oxidoreductase ; hydrolase~물로 끊는 일이 아니에요. ; isomerase~산화 상태가 바뀌어요. :: H⁻를 NAD⁺에 넘기는 산화예요.
+q coenzyme A가 나르는 것은? ; acyl group ; H⁻~NADH의 일이에요. ; NH2~pyridoxal phosphate의 일이에요. :: SH에 thioester로 달아 날라요.
+K 비타민은 조금인데 왜 꼭 먹어야 할까요? :: 효소를 돕는 조효소의 재료인데 몸이 만들지 못하기 때문이에요. 조효소는 다시 쓰여서 조금이면 돼요.
+= 효소 하나를 들여다보기 | Citrate synthase
+- 하는 일은 aldol과 같아요 :: *citrate synthase*는 acetyl CoA의 α 탄소를 oxaloacetate의 C=O에 붙여 citrate를 만들어요. 실험실에서 배운 aldol 첨가와 같은 일이에요. 센 염기 없이 중성에서 해내요.
+f CC(=O)SC::acetyl CoA (CoA는 짧게) && O=C(CC(=O)[O-])C(=O)[O-]::oxaloacetate && OC(CC(=O)[O-])(CC(=O)[O-])C(=O)[O-]::citrate
+- 곁사슬이 나눠 맡아요 :: 염기 하나로 H를 떼는 대신, 염기인 aspartate와 산인 histidine이 양쪽에서 함께 일해요. H를 떼면서 O에는 H를 줘서 enol을 만들어요.
+F Asp의 COO⁻가 acetyl CoA의 α-H를 떼고 His가 O에 H⁺를 줘요 > enol이 생겨요 > enol이 oxaloacetate의 C=O를 공격해요 > 물이 thioester를 끊어 citrate와 CoA가 나와요
+- 순서도 정해 줘요 :: oxaloacetate가 먼저 들어와야 효소의 모양이 바뀌어 acetyl CoA의 자리가 생겨요. 이렇게 기질이 들어오며 모양이 맞춰지는 것을 *induced fit*이라고 해요.
+Q citrate synthase의 첫 단계에서 생기는 것은? ; enol ; carbocation ; radical
+! 효소는 산과 염기 곁사슬을 양쪽에 두어 중성에서도 enol을 만들고 aldol을 해내요.
+W oxaloacetate|회로의 처음이자 끝|acetyl CoA를 받는 C4 분자예요.|O=C(CC(=O)[O-])C(=O)[O-]
+W citrate|회로의 첫 생성물|레몬의 신맛이에요.|OC(CC(=O)[O-])(CC(=O)[O-])C(=O)[O-]
+W citrate synthase|citrate를 만드는 효소|acetyl CoA와 oxaloacetate를 이어요.|
+W induced fit|기질이 들어오며 효소의 모양이 맞춰지는 일|장갑에 손을 넣는 것과 비슷해요.|
+Y 실험실에서는 enolate를 만들려고 LDA처럼 센 염기를 써요. 세포는 그럴 수 없으니 약한 산과 염기를 딱 맞는 자리에 함께 둬요. 음전하가 다 생기기 전에 H⁺를 받아 주니 센 염기가 필요 없어요.
+q 효소가 acetyl CoA를 enol로 만들 때 함께 쓰는 것은? ; 염기 곁사슬과 산 곁사슬 ; NaOH와 열~세포는 중성이에요. ; radical~전자쌍이 움직이는 반응이에요. :: 양쪽에서 H⁺를 동시에 주고받아요.
+q 새 C–C 결합을 만드는 반응 종류는? ; aldol과 같은 첨가 ; SN2~이탈기가 없어요. ; Diels–Alder~diene이 없어요. :: enol이 C=O를 공격해요.
+K 세포는 LDA도 없이 어떻게 α-H를 뗄까요? :: 염기 곁사슬이 H를 떼는 순간 산 곁사슬이 O에 H⁺를 주어, 센 음이온 없이 enol로 바꾸기 때문이에요.
+= 문제에 나오는 말 | Words you will meet
+- 합성과 효소 문제의 말 :: 보호를 붙이는 일은 protect, 떼는 일은 deprotect예요.
+t 말|뜻 // deprotection|보호기를 떼는 일 // Boc₂O|Boc을 붙이는 시약 // specificity|정해진 상대만 고르는 성질 // rate acceleration|빨라진 정도 // apoenzyme|보조인자가 빠진 단백질만의 효소
+! deprotection은 가린 손을 다시 드러내는 일이에요.

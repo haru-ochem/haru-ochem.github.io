@@ -4,7 +4,7 @@ async def main():
   async with async_playwright() as p:
     for W,H,d in((360,640,0),(390,844,1)):
       b,pg=await open_(p,W,H,bool(d),dpr=1);ev=pg.evaluate;bad=n=0;await ev("__.G.ob=1;__.G.tip=9;__.G.skipPre=1")
-      for t in range(46):
+      for t in range(55):
         for k in range(await ev(f"__.wordParts({t}).P.length")):
           await ev(f"__.words({t},{k})")
           for i in range(await ev("__.S.P.length")):

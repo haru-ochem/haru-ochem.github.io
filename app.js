@@ -20,13 +20,15 @@ function hold(el,fn){let t,x,y,held=false;const stop=()=>{clearTimeout(t);el.cla
   el.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault()}},true)}
 
 // ───────── 기억하기(저장) ─────────
-const BLANK={topic:0,stats:{},done:{},words:[],notes:[],wrong:[],miss:[],exams:{},vf:null,days:{},plan:null,book:null,cur:null,reports:0,recent:[],banned:[],essays:[],packs:{},basic:null,brief:false,weeks:{},basicAt:0,pre:{},preAt:{},skips:{},mem:{},used:{},qb:{},qe:{},un:{},kn:{},cv:{},auto:true,look:0,snd:true,bk:'',news:'',stars:[],memos:{},font:0,exs:[],checks:{},pace:{s:11,q:45},ai:false,les:{},lv:{},kt:{},at:null,ob:null,tip:0,skipPre:0,vr:{},mm:{},mc:[],bz:null,rev:0};
+const BLANK={topic:0,stats:{},done:{},words:[],notes:[],wrong:[],miss:[],exams:{},vf:null,days:{},plan:null,book:null,cur:null,reports:0,recent:[],banned:[],essays:[],packs:{},basic:null,brief:false,weeks:{},basicAt:0,pre:{},preAt:{},skips:{},mem:{},used:{},qb:{},qe:{},un:{},kn:{},cv:{},auto:true,look:0,snd:true,bk:'',news:'',stars:[],memos:{},font:0,exs:[],checks:{},pace:{s:11,q:45},ai:false,les:{},lv:{},kt:{},at:null,ob:null,tip:0,skipPre:0,vr:{},mm:{},ks:{},mc:[],bz:null,rev:0};
 let DEV=null; // 개발자 모드일 때만 값이 있음
+// 기록을 손본 뒤에는 진짜 기록 그대로 보여 줌(DEV.real), 그 밖에는 모두 열어 둠
+const DEVALL=()=>!!DEV&&(!DEV.real||!!DEV.k);
 let G=clone(BLANK),store='wait',ref=null,bookRef=null,side=null,dirty=false,pumping=false,S=null,V={tab:'home'};
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 function save(){if(DEV)return;G.rev=Date.now();
-  const cut=(k,n)=>{if(G[k].length>n)G[k].length=n};cut('words',300);cut('notes',60);cut('wrong',60);cut('miss',40);cut('recent',120);cut('banned',100);
-  for(const d of Object.keys(G.days).sort().slice(0,-60))delete G.days[d];for(const d of Object.keys(G.weeks).sort().slice(0,-30))delete G.weeks[d];
+  const cut=(k,n)=>{if(G[k].length>n)G[k].length=n};cut('words',300);cut('notes',60);cut('wrong',60);cut('miss',100);cut('recent',120);cut('banned',100);
+  for(const d of Object.keys(G.days).sort().slice(0,-400))delete G.days[d];for(const d of Object.keys(G.weeks).sort().slice(0,-60))delete G.weeks[d];
   if(store!=='on')stash();dirty=true;pump()}
 const LK='ochem-unsynced';function stash(){try{localStorage.setItem(LK,JSON.stringify(G))}catch{}}
 function unstash(){try{const x=JSON.parse(localStorage.getItem(LK)||'null');return x&&x.rev?x:null}catch{return null}}
@@ -41,6 +43,9 @@ function mig10(){if(G.v===10)return;G.v=10;const c=G.cur;G.cur=null;if(c&&c.topi
   if(G.topic>0||['s','n','r','w'].every(k=>preDone(k)||G.skips[k]))G.skipPre=1;
   for(const t in G.qb){const k=STEPS.findIndex((_,k)=>hits(+t,k)<Math.min(8,QBN[t][k]));G.lv[t]=k<0?5:k}
   if(G.topic>0||Object.keys(G.stats).length||Object.keys(G.les).length||G.basic||Object.keys(G.pre).length){G.ob??=day();save()}}
+// 두 기록을 합침. G가 바탕이고 mine을 더함. mx면 같은 공부를 두 번 세지 않음
+function joinRec(mine,mx){G.topic=Math.max(G.topic,mine.topic);for(const k of['words','notes','wrong','miss']){const z=new Set;G[k]=[...mine[k],...G[k]].filter(x=>{const i=JSON.stringify(x.en||x.q?.question||x.q||x.why);return z.has(i)?false:z.add(i)})}Object.assign(G.memos,mine.memos);G.stars=[...new Set([...mine.stars,...G.stars])];Object.assign(G.weeks,mine.weeks);Object.assign(G.exams,mine.exams);G.basic??=mine.basic;for(const k of['pre','preAt','skips','mem','used','les','lv','kt','vr','mm','ks'])G[k]={...mine[k],...G[k]};
+        for(const k in mine.stats){const a=G.stats[k]??={n:0,ok:0};if(mx){a.n=Math.max(a.n,mine.stats[k].n);a.ok=Math.max(a.ok,mine.stats[k].ok)}else{a.n+=mine.stats[k].n;a.ok+=mine.stats[k].ok}}G.done={...mine.done,...G.done};if(!G.ob)G.ob=mine.ob;for(const k in mine.days)if((mine.days[k].q||0)>=(G.days[k]?.q||0))G.days[k]=mine.days[k]}
 async function connect(){
   const t=setTimeout(()=>{if(store==='wait'){store='slow';render()}},12000);
   const off=()=>{clearTimeout(t);if(store!=='on'&&store!=='fail'){store='off';if(!S)render()}};
@@ -54,14 +59,13 @@ async function connect(){
       const old=unstash(),mine=G.rev?G:old&&old.rev>(d?.rev||0)?{...clone(BLANK),...old}:G;store='on';
       if(d)G=d;tidy();mig10();if(!G.ob&&!S&&!mine.rev)S=fresh('ob',{stage:'ob',pg:0});
       if(mine.rev){ // 불러오기 전에 이미 공부했다면 둘을 합침
-        G.topic=Math.max(G.topic,mine.topic);if(mine===G);for(const k of['words','notes','wrong','miss']){const z=new Set;G[k]=[...mine[k],...G[k]].filter(x=>{const i=JSON.stringify(x.en||x.q?.question||x.q||x.why);return z.has(i)?false:z.add(i)})}Object.assign(G.memos,mine.memos);G.stars=[...new Set([...mine.stars,...G.stars])];Object.assign(G.weeks,mine.weeks);Object.assign(G.exams,mine.exams);G.basic??=mine.basic;for(const k of['pre','preAt','skips','mem','used','les','lv','kt','vr'])G[k]={...mine[k],...G[k]};
-        for(const k in mine.stats){const a=G.stats[k]??={n:0,ok:0};if(mine===old||mine.rev===old?.rev){a.n=Math.max(a.n,mine.stats[k].n);a.ok=Math.max(a.ok,mine.stats[k].ok)}else{a.n+=mine.stats[k].n;a.ok+=mine.stats[k].ok}}Object.assign(G.done,mine.done);Object.assign(G.days,mine.days);save()}
+        joinRec(mine,mine===old||mine.rev===old?.rev);save()}
       if(!S||S.stage==='ob')render();else notice();getSupply();
-    }else if(d&&d.rev>G.rev&&!S&&!dirty&&!pumping){G=d;mig10();if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()}
+    }else if(d&&d.rev>G.rev&&!DEV&&(S||dirty||pumping)){const m=G;G=d;joinRec(m,1)}else if(d&&d.rev>G.rev&&!DEV){G=d;mig10();if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()}
   },off)}
 // 예전에 담긴 낱말과 틀린 문제의 번역을 지금 표기로 맞춤
 function tidy(){for(const w of G.words){const g=GLOSS.find(g=>g.en.toLowerCase()===w.en.toLowerCase());if(g)w.ko=g.ko}for(const m of G.miss){const b=BANK[m.topic]?.concat(APP[m.topic]).find(q=>q.question===m.q?.question);if(b)m.q=mix(clone(b))}}
-const NOTE={slow:'기록을 불러오지 못하고 있어요. 공부한 것은 이 기기에 두었다가 연결되면 합쳐요.',off:'이 화면에서는 저장할 수 없어요. Claude 앱에 로그인해서 열어 주세요.',fail:'인터넷에 저장하지 못해 이 기기에 남겨 두었어요. 다음 문제를 풀 때 다시 저장해요.'};
+const NOTE={slow:'기록을 불러오지 못하고 있어요. 공부한 것은 이 기기에 두었다가 연결되면 합쳐요.',off:'이 화면에서는 저장할 수 없어요. Claude 앱에 로그인해서 열어 주세요.',fail:'인터넷에 저장하지 못해 이 기기에 남겨 두었어요. 다음 문제를 풀 때 다시 저장해요.'};if(window.OWN)Object.assign(NOTE,{fail:'이 폰에 저장하지 못했어요. 폰의 저장 공간을 비우고, 설정의 기록 백업에서 파일로 남겨 두세요.',off:NOTE.slow});
 function notice(){const n=$('#note');n.textContent=NOTE[store]||'';n.hidden=!NOTE[store];fit()}
 // 화면을 보며 공부한 시간만 셈. 1분 넘게 만지지 않으면 멈춤
 const goalS=()=>(G.goal||20)*60;let touched=Date.now();for(const n of['pointerdown','keydown'])addEventListener(n,()=>{touched=Date.now()},true);
@@ -150,21 +154,21 @@ const tagOf=q=>{let n=5381;for(const c of idOf(q))n=(n*33^c.charCodeAt(0))>>>0;r
 const LOW=2;let supply=null;
 async function getSupply(){if(!side)return;try{const d=(await side('supply').get()).data();if(!d)return;supply=d;if(d.book&&!G.book&&!G.noBook){G.book=d.book}for(const k in d.lex||{})if(/^[a-zø-]{1,30}$/.test(k)&&Array.isArray(d.lex[k]))WORD[k]??=clip(d.lex[k].at(-1),60);await Promise.all(Object.keys(d.n||{}).map(getPool));if(!S)render()}catch{}}
 // ───────── 낱말: 먼저 익히고, 익힌 것만 게임에 나옴 ─────────
-const wk=x=>x.toLowerCase(),wordsOf=t=>GLOSS.filter(g=>g.t===t),isDone=t=>!!DEV||!!G.done[t]||t<G.topic,open1=g=>!!G.un[wk(g.en)]||cardSeen(g.t,g.c),knows=x=>!!G.kn[wk(x)],unlock=en=>{G.un[wk(en)]=1};
+const wk=x=>x.toLowerCase(),wordsOf=t=>GLOSS.filter(g=>g.t===t),isDone=t=>DEVALL()||!!G.done[t]||t<G.topic,open1=g=>!!G.un[wk(g.en)]||cardSeen(g.t,g.c),knows=x=>!!G.kn[wk(x)],unlock=en=>{G.un[wk(en)]=1};
 // ───────── 배우는 순서: 단원 → 수업(개념 하나) → 실력 올리기 → 단원 시험 ─────────
 // 단원 번호 -1은 준비 과정. 수업의 짜임은 les.js의 LES에 있음
 const PRE0=[['w',0,4,'원자에서 분자까지'],['w',5,8,'전하와 탄소 뼈대'],['w',9,12,'반응, 산과 염기의 말'],['s',0,5,'글자와 선'],['s',6,8,'묶어 적기와 두 줄'],['s',9,12,'선으로만 그린 그림'],['s',13,18,'글자가 남은 곳과 고리'],['r',0,6,'숫자, 부호, σ와 π'],['r',7,11,'R, 화살표, 대괄호'],['r',12,16,'pKa, 1차와 3차, SN1'],['n',0,8,'수를 세는 말'],['n',9,12,'끝말 -ane, -ene, -yne'],['n',13,17,'가지와 자리 번호'],['n',18,21,'번호가 여러 개일 때'],['n',22,27,'halogen, -ol, C=O의 이름'],['n',28,31,'이름과 그림 오가기']];
 // 단원의 첫 칸은 단어. 용어와 '문제에 나오는 말' 표를 함께 익힘. 그 표만 있던 마지막 수업은 길에서 뺌
-const HW=LES.map((l,t)=>{const i=l.length-1;return C[t][l[i].c].h==='문제에 나오는 말'?i:-1}),
+const HW=LES.map((l,t)=>l.findIndex(x=>C[t][x.c].h==='문제에 나오는 말')),
   wordSet=t=>{const A=wordsOf(t).map(g=>gl(g)),k=new Set(A.map(x=>wk(x[0])));if(HW[t]>=0)for(const x of C[t][LES[t][HW[t]].c].st||[])if(x.t?.[0][0]==='말')for(const[a,b]of x.t.slice(1))if(!k.has(wk(a))){k.add(wk(a));A.push([a,b,''])}return A},
   // 단어가 많은 단원은 둘로 나눠, 뒤쪽 개념에 나올 말은 그 개념 바로 앞에서 익힘. at은 둘째 묶음이 놓일 수업 순서
   WP={},wordParts=t=>WP[t]??=(()=>{const W=wordSet(t);if(W.length<=18)return{P:[W],at:-1};const R=road(t),pos=x=>{const g=GLOSS.find(g=>g.t===t&&wk(g.en)===wk(x[0]));if(!g)return 99;const k=R.findIndex(i=>LES[t][i].c===g.c||LES[t][i].x?.includes(g.c));return k<0?50:k};
     let at=1,best=1e9;for(let k=1;k<R.length;k++){const a=W.filter(x=>pos(x)<k).length,d=Math.abs(a-W.length/2);if(a>3&&d<best){best=d;at=k}}const A=W.filter(x=>pos(x)<at),B=W.filter(x=>pos(x)>=at);return A.length>3&&B.length>3?{P:[A,B],at}:{P:[W],at:-1}})(),
-  wdDone=t=>t<0||!!DEV||isDone(t)||G.wd?.[t]>0||LES[t].some((_,i)=>i!==HW[t]&&!!G.les[lesKey(t,i)]),
-  wd2Done=t=>{const at=wordParts(t).at;return at<0||!!DEV||isDone(t)||G.wd?.[t]===2||road(t).slice(at).some(i=>!!G.les[lesKey(t,i)])},
+  wdDone=t=>t<0||DEVALL()||isDone(t)||G.wd?.[t]>0||LES[t].some((_,i)=>i!==HW[t]&&!!G.les[lesKey(t,i)]),
+  wd2Done=t=>{const at=wordParts(t).at;return at<0||DEVALL()||isDone(t)||G.wd?.[t]===2||road(t).slice(at).some(i=>!!G.les[lesKey(t,i)])},
   road=t=>lessons(t).map((_,i)=>i).filter(i=>t<0||i!==HW[t]);
 const lessons=t=>t<0?PRE0:LES[t],lesKey=(t,i)=>t<0?`p${PRE0[i][0]}${PRE0[i][1]}`:`${t}-${LES[t][i].c}${LES[t][i].r?.[0]?'.'+LES[t][i].r[0]:''}`,lesName=(t,i)=>t<0?PRE0[i][3]:LES[t][i].h||C[t][LES[t][i].c].h,
-  lesDone=(t,i)=>!!DEV||!!G.les[lesKey(t,i)]||(t>=0&&i===HW[t]&&wdDone(t)&&wd2Done(t)&&LES[t].every((_,j)=>j===i||!!G.les[lesKey(t,j)]))||(t<0?!!(G.skipPre||preDone(PRE0[i][0])):isDone(t)),lesCount=t=>lessons(t).filter((_,i)=>lesDone(t,i)).length,allLes=t=>lesCount(t)===lessons(t).length,
+  lesDone=(t,i)=>DEVALL()||!!G.les[lesKey(t,i)]||(t>=0&&i===HW[t]&&wdDone(t)&&wd2Done(t)&&LES[t].every((_,j)=>j===i||!!G.les[lesKey(t,j)]))||(t<0?!!(G.skipPre||preDone(PRE0[i][0])):isDone(t)),lesCount=t=>lessons(t).filter((_,i)=>lesDone(t,i)).length,allLes=t=>lesCount(t)===lessons(t).length,
   learned=t=>isDone(t)||allLes(t),lesOf=(t,c)=>LES[t].findIndex(L=>L.c===c||L.x?.includes(c)),cardSeen=(t,c)=>{if(learned(t))return true;const i=LES[t].findLastIndex(L=>L.c===c||L.x?.includes(c));return i>=0&&lesDone(t,i)};
 const chName=t=>t<0?'준비 과정':`${t+1}. ${T[t][0]}`,passed=t=>t<0?allLes(-1):isDone(t),nowCh=()=>G.at??(allLes(-1)||G.topic>0?Math.min(G.topic,LAST):-1);
 // 지금 할 칸: 안 한 수업 → 실력 올리기 → 단원 시험
@@ -173,15 +177,17 @@ const nextNode=t=>{if(!wdDone(t))return -1;const n=lessons(t).length,i=(t<0?less
 function pagesFor(t,i){if(t<0){const[k,a,z]=PRE0[i];return Array.from({length:z-a+1},(_,j)=>({b:a+j,co:k}))}
   const L=LES[t][i],c=C[t][L.c],st=c.st||c.s||[],n=steps(c),a=L.r?L.r[0]:0,z=L.r?Math.min(L.r[1],n-1):n-1,A=[],E=[];let sum=0;
   for(let k=a;k<=z;k++){if(k>=st.length&&st.length){sum=1;continue}const x=st[k]||{};if(/^이 (주제|단원)에서 할 일/.test(x.h||''))continue;(x.E?E:A).push({c:L.c,k})}
-  const P=[...A,...(L.y?[{y:1}]:[]),...E,...(sum&&(c.m||c.r||c.t)?[{c:L.c,k:n-1}]:[])];
+  const P=[...A,...(L.y?[{y:1}]:[]),...E,...(sum&&(c.m||c.r||c.t)?[{c:L.c,k:n-1}]:[]),...(L.w?[{w:1}]:[])];
   // 짧은 쪽 둘은 한 화면에 함께 보여 줌. 예제, 입체, 연습은 따로 둠
-  const room=innerHeight-216,O=[];for(const p of P){const h0=tallOf(t,i,p),q=O.at(-1);if(h0&&q?.h&&!q.g&&q.h+h0+24<=room){q.g=[{c:q.c,k:q.k,y:q.y},{...p}];q.h=0}else O.push({...p,h:h0})}return O}
+  const room=innerHeight-216,O=[];for(const p of P){const h1=p.w?0:tallOf(t,i,p),h0=h1&&!O.length&&L.w?h1+kqH(L.w[0]):h1,q=O.at(-1);if(h0&&q?.h&&!q.g&&q.h+h0+24<=room){q.g=[{c:q.c,k:q.k,y:q.y},{...p}];q.h=0}else O.push({...p,h:h0})}return O}
 const rowsH=x=>lines(x).reduce((a,l)=>a+Math.ceil(l.replaceAll('*','').length/Math.max(18,(Math.min(innerWidth,480)-48)/14.5))*25+8,0);
+// 첫 쪽 위에 두는 핵심 질문의 높이
+const kqH=q=>Math.ceil(q.length/Math.max(17,(Math.min(innerWidth,480)-80)/16))*24+48;
 // 이 쪽이 차지할 높이. 0이면 합치지 않음
 function tallOf(t,i,p){const L=LES[t][i];if(p.y)return L.m?0:rowsH(L.y)+40+(innerHeight>=700&&molsIn(L.y,1).length?140:0);const c=C[t][p.c],x=(c.st||c.s)?.[p.k];if(!x||x.E||x.A||x.N||x.ask&&(x.f||x.X||x.t||innerHeight<700)||x.t&&x.t.length>6)return 0;
   const strip=!x.f&&!x.t&&!x.X&&!x.F&&!x.ask&&!x.r&&innerHeight>=640&&molsIn(x.p,1).length;return 36+rowsH(x.p)+(x.f?(x.f.length>2?120:x.f.length>1?160:150):0)+(x.X?x.X.length*(/\+/.test(x.X[0][0]+x.X[0][2])||(x.X[0][0]+x.X[0][2]).length>24?150:100):0)+(x.F?x.F.length*46:0)+(x.t?x.t.length*44+8:0)+(x.r?x.r.length*44:0)+(x.ask?(x.ask.slice(1).every(y=>y.length<8)?130:250):0)+(strip?145:0)+(c.p&&!hasSum(c)&&p.k===steps(c)-1?60:0)}
 const lesMin=(t,i)=>{const p=pagesFor(t,i).reduce((a,x)=>a+(x.g?2:1),0);return Math.max(1,Math.round((p*G.pace.s+(t<0?0:4)*G.pace.q*.8)/60))};
-function setPg(){const s=S,p0=s.pages[s.pg],p=p0.g?p0.g.find(x=>x.c!=null)||p0.g[0]:p0;if(p.b!=null){s.course=p.co;s.at=p.b}else if(p.c!=null){s.card=p.c;s.step=p.k}else s.card=LES[s.ct][s.li].c}
+function setPg(){const s=S,p0=s.pages[s.pg];if(!p0.w)s.kw=0;const p=p0.g?p0.g.find(x=>x.c!=null)||p0.g[0]:p0;if(p.b!=null){s.course=p.co;s.at=p.b}else if(p.c!=null){s.card=p.c;s.step=p.k}else s.card=LES[s.ct][s.li].c}
 function lesson(t,i,o={}){dir=1;if(i==null||i>=lessons(t).length)i=0;const k=lesKey(t,i),at=G.cur?.k===k&&!o.quiz?G.cur.p:0,P=pagesFor(t,i);
   S=fresh('les',{topic:Math.max(0,t),ct:t,li:i,title:lesName(t,i),pages:P,pg:Math.min(at,P.length-1),stage:'concept',ans:{},ask0:!!o.quiz,t00:Date.now()});if(G.at!==t){G.at=t}setPg();if(t>=0)getQb(t).catch(()=>{});if(o.quiz)return toChecks();render()}
 // 바로 확인: 우리말 문제로 뜻을 잡고, 그 개념의 영어 문제로 옮겨 감. 틀린 문제는 끝에서 한 번 더
@@ -428,6 +434,7 @@ function dockOf(){const s=S,q=s.q,g=s.graded,it=(k,t,on,o={})=>h('button'+(o.hot
   const askB=it('ask','질문',()=>{s.ask=1;askBar();$('#say')?.focus()});
   const more=()=>{const xs=!g&&q?.options&&s.mode!=='exam',shut=drawer('더 보기',h('div.list',null,[[q&&s.mode!=='exam'&&solids(q,g).length>0&&'입체로 돌려 보기',()=>open3(solids(q,s.graded))],[q&&'개념의 표 보기',()=>refSheet(s.qt)],[q&&!q.kq&&canSay()&&'영어로 듣기',()=>say(q.question)],[xs&&(G.xo?'보기 지우기 끄기':'보기 지우기 켜기'),()=>{G.xo=!G.xo;save();render()}],['질문하기',ask1],[q&&s.mode!=='exam'&&'문제가 이상해요, 빼 주세요',report]].filter(x=>x[0]).map(ITEM)))};
   const ITEM=([a,f])=>h('button.item.one',{on:()=>{$('.sheet .grab .ico')?.click();setTimeout(f,calm.matches?0:240)}},h('b',null,a)),ask1=()=>{s.ask=1;askBar();$('#say')?.focus()};
+  if(s.stage==='concept'&&s.mode==='les'&&s.cT==null&&s.pages[s.pg]?.w)return[];
   if(s.stage==='concept'){const t=cT(s),c=C[t][s.card],ck=t+'-'+s.card,k=Math.min(s.step||0,steps(c)-1),x=c.st?.[k]||c.s?.[k],why=s.mode==='les'&&s.cT==null&&s.pages[s.pg]?.y,st=G.stars.includes(ck),so=pageSolids(),
       m2=()=>drawer('더 보기',h('div.list',null,[[s.mode==='les'&&s.cT==null&&s.ct>=0&&!lesDone(s.ct,s.li)&&'이미 알아요, 확인 문제로',()=>{s.ask0=1;toChecks()}],['이 단원의 표',()=>refSheet(t)],[st?'별표 지우기':'별표 달기',()=>{const i=G.stars.indexOf(ck);if(i>=0)G.stars.splice(i,1);else G.stars.unshift(ck);save();askBar()}],[canSay()&&(OWN||!s.pages)&&'소리로 듣기',()=>say((why?LES[s.ct][s.li].y:x?x.p:c.p).replaceAll('*',''),'ko')],[G.memos[ck]?'메모 고치기':'메모 쓰기',()=>memo(ck,c.h)],[!OWN&&'더 깊이 알아보기',()=>open('deep')]].filter(y=>y[0]).map(ITEM)));
     return[so.length>0&&it('cube','입체',()=>open3(so),{l:'입체로 보기'}),askB,it('more','더 보기',m2,{hot:!!G.memos[ck]||st})].filter(Boolean)}
@@ -549,7 +556,7 @@ function Onb(){const s=S,p=s.pg;if(!p){const box=h('div.m3.obm');later.push(()=>
   return h('section.pad.grow.card.ob',null,h('h1.h.big',null,'유기화학을 배워 본 적이 있나요?'),h('div.grp',null,opt('처음이에요','구조식 읽는 법부터 시작해요',()=>setStart(-1)),opt('조금 알아요','문제 몇 개로 알맞은 곳을 찾아요',()=>levelTest()),opt('직접 고를게요','단원 목록에서 시작할 곳을 골라요',()=>{dir=1;S=null;V={tab:'unit',toc:1,u:null,ob:1};render()})))}
 function setStart(t){dir=1;for(let i=0;i<t;i++)G.done[i]??='0';if(t>=0){G.topic=Math.max(0,t);if(t>0)G.skipPre=1}G.at=t;G.ob=day();G.cur=null;S=null;V={tab:'home'};save();render()}
 // 수준 확인: 단원 사다리를 반씩 좁혀 감. 한 곳에서 둘 다 맞혀야 아는 것으로 봄
-const PLD=[0,1,3,5,6,8,10,13,16,20,24,28,31,35,39,43];
+const PLD=[0,1,3,5,6,8,10,13,16,20,24,28,31,35,39,43,46,50,53];
 async function levelTest(){dir=1;const s=S=fresh('place',{title:'수준 확인',kind:'place',lo:0,hi:PLD.length,n8:0,wait:'문제를 고르고 있어요'});render();try{s.queue.push(await placeQ(s))}catch{if(S===s){s.err=NOQ;s.again=levelTest;render()}return}if(S===s)load()}
 async function placeQ(s){s.midd=Math.floor((s.lo+s.hi-1)/2);const t=PLD[s.midd],L=(await getQb(t)).filter(o=>o.t==='choice'&&o.N==null&&o.s>=2&&o.s<=4&&!s.seen.includes(o.id)),o=pick(L);s.seen.push(o.id);return{topic:t,q:{...mix(toQ(t,o)),step:o.s-1}}}
 async function placeNext(ok){const s=S;s.n8++;if(ok&&!s.one)s.one=1;else{if(ok)s.lo=s.midd+1;else s.hi=s.midd;s.one=0}
@@ -571,7 +578,7 @@ const ROW1=(ic,t,r,on)=>h('button.item',{on,disabled:!on},h('i.ric',{html:ICO(ic
 const SUBP=()=>({miss:PMiss,kind:PKind,hand:PHand,part:PPart,exam:PExam,not:PNot,mem:PMem,var:PVar,book:PBook}[V.p]());
 function Practice(){if(V.p)return SUBP();const any=someDone(),n=G.miss.length,d=due().length,bk=any&&[...Array(N).keys()].some(learned),W=any?T.map((_,t)=>t).filter(t=>LES[t].some((_,i)=>lesDone(t,i))).sort((a,b)=>(acc(a)??70)-(acc(b)??70)).slice(0,2):[],G0=(t,...r)=>[h('h2.sec',null,t),h('div.list',null,r)];
   return[bar(h('h1.ttl',null,'연습')),h('section.pad.grow',null,h('button.mixb',{on:any?()=>mixUp():null,disabled:!any},h('span',null,h('b',null,'섞어 풀기'),h('span',any?{rich:W.map(t=>T[t][0]).join(', ')+' 위주로 10문제'}:null,any?null:'1단원 첫 수업을 끝내면 열려요')),h('i',{html:ICO(IC.play)})),V.qErr&&h('p.small',{role:'alert'},V.qErr),
-    ...G0('익히기',ROW1(IC.back,'틀린 문제',n?d?`오늘 ${d}개`:`${n}개 기다리는 중`:'아직 없어요',n?exGo('miss'):null),ROW1(IC.swap,'변형 훈련',`${vDone(Object.keys(VF))} / ${Object.keys(VF).length} 유형`,exGo('var')),ROW1(IC.words,'외우기','낱말, 시약, 이름',exGo('mem')),ROW1('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','1분 도전',G.bz?`최고 ${G.bz[0]}개`:'60초 안에 몇 개나',any?blitz:null)),
+    ...G0('익히기',ROW1(IC.back,'틀린 문제',n?d?`오늘 ${d}개`:`${n}개 기다리는 중`:'아직 없어요',n?exGo('miss'):null),ROW1(IC.swap,'변형 훈련',`${vDone(Object.keys(VF))} / ${Object.keys(VF).length} 유형`,exGo('var')),ROW1(IC.words,'외우기','낱말, 시약, 이름',exGo('mem')),ROW1('M4 5h16v11H9l-5 4z','핵심 질문','보지 않고 말하기',any?sayGo:null),ROW1('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','1분 도전',G.bz?`최고 ${G.bz[0]}개`:'60초 안에 몇 개나',any?blitz:null)),
     ...G0('골라 풀기',ROW1('M4 6h9M4 12h9M4 18h9M17 5v14M14 16l3 3 3-3','물음별','생성물, 조건, 순서',exGo('kind')),ROW1('M4 20l4-1L19 8l-3-3L5 16z','손으로 풀기','그리기, 화살표, 입체',exGo('hand')),ROW1('M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11','전공책 문제',!bk?'단원 하나를 끝내면':`${Object.keys(BKN).length}개 장, ${bkAll()}문제`,bk?exGo('book'):null)),
     ...G0('시험 준비',ROW1('M4 18 10 12l4 4 6-8M15 8h5v5','부별 총정리','모든 개념 한 번씩',exGo('part')),ROW1('M6 3h12v18H6zM9 8h6M9 12h6M9 16h3','모의시험','중간, 기말, 누적',exGo('exam'))))]}
 // 섞어 풀기: 틀린 것 셋까지, 약한 유형의 새 변형 둘까지, 나머지는 단원마다 지금 단계의 문제. 약한 단원이 먼저
@@ -644,7 +651,7 @@ function drill(k){const L=shuffle(handOf(k)).map(x=>({topic:x.topic,q:clone(x.q)
 function PNot(){const A=KNOT.filter(x=>cardSeen(x[0],x[1])||learned(x[0])),d=A.filter(x=>G.kt[x[2]]).length;return[subBar('ex','안 되는 까닭',h('span.small',null,`${d} / ${KNOT.length}`),{p:'kind'}),h('section.pad.grow.card',null,h('div.head.mid1',null,h('h1.h.big',null,'이 계획은 왜 실패할까요?'),h('p.read',null,'그럴듯하지만 안 되는 합성 계획에서 잘못을 찾아요. 시험의 함정이 모두 여기에서 나와요.')),A.length?h('p',null,`지금 풀 수 있는 것 ${A.length}개`):h('p',null,'산과 염기 단원을 배우면 첫 문제가 열려요.'),h('div.nav',null,btn(`${Math.min(5,A.length)||''}${A.length?'개 ':''}풀기`,()=>{const q=shuffle([...A]).sort((a,b)=>(G.kt[a[2]]||0)-(G.kt[b[2]]||0)).slice(0,5);dir=1;S=fresh('review',{title:'안 되는 까닭',kind:'drill',kd:'not',queue:q.map(x=>({topic:x[0],q:mix(notQ(x))}))});load()},'go',{disabled:!A.length})))]}
 function PPart(){const at=nowCh();return[subBar('ex','부별 총정리'),h('section.pad.grow',null,V.qErr&&h('p.small',{role:'alert'},V.qErr),PARTS((u,i)=>{const m=conceptsOf(i).length,c=covered(i),on=T.slice(u[2],u[3]).some((_,j)=>learned(u[2]+j));return{sub:on?`${c} / ${m}`:null,p:Math.round(c/m*100),now:at>=u[2]&&at<u[3],on:on?()=>partReview(i):null}}))]}
 function PExam(){const nx=nextEx(),r=(k,sub,on)=>{const e=G.exams[k];return h('button.item',{on},h('span',null,h('b',null,EX[k].title),h('span.small',null,sub)),e&&h('span.score',null,`${e.ok} / ${e.n}`))},of=k=>{const a=EX[k].of();return`${Math.min(...a)+1}~${Math.max(...a)+1}단원`};return[subBar('ex','모의시험'),h('section.pad.grow',null,h('div.list',null,r('mid',`10문제, ${of('mid')}`,()=>exam('mid')),r('fin',`10문제, ${of('fin')}`,()=>exam('fin')),r('mon','15문제, 지금까지 배운 단원',()=>exam('mon')),h('button.item',{on:()=>weekly()},h('span',null,h('b',null,'주간 복습'),h('span.small',null,'이번 주에 배운 것 10문제')),(()=>{const k=Object.keys(G.weeks).sort().at(-1);return k&&h('span.score',null,`${G.weeks[k].ok} / ${G.weeks[k].n}`)})())),h('div.sech',null,h('h2',null,'내 시험')),h('div.list',null,ROW1(IC.cal,'시험 날짜',nx?`${nx[0]} ${dleft(nx[1])?'D-'+dleft(nx[1]):'오늘'}`:'정해 두면 남은 날을 알려요',()=>{dir=1;V={tab:'me',sub:'date',b:'ex'};render()})))]}
-function PMem(){const g=V.seg||0;return[subBar('ex','외우기'),h('div.tabs4',{role:'tablist'},['낱말','모양','시약','이름 퍼즐'].map((x,k)=>h('button',{role:'tab','aria-selected':String(k===g),on:()=>{dir=Math.sign(k-g);V={tab:'ex',p:'mem',seg:k};render()}},x))),h('section.pad.grow',null,V.gm&&h('p.hintbox.gmsg',{role:'status'},V.gm),g===3?puzList():g===0?h('div.list.fl.parts',null,['all','mine',...U.map((_,i)=>'u'+i)].map(k=>{const D=deckOf(k),L=D.L.length,can=inPlay(k).length>1;return h('button.item',{disabled:!can,on:()=>play(k)},h('span',null,h('b',null,k[0]==='u'?uName(U[+k.slice(1)]):D.n)),L?h('span.small.nw',null,`${known(k)} / ${L}`):LOCK())})):h('div.list',null,(g===1?['carbon','ends','branch','build','group','num','sym']:['react','ra','rb','rc','peak','rd','re']).filter(k=>DECK[k]).map(deckRow)))]}
+function PMem(){const g=V.seg||0;return[subBar('ex','외우기'),h('div.tabs4',{role:'tablist'},['낱말','모양','시약','이름 퍼즐'].map((x,k)=>h('button',{role:'tab','aria-selected':String(k===g),on:()=>{dir=Math.sign(k-g);V={tab:'ex',p:'mem',seg:k};render()}},x))),h('section.pad.grow',null,V.gm&&h('p.hintbox.gmsg',{role:'status'},V.gm),g===3?puzList():g===0?h('div.list.fl.parts',null,['all',...(G.words.length?['mine']:[]),...U.map((_,i)=>'u'+i)].map(k=>{const D=deckOf(k),L=D.L.length,can=inPlay(k).length>1;return h('button.item',{disabled:!can,on:()=>play(k)},h('span',null,h('b',null,k[0]==='u'?uName(U[+k.slice(1)]):D.n)),L?h('span.small.nw',null,`${known(k)} / ${L}`):LOCK())})):h('div.list',null,(g===1?['carbon','ends','branch','build','group','num','sym']:['react','ra','rb','rc','peak','rd','re']).filter(k=>DECK[k]).map(deckRow)))]}
 // ───────── 자료 ─────────
 const refGo=(tool,o={})=>()=>{dir=1;V={tab:'ref',tool,...o};render()};
 let SRCH=null;const norm0=x=>String(x).toLowerCase().replace(/[\s*_]/g,''),srch=()=>SRCH??=[...GLOSS.map(g=>['용어',g.en,koOf(g),()=>peek(g.t,g.c),g.ko]),...T.map((x,t)=>['단원',x[0],GOAL[t],()=>openCh(t)]),...LES.flatMap((L,t)=>L.map((_,i)=>['수업',lesName(t,i),chName(t),()=>lesson(t,i)])),...TABLES.map((x,k)=>['표',x.n,x.d,()=>{dir=1;V={tab:'ref',tool:'tab',k,seg:x.g,f:V.f};render()}]),...SC3.map((x,m)=>['입체',x[3],G3[x[0]],()=>{dir=1;V={tab:'ref',tool:'model',m};render()}]),...MAPS.flatMap((M,map)=>M.R.map((R,r)=>['반응',`${M.N[R[0]][0]} → ${M.N[R[1]][0]}`,R[2],()=>{dir=1;V={tab:'ref',tool:'road',map,r};render()}]))].map(x=>[x[0],x[1],x[2],x[3],norm0(x[1]),norm0(x[2])+norm0(x[4]||'')]);
@@ -728,7 +735,7 @@ function Setup(){const k=V.sub.slice(4),line=(t,d,on)=>h('button.item',{on},h('s
     view:()=>[seg('화면 밝기',[['자동',0],['밝게',1],['어둡게',2]],G.look||0,z=>{G.look=z}),seg('글자 크기',[['보통',0],['크게',1],['더 크게',2]],G.font||0,z=>{G.font=z}),h('div.list',null,sw('움직임 줄이기','화면이 미끄러지지 않고 바로 바뀌어요',G.calm,v=>{G.calm=v}))],
     quiz:()=>[h('div.list',null,sw('물음 속 물질을 그림으로','이름이나 식으로만 나온 물질의 구조를 함께 보여 줘요',G.pic!==false,v=>{G.pic=v}),sw('번역을 먼저 보기','문제를 우리말로 먼저 보여 줘요. 누르면 영어로 바뀌어요',G.kof,v=>{G.kof=v}),sw('맞히면 저절로 다음 문제','정답일 때 2초 뒤에 넘어가요',G.go2,v=>{G.go2=v}),sw('보기 지우기','보기 옆 단추로 아닌 것을 지워 가며 풀어요',G.xo,v=>{G.xo=v}),!OWN&&sw('새 문제 저절로 채우기','',G.auto,v=>{G.auto=v}))],
     snd:()=>[h('div.list',null,sw('효과음','',G.snd!==false,v=>{G.snd=v;SOUND.set(v);if(v)SOUND.play('right')}),sw('진동','맞고 틀릴 때 짧게 울려요',G.vib!==false,v=>{G.vib=v;if(v)buzz(true)}))],
-    data:()=>[h('div.list',null,OWN?[!OWN_IN()&&line('앱으로 설치','홈 화면에 두기',sub('home')),line('기록 백업','저장, 불러오기',sub('move')),line('인터넷 없이 쓰기',OFFT(),()=>window.OFFLINE?.get()),line('업데이트',V.up||`버전 ${window.VER||''}`,checkUp),line('친구에게 공유',V.sh||'주소만 보내요',share)]:line('진짜 앱으로 쓰기','',sub('home')),saver&&line('요약 내보내기',V.out||'인쇄용 파일',saveNote),line('기록 지우고 처음부터',V.wipe?'한 번 더 누르면 모두 지워져요. 되돌릴 수 없어요':'',()=>{if(!V.wipe){V.wipe=1;return render()}const g=G;G={...clone(BLANK),snd:g.snd,look:g.look,font:g.font,goal:g.goal,vib:g.vib,calm:g.calm,pic:g.pic,kof:g.kof,go2:g.go2,book:g.book,rev:g.rev};save();S=null;V={tab:'home'};dir=-1;render()}))]};
+    data:()=>[h('div.list',null,OWN?[!OWN_IN()&&line('앱으로 설치','홈 화면에 두기',sub('home')),line('기록 백업','저장, 불러오기',sub('move')),line('인터넷 없이 쓰기',OFFT(),()=>window.OFFLINE?.get()),line('업데이트',V.up||`버전 ${window.VER||''}`,checkUp),line('친구에게 공유',V.sh||'주소만 보내요',share)]:line('진짜 앱으로 쓰기','',sub('home')),saver&&line('요약 내보내기',V.out||'인쇄용 파일',saveNote),line('기록 지우고 처음부터',V.wipe?'한 번 더 누르면 모두 지워져요':'',()=>{if(!V.wipe){V.wipe=1;return render()}const g=G;keepOld(g);G={...clone(BLANK),snd:g.snd,look:g.look,font:g.font,goal:g.goal,vib:g.vib,calm:g.calm,pic:g.pic,kof:g.kof,go2:g.go2,book:g.book,rev:g.rev};save();S=null;V={tab:'home'};dir=-1;render()}))]};
   return[subBar('me',SETS.find(y=>y[0]===k)[1],null,{sub:'set'}),h('section.pad.grow.setp',null,B[k]())]}
 // 주소만 보냄. 기록은 저마다의 폰에 따로 저장되어 섞이지 않음
 // 문제, 변형, 입체 모형을 폰에 얼마나 받아 두었는지
@@ -776,7 +783,7 @@ function Lesson(){const s=S,st=s.stage;if(st==='ob')return[s.pg?bar(h('button.ba
   if(st==='words'&&!s.done){f=(s.w+(s.ph?.5:0))/s.P.length;r=num(`${Math.min(s.w+1,s.P.length)} / ${s.P.length}`)}
   const title=st==='talk'?'더 깊이':s.sure?(s.mode==='week'?'한 번 더 누르면 복습을 끝내요':'한 번 더 누르면 시험을 끝내요'):s.title,body=bodyOf();
   return[f!=null&&!s.sure?h('div.bar.pbar',null,s.cT==null&&s.kind!=='var'&&s.mode!=='peek'?h('button.back.bk',{on:leave,'aria-label':'나가기, '+title,html:ICO(XI)}):h('button.back.bk',{on:leave,'aria-label':'뒤로, '+title},chev()),h('div.meter',{role:'progressbar','aria-valuenow':String(Math.round(f*100))},h('i',{css:`width:${(f*100).toFixed(1)}%`})),r):bar(h('button.back',{on:leave,'aria-label':'뒤로, '+title},chev(),h('span.cut',{rich:title})),st==='look'?h('span.small',null,`${s.look+1} / ${s.log.length}`):null),body]}
-const bodyOf=()=>({concept:Concept,quiz:Quiz,talk:Talk,result:Result,essay:Essay,recap:Recap,look:Look,ready:Ready,game:Game,words:Words,puz:Puzzle,ldone:LDone,placed:Placed,ob:Onb}[S.stage]());
+const bodyOf=()=>({concept:Concept,quiz:Quiz,talk:Talk,result:Result,essay:Essay,recap:Recap,look:Look,ready:Ready,game:Game,words:Words,puz:Puzzle,say:Say,ldone:LDone,placed:Placed,ob:Onb}[S.stage]());
 const ICO=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 // 아래에서 올라오는 창 하나로 메모를 씀
 function drawer(title,...kids){const app=$('#app');if(S?.sheet){S.sheet=false;S.talk=[];askBar()}$('.sheet')?.remove();let close;const shut=()=>{document.activeElement?.blur?.();close()},sh=h('section.sheet.ex',{'aria-label':title},h('div.grab',null,h('p.mine.cut',null,title),h('button.ico',{'aria-label':'닫기',on:shut,html:ICO('M6 6l12 12M18 6 6 18')})),h('div.ans',null,kids)),b=app.querySelector('.ask,.foot');b?b.before(sh):app.append(sh);close=sheetFeel(sh,()=>{sh.remove();fit()});return shut}
@@ -802,14 +809,27 @@ function reader(text,noLead){const p=lay(text,noLead?'.nl':'');
   return[p]}
 const rowsOf=r=>h('dl',null,r.map(([a,b])=>h('div',null,h('dt',{rich:a}),h('dd',{rich:b}))));
 const prevB=()=>h('button.alt.pv0',{'aria-label':'이전 쪽',on:()=>turn(-1)},chev());
+// 읽기 전에 묻고, 다 읽은 뒤 스스로 답해 봄. 질문과 답은 les.js의 w
+const keyQ=(s,L)=>s.pg===0&&L?.w&&h('div.kq',null,h('span',null,'읽으며 답을 찾아보세요'),h('p',{rich:L.w[0]}));
+function KeyPage(){const s=S,L=LES[s.ct][s.li],on=!!s.kw;return h('section.pad.grow.card.kwp',null,h('div.kwq',null,h('span.small',null,on?'이렇게 말할 수 있으면 돼요':'보지 않고 머릿속으로 답해 보세요'),h('h1.h.big',{rich:L.w[0]}),h('div.kwa'+(on?'.on':''),{role:'status'},on&&h('p.read',{richc:L.w[1]}))),h('div.nav',null,on?btn('처음부터 다시 보기',()=>{forgot(s.ct,L.c);s.kw=0;s.pg=0;s.qa={};s.rv={};s.xp={};dir=-1;setPg();render()},'alt'):prevB(),on?btn('확인 문제 풀기',()=>toChecks()):btn('답 보기',()=>{s.kw=1;SOUND.play('click',0);render()})))}
+// 스스로 아직 모르겠다고 한 개념은 내일 복습에 나오게 함
+const forgot=(t,c)=>{G.mm[t+'-'+c]=[1,D0(1),dn(),1,dn()]};
+// 핵심 질문 떠올리기: 배운 수업의 질문을 잊기 쉬운 것부터 다섯. 답을 본 뒤 스스로 고름
+const sayAll=()=>{const n=dn();return T.flatMap((_,t)=>LES[t].map((L,i)=>L.w&&lesDone(t,i)?[t,i,(m=>m?recall(m,n):1)(memOf(t,L.c))+(G.ks[lesKey(t,i)]===n?2:0)]:null)).filter(Boolean)};
+function sayGo(){dir=1;const A=shuffle(sayAll()).sort((a,b)=>a[2]-b[2]),per={},L=[];for(const x of A){if(L.length===5)break;if((per[x[0]]=(per[x[0]]||0)+1)>2)continue;L.push(x)}if(!L.length)return;S=fresh('review',{title:'핵심 질문',stage:'say',L:shuffle(L),n:0,on:0,res:[]});render()}
+function Say(){const s=S,x=s.L[s.n],end=!x;if(end){const bad=s.L.filter((_,k)=>!s.res[k]);return h('section.pad.grow',null,h('h1.h.big',null,bad.length?`${s.L.length}개 중 ${s.L.length-bad.length}개를 말했어요`:'모두 말했어요'),bad.length>0&&[h('p',null,'이 수업은 내일 복습에 다시 나와요. 지금 다시 봐도 좋아요.'),h('div.list',null,bad.map(([t,i])=>h('button.item',{on:()=>lesson(t,i)},h('span',null,h('b.cut',{rich:lesName(t,i)})),h('span.small.nw',null,`${t+1}단원`))))],h('div.nav',null,btn('끝내기',leave)))}
+  const[t,i]=x,L=LES[t][i],go=ok=>{s.res.push(ok);G.ks[lesKey(t,i)]=dn();if(ok)memUp(t,L.c,2);else forgot(t,L.c);mark().q=(mark().q||0)+1;save();SOUND.play(ok?'right':'click',0);s.n++;s.on=0;dir=1;render()};
+  return h('section.pad.grow.card.kwp',null,h('div.kwq',null,h('span.small',null,`${s.n+1} / ${s.L.length}, `,h('span',{rich:`${t+1}단원 ${T[t][0]}`})),h('h1.h.big',{rich:L.w[0]}),h('div.kwa'+(s.on?'.on':''),{role:'status'},s.on?h('p.read',{richc:L.w[1]}):null)),h('div.nav',null,s.on?[btn('아직 헷갈려요',()=>go(false),'alt'),btn('말할 수 있어요',()=>go(true))]:btn('답 보기',()=>{s.on=1;SOUND.play('click',0);render()})))}
 // 수업의 한 쪽. 개념, 까닭, 준비 과정 가운데 하나
 function LesPage(){const s=S,p=s.pages[s.pg],last=s.pg===s.pages.length-1,done=()=>toChecks();s.t1=Date.now();
   if(p.b!=null)return Basic(last?done:null);
+  if(p.w)return KeyPage();
+  const KQ=keyQ(s,LES[s.ct][s.li]);
   if(p.g){const t=s.ct,L=LES[t][s.li],open=p.g.some(z=>{const x=z.c!=null&&(C[t][z.c].st||C[t][z.c].s)?.[z.k];return x?.ask&&!(s.qa??={})[z.c+'.'+z.k]?.ok});
-    return h('section.pad.grow.card.duo2',null,p.g.map(z=>h('div.part2',null,z.y?[h('h1.h.pt',null,'왜 그럴까'),reader(L.y,1),innerHeight>=700&&(A=>A.length>0&&figs(A.map(([a,b])=>[b,a]),88))(molsIn(L.y,3))]:cardBody(t,z.c,z.k))),h('div.nav',null,s.pg>0&&prevB(),btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),open?'alt':'go')))}
+    return h('section.pad.grow.card.duo2',null,KQ,p.g.map(z=>h('div.part2',null,z.y?[h('h1.h.pt',null,'왜 그럴까'),reader(L.y,1),innerHeight>=700&&(A=>A.length>0&&figs(A.map(([a,b])=>[b,a]),88))(molsIn(L.y,3))]:cardBody(t,z.c,z.k))),h('div.nav',null,s.pg>0&&prevB(),btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),open?'alt':'go')))}
   if(p.y)return WhyPage(last?done:null);
   const t=s.ct,c=C[t][s.card],x=(c.st||c.s)?.[s.step],E=x?.E,rv=(s.rv??={})[s.pg]??0,n=E?E.e.length+1:0,qa=x?.ask?(s.qa??={})[s.card+'.'+s.step]??={}:null,wait=x?.ask&&!qa.ok;
-  return h('section.pad.grow.card'+(E?'.exs':''),null,E?exam1(E,rv,E.o&&{at:(s.xp??={})[s.pg],on:i=>{s.xp[s.pg]=i;s.rv[s.pg]=99;buzz(!!E.o[i][2]);SOUND.play(E.o[i][2]?'right':'wrong');render()}}):cardBody(t,s.card,s.step),h('div.nav',null,s.pg>0&&prevB(),E&&rv<n?btn(rv?'다음 줄 보기':E.o?'모르겠어요, 풀이 보기':'풀이 보기',()=>{s.rv[s.pg]=rv+1;const top=$('.mid').scrollTop;render();$('.mid').scrollTop=top},rv||!E.o?'go':'alt'):btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),wait?'alt':'go')))}
+  return h('section.pad.grow.card'+(E?'.exs':''),null,KQ,E?exam1(E,rv,E.o&&{at:(s.xp??={})[s.pg],on:i=>{s.xp[s.pg]=i;s.rv[s.pg]=99;buzz(!!E.o[i][2]);SOUND.play(E.o[i][2]?'right':'wrong');render()}}):cardBody(t,s.card,s.step),h('div.nav',null,s.pg>0&&prevB(),E&&rv<n?btn(rv?'다음 줄 보기':E.o?'모르겠어요, 풀이 보기':'풀이 보기',()=>{s.rv[s.pg]=rv+1;const top=$('.mid').scrollTop;render();$('.mid').scrollTop=top},rv||!E.o?'go':'alt'):btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),wait?'alt':'go')))}
 function WhyPage(end){const s=S,L=LES[s.ct][s.li];return h('section.pad.grow.card.why',null,h('h1.h.pt',null,'왜 그럴까'),L.m&&stage3(L.m,{les:1}),reader(L.y,1),!L.m&&innerHeight>=700&&(A=>A.length>0&&figs(A.map(([a,b])=>[b,a]),A.length>1?88:112))(molsIn(L.y,3)),h('div.nav',null,s.pg>0&&prevB(),btn(end?'확인 문제 풀기':'다음',()=>end?end():turn(1))))}
 // 개념 카드 한 쪽의 내용
 const FILL=/^(배운 것을 바로 확인해요\.?|방금 본 [^.]*떠올려 보세요\.?)$/;
@@ -1001,7 +1021,7 @@ const varNow=(q,t)=>{if(q.vk)return null;let F=(q.v||[]).filter(k=>famOpen(k)&&V
 // 변형 고르기. 마지막으로 고른 조건은 G.vf에 남김. u 범위(null 배운 곳, 'all' 전체, 'p3' 부, 't14' 단원), F 유형, lv 난이도, ty 방식, st 어떤 것, n 문제 수
 const VF0={u:null,F:null,lv:0,ty:0,st:0,n:10},VLV=['맞춤','쉬움','보통','어려움'],VTY=['모두','고르기','계산','그리기','짚기'],VST=['모두','안 푼 것','틀린 것','약한 유형'],VN=[5,10,20,40],vfNow=()=>({...VF0,...G.vf});
 const vUnits=u=>u==null||u==='all'?[0,N]:u[0]==='p'?U[+u.slice(1)].slice(2,4):[+u.slice(1),+u.slice(1)+1],vIn=u=>{const K=Object.keys(VF);if(u==null)return K.filter(k=>famOpen(k));const[a,b]=vUnits(u);return K.filter(k=>VF[k][2].some(([x])=>x>a&&x<=b))},
-  vTop=(k,u)=>{const[a,b]=vUnits(u),L=VF[k][2].filter(([x])=>x>a&&x<=b);return((L.find(([x,c])=>cardSeen(x-1,c))||L[0]||VF[k][2][0])[0])-1},vScope=u=>u==null?'배운 단원 모두':u==='all'?'46단원 모두':u[0]==='p'?uName(U[+u.slice(1)]):`${+u.slice(1)+1}단원 ${T[+u.slice(1)][0]}`;
+  vTop=(k,u)=>{const[a,b]=vUnits(u),L=VF[k][2].filter(([x])=>x>a&&x<=b);return((L.find(([x,c])=>cardSeen(x-1,c))||L[0]||VF[k][2][0])[0])-1},vScope=u=>u==null?'배운 단원 모두':u==='all'?`${N}단원 모두`:u[0]==='p'?uName(U[+u.slice(1)]):`${+u.slice(1)+1}단원 ${T[+u.slice(1)][0]}`;
 // 조건에 맞는 문제 [유형, 번호, 난이도]. 문제 파일을 받지 않고 유형표만으로 셈
 function vPool(f){const P=[];for(const k of f.F?.length?f.F:vIn(f.u)){if(f.st===3&&!vWeak(k))continue;const c=VF[k][4],no=f.st===1&&vSeen(k),ms=f.st===2&&vMiss(k);for(let i=0;i<c.length;i++){const x=c.charCodeAt(i)-65,s=(x>>2)+1;if(f.lv&&(s<3?1:s-1>3?3:s-1)!==f.lv||f.ty&&(x&3)+1!==f.ty||no&&no.has(String(i))||ms&&!ms.has(String(i)))continue;P.push([k,i,s])}}return P}
 // 푸는 동안 난이도가 따라옴. 둘 이어 맞히면 한 단계 위, 틀리면 같은 유형의 더 쉬운 문제를 한 번 더
@@ -1018,7 +1038,7 @@ const vDone=F=>F.filter(k=>vRun(k)>=3).length,vTabs=()=>h('div.tabs4',{role:'tab
 const vSet=o=>{G.vf={...vfNow(),...o};save();dir=0;render()};
 function vPickU(){const f=vfNow(),row=(u,b,r,on=1)=>h('button.item'+(f.u===u?'.now':''),{'aria-pressed':String(f.u===u),on:()=>{shut();vSet({u,F:null})}},h('span',null,h('b.cut',{rich:b})),h('span.small.nw',null,r)),n=u=>vIn(u).length+'유형',box=h('div.list.vpk'),
   part=i=>{const u=U[i],on=T.slice(u[2],u[3]).some((_,j)=>vIn('t'+(u[2]+j)).some(k=>famOpen(k,u[2]+j)));return h('button.item',{'aria-expanded':'false',on:e=>{const b=e.currentTarget,x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));if(!x.hidden)b.scrollIntoView({block:'start',behavior:calmQ.matches?'auto':'smooth'})}},h('span',null,h('b',null,uName(u))),h('span.small.nw',null,on?`${u[2]+1}~${u[3]}단원`:'아직 안 배움'),h('i.go1.dn',{html:ICO('m6 9 6 6 6-6')}))};
-  box.append(row(null,'배운 단원 모두',n(null)),row('all','46단원 모두',n('all')),...U.flatMap((u,i)=>[part(i),h('div.vsub',{hidden:true},row('p'+i,'이 부 모두',n('p'+i)),T.slice(u[2],u[3]).map((x,j)=>row('t'+(u[2]+j),`${u[2]+j+1}단원 ${x[0]}`,n('t'+(u[2]+j)))))]));const shut=drawer('어느 단원에서 낼까요',box);$('.sheet')?.classList.add('tall')}
+  box.append(row(null,'배운 단원 모두',n(null)),row('all',`${N}단원 모두`,n('all')),...U.flatMap((u,i)=>[part(i),h('div.vsub',{hidden:true},row('p'+i,'이 부 모두',n('p'+i)),T.slice(u[2],u[3]).map((x,j)=>row('t'+(u[2]+j),`${u[2]+j+1}단원 ${x[0]}`,n('t'+(u[2]+j)))))]));const shut=drawer('어느 단원에서 낼까요',box);$('.sheet')?.classList.add('tall')}
 function vPickF(){const f=vfNow(),K=vIn(f.u),on=new Set(f.F||[]),go=h('button.go',{on:()=>{shut();vSet({F:on.size&&on.size<K.length?[...on]:null})}}),up=()=>{go.textContent=on.size&&on.size<K.length?`${on.size}개 유형만 풀기`:'모든 유형 풀기'},L=h('div.list.vpk',null,K.map(k=>{const b=h('button.item',{role:'checkbox','aria-checked':String(on.has(k)),on:()=>{on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-checked',String(on.has(k)));up()}},h('i.ckb',{html:ICO('m5 12 5 5 9-10')}),h('span',null,h('b.cut',{rich:VF[k][0]})),h('span.small.nw',null,vWeak(k)?'약함':vRun(k)>=3?'익힘':`${vNum(k)} / ${VF[k][3]}`));return b}));
   up();const shut=drawer('어떤 유형을 낼까요',L,h('div.nav.stk',null,go));$('.sheet')?.classList.add('tall')}
 function VPick(){const f=vfNow(),n=vPool(f).length,sg=(t,k,L,v=L.map((_,i)=>i))=>h('div.setr.vsr',{role:'group','aria-label':t},h('b',null,t),h('div.segc',null,L.map((x,i)=>h('button'+(f[k]===v[i]?'.on':''),{'aria-pressed':String(f[k]===v[i]),on:()=>vSet({[k]:v[i]})},String(x))))),
@@ -1070,7 +1090,24 @@ window.OPEN3=L=>open3(L.flatMap(([n,s])=>s3Able(s).map(x=>[x,n])));
 function cubes(root){for(const m of root.querySelectorAll('.card .fig .mol,.card .rx .mol')){if(m.onclick||m.closest('button,.pad2,.m3'))continue;const c=m._d?.[0]||m._s,k=c&&s3Able(c)[0];if(!k||NO3.has(k))continue;m.classList.add('tm');m.setAttribute('role','button');m.setAttribute('aria-label','누르면 입체로 보여요');m.tabIndex=0;m.onclick=()=>{const L=pageSolids(),i=L.findIndex(x=>x[0]===k);open3(i<0?[[k,'그림']]:L,Math.max(0,i))}}}
 // ───────── 개발자 모드: 처음부터 끝까지 훑어보기. 들어올 때 기록을 접어 두고 나갈 때 그대로 되돌림 ─────────
 function devOn(){DEV={keep:clone(G),k:null,at:{}};G.ob??=day();G.skipPre=1;dir=1;S=null;V={tab:'dev'};render()}
-function devOff(){const k=DEV.keep;DEV=null;G=k;dir=-1;S=null;V={tab:'me',sub:'set'};render()}
+function devOff(){const D=DEV,k=D.real?G:D.keep;DEV=null;G=k;if(D.real||D.ch){keepOld(D.first);save()}dir=-1;S=null;V={tab:'me',sub:'set'};if(!G.ob){V={tab:'home'};S=fresh('ob',{stage:'ob',pg:0})}render()}
+// 기록 손보기: 고친 뒤에는 그 기록으로 앱을 그대로 써 봄(DEV.real). 끝내면 남고, 되돌리면 손보기 전으로 돌아감
+const OLDK='ochem-before',keepOld=g=>{try{localStorage.setItem(OLDK,JSON.stringify(g))}catch{}},oldRec=()=>{try{const x=JSON.parse(localStorage.getItem(OLDK)||'null');return goodRec(x)?x:null}catch{return null}};
+function devRec(f,say){const g=clone(DEV.real?G:DEV.keep);DEV.first??=clone(DEV.keep);G={...clone(BLANK),...(f(g)||g)};DEV.real=1;DEV.k=null;DEV.say=say;devL=null;for(const k in WP)delete WP[k];S=null;V={tab:'dev'};dir=0;render()}
+const devBack=()=>{const o=DEV.first||oldRec();if(!o)return;DEV.keep=clone(o);DEV.ch=!DEV.first;DEV.first=DEV.ch?clone(o):null;DEV.real=0;G={...clone(o),skipPre:1};G.ob??=day();DEV.say='손보기 전 기록으로 돌아왔어요.';S=null;V={tab:'dev'};dir=0;render()};
+// 화면과 소리 설정은 남기고 공부한 것만 비움
+const SETK=['snd','vib','look','font','goal','calm','pic','kof','go2','xo','auto','exs','book','plan'],blankRec=g=>{const o=clone(BLANK);for(const k of SETK)if(g[k]!==undefined)o[k]=g[k];return o};
+// 저장된 날짜를 모두 n일 앞으로. 복습이 돌아오는지 볼 때 씀. 날짜가 이름인 칸(days)도 함께 옮김
+function devShift(g,n){const rx=/^(\d{4})-(\d\d)-(\d\d)$/,mv=x=>{const m=x.match(rx);if(!m)return x;const d=new Date(+m[1],m[2]-1,m[3]-n);return[d.getFullYear(),d.getMonth()+1,d.getDate()].map((v,i)=>String(v).padStart(i?2:4,'0')).join('-')},
+  walk=o=>Array.isArray(o)?o.map(walk):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[mv(k),walk(v)])):typeof o==='string'?mv(o):o,ex=g.exs,x=walk(g);x.exs=ex;return x}
+// t단원의 i번째 수업 앞까지 배운 기록. 앞 단원은 하루에 하나씩 끝낸 것으로 해서 복습도 알맞게 돌아옴
+function devStart(t,li,g){const o=blankRec(g);o.ob=day();if(t<0)return o;o.skipPre=1;o.topic=t;for(let i=0;i<t;i++){o.done[i]=day(i-t);for(let j=0;j<lessons(i).length;j++)o.les[lesKey(i,j)]=day(i-t)}
+  const R=road(t);for(const j of R.slice(0,R.indexOf(li)))o.les[lesKey(t,j)]=day(-1);if(li!==R[0])o.wd={[t]:1};return o}
+function devPick(){const box=h('div.list.vpk'),go=(t,i,n)=>{shut();devRec(g=>devStart(t,i,g),n+'부터 시작하는 기록이에요.')};
+  box.append(h('button.item',{on:()=>go(-1,0,'준비 과정')},h('span',null,h('b',null,'준비 과정')),h('span.small.nw',null,'맨 처음')),
+    ...T.flatMap((x,t)=>{const R=road(t);return[h('button.item',{'aria-expanded':'false',on:e=>{const b=e.currentTarget,x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));if(!x.hidden)b.scrollIntoView({block:'start',behavior:calmQ.matches?'auto':'smooth'})}},h('span',null,h('b.cut',{rich:`${t+1}단원 ${x[0]}`})),h('i.go1.dn',{html:ICO('m6 9 6 6 6-6')})),
+      h('div.vsub',{hidden:true},R.map((i,k)=>h('button.item',{on:()=>go(t,i,`${t+1}단원 ${k+1}번째 수업`)},h('span',null,h('b.cut',{rich:lesName(t,i)})),h('span.small.nw',null,k?`${k+1}번째`:'단원 처음'))))]}));
+  const shut=drawer('어디서부터 시작할까요',box);$('.sheet')?.classList.add('tall')}
 const devScr=()=>[...[0,1].map(p=>['첫 실행 '+(p+1),()=>{S=fresh('ob',{stage:'ob',pg:p})}]),['오늘',()=>{V={tab:'home'}}],['준비 과정',()=>{V={tab:'unit',t:-1}}],['단원 고르기',()=>{V={tab:'unit',toc:1,u:null}}],...U.map((u,i)=>[u[0],()=>{V={tab:'unit',toc:1,u:i}}]),
   ...T.flatMap((x,t)=>['수업','문제','정리'].map((n,sg)=>[`${t+1}단원 ${n}`,()=>{V={tab:'unit',t,sg}}])),['연습',()=>{V={tab:'ex'}}],['변형 골라 풀기',()=>{V={tab:'ex',p:'var'}}],['변형 유형별',()=>{V={tab:'ex',p:'var',sg:1}}],...U.map((u,i)=>['변형: '+u[0],()=>{V={tab:'ex',p:'var',sg:1,vu:i}}]),...T.map((x,t)=>[`변형: ${t+1}단원`,()=>{V={tab:'ex',p:'var',sg:1,vu:U.findIndex(u=>t>=u[2]&&t<u[3]),vt:t}}]),
   ...[['miss','틀린 문제'],['kind','물음별'],['hand','손으로 풀기'],['part','부별 총정리'],['exam','모의시험'],['not','안 되는 까닭']].map(([p,n])=>[n,()=>{V={tab:'ex',p}}]),...[0,1,2,3].map(g=>['외우기 '+(g+1),()=>{V={tab:'ex',p:'mem',seg:g}}]),
@@ -1081,12 +1118,19 @@ const DEVK={scr:['화면','모든 화면을 차례로',()=>devScr().length,i=>{c
   les:['수업','준비 과정부터 마지막 단원까지',()=>devLes().length,i=>{const[t,l,p]=devLes()[i];DEV.mute=1;lesson(t,l);DEV.mute=0;S.pg=p;setPg();return`${chName(t)}, ${lesName(t,l)} ${p+1}쪽`}],
   q:['문제','문제은행 전부',()=>T.reduce((a,_,t)=>a+QBN[t].reduce((x,y)=>x+y,0),0),async i=>{let t=0,n;while(i>=(n=QBN[t].reduce((x,y)=>x+y,0))){i-=n;t++}const L=(await getQb(t)).filter(o=>o.t!=='essay').sort((a,b)=>a.s-b.s),o=L[Math.min(i,L.length-1)];S=fresh('review',{title:'문제',kind:'dev',queue:[{topic:t,q:{...toQ(t,o),step:o.s-1}}]});DEV.mute=1;load();DEV.mute=0;return`${t+1}단원, ${o.s}단계, ${o.id}`}],
   v:['변형 문제','유형마다 만든 문제 전부',()=>Object.values(VF).reduce((a,x)=>a+x[3],0),async i=>{let k;for(k in VF){if(i<VF[k][3])break;i-=VF[k][3]}await famLoad([k]);S=fresh('review',{title:'변형 문제',kind:'dev',queue:[toV(k,i,-9)]});DEV.mute=1;load();DEV.mute=0;return`${VF[k][2][0][0]}단원, ${VF[k][0]} ${i+1}/${VF[k][3]}`}]};
-async function devGo(k,i){const[, ,len,f]=DEVK[k],n=len();i=(i+n)%n;dir=Math.sign(i-(DEV.at[k]??0));DEV.k=k;DEV.at[k]=i;let name;try{name=await f(i)}catch{name=NOQ}if(!DEV)return;DEV.name=name;render()}
-function Dev(){return[bar(h('h2',null,'개발자 모드'),h('button.link',{on:devOff},'끝내기')),h('section.pad.grow',null,h('p.small',null,'모든 단원이 열려 있고, 푼 것은 기록에 남지 않아요.'),h('div.list',null,Object.entries(DEVK).map(([k,[a,b,n]])=>h('button.item',{on:()=>devGo(k,DEV.at[k]||0)},h('span',null,h('b',null,a),h('span.small',null,b)),h('span.small.nw',null,`${((DEV.at[k]||0)+1).toLocaleString()} / ${n().toLocaleString()}`)))),h('h2',null,'앱처럼 써 보기'),h('div.list',null,h('button.item',{on:()=>{dir=1;DEV.k=null;S=null;V={tab:'home'};render()}},h('b',null,'모두 열린 채로 둘러보기')),h('button.item',{on:()=>{dir=1;DEV.k=null;S=fresh('ob',{stage:'ob',pg:0});render()}},h('b',null,'처음 켠 사람의 화면부터'))))]}
+const devList=()=>{if(DEV.hold){G=DEV.hold;DEV.hold=null}DEV.k=null;dir=-1;S=null;V={tab:'dev'};render()};
+async function devGo(k,i){if(DEV.real&&!DEV.k)DEV.hold=clone(G);const[, ,len,f]=DEVK[k],n=len();i=(i+n)%n;dir=Math.sign(i-(DEV.at[k]??0));DEV.k=k;DEV.at[k]=i;let name;try{name=await f(i)}catch{name=NOQ}if(!DEV)return;DEV.name=name;render()}
+function Dev(){const it=(a,b,on)=>h('button.item',{on},h('span',null,h('b',null,a),b&&h('span.small',null,b))),old=DEV.first||oldRec();return[bar(h('h2',null,'개발자 모드'),h('button.link',{on:devOff},DEV.real?'이 기록으로 끝내기':'끝내기')),h('section.pad.grow',null,
+  h('p.small',{role:'status'},DEV.real?(DEV.say||'')+' 이제 앱을 그대로 써 보세요. 끝내면 이 기록이 남아요.':DEV.say||'모든 단원이 열려 있고, 푼 것은 기록에 남지 않아요.'),
+  h('h2',null,'훑어보기'),h('div.list',null,Object.entries(DEVK).map(([k,[a,,n]])=>h('button.item',{on:()=>devGo(k,DEV.at[k]||0)},h('span',null,h('b',null,a)),h('span.small.nw',null,`${((DEV.at[k]||0)+1).toLocaleString()} / ${n().toLocaleString()}`)))),
+  h('h2',null,'기록 바꾸기'),h('div.list',null,it('원하는 곳부터 시작','앞은 모두 배운 것으로 해요',devPick),it('처음으로 되돌리기','공부 기록을 비워요. 화면 설정은 남아요',()=>devRec(g=>blankRec(g),'기록을 비웠어요.')),
+    old&&it('손보기 전 기록 되찾기','',devBack)),
+  h('div.setr',null,h('b',null,'며칠 지난 것으로'),h('div.segc',{role:'group','aria-label':'며칠 지난 것으로'},[1,3,7,30].map(n=>h('button',{on:()=>devRec(g=>devShift(g,n),`${n}일이 지난 것으로 했어요.`)},n+'일')))),
+  h('div.nav',null,btn(DEV.real?'이 기록으로 앱 보기':'앱처럼 둘러보기',()=>{dir=1;DEV.k=null;S=null;V={tab:'home'};if(!G.ob)S=fresh('ob',{stage:'ob',pg:0});render()})))]}
 // 훑어보는 동안 아래에 붙는 줄: 이전, 자리 막대, 다음
-function devBar(){const k=DEV.k,n=k?DEVK[k][2]():0,i=DEV.at[k]||0;if(!k)return h('div.devb',null,h('span.small.cut',null,'개발자 모드, 기록 안 됨'),h('button.link',{on:()=>{dir=-1;S=null;V={tab:'dev'};render()}},'목록'));
+function devBar(){const k=DEV.k,n=k?DEVK[k][2]():0,i=DEV.at[k]||0;if(!k)return h('div.devb',null,h('span.small.cut',null,DEV.real?'개발자 모드, 바꾼 기록':'개발자 모드, 기록 안 됨'),h('button.link',{on:devList},'목록'));
   const num=h('span.small.nw',null,`${(i+1).toLocaleString()} / ${n.toLocaleString()}`),q=(k==='q'||k==='v')&&S?.q&&!S.graded;
-  return h('div.devb.dv3',null,h('div.vr',null,h('span.small.cut',{rich:DEV.name||''}),num),h('input.rng',{type:'range',min:0,max:n-1,value:i,'aria-label':'자리 고르기',oninput:e=>{num.textContent=`${(+e.target.value+1).toLocaleString()} / ${n.toLocaleString()}`},onchange:e=>devGo(k,+e.target.value)}),h('div.nav',null,btn('목록',()=>{dir=-1;S=null;V={tab:'dev'};render()},'alt'),q&&btn('정답',()=>{S.q.dk=1;grade(-1)},'alt'),btn('이전',()=>devGo(k,i-1),'alt'),btn('다음',()=>devGo(k,i+1))))}
+  return h('div.devb.dv3',null,h('div.vr',null,h('span.small.cut',{rich:DEV.name||''}),num),h('input.rng',{type:'range',min:0,max:n-1,value:i,'aria-label':'자리 고르기',oninput:e=>{num.textContent=`${(+e.target.value+1).toLocaleString()} / ${n.toLocaleString()}`},onchange:e=>devGo(k,+e.target.value)}),h('div.nav',null,btn('목록',devList,'alt'),q&&btn('정답',()=>{S.q.dk=1;grade(-1)},'alt'),btn('이전',()=>devGo(k,i-1),'alt'),btn('다음',()=>devGo(k,i+1))))}
 // ───────── 외우기 게임: 짝 맞추기 → 고르기를 그만둘 때까지 되풀이 ─────────
 const RUN=10,PLAYAT={num:4,group:7,react:13,ra:20,rb:22,rc:30,peak:33,rd:35,re:39},deckLock=k=>{const pre=c=>PRE0.some((p,i)=>p[0]===c&&lesDone(-1,i));if(['carbon','ends','branch','build'].includes(k))return pre('n')||learned(9)?'':'준비 과정에서 이름을 배우면 열려요';if(k==='sym')return pre('r')||learned(3)?'':'준비 과정에서 기호를 배우면 열려요';const a=PLAYAT[k];return a==null||learned(a)||LES[a].some((_,i)=>lesDone(a,i))?'':`${a+1}단원을 배우면 열려요`};
 const gl=g=>[g.en,g.ko,WD[wk(g.en)]?.d||(g.d?'':PLAIN[wk(g.en)]||'')];
@@ -1249,4 +1293,5 @@ render();connect();use('tts').then(t=>{voice=t});use('downloads').then(d=>{saver
 // 폰의 뒤로 가기: 열린 창 → 앞 화면 → 첫 화면 → 한 번 더 누르면 꺼짐
 if(OWN){const guard=()=>{if(history.state?.g!==1)history.pushState({g:1},'')};addEventListener('click',guard,true);
   addEventListener('popstate',()=>{if(history.state?.g===1)return;const sh=$('.sheet .grab .ico'),b=$('.bar .back');if(sh)sh.click();else if(S)leave();else if(b)b.click();else if(V.tab!=='home')go('home');else{const n=$('#note');n.textContent='한 번 더 누르면 앱이 꺼져요.';n.hidden=false;fit();setTimeout(notice,2000);return}guard()})}
+window.IDLE=()=>!S&&!DEV&&!document.querySelector('.sheet');
 }

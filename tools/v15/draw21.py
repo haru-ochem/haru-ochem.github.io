@@ -5,8 +5,8 @@ async def main():
     b,pg=await open_(p,360,640,False,dpr=1)
     r=await pg.evaluate("""async()=>{const out={n:0,bad:[]};
       const gr=o=>{const I=Object.keys(o.a).map(Number);return{e:I.map(i=>o.a[i]),c:I.map(i=>o.c[i]||0),b:Object.entries(o.b).map(([k,v])=>{const[a,b]=k.split('-').map(Number);return[I.indexOf(a),I.indexOf(b),v]}),I}};
-      const L=[];for(let t=0;t<46;t++)for(const o of await __.getQb(t))if(o.t==='draw')L.push([o.id,o.g,o.f,o]);
-      for(let t=1;t<=46;t++){await new Promise((y,n)=>{const s=document.createElement('script');s.src=`vb/${t}.js`;s.onload=y;s.onerror=y;document.head.append(s)})}
+      const L=[];for(let t=0;t<55;t++)for(const o of await __.getQb(t))if(o.t==='draw')L.push([o.id,o.g,o.f,o]);
+      for(let t=1;t<=55;t++){await new Promise((y,n)=>{const s=document.createElement('script');s.src=`vb/${t}.js`;s.onload=y;s.onerror=y;document.head.append(s)})}
       for(const t in VBD)for(const k in VBD[t])VBD[t][k].forEach((o,i)=>{if(o.t==='draw')L.push([k+i,o.g,o.f,o])});
       for(const[id,g,f,o]of L){out.n++;try{const x=molG(g);let b=null;try{b=place(g)}catch(e){out.bad.push([id,'놓기 '+e.message]);continue}
         const j=judge(b?gr(b):x,g,{start:f&&f!==g?f:'',traps:o.p||[],alt:o.al||[]});if(j.s!==1)out.bad.push([id,g,j.m.slice(0,60)]);if(!b)out.bad.push([id,g,'답이 판에 안 들어감']);

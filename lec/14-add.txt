@@ -1,0 +1,123 @@
+## 10
+@ 7
+W alicyclic|고리로 된 지방족|방향족이 아닌 탄소 고리를 가진 화합물이에요. cyclohexane이 보기예요.|C1CCCCC1
+## 11
+= 비스듬히 보기: sawhorse | Sawhorse representation | after:5
+- 결합을 비스듬히 :: *sawhorse* 그림은 C–C 결합을 정면이 아니라 비스듬한 위에서 본 거예요. 가운데 긴 선이 C–C 결합이고, 양 끝에 가지가 셋씩 달려요.
+f @saw:s::엇갈린 ethane
+- 가려진 자세도 같은 방법으로 :: 앞뒤 가지가 나란히 같은 쪽을 보면 eclipsed예요. Newman에서는 겹쳐 보이던 것이 여기서는 나란한 선으로 보여요.
+f @saw:e::가려진 ethane
+- 두 그림 바꿔 그리기 :: 길게 놓인 결합의 앞 끝에 눈을 대고 똑바로 보면 Newman이 돼요. 앞 탄소의 가지가 세 갈래 선, 뒤 탄소의 가지가 동그라미 바깥의 선이에요.
+t 무엇|sawhorse|Newman // C–C 결합|긴 선|안 보임 // 앞 탄소|앞쪽 끝|가운데 점 // 뒤 탄소|뒤쪽 끝|동그라미
+Q sawhorse 그림의 가운데 긴 선은? ; 두 탄소 사이의 결합 ; 앞 탄소의 C–H ; 뒤 탄소의 동그라미
+! sawhorse는 결합을 비스듬히, Newman은 정면에서 본 그림이에요. 같은 분자를 보는 두 가지 눈이에요.
+W sawhorse representation|비스듬히 본 결합 그림|두 탄소 사이의 결합과 가지 여섯을 모두 보여 줘요.|
+## 19
+= 탄소가 아닌 중심 | Chirality at nitrogen, phosphorus and sulfur | after:6
+- 네 방향이면 무엇이든 :: chiral center가 꼭 탄소일 까닭은 없어요. 서로 다른 넷이 사면체로 놓이기만 하면 돼요. lone pair도 가지 하나로 세요.
+t 중심|가지|거울상을 나눌 수 있나 // N (amine)|셋 + lone pair|대개 못 나눔 // N⁺ (넷)|넷|나눔 // P (phosphine)|셋 + lone pair|나눔 // S⁺ (sulfonium)|셋 + lone pair|나눔
+- amine은 왜 못 나눌까 :: N의 가지 셋이 우산이 뒤집히듯 순식간에 반대로 넘어가요. 이것이 *pyramidal inversion*이에요. 상온에서 1초에 수십억 번이라 두 거울상이 늘 섞여 있어요.
+f CCNC::ethylmethylamine: 뒤집혀서 못 나눔
+- 뒤집히지 못하면 나눠져요 :: N에 가지가 넷이면 lone pair가 없어 넘어갈 길이 없어요. P와 S는 넘어가는 언덕이 훨씬 높아 상온에서 그대로 있어요.
+f C=CC[N+](C)(CC)CC1=CC=CC=C1::가지 넷인 N⁺ && CCCP(C)C1=CC=CC=C1::methylpropylphenylphosphine
+Q 상온에서 두 거울상으로 나누기 어려운 것은? ; 가지 셋인 amine ; 가지 넷인 N⁺ ; 가지 셋인 phosphine
+! lone pair도 가지로 세요. amine은 빨리 뒤집혀 못 나누고, N⁺와 P, S⁺는 나눌 수 있어요.
+W pyramidal inversion|피라미드 뒤집힘|N의 가지 셋이 우산처럼 반대로 넘어가는 일이에요.|
+## 25
+= 바다와 하늘의 halide | Organohalides in nature and the ozone layer | after:6
+- 자연도 halide를 만들어요 :: 바닷말과 산호는 Cl이나 Br이 든 분자를 수천 가지 만들어요. 다른 생물이 먹지 못하게 막는 데 써요. 바다가 내놓는 chloromethane도 해마다 몇백만 톤이에요.
+f CCl::chloromethane: 바다와 숲이 내놓음
+- 너무 안정해서 생긴 문제 :: *chlorofluorocarbon*(CFC)은 냉장고에 쓰던 기체예요. 잘 반응하지 않아 안전해 보였지만, 부서지지 않은 채 높은 하늘까지 올라갔어요.
+f FC(F)(Cl)Cl::CF2Cl2: CFC의 하나
+- Cl 하나가 오존 수만 개를 :: 높은 하늘의 센 자외선이 C–Cl을 끊어 Cl radical이 생겨요. 이것이 오존 O3를 깨고도 되살아나 또 깨요. 꼬리를 무는 반응과 똑같아요.
+F 자외선이 C–Cl을 끊어 Cl•이 생겨요 > Cl• + O3 → ClO• + O2 > ClO• + O → Cl• + O2 > 되살아난 Cl•이 다시 O3를 만나요
+Q 오존을 깬 뒤 Cl•은? ; 되살아나 다시 반응한다 ; 다 쓰여 없어진다 ; Cl2로 가라앉는다
+! CFC는 위에서 자외선을 만나 Cl•을 내놓고, Cl•은 되살아나며 오존을 계속 깨요.
+W chlorofluorocarbon|CFC, 염화플루오린화탄소|Cl과 F가 붙은 탄소 화합물이에요. 오존층을 깨요.|FC(F)(Cl)Cl
+W ozone layer|오존층|자외선을 막아 주는 높은 하늘의 O3 층이에요.|
+## 28
+= 한꺼번에 많이 만들기 | Combinatorial chemistry | after:5
+- 하나씩은 너무 느려요 :: 새 약을 찾으려면 조금씩 다른 분자가 수천 개 필요해요. *combinatorial chemistry*(조합 화학)는 짧은 길 하나에 여러 재료를 짝지어 한꺼번에 많이 만드는 방법이에요.
+- 따로따로 나란히 :: 칸마다 재료를 달리 넣어 동시에 돌리는 것이 *parallel synthesis*예요. 칸 하나에 물질 하나라 무엇인지 바로 알아요. carboxylic acid 8가지와 amine 12가지면 amide 96가지예요.
+t 방법|한 칸에 든 것|좋은 점 // parallel|한 가지|무엇인지 바로 앎 // split|여러 가지가 섞임|수가 아주 많음
+- 나누고 섞기 :: *split synthesis*는 작은 구슬에 분자를 매달아 나누고, 붙이고, 다시 섞기를 되풀이해요. 구슬 하나에는 한 가지만 자라요.
+F 구슬을 20무더기로 나눠요 > 무더기마다 다른 조각을 붙여요 > 모두 섞고 다시 나눠요 > 세 번이면 20 × 20 × 20 = 8000가지예요
+Q 조각 10가지로 split synthesis를 세 번 하면? ; 1000가지 ; 30가지 ; 100가지
+! 단계마다 종류의 수를 곱해요. parallel은 칸마다 하나, split은 구슬마다 하나예요.
+W combinatorial chemistry|조합 화학|여러 재료를 짝지어 한꺼번에 많은 분자를 만드는 방법이에요.|
+W parallel synthesis|나란히 하는 합성|칸마다 다른 분자를 하나씩 만들어요.|
+W split synthesis|나누고 섞는 합성|구슬에 매단 채 나누고 섞기를 되풀이해요.|
+## 35
+= 빛을 재는 말 | Wavelength, frequency and photon energy | after:1
+- 물결의 세 숫자 :: 빛은 물결처럼 나아가요. 마루에서 마루까지가 *wavelength* λ(파장), 1초에 지나가는 마루의 수가 *frequency* ν(진동수), 마루의 높이가 *amplitude*(진폭)예요.
+f @wav:0::물결의 길이와 높이
+- 길이와 수는 반대로 :: 빛의 빠르기 c는 늘 같아서 λ × ν = c예요. 물결이 짧으면 1초에 더 많이 지나가요. ν의 단위는 Hz, 1초에 몇 번이라는 뜻이에요.
+t 빛|λ|ν|에너지 // UV|짧음|큼|큼 // IR|긺|작음|작음 // 라디오파|아주 긺|아주 작음|아주 작음
+- 빛은 알갱이로 주고받아요 :: 분자는 빛을 *photon*(광자)이라는 덩어리로 받아요. 덩어리 하나의 에너지가 E = hν예요. 그래서 진동수가 클수록 센 빛이에요. 진폭은 빛의 밝기예요.
+Q 에너지가 가장 큰 빛은? ; UV ; IR ; 라디오파
+! λ × ν = c이고 E = hν예요. 파장이 짧을수록 진동수와 에너지가 커요.
+W frequency|진동수|1초에 지나가는 물결의 수예요. 단위는 Hz예요.|
+W amplitude|진폭|물결의 높이예요. 빛의 밝기를 정해요.|
+W photon|광자|빛의 가장 작은 덩어리예요. 에너지는 E = hν예요.|
+W hertz|헤르츠, Hz|1초에 몇 번인지를 재는 단위예요.|
+= 분자를 재는 저울들 | Mass spectrometers | after:0
+- 세 부분은 늘 같아요 :: 질량 분석기는 분자를 이온으로 만들고, 무게로 가르고, 세요. 가르는 방법에 따라 이름이 달라요.
+F 이온으로 만들기 > 무게(m/z)로 가르기 > 하나씩 세기
+- 가르는 방법 셋 :: *magnetic sector*는 자석으로 길을 휘어요. 가벼울수록 많이 휘어요. *quadrupole*은 막대 넷 사이의 전기장으로 정한 무게만 지나가게 해요. *time-of-flight*(TOF)는 같은 힘으로 밀고 누가 먼저 오는지 재요.
+t 방법|가르는 것|특징 // magnetic sector|자석|소수점까지 정밀 // quadrupole|막대 넷의 전기장|작고 튼튼 // TOF|날아간 시간|아주 큰 분자도 됨
+- 큰 분자는 살살 :: 전자로 때리면 단백질은 산산이 부서져요. 그래서 물방울에 실어 띄우는 *ESI*나 다른 물질에 섞어 레이저로 띄우는 *MALDI*로 살살 이온을 만들어요.
+- 소수점이 분자식을 알려 줘요 :: C5H8과 C4H4O는 둘 다 68이에요. 그런데 정밀하게 재면 68.0626과 68.0262로 달라요. 원자마다 무게의 소수점이 달라서예요. 이것이 *high-resolution* 질량 분석이에요.
+t 분자식|정수 무게|정밀한 무게 // C5H8|68|68.0626 // C4H4O|68|68.0262
+Q TOF에서 가장 먼저 닿는 이온은? ; 가장 가벼운 것 ; 가장 무거운 것 ; 모두 동시에
+! 이온으로 만들고, 무게로 가르고, 세요. 소수점까지 재면 분자식까지 정해져요.
+W quadrupole|사중극자|막대 넷의 전기장으로 정한 무게의 이온만 지나가게 해요.|
+W time-of-flight|비행시간 방식, TOF|이온이 날아온 시간으로 무게를 재요.|
+W soft ionization|부드러운 이온화|ESI와 MALDI처럼 분자를 부수지 않고 이온으로 만들어요.|
+W exact mass|정밀 질량|소수점 아래까지 잰 분자의 무게예요.|
+## 36
+= 끝없이 이어진 육각형 | Graphite, graphene and nanotubes | after:7
+- 고리를 붙이고 또 붙이면 :: benzene이 변을 함께 쓰며 끝없이 이어진 한 장이 *graphene*이에요. 탄소가 모두 sp2이고 두께는 원자 하나예요.
+f C1=CC2=CC=C3C=CC4=CC=C5C=CC6=CC=C1C1=C2C3=C4C5=C61::coronene: 고리 일곱이 붙은 작은 조각
+- 장을 쌓으면 graphite :: 연필심인 *graphite*는 graphene을 여러 장 쌓은 거예요. 장 안은 센 공유 결합, 장 사이는 약한 힘이라 미끄러져 종이에 묻어요. π 전자가 장을 돌아다녀 전기도 흘러요.
+t 탄소|혼성|성질 // diamond|sp3|아주 단단함, 전기 안 흐름 // graphite|sp2|미끄러짐, 전기 흐름 // graphene|sp2|한 장, 아주 질김
+- 말면 관, 둥글게 하면 공 :: graphene을 말면 *carbon nanotube*예요. 오각형을 12개 섞으면 휘어 공이 되는데, 축구공 모양의 C60이 *fullerene*이에요.
+Q 전기가 흐르는 것은? ; graphite ; diamond ; 둘 다 아니다
+! 같은 탄소라도 sp2로 이어지면 graphite와 graphene, sp3로 이어지면 diamond예요.
+W graphite|흑연|graphene이 겹겹이 쌓인 탄소예요. 연필심이에요.|
+W graphene|그래핀|benzene 고리가 끝없이 이어진 탄소 한 장이에요.|
+W carbon nanotube|탄소 나노튜브|graphene을 둥글게 만 관이에요.|
+W fullerene|풀러렌|탄소가 공 모양으로 이어진 분자예요. C60이 대표예요.|
+W diamond|다이아몬드|sp3 탄소가 사방으로 이어진 그물이에요.|
+## 39
+@ 2
+W ketal|ketone에서 온 acetal|요즘은 이것도 acetal이라고 불러요.|CC1(C)OCCO1
+@ 3
+W phosphorane|인의 ylide|Wittig 반응에서 쓰는 R2C=PPh3 모습의 시약이에요.|C=P(C1=CC=CC=C1)(C1=CC=CC=C1)C1=CC=CC=C1
+## 46
+= 식물이 만드는 염기 | Alkaloids | after:6
+- 염기처럼 구는 것 :: *alkaloid*는 식물이 만드는 질소 화합물이에요. 이름은 알칼리와 닮았다는 뜻이에요. amine의 N이 염기라서 붙은 이름이에요.
+f CN1CCCC1C1=CC=CN=C1::nicotine: 담배 && CCCC1CCCCN1::coniine: 독미나리
+- 꺼내는 법에 배운 것이 다 있어요 :: 잎을 산성 물에 담그면 amine이 염이 되어 녹아 나와요. 거기에 염기를 넣으면 다시 중성이 되어 물에서 떨어져 나와요.
+F 산을 넣으면 R3N이 R3NH⁺가 되어 물에 녹아요 > 녹지 않는 찌꺼기를 걸러요 > 염기를 넣으면 R3N으로 돌아와요 > 유기 용매로 옮겨 담아요
+- 아픔을 줄이는 뼈대 :: morphine과 codeine은 양귀비에서 나와요. 아픔을 줄이는 분자는 benzene 고리, 4차 탄소, 탄소 둘 건너의 3차 amine이 함께 있을 때가 많아요. 이것을 *morphine rule*이라고 해요.
+t 조각|morphine에서 // benzene 고리|4차 탄소에 붙어 있음 // 4차 탄소|가운데 // 탄소 둘|둘을 이음 // 3차 amine|N–CH3
+Q alkaloid를 물에 녹이려면? ; 산을 넣는다 ; 염기를 넣는다 ; 기름을 넣는다
+! alkaloid는 식물의 amine이에요. 산을 넣으면 염이 되어 물에 녹고, 염기를 넣으면 다시 나와요.
+W alkaloid|식물에서 나오는 질소 염기|nicotine, morphine, quinine이 여기에 들어요.|CN1CCCC1C1=CC=CN=C1
+W morphine rule|morphine 규칙|benzene 고리, 4차 탄소, CH2 둘, 3차 amine이 이어진 뼈대가 아픔을 줄인다는 경험 규칙이에요.|
+= NH2를 가려 두고 붙이기 | Protecting arylamines and sulfa drugs | after:8
+- aniline은 너무 세요 :: NH2는 고리를 아주 활발하게 만들어 Br2를 넣으면 셋이 한꺼번에 붙어요. Friedel–Crafts에서는 N이 AlCl3를 먼저 붙들어 반응이 막혀요.
+X NC1=CC=CC=C1 ; Br2 ; NC1=C(Br)C=C(Br)C=C1Br
+- amide로 눌러 두기 :: acetic anhydride로 NH2를 *acetanilide*로 바꾸면 N의 전자쌍을 C=O와 나눠 써요. 여전히 ortho, para로 보내지만 얌전해져 para에 하나만 붙어요.
+X NC1=CC=CC=C1 ; (CH3CO)2O ; CC(=O)NC1=CC=CC=C1 && CC(=O)NC1=CC=CC=C1 ; Br2 ; CC(=O)NC1=CC=C(Br)C=C1
+- 되돌리기 :: 원하는 것을 붙였으면 물과 염기로 amide를 끊어요. NH2가 다시 드러나요. 처음부터 끝까지 Br은 하나뿐이에요.
+X CC(=O)NC1=CC=C(Br)C=C1 ; NaOH, H2O ; NC1=CC=C(Br)C=C1
+- 첫 항생제도 이렇게 :: *sulfa drug*는 이 길로 만들어요. acetanilide에 SO2Cl을 붙이고 NH3로 바꿔요.
+X CC(=O)NC1=CC=CC=C1 ; ClSO3H ; CC(=O)NC1=CC=C(S(=O)(=O)Cl)C=C1 && CC(=O)NC1=CC=C(S(=O)(=O)Cl)C=C1 ; NH3 ; CC(=O)NC1=CC=C(S(N)(=O)=O)C=C1
+- 마지막에 amide만 :: 물로 끓이면 carboxamide만 끊어지고 튼튼한 sulfonamide는 남아요. 이렇게 *sulfanilamide*가 나와요.
+X CC(=O)NC1=CC=C(S(N)(=O)=O)C=C1 ; H3O⁺, 물 ; NC1=CC=C(S(N)(=O)=O)C=C1
+Q p-bromoaniline을 깔끔하게 얻으려면 먼저? ; NH2를 amide로 가린다 ; Br2를 넘치게 넣는다 ; AlCl3를 넣는다
+! NH2를 acetyl로 가려 얌전하게 만들고, 붙인 뒤 가수분해로 되돌려요. sulfa 약도 이 길로 만들어요.
+W acetanilide|acetyl로 가린 aniline|NH2보다 얌전하고 para로 보내요.|CC(=O)NC1=CC=CC=C1
+W sulfanilamide|첫 sulfa 약|세균의 folic acid 만들기를 막아요.|NC1=CC=C(S(N)(=O)=O)C=C1
+W sulfa drug|sulfonamide 항생제|sulfanilamide의 모습을 한 약이에요.|

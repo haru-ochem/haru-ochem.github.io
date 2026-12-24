@@ -1,0 +1,144 @@
+T 몸속의 반응 | 배운 반응들이 세포에서 다시 나와요 | 대사와 ATP, 지방의 분해와 합성, glycolysis, acetyl CoA, citric acid cycle, gluconeogenesis, 아미노산의 분해
+pic CC(=O)SC
+goal 몸속 반응의 단계마다 aldol, Claisen, 산화 같은 이름을 붙일 수 있어요
+life 밥을 먹고 뛰는 동안 이 단원의 모든 반응이 온몸에서 일어나고 있어요.
+pre 43,44,40
+ch 29
+a 이 단원에는 새로운 반응이 없어요. aldol, Claisen, Michael, 산화, 이탈이 효소의 도움으로 일어날 뿐이에요. 이름을 외우지 말고, 단계마다 아는 반응을 찾아 이름표를 붙이는 연습을 해요.
+x 단계마다 새 반응을 외우려고 해요 | 이름은 길어도 하는 일은 배운 반응이에요. 무엇이 떠나고 무엇이 붙는지 먼저 보세요.
+x NAD⁺가 산을 준다고 생각해요 | NAD⁺는 H⁻를 받아 NADH가 되는 산화제예요. 상대는 산화돼요.
+k 분해는 catabolism, 합성은 anabolism이에요
+k ATP의 인산 이음매가 끊기며 어려운 반응을 밀어 줘요
+k β-oxidation은 지방산을 탄소 둘씩 acetyl CoA로 잘라요
+k glycolysis는 glucose를 pyruvate 둘로 쪼개요
+k citric acid cycle은 acetyl 탄소 둘을 CO2 둘로 내보내요
+k 아미노산은 NH2를 keto acid에 넘기고 분해돼요
+es Explain why fatty acids are both broken down and built up two carbons at a time. | 지방산이 분해될 때도 만들어질 때도 탄소 둘씩인 까닭을 설명하세요. | 분해는 β 자리에서 retro-Claisen으로 acetyl CoA가 떨어진다는 점;합성은 malonyl의 탄소 둘이 Claisen으로 더해진다는 점;두 방향 모두 C=O의 α와 β 자리 화학이라는 점 | 분해에서는 β 탄소가 C=O로 바뀐 뒤 retro-Claisen이 일어나 α 쪽 탄소 둘이 acetyl CoA로 떨어져요. 합성에서는 malonyl이 CO2를 잃으며 탄소 둘을 Claisen으로 더해요. 둘 다 C=O 옆 두 탄소에서 일어나는 같은 화학이에요.
+= 에너지를 옮기는 돈, ATP | Metabolism and ATP
+- 부수기와 만들기 :: 몸속 반응을 모두 합쳐 *metabolism*(대사)이라고 해요. 큰 분자를 부수며 에너지를 내는 쪽이 *catabolism*(이화), 에너지를 써서 만드는 쪽이 *anabolism*(동화)이에요.
+F 음식이 소화되어 당, 지방산, 아미노산이 돼요 > 모두 acetyl CoA로 바뀌어요 > citric acid cycle에서 CO2가 돼요 > 모인 전자가 O2로 가며 ATP가 생겨요
+- ATP는 인산 이음매 둘 :: *ATP*(adenosine triphosphate)는 인산 셋이 이어져 있어요. 인산끼리의 이음매는 acid anhydride와 같아 끊어지면 에너지가 나와요. ATP가 ADP가 될 때 약 30 kJ/mol이에요.
+f @atp:3::ATP. 끝 인산이 떠나면 ADP
+- 어려운 반응에 묶어 써요 :: glucose에 인산을 그냥 붙이는 일은 저절로 안 돼요. ATP가 쪼개지는 일과 묶으면 전체가 내리막이 돼요. 이렇게 묶는 것을 *coupled reaction*이라고 해요.
+t 반응|ΔG°′ // glucose + 인산 → glucose 6-phosphate|+13.8 kJ/mol // ATP + 물 → ADP + 인산|−30.5 // 둘을 합치면|−16.7
+Q 큰 분자를 작게 부수며 에너지를 내는 쪽은? ; catabolism ; anabolism ; replication
+! catabolism은 부수고 anabolism은 만들어요. ATP의 이음매가 끊기며 어려운 반응을 밀어 줘요.
+W citric acid cycle|시트르산 회로|Krebs cycle, TCA cycle이라고도 해요.|
+W metabolism|대사|몸속에서 일어나는 모든 반응이에요.|
+W catabolism|이화|부수어 에너지를 내는 쪽이에요.|
+W anabolism|동화|에너지를 써서 만드는 쪽이에요.|
+W ATP|adenosine triphosphate|몸속에서 에너지를 옮기는 분자예요.|
+W coupled reaction|짝지은 반응|내리막 반응이 오르막 반응을 밀어 줘요.|
+Y ATP의 이음매가 에너지를 내는 까닭은 끊어진 뒤가 더 편하기 때문이에요. −끼리 붙어 밀던 것이 떨어지고, 떨어진 인산은 공명으로 전하를 나눠요. 결합 자체에 에너지가 들어 있는 것은 아니에요.
+q ATP의 인산 사이 이음매는 무엇과 닮았나요? ; acid anhydride ; ether~인산은 산이에요. ; amide~N이 없어요. :: 산 둘에서 물이 빠진 모습이에요.
+q +13.8과 −30.5인 두 반응을 묶으면? ; −16.7이라 저절로 된다 ; +44.3이라 안 된다~부호대로 더하세요. ; 0이다~두 값을 더하세요. :: 13.8 − 30.5 = −16.7이에요.
+K 저절로 안 되는 반응을 세포는 어떻게 해낼까요? :: ATP가 쪼개지는 내리막 반응과 묶어, 전체를 내리막으로 만들어요.
+= 지방산 자르기: β-oxidation | Beta-oxidation
+- 네 걸음이 한 바퀴 :: 지방산은 먼저 coenzyme A와 thioester가 돼요. 그다음 네 걸음을 되풀이하며 탄소 둘씩 *acetyl CoA*로 떨어져 나와요. C3, 곧 β 탄소가 산화되어서 *β-oxidation*이에요.
+F FAD가 α와 β의 H를 가져가 C=C가 생겨요 > 물이 β 탄소에 붙어요(conjugate addition) > NAD⁺가 OH를 C=O로 산화해요 > CoA의 SH가 β C=O를 공격해 acetyl CoA가 떨어져요
+- 마지막은 거꾸로 Claisen :: β-keto thioester의 C=O를 CoA–SH가 공격하고, α와 β 사이의 C–C가 끊겨요. Claisen condensation을 거꾸로 돌린 *retro-Claisen*이에요.
+X CCCC(=O)CC(=O)SC ; HSCoA ; CCCC(=O)SC + CC(=O)SC ; SCH3은 CoA를 짧게 그린 것
+- 몇 바퀴 도나 :: 탄소 16개면 acetyl CoA는 8개예요. 자르는 횟수는 하나 적은 7번이에요. 마지막 한 번에 둘이 나오니까요.
+Q 탄소 18개 지방산에서 나오는 acetyl CoA는? ; 9개 ; 8개 ; 18개
+! 산화, 물 첨가, 산화, 자르기의 네 걸음으로 탄소 둘씩 acetyl CoA가 돼요.
+W beta-oxidation|지방산을 둘씩 자르는 길|β 탄소가 C=O로 산화돼요.|
+W acetyl CoA|acetyl group을 단 coenzyme A|활발한 thioester예요. 모든 길이 여기서 만나요.|CC(=O)SC
+W retro-Claisen|Claisen의 거꾸로|C=O를 공격하고 C–C가 끊겨요.|
+Y β 자리를 굳이 C=O로 바꾸는 까닭은 그래야 C–C를 끊을 수 있기 때문이에요. 끊기며 남는 전자가 다른 C=O 옆에서 enolate로 퍼져요. 그냥 alkane의 C–C는 끊을 방법이 없어요.
+q β-oxidation의 둘째 걸음(물 첨가)은 어떤 반응인가요? ; conjugate addition ; SN2~이탈기가 없어요. ; Markovnikov 첨가~C=O와 이어진 C=C라 β에 붙어요. :: 이중결합이 C=O와 conjugated예요.
+q 탄소 14개 지방산은 몇 바퀴 돌아야 다 잘리나요? ; 6 ; 7~acetyl CoA의 수예요. ; 14~둘씩 잘라요. :: 7개가 나오고 자르기는 6번이에요.
+K 튼튼한 C–C 사슬을 세포는 어떻게 자를까요? :: β 탄소를 C=O로 산화한 다음, 그 C=O를 CoA가 공격하는 retro-Claisen으로 잘라요.
+= 지방산 만들기 | Fatty acid biosynthesis
+- 거꾸로 같지만 다른 길 :: 만드는 길도 탄소 둘씩이에요. 하지만 재료가 *malonyl*이고, 도우미도 NADPH로 달라요. 분해와 합성을 따로 조절하려고 길을 나눈 거예요.
+- CO2가 밀어 줘요 :: acetyl CoA에 CO2를 붙여 malonyl CoA를 만들어요. 이것이 CO2를 잃으면서 enolate처럼 상대 C=O를 공격해요. 실험실의 Claisen과 malonic ester를 합친 셈이에요.
+F malonyl이 CO2를 잃으며 acetyl의 C=O를 공격해요(Claisen) > NADPH가 C=O를 OH로 줄여요 > 물이 빠져 C=C가 돼요 > NADPH가 C=C를 줄여 탄소 둘이 늘어요
+- 이것도 네 걸음 :: 붙이기, 환원, 물 빼기, 환원이에요. β-oxidation의 자르기, 산화, 물 붙이기, 산화를 뒤집은 순서예요. 일곱 바퀴면 탄소 16개인 palmitic acid가 돼요.
+t 분해|합성 // C=C로 산화(FAD)|C=C를 환원(NADPH) // 물 첨가|물 제거 // OH를 산화(NAD⁺)|C=O를 환원(NADPH) // retro-Claisen|Claisen
+Q 지방산을 만들 때 탄소 둘을 대 주는 것은? ; malonyl ; pyruvate ; citrate
+! malonyl이 CO2를 잃으며 Claisen으로 붙고, 환원, 탈수, 환원을 거쳐 탄소 둘이 늘어요.
+W malonyl CoA|CO2가 하나 더 붙은 acetyl CoA|지방산을 늘리는 재료예요.|CSC(=O)CC(=O)[O-]
+W NADPH|H⁻를 주는 조효소|만드는 길에서 환원을 맡아요.|
+Y CO2를 붙였다가 바로 떼는 것이 헛일 같아 보여요. 하지만 CO2가 기체로 떠나면 되돌아오지 않아 반응이 앞으로만 가요. ATP를 써서 CO2를 붙인 값을 여기서 돌려받는 거예요.
+q 지방산 합성에서 새 C–C를 만드는 반응은? ; Claisen condensation ; aldol~ester끼리의 반응이에요. ; Grignard~몸속에는 없어요. :: thioester의 C=O를 α 탄소가 공격해요.
+q 만드는 길에서 C=O를 줄이는 것은? ; NADPH ; NAD⁺~받는 쪽이라 산화제예요. ; FAD~받는 쪽이에요. :: NADPH가 H⁻를 줘요.
+K 세포는 왜 acetyl CoA에 굳이 CO2를 붙였다가 뗄까요? :: CO2가 떠나는 힘으로 센 염기 없이도 Claisen이 앞으로만 가게 하려는 거예요.
+= glucose 쪼개기: glycolysis | Glycolysis
+- 열 걸음, pyruvate 둘 :: *glycolysis*(해당 과정)는 glucose 하나를 *pyruvate* 둘로 쪼개요. 산소가 없어도 되고, ATP 둘과 NADH 둘을 벌어요. 앞의 다섯 걸음은 쪼개기, 뒤의 다섯은 거두기예요.
+f {D-glucose}::glucose, C₆ && CC(=O)C(=O)[O-]::pyruvate, C₃가 둘
+- 앞의 다섯 걸음: 쪼갤 준비 :: 인산을 붙이고, aldose를 ketose로 바꾸고, 다시 인산을 붙인 뒤 반으로 갈라요.
+F ATP가 C6 OH에 인산을 붙여요 > enediol을 거쳐 fructose 6-phosphate가 돼요 > ATP가 C1에도 인산을 붙여요 > retro-aldol로 C3 둘이 돼요 > 하나가 다른 하나로 바뀌어 같은 것 둘이 돼요
+- 왜 ketose로 바꾸나 :: retro-aldol은 C=O의 β 자리에 OH가 있어야 해요. C=O가 C2로 옮겨 가면 끊기는 곳이 C3–C4, 정확히 가운데가 돼요.
+- 뒤의 다섯 걸음: 거두기 :: 산화로 활발한 acyl phosphate를 만들고, 그 인산을 ADP에 넘겨 ATP를 벌어요. 물을 빼 enol phosphate로 만든 뒤 한 번 더 넘기면 pyruvate예요.
+F NAD⁺가 CHO를 산화해 acyl phosphate가 돼요 > 인산을 ADP에 넘겨 ATP가 생겨요 > 인산이 C3에서 C2로 옮겨요 > 물이 빠져 enol phosphate가 돼요 > 인산을 넘기고 enol이 keto로 바뀌어 pyruvate가 돼요
+Q fructose 1,6-bisphosphate가 C3 둘로 갈라지는 반응은? ; retro-aldol ; retro-Claisen ; 가수분해
+! glycolysis는 인산을 붙이고 ketose로 바꿔 retro-aldol로 가른 뒤, ATP를 거두며 pyruvate 둘을 줘요.
+W glycolysis|해당 과정|glucose를 pyruvate 둘로 쪼개는 열 걸음이에요.|
+W pyruvate|CH3COCOO⁻|glycolysis의 끝이에요.|CC(=O)C(=O)[O-]
+W retro-aldol|aldol의 거꾸로|β-hydroxy C=O의 C–C가 끊겨요.|
+W kinase|인산을 옮기는 효소|ATP와 짝지어 일해요.|
+Y enol phosphate가 인산을 쉽게 넘기는 까닭은 넘기고 난 enol이 곧 안정한 keto로 바뀌기 때문이에요. 뒤가 훨씬 편하니 앞이 저절로 밀려요. keto–enol에서 배운 차이가 여기서 ATP가 돼요.
+q glucose 6-phosphate가 fructose 6-phosphate로 바뀔 때 거치는 것은? ; enediol ; carbocation~염기가 H를 떼는 길이에요. ; radical~전자쌍이 움직여요. :: 당이 염기에서 바뀌던 것과 같아요.
+q glucose 하나에서 pyruvate는? ; 2개 ; 1개~탄소가 여섯이에요. ; 3개~pyruvate는 탄소 셋이에요. :: 6 ÷ 3 = 2예요.
+K glucose를 자르기 전에 왜 굳이 fructose로 바꿀까요? :: C=O를 C2로 옮겨야 retro-aldol로 끊기는 자리가 한가운데가 되어, 똑같은 C3 둘로 나뉘기 때문이에요.
+= pyruvate에서 acetyl CoA로 | Pyruvate to acetyl CoA
+- 갈림길 :: pyruvate의 앞길은 산소에 달렸어요. 산소가 모자라면 근육에서는 lactate, 효모에서는 ethanol이 돼요. 넉넉하면 CO2를 잃고 acetyl CoA가 돼요.
+t 조건|생기는 것 // 산소 부족, 근육|lactate // 산소 부족, 효모|ethanol + CO2 // 산소 충분|acetyl CoA + CO2
+- α-keto acid는 그냥 안 떨어져요 :: CO2가 떠나려면 남는 전자를 받아 줄 자리가 β에 있어야 해요. pyruvate의 C=O는 한 칸 가까워요. 그래서 비타민 B1에서 온 *thiamin diphosphate*(TPP)가 C=O에 붙어 C=N⁺를 알맞은 자리에 놓아 줘요.
+F TPP의 탄소 음이온이 pyruvate의 C=O에 붙어요 > C=N⁺가 전자를 받으며 CO2가 떠나요 > 남은 조각이 lipoamide의 S로 옮겨 가요 > CoA의 SH가 받아 acetyl CoA가 돼요
+- 이름은 산화적 탈카복실화 :: CO2가 떠나고 ketone이던 탄소가 thioester로 산화돼요. 빠진 전자는 FAD를 거쳐 NADH로 가요.
+Q TPP가 돕는 일은? ; CO2 떼기 ; 인산 붙이기 ; 물 빼기
+! pyruvate는 TPP의 도움으로 CO2를 잃고 acetyl CoA가 돼요. 산소가 없으면 lactate나 ethanol이 돼요.
+W lactate|CH3CH(OH)COO⁻|산소가 모자랄 때 pyruvate가 줄어 생겨요.|CC(O)C(=O)[O-]
+W oxidative decarboxylation|CO2가 떠나며 산화되는 일|pyruvate가 acetyl CoA가 될 때예요.|
+Y β-keto acid가 CO2를 쉽게 잃는 것은 남는 전자가 enol로 퍼지기 때문이었어요. pyruvate에는 그 자리가 없으니 TPP를 붙여 C=N⁺로 흉내 내는 거예요. 원리는 acetoacetic ester 합성과 똑같아요.
+q 산소가 모자란 근육에서 pyruvate는? ; lactate로 환원된다 ; CO2 셋이 된다~산소가 필요해요. ; glucose가 된다~에너지가 들어요. :: NADH가 H⁻를 줘요.
+q acetyl CoA의 acetyl은 어떤 결합으로 붙어 있나요? ; thioester ; amide~S에 붙어 있어요. ; ether~C=O가 있어요. :: C(=O)–S예요.
+K pyruvate는 왜 비타민 B1 없이는 CO2를 잘 못 잃을까요? :: 남는 전자를 받아 줄 자리가 없어서예요. B1의 조효소가 붙어 C=N⁺가 그 전자를 받아 줘요.
+= 한 바퀴 도는 citric acid cycle | The citric acid cycle
+- acetyl 둘이 CO2 둘로 :: *citric acid cycle*(시트르산 회로)은 oxaloacetate(C4)에 acetyl(C2)을 붙여 citrate(C6)를 만들고, CO2 둘을 내보내며 다시 oxaloacetate로 돌아와요. 그래서 회로예요.
+f @cyc:oxaloacetate C4,citrate C6,isocitrate C6,α-ketoglutarate C5,succinyl CoA C4,succinate C4,fumarate C4,malate C4::시계 방향으로 돌아요
+- 앞의 네 걸음 :: citrate의 OH는 3차라 산화되지 않아요. 물을 뺐다 다시 붙여 2차 alcohol로 자리를 옮긴 뒤 산화해요. 그러면 β-keto acid가 되어 CO2가 쉽게 떠나요.
+F acetyl CoA가 aldol처럼 붙어 citrate가 돼요 > 물이 빠졌다 붙어 isocitrate가 돼요 > 산화되고 CO2가 떠나 α-ketoglutarate가 돼요 > 한 번 더 산화되고 CO2가 떠나 succinyl CoA가 돼요
+- 뒤의 네 걸음 :: succinate가 malate를 거쳐 oxaloacetate로 돌아와요. 산화해서 C=C, 물을 붙여 OH, 다시 산화해서 C=O예요. β-oxidation의 앞 세 걸음과 똑같아요.
+F thioester가 끊기며 GTP가 생겨 succinate가 돼요 > FAD가 H 둘을 가져가 fumarate가 돼요 > 물이 붙어 malate가 돼요 > NAD⁺가 산화해 oxaloacetate로 돌아와요
+- 한 바퀴의 벌이 :: NADH 셋, FADH2 하나, GTP(ATP와 같은 값) 하나, 그리고 CO2 둘이에요. NADH와 FADH2의 전자는 O2로 가며 ATP를 아주 많이 만들어요.
+Q citric acid cycle 한 바퀴에서 나오는 CO2는? ; 2개 ; 1개 ; 6개
+! acetyl 탄소 둘을 붙이고 CO2 둘을 내보내며 제자리로 돌아와요. 벌이는 주로 NADH예요.
+Y 3차 alcohol이 산화되지 않는다는 것을 배웠죠. 그래서 세포도 OH를 옆 칸으로 옮기는 수고를 해요. 교과서의 규칙은 세포도 어기지 못해요. 이 회로가 왜 이렇게 돌아가는지 대부분 이런 까닭이 있어요.
+q citrate를 isocitrate로 바꾸는 까닭은? ; 3차 OH를 산화될 수 있는 2차로 옮기려고 ; CO2를 떼려고~이 걸음에서는 떠나지 않아요. ; 탄소를 늘리려고~C6 그대로예요. :: 3차 alcohol은 C=O가 될 수 없어요.
+q fumarate에 물이 붙으면? ; malate ; succinate~H2가 붙어야 해요. ; citrate~탄소가 달라요. :: C=C에 H와 OH가 붙어요.
+K 왜 직선이 아니라 돌고 도는 회로일까요? :: acetyl의 C–C는 그대로 자르기 어려워요. oxaloacetate에 붙여 자르기 쉬운 모양으로 바꾸고, 끝나면 oxaloacetate를 다시 써요.
+= glucose 다시 만들기 | Gluconeogenesis
+- 굶을 때 하는 일 :: 뇌는 glucose를 좋아해요. 굶거나 오래 뛰면 간은 lactate, 아미노산, glycerol로 glucose를 새로 만들어요. *gluconeogenesis*(포도당 신생)예요.
+- 거의 거꾸로, 세 곳만 돌아가요 :: glycolysis를 거꾸로 가지만, 너무 가파른 세 걸음은 되돌릴 수 없어 다른 길을 써요. pyruvate에 CO2를 붙였다 떼며 올라가고, 인산은 ADP에 돌려주지 않고 물로 떼요.
+F pyruvate에 CO2가 붙어 oxaloacetate가 돼요 > CO2가 떠나며 phosphoenolpyruvate가 돼요 > glycolysis를 거꾸로 올라가요 > 인산을 물로 떼어 glucose가 돼요
+- 가운데 만나는 반응은 aldol :: 내려갈 때 retro-aldol이었으니 올라갈 때는 aldol이에요. C3 둘이 이어져 C6가 돼요.
+Q gluconeogenesis에서 C3 둘을 잇는 반응은? ; aldol ; Claisen ; SN2
+! gluconeogenesis는 glycolysis를 거의 거꾸로 가며 glucose를 만들어요. 가파른 세 걸음만 다른 길로 가요.
+W gluconeogenesis|glucose를 새로 만드는 길|굶을 때 간에서 일어나요.|
+W phosphoenolpyruvate|enol에 인산이 붙은 pyruvate|인산을 아주 쉽게 넘겨요.|C=C(OP(=O)([O-])[O-])C(=O)[O-]
+Y 똑같은 길을 거꾸로 가지 못하는 까닭은 에너지 때문이에요. 어느 방향으로든 내리막이어야 하니, 내려간 길과 올라가는 길이 완전히 같을 수 없어요. 지방산의 분해와 합성이 다른 까닭도 같아요.
+q glycolysis와 gluconeogenesis가 모든 걸음을 함께 쓰지 못하는 까닭은? ; 가파른 걸음은 되돌리기 어려워서 ; 효소가 없어서~다른 효소로 돌아가요. ; 탄소 수가 달라서~같은 분자를 다뤄요. :: 세 걸음은 다른 반응으로 바꿔요.
+q 굶을 때 glucose의 재료가 되는 것은? ; lactate ; CO2만~식물이 하는 일이에요. ; cholesterol~쓰지 않아요. :: lactate, 아미노산, glycerol을 써요.
+K 세포는 왜 분해하는 길과 만드는 길을 따로 둘까요? :: 두 방향 모두 에너지가 내리막이어야 하고, 하나를 켜면 다른 하나를 끌 수 있어야 하기 때문이에요.
+= 아미노산 분해와 큰 그림 | Transamination and the big picture
+- NH2를 넘겨요 :: 아미노산을 태우려면 먼저 NH2를 떼야 해요. *transamination*은 NH2를 α-ketoglutarate에 넘기고 자기는 α-keto acid가 되는 반응이에요. 받은 쪽은 glutamate가 돼요.
+X CC(N)C(=O)O ; α-ketoglutarate ; CC(=O)C(=O)O ; alanine이 pyruvate로
+- 비타민 B6가 도와요 :: *pyridoxal phosphate*(PLP)의 CHO가 NH2와 imine을 만들어요. C=N이 자리를 옮긴 뒤 물로 끊으면 NH2가 PLP에 남아요. imine과 tautomer의 화학이에요.
+F 아미노산의 NH2가 PLP의 CHO와 imine이 돼요 > H⁺가 옮겨 가 C=N의 자리가 바뀌어요 > 물이 끊어 α-keto acid가 나와요 > PLP가 가진 NH2를 다른 keto acid에 넘겨요
+- 남은 N은 :: glutamate에 모인 N은 NH4⁺로 떨어지고, 사람은 이것을 urea로 바꿔 내보내요. 남은 탄소 뼈대는 citric acid cycle로 들어가요.
+- 큰 그림 :: 당, 지방, 아미노산이 모두 acetyl CoA와 citric acid cycle에서 만나요. 단계마다 쓰인 반응은 이 앱에서 이미 배운 것이에요.
+t 몸속의 걸음|배운 이름 // 지방산을 둘씩 자르기|retro-Claisen // citrate 만들기|aldol // glucose 가르기|retro-aldol // NH2 넘기기|imine과 tautomer // NAD⁺의 산화|H⁻ 떼기
+Q alanine이 transamination을 하면? ; pyruvate ; lactate ; glutamate
+! 아미노산은 PLP의 도움으로 NH2를 넘기고 α-keto acid가 돼요. 모든 길이 acetyl CoA와 회로에서 만나요.
+W transamination|NH2를 넘기는 반응|아미노산과 keto acid가 서로 바뀌어요.|
+W glutamate|NH2를 모아 받는 아미노산|α-ketoglutarate가 NH2를 받은 모습이에요.|
+W deamination|NH2를 떼는 일|아미노산 분해의 첫걸음이에요.|
+Y 이 단원을 다 외우지 않아도 괜찮아요. 처음 보는 대사 걸음을 만나면 세 가지만 물어보세요. 어느 결합이 끊기고 생겼나, 전자를 누가 가져갔나, C=O가 어디서 돕고 있나. 답이 곧 반응의 이름이에요.
+q transamination에서 처음 생기는 것은? ; imine ; ester~N과 C=O의 반응이에요. ; carbocation~C=O에 N이 붙어요. :: NH2와 CHO에서 물이 빠져요.
+q aspartate(OOC–CH2–CH(NH3)–COO)가 NH2를 넘기면? ; oxaloacetate ; pyruvate~alanine에서 나와요. ; citrate~탄소가 여섯이에요. :: CH(NH2)가 C=O로 바뀐 C4예요.
+K 처음 보는 몸속 반응을 만나면 무엇부터 볼까요? :: 끊기고 생긴 결합, 전자를 가져간 조효소, 도와주는 C=O를 찾으면 aldol이나 Claisen 같은 아는 이름이 나와요.
+= 문제에 나오는 말 | Words you will meet
+- 대사 문제의 말 :: 효소 이름의 앞부분이 하는 일을 말해 줘요. dehydrogenase는 H를 떼는 산화 효소예요.
+t 말|뜻 // dehydrogenase|H⁻를 떼는 산화 효소 // phosphorylation|인산을 붙이는 일 // thioester|C(=O)–S 이음매 // intermediate|중간에 거치는 분자 // aerobic|산소가 있는 // anaerobic|산소가 없는
+! dehydrogenase는 산화, kinase는 인산 옮기기, aldolase는 aldol이에요.

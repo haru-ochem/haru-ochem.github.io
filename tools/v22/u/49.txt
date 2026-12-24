@@ -1,0 +1,153 @@
+T 아미노산과 단백질 | 스무 가지로 몸을 만들어요 | 아미노산의 구조와 분류, 등전점, 아미노산 합성, peptide, 서열 분석, 단백질의 네 단계 구조
+pic {L-phenylalanine}
+goal 아미노산의 전하를 pH로 말하고, peptide의 이음매와 순서를 읽을 수 있어요
+life 머리카락, 근육, 혈액의 hemoglobin이 모두 같은 스무 가지 아미노산으로 만들어져요.
+pre 39,41,45
+ch 26
+a 아미노산은 COOH와 NH2가 한 탄소에 함께 달린 분자예요. 산과 amine에서 배운 것이 그대로 쓰여요. 둘을 amide로 이으면 peptide가 되고, 길어지면 단백질이에요.
+x 중성 아미노산을 H2N–CHR–COOH로 그려요 | 물속에서는 COOH가 H⁺를 내주고 NH2가 받아서 H3N⁺–CHR–COO⁻로 있어요.
+x peptide를 아무 쪽에서나 읽어요 | 왼쪽에 자유로운 NH3⁺, 오른쪽에 COO⁻를 두고 읽어요. Ala-Ser과 Ser-Ala은 다른 분자예요.
+k 단백질의 아미노산은 20가지이고 glycine만 빼고 모두 L이에요
+k 중성에서 아미노산은 zwitterion이에요
+k pH가 pI보다 낮으면 +, 높으면 −를 띠어요
+k peptide는 N 쪽 끝을 왼쪽에 두고 읽어요
+k trypsin은 Lys와 Arg 뒤를, chymotrypsin은 Phe, Tyr, Trp 뒤를 잘라요
+k 1차는 순서, 2차는 감김과 펼침, 3차는 전체 모양, 4차는 여러 사슬의 모임이에요
+es Explain why the C–N bond of a peptide does not rotate freely and why this matters. | peptide의 C–N 결합이 자유롭게 돌지 못하는 까닭과 그것이 중요한 이유를 설명하세요. | N의 전자쌍이 C=O로 퍼진다는 점;C–N이 일부 이중결합 성질을 띤다는 점;평평한 단위가 이어져 모양이 정해진다는 점 | N의 전자쌍이 C=O로 퍼져 C–N이 이중결합의 성질을 조금 가져요. 그래서 여섯 원자가 한 평면에 놓이고 돌지 못해요. 이 평평한 조각이 이어지기 때문에 단백질이 α helix나 β sheet처럼 정해진 모양을 가질 수 있어요.
+= 아미노산의 뼈대 | Structures of amino acids
+- 가운데 탄소 하나에 넷 :: *amino acid*(아미노산)는 COOH 옆 탄소, 곧 α 탄소에 NH2가 붙은 산이에요. 그 탄소에 H와 *side chain*(곁사슬) R도 달려요. 스무 가지는 R만 달라요.
+f {L-alanine}::alanine, R = CH₃ && {L-serine}::serine, R = CH₂OH
+- 모두 L이에요 :: glycine은 R이 H라 입체중심이 없어요. 나머지 19가지는 α 탄소가 입체중심이고 모두 L이에요. Fischer 그림에서 COOH를 위로 두면 NH2가 왼쪽이에요.
+f @fis:COOH|H2N,H|R::L 아미노산
+- L은 대개 S예요 :: 순위가 N, COOH, R, H 차례면 S예요. cysteine만 R이에요. R에 있는 S 원자가 COOH의 O보다 무거워 순위가 바뀌기 때문이에요. 모양은 똑같아요.
+f {L-alanine}::L-alanine, S && {L-cysteine}::L-cysteine, R
+- 고리로 묶인 하나 :: proline만 2차 amine이에요. 곁사슬이 N에 다시 붙어 오각 고리가 됐어요. 그래서 사슬이 여기서 꺾여요.
+f {L-proline}::proline
+Q 입체중심이 없는 아미노산은? ; glycine ; alanine ; proline
+! 아미노산은 α 탄소에 NH2, COOH, H, R이 붙은 분자예요. glycine만 빼고 모두 L이에요.
+W amino acid|아미노산|NH2와 COOH가 같은 탄소에 붙은 분자예요.|{L-alanine}
+W side chain|곁사슬|아미노산마다 다른 R 부분이에요.|
+W glycine|R이 H인 아미노산|유일하게 입체중심이 없어요.|NCC(=O)O
+W proline|고리로 묶인 2차 amine 아미노산|사슬이 꺾이는 자리예요.|{L-proline}
+Y 스무 가지를 다 그리지 못해도 괜찮아요. 뼈대는 모두 같으니 R만 보면 돼요. R이 기름 같은지, 극성인지, 산인지, 염기인지가 단백질 안에서 그 자리의 역할을 정해요.
+q L-cysteine만 R인 까닭은? ; 곁사슬의 S 때문에 순위가 바뀌어서 ; 모양이 D라서~모양은 다른 L과 같아요. ; 입체중심이 없어서~있어요. :: CH2SH가 COOH보다 순위가 높아져요.
+q proline의 N은 몇 차 amine인가요? ; 2차 ; 1차~곁사슬이 N에 다시 붙었어요. ; 3차~N에 H가 하나 남아 있어요. :: 고리 안의 N–H예요.
+K 아미노산 스무 가지는 무엇이 같고 무엇이 다를까요? :: α 탄소에 NH2, COOH, H가 붙은 뼈대는 같고, 곁사슬 R만 달라요.
+= 곁사슬로 나누기 | Side chains
+- 네 무리로 나눠요 :: 중성 pH에서 곁사슬의 전하로 나누면 쉬워요. 산성 둘은 −, 염기성 셋은 + 쪽, 나머지 열다섯은 중성이에요.
+t 무리|아미노산 // 기름 같은 것|Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro // 극성, 중성|Ser, Thr, Cys, Tyr, Asn, Gln // 산성 (−)|Asp, Glu // 염기성 (+)|Lys, Arg, His
+- 산성 둘 :: aspartic acid와 glutamic acid는 곁사슬에 COOH가 하나 더 있어요. 중성에서 COO⁻예요. asparagine과 glutamine은 그 amide라 중성이에요.
+f {L-aspartic acid}::Asp && {L-asparagine}::Asn, 그 amide
+- 염기성 셋 :: lysine은 NH2, arginine은 guanidine, histidine은 imidazole을 가져요. arginine이 가장 센 염기예요. 짝산의 +가 N 셋에 고르게 퍼져요.
+f {L-lysine}::Lys && {L-arginine}::Arg && {L-histidine}::His
+- 먹어야 하는 것 :: 몸이 스스로 못 만들어 꼭 먹어야 하는 것을 *essential amino acid*(필수 아미노산)라고 해요. 콩에는 Met이, 곡식에는 Lys가 적어서 함께 먹으면 서로 채워 줘요.
+Q 중성에서 곁사슬이 −인 것은? ; glutamic acid ; lysine ; leucine
+! 산성은 Asp와 Glu, 염기성은 Lys, Arg, His예요. 나머지는 중성이에요.
+W aspartic acid|곁사슬에 COOH가 있는 아미노산|Asp, D로 적어요.|{L-aspartic acid}
+W lysine|곁사슬에 NH2가 있는 아미노산|Lys, K로 적어요.|{L-lysine}
+W arginine|guanidine이 있는 아미노산|가장 센 염기 곁사슬이에요.|{L-arginine}
+W histidine|imidazole이 있는 아미노산|pKa가 6이라 효소에서 H⁺를 주고받아요.|{L-histidine}
+W essential amino acid|필수 아미노산|몸이 만들지 못해 먹어야 해요.|
+Y histidine이 효소에 자주 나오는 까닭은 곁사슬의 pKa가 6.0으로 몸의 pH에 가깝기 때문이에요. 조금만 상황이 바뀌어도 H⁺를 받거나 내줄 수 있어 산으로도 염기로도 일해요.
+q asparagine의 곁사슬이 중성인 까닭은? ; amide라서 ; COOH라서~그것은 aspartic acid예요. ; NH2가 센 염기라서~amide의 N은 염기로 일하지 않아요. :: amide의 전자쌍은 C=O로 퍼져 있어요.
+q 물이 많은 단백질 겉에 있기 좋은 곁사슬은? ; lysine의 CH2CH2CH2CH2NH3⁺ ; leucine의 CH2CH(CH3)2~기름 같아 안으로 숨어요. ; phenylalanine의 CH2C6H5~물을 싫어해요. :: 전하가 있으면 물과 잘 어울려요.
+K 곁사슬만 보고 단백질의 겉과 속 가운데 어디 있을지 어떻게 짐작할까요? :: 전하가 있거나 극성이면 물과 닿는 겉, 기름 같으면 속에 있을 때가 많아요.
+= pH와 전하, 등전점 | Isoelectric point
+- 제 안에서 주고받아요 :: COOH는 산, NH2는 염기예요. 그래서 물속에서 H⁺가 옮겨 가 H3N⁺–CHR–COO⁻가 돼요. +와 −를 함께 가진 이 모습을 *zwitterion*이라고 해요. 소금처럼 녹는점이 높고 물에 잘 녹아요.
+f C[C@H]([NH3+])C(=O)[O-]::alanine의 zwitterion
+- pH에 따라 세 모습 :: 센 산에서는 둘 다 H⁺를 가져 +1, 센 염기에서는 둘 다 잃어 −1이에요. 가운데서는 0이에요.
+t pH|모습|전하 // 낮음|H3N⁺–CHR–COOH|+1 // 가운데|H3N⁺–CHR–COO⁻|0 // 높음|H2N–CHR–COO⁻|−1
+- 전하가 0인 pH :: 전체 전하가 0이 되는 pH를 *isoelectric point*, pI라고 해요. 중성 아미노산은 두 pKa의 평균이에요. alanine은 (2.34 + 9.69) ÷ 2 = 6.01이에요.
+- 산성과 염기성은 가까운 둘만 :: pKa가 셋이면 전하 0인 모습을 사이에 둔 두 값을 평균 내요. 산성은 낮은 둘, 염기성은 높은 둘이에요. aspartic acid는 (1.88 + 3.65) ÷ 2 = 2.77이에요.
+r 중성 (Ala)|6.01 // 산성 (Asp)|2.77 // 염기성 (Lys)|9.74
+- 전기로 갈라요 :: *electrophoresis*(전기영동)는 종이나 젤에 전기를 걸어 나누는 방법이에요. pH가 pI보다 높으면 −라 (+)극으로, 낮으면 +라 (−)극으로 가요. 같으면 그 자리에 있어요.
+Q pI 6.01인 alanine은 pH 9에서 어느 극으로? ; (+)극 ; (−)극 ; 움직이지 않는다
+! pI는 전하가 0인 pH예요. pH가 그보다 낮으면 +, 높으면 −예요.
+W zwitterion|한 분자에 +와 −가 함께 있는 것|중성에서 아미노산의 모습이에요.|C[C@H]([NH3+])C(=O)[O-]
+W isoelectric point|등전점, pI|전체 전하가 0이 되는 pH예요.|
+W electrophoresis|전기영동|전하의 차이로 나누는 방법이에요.|
+Y pH가 낮으면 +가 되는 까닭은 주변에 H⁺가 넘쳐 모두 붙기 때문이에요. H⁺가 하나 붙을 때마다 전하가 1씩 올라가요. 새 규칙이 아니라 Henderson–Hasselbalch에서 배운 그대로예요.
+q pKa가 2.2, 9.0, 10.5인 lysine의 pI는? ; 9.75 ; 5.6~산성 쪽 둘을 썼어요. ; 7.2~셋을 평균 내면 안 돼요. :: 염기성은 높은 둘의 평균이라 (9.0 + 10.5) ÷ 2예요.
+q pI가 2.77인 aspartic acid는 pH 6에서? ; −를 띤다 ; +를 띤다~pH가 pI보다 낮을 때예요. ; 전하가 0이다~pH가 pI와 같을 때예요. :: pH가 pI보다 높으면 H⁺를 잃어 −예요.
+K 아미노산이 어느 극으로 갈지 한 번에 알려면 무엇을 견주면 될까요? :: 용액의 pH와 그 아미노산의 pI예요. pH가 높으면 −, 낮으면 +예요.
+= 아미노산 만들기 | Making amino acids
+- α 자리에 N 붙이기 :: 산의 α 탄소에 Br을 붙이고(Br2와 PBr3) 넘치는 NH3로 바꾸면 돼요. 앞에서 배운 Hell–Volhard–Zelinskii와 SN2를 이은 것이에요.
+X CC(C)CCC(=O)O ; 1. Br2, PBr3 2. H2O 3. NH3 ; CC(C)CC(N)C(=O)O ; leucine
+- malonic ester의 친척: amidomalonate :: diethyl acetamidomalonate는 이미 N을 달고 있어요. 염기로 H를 떼고 RX를 붙인 뒤 산에 끓이면 CO2가 빠지며 아미노산이 돼요. R만 바꿔 쓰면 돼요.
+F NaOEt가 가운데 H를 떼요 > enolate가 RX에 SN2로 붙어요 > H3O⁺와 열이 ester와 amide를 끊어요 > COOH 하나가 CO2로 떠나 아미노산이 돼요
+X CCOC(=O)C(NC(C)=O)C(=O)OCC ; 1. NaOEt 2. C6H5CH2Br 3. H3O⁺, 열 ; NC(Cc1ccccc1)C(=O)O ; phenylalanine
+- α-keto acid에서 :: C=O에 NH3와 NaBH4를 쓰면 *reductive amination*으로 NH2가 돼요. 몸도 같은 길을 써요.
+X CC(=O)C(=O)O ; NH3, NaBH4 ; CC(N)C(=O)O ; alanine
+- 한쪽 손만 만들려면 :: 위의 방법은 모두 R과 S가 섞인 racemic을 줘요. chiral한 촉매로 C=C에 H2를 붙이면 한쪽만 얻어요. 파킨슨병 약 L-dopa를 이렇게 만들어요.
+Q amidomalonate 합성에서 leucine을 얻으려면 RX는? ; (CH3)2CHCH2Br ; CH3Br ; C6H5CH2Br
+! α-Br을 NH3로 바꾸기, amidomalonate에 R 붙이기, keto acid의 reductive amination이 세 가지 길이에요.
+W amidomalonate synthesis|N이 달린 malonic ester로 아미노산을 만드는 방법|R을 붙이고 CO2를 빼요.|CCOC(=O)C(NC(C)=O)C(=O)OCC
+W enantioselective synthesis|한쪽 거울상만 만드는 합성|chiral한 촉매를 써요.|
+Y 세 방법이 모두 앞 단원의 반응인 것을 눈여겨보세요. 아미노산은 α 탄소에 N이 있는 산이라, α 자리를 다루는 반응이면 모두 길이 돼요. 평평한 중간체를 거치니 racemic이 나오는 것도 같은 이치예요.
+q CH3COCOOH에 NH3와 NaBH4를 쓰면? ; alanine ; glycine~탄소가 셋이에요. ; serine~OH가 없어요. :: C=O가 CH(NH2)가 돼요.
+q amidomalonate 길의 마지막에 빠지는 기체는? ; CO2 ; N2~N은 남아요. ; H2~나오지 않아요. :: malonic acid처럼 COOH 하나가 떠나요.
+K 실험실에서 만든 아미노산은 왜 L과 D가 섞여 나올까요? :: 평평한 중간체의 양쪽에서 똑같이 반응하기 때문이에요. 한쪽만 얻으려면 chiral한 촉매가 필요해요.
+= peptide와 읽는 순서 | Peptides
+- amide로 이어요 :: 한 아미노산의 COOH와 다음 것의 NH2가 amide로 이어진 것이 *peptide*예요. 이 이음매를 *peptide bond*, 이어진 아미노산 하나하나를 *residue*라고 해요.
+f {L-alanyl-L-serine}::Ala-Ser && {L-seryl-L-alanine}::Ser-Ala
+- 왼쪽이 N, 오른쪽이 C :: 자유로운 NH3⁺가 있는 끝을 왼쪽에 두고 *N-terminal*, 오른쪽 끝을 *C-terminal*이라고 해요. 읽는 방향이 바뀌면 다른 분자예요. N–CH–CO가 되풀이되는 뼈대를 *backbone*이라고 해요.
+- 평평한 이음매 :: N의 전자쌍이 C=O로 퍼져 C–N이 거의 이중결합 같아요. 그래서 돌지 않고 평평해요. N–H와 O는 서로 반대쪽을 봐요.
+f CC(=O)NC::그대로 && CC([O-])=[NH+]C::전자쌍이 퍼진 모습
+- 두 번째 이음매: disulfide :: cysteine 둘의 SH가 산화되면 S–S로 이어져요. *disulfide bond*예요. 떨어진 두 자리를 묶어 줘요. 머리카락을 파마할 때 끊고 다시 잇는 것이 이 결합이에요.
+Q Gly-Ala-Ser의 N-terminal은? ; Gly ; Ala ; Ser
+! peptide는 amide로 이어지고 N 쪽 끝을 왼쪽에 두고 읽어요. cysteine끼리는 S–S로 한 번 더 이어져요.
+W peptide|아미노산이 amide로 이어진 사슬|50개 아래면 대개 peptide, 더 길면 단백질이라 불러요.|{L-alanyl-L-serine}
+W peptide bond|아미노산을 잇는 amide 결합|평평하고 돌지 않아요.|
+W residue|사슬 속의 아미노산 하나|물이 빠지고 남은 몫이라는 뜻이에요.|
+W backbone|N–CH–CO가 되풀이되는 뼈대|곁사슬은 여기서 옆으로 나와요.|
+W N-terminal amino acid|자유로운 NH3⁺가 있는 끝|왼쪽에 적어요.|
+W C-terminal amino acid|자유로운 COO⁻가 있는 끝|오른쪽에 적어요.|
+W disulfide bond|S–S 결합|cysteine 둘이 산화되어 이어져요.|CSSC
+Y 순서를 바꾸면 다른 분자인 까닭은 amide에 방향이 있기 때문이에요. C=O 쪽을 준 아미노산과 N 쪽을 준 아미노산이 정해져 있어요. 그래서 세 아미노산을 한 번씩만 써도 3 × 2 × 1 = 6가지가 나와요.
+q 서로 다른 아미노산 넷을 한 번씩 이으면 몇 가지? ; 24 ; 4~자리의 순서를 생각하세요. ; 16~한 번씩만 써요. :: 4 × 3 × 2 × 1 = 24예요.
+q 아미노산 다섯으로 된 사슬의 peptide bond 수는? ; 4 ; 5~고리가 아니라면 하나 적어요. ; 6~이음매는 사이에만 있어요. :: 사이가 넷이에요.
+K Ala-Ser과 Ser-Ala은 왜 다른 분자일까요? :: amide에는 방향이 있어, 자유로운 NH3⁺를 가진 쪽과 COO⁻를 가진 쪽이 서로 바뀌기 때문이에요.
+= 순서 알아내기 | Sequencing
+- 먼저 무엇이 몇 개인지 :: peptide를 6 M HCl에 끓이면 amide가 모두 끊겨요. *ninhydrin*을 쓰면 아미노산이 보라색이 되어 종류와 개수를 셀 수 있어요. 순서는 아직 몰라요.
+- 앞에서 하나씩 떼기: Edman :: *Edman degradation*은 phenyl isothiocyanate(C6H5–N=C=S)를 N-terminal에 붙여 그 아미노산 하나만 떼어 내요. 나머지 사슬은 그대로라 되풀이하면 순서가 나와요. 50개쯤까지 할 수 있어요.
+F N-terminal의 NH2가 PhN=C=S에 붙어요 > 산이 첫 아미노산만 고리로 떼어 내요 > 떨어진 조각을 보고 무엇인지 알아요 > 하나 짧아진 사슬로 다시 해요
+- 긴 것은 먼저 잘라요 :: 효소는 정해진 자리만 끊어요. 자르는 자리가 다른 두 효소를 쓰고, 조각의 겹치는 부분을 맞추면 전체 순서가 나와요.
+t 효소|자르는 자리 // trypsin|Lys, Arg의 C 쪽 // chymotrypsin|Phe, Tyr, Trp의 C 쪽
+- 겹쳐 맞추기 :: 조각이 Val-Pro, Gly-Val, Pro-Leu라면 겹치는 글자끼리 포개요. Gly-Val, Val-Pro, Pro-Leu가 이어져 Gly-Val-Pro-Leu예요.
+Q trypsin이 Ala-Lys-Gly-Phe를 자르면? ; Ala-Lys와 Gly-Phe ; Ala와 Lys-Gly-Phe ; 잘리지 않는다
+! Edman은 앞에서 하나씩 떼고, 효소는 정해진 자리를 끊어요. 조각은 겹치는 곳으로 이어 붙여요.
+W Edman degradation|N 끝에서 아미노산을 하나씩 떼는 방법|phenyl isothiocyanate를 써요.|S=C=Nc1ccccc1
+W trypsin|Lys와 Arg 뒤를 자르는 효소|염기성 곁사슬의 C 쪽이에요.|
+W chymotrypsin|Phe, Tyr, Trp 뒤를 자르는 효소|방향족 곁사슬의 C 쪽이에요.|
+W ninhydrin|아미노산을 보라색으로 바꾸는 시약|지문을 볼 때도 써요.|O=C1c2ccccc2C(=O)C1(O)O
+Y Edman이 하나만 떼고 멈추는 까닭은 붙은 황이 바로 옆 C=O만 공격해 오각 고리로 떨어져 나오기 때문이에요. 다른 amide는 약한 산에 버텨요. 6 M HCl에 끓일 때와 다른 점이에요.
+q Leu-Arg-Phe-Gly를 chymotrypsin으로 자르면? ; Leu-Arg-Phe와 Gly ; Leu-Arg와 Phe-Gly~그것은 trypsin이에요. ; Leu와 Arg-Phe-Gly~Leu 뒤는 자르지 않아요. :: Phe의 C 쪽이 끊겨요.
+q Edman을 세 번 되풀이하면 알 수 있는 것은? ; 앞의 세 아미노산과 순서 ; 뒤의 세 아미노산~N 쪽에서 시작해요. ; 전체 개수만~순서까지 나와요. :: 한 번에 앞의 하나씩이에요.
+K 긴 단백질의 순서를 왜 한 번에 못 읽고 잘라서 맞출까요? :: Edman은 되풀이할수록 오차가 쌓여 50개쯤이 끝이라, 짧은 조각으로 나눠 읽고 겹치는 곳으로 이어요.
+= 단백질의 네 단계 | Levels of protein structure
+- 1차: 순서 :: *primary structure*는 아미노산이 놓인 순서예요. 이것만 정해지면 나머지 모양이 거의 저절로 정해져요.
+- 2차: 감기거나 펼치거나 :: 뼈대의 N–H와 C=O가 수소결합을 해서 규칙적인 모양이 돼요. 오른쪽으로 감긴 *alpha helix*는 한 바퀴에 3.6개, 펼친 사슬이 나란히 놓인 *beta-pleated sheet*가 대표예요.
+f @prot:helix::α helix, 한 사슬 안에서 && @prot:sheet::β sheet, 옆 사슬과
+- 3차: 전체가 접힌 모양 :: *tertiary structure*는 곁사슬이 정해요. 기름 같은 것은 물을 피해 속으로, 전하가 있는 것은 겉으로 가요. +와 −가 만난 salt bridge와 S–S 결합도 붙들어 줘요.
+- 4차: 여럿이 모임 :: *quaternary structure*는 접힌 사슬이 여럿 모인 것이에요. hemoglobin은 네 사슬이 모여요.
+t 단계|무엇|붙드는 힘 // 1차|순서|amide 결합 // 2차|helix, sheet|뼈대의 수소결합 // 3차|한 사슬의 전체 모양|곁사슬끼리의 힘, S–S // 4차|여러 사슬의 모임|곁사슬끼리의 힘
+- 풀리면 일을 못 해요 :: 열이나 pH로 2차와 3차가 풀리는 것을 *denaturation*(변성)이라고 해요. 달걀을 익히면 굳는 것이 이것이에요. 순서인 1차는 그대로예요.
+Q α helix를 붙드는 힘은? ; 뼈대의 수소결합 ; S–S 결합 ; 새 amide 결합
+! 순서, 감김, 전체 접힘, 모임이 1차부터 4차예요. 변성은 1차를 빼고 모양만 풀어요.
+W primary structure|1차 구조|아미노산의 순서예요.|
+W secondary structure|2차 구조|뼈대의 수소결합이 만든 규칙적인 모양이에요.|
+W tertiary structure|3차 구조|한 사슬 전체가 접힌 모양이에요.|
+W quaternary structure|4차 구조|여러 사슬이 모인 모양이에요.|
+W alpha helix|오른쪽으로 감긴 나선|네 칸 뒤의 아미노산과 수소결합을 해요.|@prot:helix
+W beta-pleated sheet|펼친 사슬이 나란히 놓인 판|옆 사슬과 수소결합을 해요.|@prot:sheet
+W denaturation|변성|모양이 풀려 일을 못 하게 되는 것이에요. 순서는 그대로예요.|
+W fibrous protein|긴 실 모양 단백질|collagen처럼 튼튼하고 물에 안 녹아요.|
+W globular protein|둥글게 접힌 단백질|효소처럼 물에 녹아 움직여요.|
+Y proline이 helix를 끊는 까닭도 수소결합이에요. proline의 N은 고리에 묶여 있어 사슬 속에서 H가 없어요. 줄 H가 없으니 수소결합을 못 하고, 고리 때문에 필요한 각도로 돌지도 못해요.
+q 달걀을 익혔을 때 그대로 남는 것은? ; 1차 구조 ; 2차 구조~열에 풀려요. ; 3차 구조~가장 먼저 풀려요. :: amide 결합은 끊기지 않아요.
+q 물속 단백질의 한가운데에 많을 곁사슬은? ; leucine ; aspartate~전하가 있어 겉에 있어요. ; lysine~전하가 있어요. :: 기름 같은 곁사슬이 물을 피해 모여요.
+K 순서만 있던 긴 사슬이 어떻게 늘 같은 모양으로 접힐까요? :: 뼈대는 수소결합을, 곁사슬은 물을 피하거나 찾는 힘을 따라 가장 편한 모양을 찾아가기 때문이에요.
+= 문제에 나오는 말 | Words you will meet
+- 아미노산 문제의 말 :: 세 글자 줄임말이 자주 나와요. 앞 글자를 따온 것이 많아 금방 익숙해져요.
+t 말|뜻 // dipeptide|아미노산 둘 // tripeptide|아미노산 셋 // hydrophobic|물을 싫어하는 // hydrophilic|물을 좋아하는 // net charge|모두 더한 전하 // salt bridge|+ 곁사슬과 − 곁사슬의 끌림
+! 숫자 접두사는 아미노산의 수예요. net charge는 +와 −를 모두 더한 값이에요.

@@ -1,6 +1,6 @@
 // 강의 원고(*.txt) → app/lec.js. 원고 쓰는 법은 README 참고
 import fs from 'fs';
-const D='/home/claude/lec/',T={},CO={},W=[],PZ=[],LX={},CH=[],PX=[],DK={},GL=[];let err=0;const bad=(f,l,m)=>{err++;console.log(f,l,m)};
+const D='/home/claude/haru-ochem.github.io/lec/',T={},CO={},W=[],PZ=[],LX={},CH=[],PX=[],DK={},GL=[];let err=0;const bad=(f,l,m)=>{err++;console.log(f,l,m)};
 const figs=s=>s.split('&&').map(x=>{const[a,b='']=x.split('::');return[a.trim(),b.trim()]}),row=s=>s.split(' // ').map(r=>r.split('|').map(x=>x.trim()));
 for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.txt')).sort()){let t=null,co=null,card=null,pg=null,lv=null,mode='';
   fs.readFileSync(D+f,'utf8').split('\n').forEach((l,i)=>{const n=i+1;if(!l.trim()||l.startsWith('//'))return;let m;
@@ -17,10 +17,11 @@ for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.txt')).sort()){let t=nul
     if(mode==='w'){const[a,b,c='']=l.split('|').map(x=>x.trim());W.push([a.toLowerCase(),b,c]);return}
     if(mode==='p'){for(const x of l.split(';')){const[a,b]=x.split('|').map(y=>y.trim());if(!b)bad(f,n,x);lv.L.push([a,b])}return}
     const k=l[0],v=l.slice(2).trim();
+    if(k==='@'){card={at:+v,st:[]};pg=null;return}
     if(k==='='){const[h,e,af]=v.split('|').map(x=>x.trim());card={h,e:e||'',af:af?+af.replace('after:',''):null,st:[]};T[t].add.push(card);pg=null;return}
     if(k==='~'){card={st:[]};T[t].rep[+v]=card;pg=null;return}
     if(k==='-'){const j=v.indexOf(' :: ');if(j<0)return bad(f,n,'제목 없음: '+v.slice(0,30));pg={h:v.slice(0,j),p:v.slice(j+4)};(co?co.L:card.st).push(pg);return}
-    if(k==='W'){const[a,b,c,d='']=v.split('|').map(x=>x.trim());GL.push([a,b,t,card]);W.push([a.toLowerCase(),c||'',d]);return}
+    if(k==='W'){const[a,b,c,...z]=v.split('|').map(x=>x.trim()),d=z.join('|');GL.push([a,b,t,card]);W.push([a.toLowerCase(),c||'',d]);return}
     if(k==='!'){card.p=v;return}if(k==='m'){card.m=figs(v);return}if(k==='R'){card.r=row(v);return}if(k==='T'){card.t=row(v);return}
     if(!pg)return bad(f,n,'쪽이 없음 '+l.slice(0,40));
     if(k==='f')pg.f=figs(v);else if(k==='t'){pg.t=row(v);if(pg.t.some(r=>r.length!==pg.t[0].length))bad(f,n,'표 칸 수가 다름 '+pg.t.map(r=>r.length))}
@@ -48,7 +49,7 @@ const ORD=[];
 for(let t=0;t<T.length;t++){for(const i in LECR[t]||{})C[t][i].st=LECR[t][i].st;const n0=C[t].length,o=Array.from({length:n0},(_,i)=>i);let at=null;(LEC[t]||[]).forEach(({af,...c})=>{const i=C[t].push(c)-1;if(af!=null)at=af<0?-1:o.indexOf(af);else if(at==null)at=o.length-1;o.splice(at+1,0,i);at++});ORD.push(o)}
 for(const k in LECC)COURSE[k]={...(COURSE[k]||{}),...LECC[k]};
 {const o={};for(const k of['w','s','n','r'])if(COURSE[k])o[k]=COURSE[k];for(const k in COURSE)delete COURSE[k];Object.assign(COURSE,o)}
-for(const[en,ko,t,c]of ${JSON.stringify(GL.map(([a,b,t,c])=>[a,b,t,T[t].add.indexOf(c)]))}){if(!GLOSS.some(g=>g.en.toLowerCase()===en.toLowerCase()))GLOSS.push({en,ko,t,c:c<0?0:C[t].length-(LEC[t].length-c)})}
+for(const[en,ko,t,c]of ${JSON.stringify(GL.map(([a,b,t,c])=>[a,b,t,c?.at!=null?-2-c.at:T[t].add.indexOf(c)]))}){if(!GLOSS.some(g=>g.en.toLowerCase()===en.toLowerCase()))GLOSS.push({en,ko,t,c:c<-1?-2-c:c<0?0:C[t].length-(LEC[t].length-c)})}
 // 글만 있던 쪽에 붙이는 그림과 표
 for(const[t,c,k,w,o]of ${JSON.stringify(PX)}){const x=C[t]?.[c],p=(x?.st||x?.s)?.[k];if(p&&!p.f&&!p.X&&!p.t&&!p.F&&!p.r&&!p.A&&!p.ask)p[w]=o}
 {const L=${JSON.stringify(LX)};for(const k in L)if(!WORD[k])WORD[k]=L[k]}
