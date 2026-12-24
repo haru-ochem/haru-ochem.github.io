@@ -9,7 +9,7 @@ t 말|무엇 // cyanide|CN⁻ // phosphate|인과 산소가 든 이온 // alkoxi
 = 문제에 나오는 말 | Words you will meet
 - 그림을 가리키는 말 :: zigzag는 지그재그, notation은 적는 법, omitted는 생략된이라는 뜻이에요. terminal은 맨 끝, internal은 안쪽이에요. methylene은 CH2를 부르는 말이에요.
 t 말|뜻 // zigzag|위아래로 꺾은 선 // terminal|사슬 끝의 // internal|사슬 안쪽의 // methylene|CH2 // aromatic|benzene 고리가 있는 // bicyclic|고리가 둘인
-- 미리 보는 작용기 이름 :: C=O는 carbonyl이라고 불러요. 사슬 끝에 있으면 aldehyde, 안쪽이면 ketone이에요. C=C는 alkene, C≡C는 alkyne이에요. 8번 주제에서 자세히 배우니 지금은 모양만 보세요.
+- 미리 보는 작용기 이름 :: C=O는 carbonyl이라고 불러요. 사슬 끝에 있으면 aldehyde, 안쪽이면 ketone이에요. C=C는 alkene, C≡C는 alkyne이에요. 8단원에서 자세히 배우니 지금은 모양만 보세요.
 t 말|모양 // carbonyl|C=O // aldehyde|[~CCC=O] // ketone|[~CC(C)=O] // alkene|[~CC=C] // alkyne|[~CC#C]
 ! terminal은 끝, internal은 안쪽, methylene은 CH2예요.
 ## 3
@@ -23,7 +23,7 @@ Q index of hydrogen deficiency와 같은 말은? ; degree of unsaturation ; mole
 = 문제에 나오는 말 | Words you will meet
 - 결합을 말하는 낱말 :: nuclei는 nucleus가 여럿인 것이에요. head-on은 정면으로, sideways는 옆으로예요. interconvert는 서로 바뀌다, restricted rotation은 못 도는 것이에요. urea는 CO(NH2)2, 오줌에 든 물질이에요.
 t 말|뜻 // head-on|정면으로 // sideways|옆으로 // internuclear axis|두 핵을 잇는 선 // interconvert|서로 바뀌다 // restricted rotation|돌지 못함 // coplanar|한 평면에 있는
-- 반응을 말하는 낱말 :: reactive는 반응을 잘하는, reactivity는 그 정도예요. Br2, HBr 같은 시약은 π를 노리는 electrophile이에요. 16번에서 배워요.
+- 반응을 말하는 낱말 :: reactive는 반응을 잘하는, reactivity는 그 정도예요. Br2, HBr 같은 시약은 π를 노리는 electrophile이에요. 16단원에서 배워요.
 ! head-on은 σ, sideways는 π예요. coplanar는 한 평면에 있다는 뜻이에요.
 ## 5
 = 문제에 나오는 말 | Words you will meet
@@ -77,7 +77,7 @@ Q CH3의 A-value 1.7 kcal/mol은 약 몇 kJ/mol일까요? ; 7.1 ; 1.7 ; 0.4
 = 문제에 나오는 말 | Words you will meet
 - 입체 문제의 말 :: stereochemistry는 공간에 놓인 자리를 다루는 일이에요. racemic은 두 거울상이 반반인, racemize는 반반으로 섞이다예요. deuterium은 무거운 수소 D이고, 순위는 H보다 높아요. 무게가 크기 때문이에요.
 t 말|뜻 // racemic|반반 섞인 // racemize|섞여 버리다 // invert|뒤집다 // nonsuperimposable|겹쳐지지 않는 // solubility|녹는 정도 // deuterium|D, 순위가 H보다 높음 // protium|보통 수소
-- 빛에 관한 말 미리 보기 :: plane-polarized light는 한 방향으로만 떨리는 빛, dextrorotatory는 그 빛을 오른쪽으로 돌리는이에요. 19번에서 자세히 배워요. lactic acid는 젖산, tartaric acid는 포도주에 든 산으로 자주 예로 나와요.
+- 빛에 관한 말 미리 보기 :: plane-polarized light는 한 방향으로만 떨리는 빛, dextrorotatory는 그 빛을 오른쪽으로 돌리는이에요. 19단원에서 자세히 배워요. lactic acid는 젖산, tartaric acid는 포도주에 든 산으로 자주 예로 나와요.
 ! racemic은 반반이에요. D는 H보다 순위가 높아요.
 ## 13
 = 문제에 나오는 말 | Words you will meet
@@ -110,7 +110,7 @@ X C[CH+]C1CCC1 ; 고리 넓히기 ; CC1CCC[CH+]1 ; 4각에서 5각으로
 = 문제에 나오는 말 | Words you will meet
 - 에너지 문제의 말 :: thermodynamics는 처음과 끝, kinetics는 속도를 다뤄요. reversible은 되돌아갈 수 있는, irreversible은 못 돌아가는이에요. hindered는 길이 막힌, Kelvin은 절대 온도로 섭씨에 273을 더한 값이에요.
 t 말|뜻 // thermodynamic|될까를 정하는 // kinetic|얼마나 빨리를 정하는 // TS1, TS2|첫째, 둘째 꼭대기 // homolysis|하나씩 나눠 끊어짐 // Gibbs free energy|ΔG // uncatalyzed|촉매가 없는 // hindered|막힌
-- H-abstraction :: radical이 H 하나를 떼어 가는 일을 H-abstraction이라고 해요. 전자를 하나씩 쓰는 일이라 양성자 이동과 달라요. 25번 주제에서 다시 만나요.
+- H-abstraction :: radical이 H 하나를 떼어 가는 일을 H-abstraction이라고 해요. 전자를 하나씩 쓰는 일이라 양성자 이동과 달라요. 25단원에서 다시 만나요.
 ! thermodynamic은 될까, kinetic은 얼마나 빨리예요. K는 섭씨에 273을 더해요.
 ## 18
 = 문제에 나오는 말 | Words you will meet
@@ -166,7 +166,7 @@ t 말|뜻 // NaOAc|약한 염기, 괜찮은 친핵체 // NaSH, NaSCH3|센 친핵
 ## 28
 = 문제에 나오는 말 | Words you will meet
 - 거꾸로 걷기의 말 :: retrosynthetic arrow는 ⇒로 적고 "이것에서 왔다"는 뜻이에요. FGI는 작용기 바꾸기, disconnection은 거꾸로 자르기예요. glycol은 OH 둘이 이웃한 diol이에요. MeBr은 methyl bromide예요.
-t 말|뜻 // ⇒|거꾸로 가는 화살표 // FGI|작용기 바꾸기 // cleanest route|부산물이 가장 적은 길 // glycol|이웃한 diol // chain extension|사슬 늘리기 // ppm, NMR|34번에서 배우는 확인 방법
+t 말|뜻 // ⇒|거꾸로 가는 화살표 // FGI|작용기 바꾸기 // cleanest route|부산물이 가장 적은 길 // glycol|이웃한 diol // chain extension|사슬 늘리기 // ppm, NMR|34단원에서 배우는 확인 방법
 ! ⇒는 "이것에서 왔다"예요. cleanest는 부산물이 가장 적은 길이에요.
 ## 29
 = 문제에 나오는 말 | Words you will meet

@@ -10,7 +10,7 @@ W dicarboxylic acid|COOH가 둘인 산|oxalic, malonic, succinic이 여기에 �
 = 산의 세기를 가지로 조절 | Tuning acidity | after:2
 - 당기면 세지고 주면 약해져요 :: COO⁻의 −를 가지가 당겨 주면 편해져서 센 산이 돼요. 가까울수록, 많을수록 세요. 2-chlorobutanoic acid는 2.9, 3-chloro는 4.0, 4-chloro는 4.5예요. 한 칸 멀어질 때마다 힘이 뚝 떨어져요.
 f @bar:2-chloro,2.86;3-chloro,4.05;4-chloro,4.52;butanoic,4.82|::pKa, 작을수록 센 산
-- benzoic acid에서도 :: para에 NO2처럼 당기는 것이 있으면 더 센 산(3.4), OCH3처럼 주는 것이 있으면 약한 산(4.5)이에요. 36번에서 배운 활성화와 정반대로 기억하면 돼요. 고리를 느리게 하는 가지가 산을 세게 해요.
+- benzoic acid에서도 :: para에 NO2처럼 당기는 것이 있으면 더 센 산(3.4), OCH3처럼 주는 것이 있으면 약한 산(4.5)이에요. 36단원에서 배운 활성화와 정반대로 기억하면 돼요. 고리를 느리게 하는 가지가 산을 세게 해요.
 t para의 가지|pKa // NO2|3.41 // Cl|3.96 // H|4.19 // CH3|4.34 // OCH3|4.46
 Q 가장 센 산은? ; p-nitrobenzoic acid ; benzoic acid ; p-methoxybenzoic acid
 ! 전자를 당기는 가지는 산을 세게, 주는 가지는 약하게 해요. 가까울수록 효과가 커요.

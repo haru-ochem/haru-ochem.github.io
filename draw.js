@@ -1,8 +1,28 @@
 'use strict';
 // 글자(화학식·용어)와 분자 그림을 그리는 도구
 // C3H8 → 아래첨자, sp3 → 위첨자, NH4+ → 전하. 글은 항상 글자로만 넣음
-const FORM=/(?<![\w.])O3(?!\w)|(?<=OAc\))2|(?<![\w.])[1-5][spdf]\d{1,2}(?![\w])|\bsp([23])\b|\bpKa\b|(?<![A-Za-z])(?!\(SN[12])(?:(?:\(?(?:Cl|Br|Na|Li|Mg|Al|Fe|Os|Hg|Cr|Mn|Zn|Pd|Pt|Cu|Sn|Ce|Ag|Cs|Si|Ti|Ca|Ph|Et|Me|Bu|Ac|R'?|[CHNOSPFIKBD])\d{0,2}\)?\d{0,2}){2,}|(?:H|Br|Cl|O|N|I|F)2)(?![a-z\d])([+]|-(?=[\s,.)이가은는을를의과와]|$))?/g;
-function rich(el,t){t=String(t).replace(/[^\s가-힣]+/g,w=>w.length>24||!/[A-Za-z]/.test(w)?w:w.replace(/([\w)\]])-(?=[\w(\[])/g,'$1-\u2060'));el.textContent='';let at=0;const add=(x,tag)=>{if(x)el.append(tag?Object.assign(document.createElement(tag),{textContent:x}):x)};
+// 전하는 위 첨자(Br⁻, H⁺, Mg²⁺), 결합은 긴 줄(C–H, –CH2–)로 바꿔 적음. 문제 자료에는 자판 글자(-, +)로 적혀 있음
+const CEL='Ar|Cl|Br|Na|Li|Mg|Al|Fe|Os|Hg|Cr|Mn|Zn|Pd|Pt|Cu|Sn|Ce|Ag|Cs|Si|Ti|Ca|Ph|Et|Me|Bu|Ac|Ts|Ms|Tf|Cp|Nu|Pr|LG|NAD|R\'?|[CHNOSPFIKBDAXEM]',
+  CT0=new RegExp(`(?<![\\w\\u2080-\\u2089.'])((?:[tni]-|tert-)?(?:[(\\[]?:?(?:${CEL})\\d{0,2}:?[)\\]]?\\d{0,2}[=≡:]?)+)([-−+])(?=[\\s,.;:)\\]?!"'/>|가-힣→⇌↔←⟶≫≪]|$)`,'g'),
+  CNAME=/^( ?(말단|선택|공격|첨가|acyl|alkyl|성격|방향|값|치환|양성자화|당|계열|으로 적|를 쓰|를 붙|접두|또는 N)|\)?(이성질|거울상))/,CBOND=/^( ?(결합|다리|치환기|bond|linkage|group|기를 뜻))/,
+  CBB=/(?<![\w)'–\-\u2060])([CHNOSPFIB]|Br|Cl|Mg|Li|Si|Cu)((?:-(?:[CHNOSPFIB]|Br|Cl|Mg|Li|Si|Cu))+)(?![\w(\-−+⁺⁻=≡'])/g;
+const chgM=new Map(),chg=t0=>{let t=String(t0);if(!/[-–−+]/.test(t))return t;const c=chgM.get(t);if(c!=null)return c;
+  t=t.replace(CT0,(m,x,s,at)=>{const pre=t.slice(0,at),b=pre.at(-1)||'',atom=/[\w)\]:'][-–−]$/.test(pre),af=t.slice(at+m.length);
+    if(/^\([RSEZ]\)$|^[RSEZ]\)$|^C\d$/.test(x)&&!/^ ?(가|나|이온)/.test(af)||s!=='+'&&/^[CNOSDA]$/.test(x)&&CNAME.test(af)||/^[CNOS]$/.test(x)&&/^(,| 및|와|과| ?\/)? ?(and |or |또는 )?[CNOS]-/.test(af))return m;
+    if(s==='-'){const open=x.split('(').length>x.split(')').length,ox=/(^|[^C])(O|S|OH|OR|O:\]|S:\]|C≡C:|AlH3|N=N)$/.test(x),salt=/(COO|CO2|SO3)$/.test(x);let bond;
+      if(/[-–−]/.test(b)&&!/[+⁺][-–−]$/.test(pre))bond=!(salt||x==='OH'||ox&&atom&&!CBOND.test(af)||open);
+      else if(/[≡=]/.test(b))bond=!/[+⁺]\)?[=≡]$/.test(pre)&&!open;
+      else bond=/=CH$/.test(x)||CBOND.test(af);
+      if(bond)return x+'–'}
+    const e=s==='+'?'⁺':'⁻',v=x.match(/^([(\[]?)(Mg|Hg|Ca|Fe|Cu|Zn|Al|Pd|Pt|Cr|Ti|Mn|Sn|Ce|O|S)([234])$/);
+    return v&&(s==='+'||/^[OS]$/.test(v[2]))?v[1]+v[2]+'²³⁴'[v[3]-2]+e:x+e})
+   .replace(/([NPOSC])\+(?=[=≡]|R\d|\((?:C|M|R|O|H)|[-–−]O)/g,'$1⁺').replace(/\^([2-4])([-−+])(?!\d)/g,(m,n,s)=>'²³⁴'[n-2]+(s==='+'?'⁺':'⁻')).replace(/\(M\+(\d)\)\+/g,'(M+$1)⁺').replace(/(?<![A-Za-z])e-(?=[\s,.;)]|$)/g,'e⁻').replace(/δ([-−+])(?!\d)/g,(m,s)=>s==='+'?'δ⁺':'δ⁻')
+   .replace(/–(?=[A-Z(])/g,'–\u2060')
+   .replace(CBB,(m,a,r)=>a+r.replace(/-/g,'–\u2060'));
+  if(chgM.size>4000)chgM.clear();chgM.set(t0,t);return t};
+const FORM=/(?<![\w.])O3(?!\w)|(?<=OAc\))2|(?<![\w.])[1-5][spdf]\d{1,2}(?![\w])|\bsp([23])\b|\bpKa\b|(?<![A-Za-z])(?!\(SN[12])(?:(?:\(?(?:Ar|Cl|Br|Na|Li|Mg|Al|Fe|Os|Hg|Cr|Mn|Zn|Pd|Pt|Cu|Sn|Ce|Ag|Cs|Si|Ti|Ca|Ph|Et|Me|Bu|Ac|R'?|[CHNOSPFIKBD])\d{0,2}\)?\d{0,2}){2,}|(?:H|Br|Cl|O|N|I|F)2)(?![a-z\d])([+]|-(?=[\s,.)이가은는을를의과와]|$))?/g;
+// 음수의 빼기표는 붙임표가 아니라 −
+function rich(el,t){t=chg(t).replace(/(^|[\s(=:~,<>])-(?=\d)/g,'$1−').replace(/(\d\)?) - (?=[\d(])/g,'$1 − ').replace(/(?<![\w,.-])(\d+(?:-\d+)+) ?= ?(?=[+−-]?\d)/g,(m,a)=>a.replace(/-/g,' − ')+' = ').replace(/(−\d+) C(?=[;,.)\s]|$)/g,'$1 °C').replace(/[^\s가-힣]+/g,w=>w.length>24||!/[A-Za-z]/.test(w)?w:w.replace(/([\w)\]])-(?=[\w(\[])/g,'$1-\u2060'));el.textContent='';let at=0;const add=(x,tag)=>{if(x)el.append(tag?Object.assign(document.createElement(tag),{textContent:x}):x)};
   for(const m of t.matchAll(FORM)){add(t.slice(at,m.index));at=m.index+m[0].length;
     if(/^[1-5][spdf]\d/.test(m[0])){add(m[0].slice(0,2));add(m[0].slice(2),'sup');continue}
     if(/^SN[12]/.test(m[0])){add('S');add('N','sub');add(m[0].slice(2));continue}if(m[0]==='pKa'){add('pK');add('a','sub');continue}
@@ -56,11 +76,14 @@ function mech(st){
     for(let k=0;k<n;k++){const o=(k-(n-1)/2)*5;h+=`<path d="M${a+u*s(i)-v*o} ${b+v*s(i)+u*o}L${c-u*s(j)-v*o} ${d-v*s(j)+u*o}" stroke="currentColor" stroke-width="1.5"${dash?' stroke-dasharray="4 4"':''}/>`}}
   for(const[t,x,y]of A){const col=/Br|Cl/.test(t)?'var(--x)':/O/.test(t)&&!/C/.test(t)?'var(--o)':'currentColor';h+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${col}">${t}</text>`}
   // 비공유 전자쌍: 결합이 없는 쪽에 점 두 개씩
-  if(st.lp)A.forEach(([t,x,y],i)=>{let n=LP[t];if(!n)return;const ds=(st.B||[]).filter(b=>b[0]===i||b[1]===i).map(b=>{const q=A[b[0]===i?b[1]:b[0]];return Math.atan2(q[2]-y,q[1]-x)}),L=t.replace(/[⁺⁻]/g,m=>m),ch=[...L],k=ch.findIndex(c=>/[ONFC]/.test(c)||c==='B'),big=/^(EtO₂CCH₂⁻|CH₂⁻|CH⁻|C⁻)$/.test(t)?ch.lastIndexOf('C'):/^(CH₃O⁻|CH₃OH|CH₃CH₂O⁻)$/.test(t)?ch.lastIndexOf('O'):/^(H₃N|⁻NH₂|NH₃)$/.test(t)?ch.indexOf('N'):/^⁻CN$/.test(t)?ch.indexOf('C'):k,ox=(big+.5-ch.length/2)*7.6,
+  const DT=[];if(st.lp)A.forEach(([t,x,y],i)=>{let n=LP[t];if(!n)return;const ds=(st.B||[]).filter(b=>b[0]===i||b[1]===i).map(b=>{const q=A[b[0]===i?b[1]:b[0]];return Math.atan2(q[2]-y,q[1]-x)}),L=t.replace(/[⁺⁻]/g,m=>m),ch=[...L],k=ch.findIndex(c=>/[ONFC]/.test(c)||c==='B'),big=/^(EtO₂CCH₂⁻|CH₂⁻|CH⁻|C⁻)$/.test(t)?ch.lastIndexOf('C'):/^(CH₃O⁻|CH₃OH|CH₃CH₂O⁻)$/.test(t)?ch.lastIndexOf('O'):/^(H₃N|⁻NH₂|NH₃)$/.test(t)?ch.indexOf('N'):/^⁻CN$/.test(t)?ch.indexOf('C'):k,ox=(big+.5-ch.length/2)*7.6,
     side=[[-Math.PI/2,ox,-15],[Math.PI/2,ox,15],[0,ch.length*4.2+8,0],[Math.PI,-ch.length*4.2-8,0]].filter(([a])=>ds.every(d=>Math.abs(Math.atan2(Math.sin(a-d),Math.cos(a-d)))>.8));
-    for(const[a,dx,dy]of side.slice(0,n)){const v=Math.abs(dy)>1;for(const z of[-3,3])h+=`<circle cx="${x+dx+(v?z:0)}" cy="${y+dy+(v?0:z)}" r="1.7" fill="var(--link)"/>`}});
-  for(const[f,t,b,tone='var(--no)']of st.R||[]){const p=at(f),q=at(t),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,c=[(p[0]+q[0])/2-(q[1]-p[1])/L*b,(p[1]+q[1])/2+(q[0]-p[0])/L*b],
-      cut=(z,k)=>{const D=Math.hypot(c[0]-z[0],c[1]-z[1]);return[z[0]+(c[0]-z[0])/D*k,z[1]+(c[1]-z[1])/D*k]},s=cut(p,Array.isArray(f)?4:13),e=cut(q,Array.isArray(t)?6:13),g=Math.atan2(e[1]-c[1],e[0]-c[0]),k=d=>`${e[0]-8*Math.cos(g+d)} ${e[1]-8*Math.sin(g+d)}`;
+    for(const[a,dx,dy]of side.slice(0,n)){const v=Math.abs(dy)>1;DT.push([i,x+dx,y+dy]);for(const z of[-3,3])h+=`<circle cx="${x+dx+(v?z:0)}" cy="${y+dy+(v?0:z)}" r="1.7" fill="var(--link)"/>`}});
+  for(const[f,t,b0,tone='var(--no)']of st.R||[]){const p=at(f),q=at(t),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,mid=b=>[(p[0]+q[0])/2-(q[1]-p[1])/L*b,(p[1]+q[1])/2+(q[0]-p[0])/L*b],
+      // 글자 위를 지나지 않는 휨을 고름(되도록 원래 휨)
+      hit=c=>{const P0=Array.isArray(f)?p:(DT.filter(d=>d[0]===f).sort((a,b)=>Math.hypot(a[1]-c[0],a[2]-c[1])-Math.hypot(b[1]-c[0],b[2]-c[1]))[0]||[0,...p]).slice(-2);let n=0;for(let u=.1;u<.8;u+=.05){const x=(1-u)**2*P0[0]+2*u*(1-u)*c[0]+u*u*q[0],y=(1-u)**2*P0[1]+2*u*(1-u)*c[1]+u*u*q[1];for(const a of A)if(Math.abs(x-a[1])<w(A.indexOf(a))-1&&Math.abs(y-a[2])<9)n+=1;for(const d of DT)if(Math.hypot(d[1]-x,d[2]-y)<5&&d[0]!==f)n+=.5}return n},
+      b=[1,1.35,1.7,-1,-1.35,-1.7].map((k,i)=>[hit(mid(b0*k))*2+i*.9,b0*k]).sort((x,y)=>x[0]-y[0])[0][1],c=mid(b),
+      cut=(z,k)=>{const D=Math.hypot(c[0]-z[0],c[1]-z[1]);return[z[0]+(c[0]-z[0])/D*k,z[1]+(c[1]-z[1])/D*k]},own=Array.isArray(f)?null:DT.filter(d=>d[0]===f).sort((a,b)=>Math.hypot(a[1]-c[0],a[2]-c[1])-Math.hypot(b[1]-c[0],b[2]-c[1]))[0],s=own?cut([own[1],own[2]],6):cut(p,Array.isArray(f)?4:13),e=(()=>{let k=Array.isArray(t)?6:13,z=cut(q,k);while(k<26&&DT.some(d=>Math.hypot(d[1]-z[0],d[2]-z[1])<8))z=cut(q,++k);return z})(),g=Math.atan2(e[1]-c[1],e[0]-c[0]),k=d=>`${e[0]-8*Math.cos(g+d)} ${e[1]-8*Math.sin(g+d)}`;
     h+=`<path d="M${s}Q${c} ${e}" class="arr" fill="none" stroke="${tone}" stroke-width="2"/><path d="M${k(.45)}L${e}L${k(-.45)}" class="arr" fill="none" stroke="${tone}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`}
   const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox',st.lp?'0 -8 320 140':'0 0 320 124');v.setAttribute('role','img');v.setAttribute('aria-label','반응 mechanism 그림: '+st.p.replaceAll('*',''));v.style.cssText='width:100%;max-height:150px';v.innerHTML=h;return v}
 

@@ -35,7 +35,7 @@ q:`2|What is at the top of the hill in an energy diagram?|에너지 그림에서
 1|Breaking a bond does what with energy?|결합을 끊을 때 에너지는 어떻게 될까요?|It needs energy~에너지가 필요함|It releases energy~에너지를 내놓음~결합이 생길 때의 일이에요.|It changes no energy~변화가 없음~손을 떼려면 힘이 들어요.|It makes a catalyst~촉매를 만듦~관계가 없어요.|손을 억지로 떼는 모습을 떠올리세요.|끊을 때는 넣고, 만들 때는 나와요.`,
 es:`Why can a reaction with negative ΔG still be slow?|ΔG가 음수인 반응이 왜 느릴 수도 있을까요?|ΔG가 높이 차이임을 말한다;속도는 활성화 에너지가 정함을 말한다;예시나 촉매를 든다|ΔG는 출발과 도착의 높이 차이일 뿐이에요. 빠르기는 활성화 에너지, 곧 언덕 높이가 정해요. 휘발유는 타는 것이 유리하지만 불꽃이 언덕을 넘겨 줄 때까지 그대로 있어요.`},
 
-{t:['고리와 의자형','고리가 왜 불편한지, 가지 둘은 어디에 있는지 봐요','각무리·비틀림 무리, 고리 크기와 안정성, cis-trans 고리, 이치환 cyclohexane의 축·적도'],pic:'CC1CCCCC1C',goal:'가지가 둘 달린 고리에서 더 안정한 의자형을 고를 수 있어요',life:'설탕과 포도당의 고리도 의자형이에요. 포도당은 큰 가지가 모두 equatorial에 놓일 수 있어 자연에 가장 흔해요.',pre:[10],
+{t:['고리와 의자형','고리가 왜 불편한지, 가지 둘은 어디에 있는지 봐요','각무리·비틀림 무리, 고리 크기와 안정성, cis-trans 고리, 이치환 cyclohexane의 axial·equatorial'],pic:'CC1CCCCC1C',goal:'가지가 둘 달린 고리에서 더 안정한 의자형을 고를 수 있어요',life:'설탕과 포도당의 고리도 의자형이에요. 포도당은 큰 가지가 모두 equatorial에 놓일 수 있어 자연에 가장 흔해요.',pre:[10],
 k:['3원자 고리가 가장 불편, 6원자 고리가 가장 편함','같은 면이면 cis, 다른 면이면 trans','1,2와 1,4는 trans가, 1,3은 cis가 둘 다 equatorial','둘 다 못 놓으면 큰 가지를 equatorial에'],
 c:[{h:'작은 고리는 불편하다',e:'Ring strain',p:'sp3 탄소는 109.5°를 좋아해요. 억지로 좁히면 생기는 불편이 *angle strain*(각무리)이에요. 여기에 비틀림까지 더한 전체 불편을 *ring strain*(고리 무리)이라고 해요.',r:[['cyclopropane','60°, 가장 불편'],['cyclobutane','약 90°, 불편'],['cyclopentane','거의 편함'],['cyclohexane','무리 없음']],
 st:`탄소는 네 손을 109.5°로 벌리고 싶어 해요. 그런데 삼각형 고리는 각이 60°예요.|~C1CC1::cyclopropane
@@ -47,7 +47,7 @@ st:`고리를 쟁반이라고 생각해 보세요. 쟁반에는 윗면과 아랫
 두 가지가 모두 윗면에 있으면 같은 편이에요. 이것이 cis예요.|C[C@H]1CC[C@@H](C)C1::둘 다 같은 면
 하나는 위, 하나는 아래면 trans예요. 고리는 돌아갈 수 없으니 둘은 서로 다른 분자예요.|C[C@H]1CC[C@H](C)C1::서로 다른 면
 쐐기는 위, 점선은 아래라고 읽으면 돼요. 둘 다 쐐기여도, 둘 다 점선이어도 cis예요.`,ask:['하나는 쐐기, 하나는 점선이에요. 이 고리는?','trans','cis','둘 다 아님']},
-{h:'위아래와 축·적도는 다른 말',e:'Up, down, axial, equatorial',p:'의자형의 각 탄소는 위쪽 자리와 아래쪽 자리를 하나씩 가져요. 둘 중 하나가 axial, 나머지가 equatorial이고, 이웃 탄소로 가면 짝이 서로 바뀌어요.',r:[['1번 위','axial'],['2번 위','equatorial'],['3번 위','axial'],['4번 위','equatorial']],
+{h:'위아래와 axial·equatorial은 다른 말',e:'Up, down, axial, equatorial',p:'의자형의 각 탄소는 위쪽 자리와 아래쪽 자리를 하나씩 가져요. 둘 중 하나가 axial, 나머지가 equatorial이고, 이웃 탄소로 가면 짝이 서로 바뀌어요.',r:[['1번 위','axial'],['2번 위','equatorial'],['3번 위','axial'],['4번 위','equatorial']],
 st:`헷갈리기 쉬운 곳이에요. axial이라고 늘 위가 아니에요.|@chair::축은 위로도 아래로도 서요
 axial은 한 칸마다 위, 아래, 위, 아래로 번갈아 서요. 그래서 1번이 위로 섰다면 2번은 아래로 서요.
 1번의 윗자리가 axial이면, 2번의 윗자리는 equatorial이에요. 한 칸 갈 때마다 짝이 바뀌어요.

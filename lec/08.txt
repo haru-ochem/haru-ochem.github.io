@@ -13,7 +13,7 @@ W vicinal|이웃한 탄소에 하나씩|vic이라고도 적어요.|~CC(Br)C(Br)C
 = 물이 붙으면 왜 C=O가 될까 | Tautomerism | after:1
 - 먼저 enol이 생겨요 :: alkyne에 물이 붙으면 이중결합에 OH가 달린 *enol*이 돼요. ene와 ol을 합친 이름이에요. 그런데 enol은 불편해서 바로 모습을 바꿔요. H가 산소에서 탄소로 옮겨 가고 이중결합이 C=O 쪽으로 옮겨요. 바뀐 모습이 *keto* form이에요.
 X CC#C ; H2O, HgSO4 ; CC(O)=C ; enol && CC(O)=C ; 저절로 ; CC(C)=O ; keto
-- tautomer는 공명이 아니에요 :: H의 자리가 다르니 서로 다른 물질이에요. 그래서 ⇌로 적어요. 이런 짝을 *tautomer*라고 해요. 7번의 공명은 전자만 옮기는 것이고, 여기서는 H까지 옮겨요.
+- tautomer는 공명이 아니에요 :: H의 자리가 다르니 서로 다른 물질이에요. 그래서 ⇌로 적어요. 이런 짝을 *tautomer*라고 해요. 7단원의 공명은 전자만 옮기는 것이고, 여기서는 H까지 옮겨요.
 t 견줄 점|tautomer|resonance // 옮기는 것|H와 이중결합|전자만 // 화살표|⇌|↔ // 실제로 바뀌나|예|아니요
 - 시약에 따라 C=O의 자리가 달라요 :: 끝 alkyne에 HgSO4와 산을 쓰면 가운데에 C=O가 생겨 methyl ketone이 돼요. 큰 borane 다음 H2O2를 쓰면 끝에 생겨 aldehyde가 돼요. 큰 borane은 9-BBN이나 Sia2BH예요.
 X CCC#C ; H2O, HgSO4 ; CCC(C)=O && CCC#C ; R2BH; H2O2 ; CCCC=O
@@ -33,7 +33,7 @@ W Lindlar|약하게 만든 Pd 촉매|alkyne을 cis alkene에서 멈추게 해요
 = 탄소 사슬을 늘리는 기술 | Making C–C bonds | after:-1
 - 가장 귀한 반응 :: 지금까지의 반응은 탄소 뼈대를 그대로 두고 옆만 바꿨어요. 이번에는 탄소와 탄소를 새로 이어요. 큰 분자를 만들려면 이것이 꼭 필요해요. 첫 번째 도구가 끝 alkyne이에요.
 X CC#C ; NaNH2 ; CC#[C-] ; acetylide && CC#[C-] ; CH3CH2Br ; CC#CCC ; Br⁻가 떠남
-- 왜 끝 H가 떨어질까 :: 끝 alkyne의 C–H는 pKa가 25예요. 보통 C–H가 50인 것에 견주면 아주 센 산이에요. 탄소가 sp라서 s의 몫이 50%, 남은 전자쌍이 핵 가까이 붙잡혀 편하기 때문이에요. 9번의 O에 해당해요.
+- 왜 끝 H가 떨어질까 :: 끝 alkyne의 C–H는 pKa가 25예요. 보통 C–H가 50인 것에 견주면 아주 센 산이에요. 탄소가 sp라서 s의 몫이 50%, 남은 전자쌍이 핵 가까이 붙잡혀 편하기 때문이에요. 9단원의 O에 해당해요.
 f @bar:alkane C–H,50;alkene C–H,44;alkyne C–H,25|::pKa, 작을수록 센 산
 - 염기는 충분히 세야 :: OH⁻는 짝산이 16이라 25짜리를 못 떼요. *NaNH2*는 짝산이 35라 완전히 떼요. NaH도 돼요. alcohol이나 물이 섞여 있으면 거기부터 떼니 반드시 마른 용매를 써요.
 Q 끝 alkyne을 acetylide로 만드는 염기는? ; NaNH2 ; NaOH ; NaHCO3
@@ -73,7 +73,7 @@ W hν|빛을 뜻하는 기호|빛을 쪼인다는 뜻이에요.|
 t H의 종류|Cl의 상대 속도|Br의 상대 속도 // 1차|1|1 // 2차|3.9|82 // 3차|5.2|1600
 - Cl의 비율 계산하기 :: 자리마다 "H의 수 × 상대 속도"를 구해 견줘요. propane이면 1차 H 6개에 1을 곱해 6, 2차 H 2개에 3.9를 곱해 7.8이에요. 그래서 2-chloropropane이 7.8 ÷ 13.8, 약 57%예요.
 F 자리마다 H를 세요 > 상대 속도를 곱해요 > 모두 더해 전체를 구해요 > 하나씩 나누면 비율이에요
-- 까다로움의 까닭 :: Br이 H를 떼는 걸음은 에너지를 빨아들여요. 17번의 Hammond에 따라 꼭대기가 radical을 많이 닮아요. 그래서 radical이 조금만 편해도 속도 차이가 크게 나요. Cl은 에너지를 내놓아 꼭대기가 radical을 덜 닮아요.
+- 까다로움의 까닭 :: Br이 H를 떼는 걸음은 에너지를 빨아들여요. 17단원의 Hammond에 따라 꼭대기가 radical을 많이 닮아요. 그래서 radical이 조금만 편해도 속도 차이가 크게 나요. Cl은 에너지를 내놓아 꼭대기가 radical을 덜 닮아요.
 - allyl 자리에 Br 붙이기: NBS :: 이중결합 바로 옆 자리의 H는 떼기 쉬워요. *NBS*와 빛을 쓰면 이중결합은 그대로 두고 옆 자리에 Br이 붙어요. radical이 양 끝에 퍼지니 이중결합이 옮겨 간 생성물도 섞일 수 있어요.
 X C1=CCCCC1 ; NBS, hν ; BrC1C=CCCC1 ; 3-bromocyclohexene
 Q 2-methylpropane에 Br2와 빛을 쓰면 주로? ; 2-bromo-2-methylpropane ; 1-bromo-2-methylpropane ; 반반
@@ -118,7 +118,7 @@ W Suzuki–Miyaura reaction|Pd로 고리를 잇는 반응|boronic acid와 halide
 W boronic acid|B(OH)2가 붙은 것|Suzuki 반응의 한쪽 재료예요.|OB(O)c1ccccc1
 ## 27
 = 네 길 가운데 하나 | Choosing among four paths | after:-1
-- 같은 재료, 네 가지 결말 :: halide에 무언가를 넣으면 SN1, SN2, E1, E2 네 가지가 모두 가능해요. 그중 무엇이 주로 일어나는지 고르는 것이 이 주제예요. 볼 것은 셋이에요. 기질이 몇 차인지, 시약이 어떤 성격인지, 온도와 용매예요.
+- 같은 재료, 네 가지 결말 :: halide에 무언가를 넣으면 SN1, SN2, E1, E2 네 가지가 모두 가능해요. 그중 무엇이 주로 일어나는지 고르는 것이 이 단원예요. 볼 것은 셋이에요. 기질이 몇 차인지, 시약이 어떤 성격인지, 온도와 용매예요.
 F 이탈기가 붙은 탄소가 몇 차인지 세요 > 시약이 센 염기인지, 센 친핵체인지 봐요 > 덩치가 큰지 봐요 > 가열했으면 제거 쪽으로 기울어요
 - 시약을 네 무리로 :: 염기로 센 것과 친핵체로 센 것은 달라요. 두 가지를 따로 보면 네 무리로 나뉘어요. 이 표를 눈에 익히면 절반은 끝이에요.
 t 무리|예|주로 하는 일 // 센 친핵체, 약한 염기|I⁻, Br⁻, CN⁻, N3⁻, RS⁻|SN2 // 센 친핵체, 센 염기|OH⁻, CH3O⁻, CH3CH2O⁻|SN2나 E2 // 약한 친핵체, 센 염기|t-BuOK, DBU|E2 // 둘 다 약함|H2O, CH3OH, CH3CO2H|SN1, E1

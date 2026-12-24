@@ -24,6 +24,6 @@ function sheetFeel(sh,onclosed,from){const m=sh.feel={x:0,v:0,raf:0},H=()=>Math.
   return close}
 // 누르는 순간 눌린 표시, 벗어나면 풀림. 실행은 손을 뗄 때(click) 그대로
 {let el=null,id=null;const off=()=>{el?.classList.remove('pr');el=null;id=null};
-addEventListener('pointerdown',e=>{if(el||e.button>0)return;const b=e.target.closest?.('button,.tw,.qt,.read b,.hit,[role=button]');if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;el=b;id=e.pointerId;b.classList.add('pr')},true);
+addEventListener('pointerdown',e=>{if(el||e.button>0)return;const b=e.target.closest?.('button,.qt,.read b,.hit,[role=button]');if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;el=b;id=e.pointerId;b.classList.add('pr')},true);
 addEventListener('pointermove',e=>{if(!el||e.pointerId!==id)return;const r=el.getBoundingClientRect();if(e.clientX<r.left-8||e.clientX>r.right+8||e.clientY<r.top-8||e.clientY>r.bottom+8)off()},true);
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===id)off()},true);addEventListener('blur',off)}

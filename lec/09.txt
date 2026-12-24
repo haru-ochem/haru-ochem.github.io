@@ -87,7 +87,7 @@ W NaH|sodium hydride|O–H의 H를 떼어 alkoxide를 만드는 센 염기예요
 t alcohol|물 없는 산화제(PCC, DMP, Swern)|물 있는 산화제(Jones, KMnO4) // 1차|aldehyde에서 멈춤|carboxylic acid까지 // 2차|ketone|ketone // 3차|안 됨|안 됨
 - 물이 왜 중요할까 :: aldehyde에 물이 붙으면 OH가 둘인 모습이 되어 떼어 낼 H가 다시 생겨요. 그래서 물이 있으면 산까지 가요. 물이 없으면 aldehyde에서 멈춰요.
 X CCCO ; PCC, CH2Cl2 ; CCC=O && CCCO ; CrO3, H3O⁺ ; CCC(=O)O ; Jones
-- 거꾸로 가는 환원 :: C=O를 alcohol로 되돌리는 것은 NaBH4와 LiAlH4예요. NaBH4는 순해서 aldehyde와 ketone만, LiAlH4는 세서 ester와 acid까지 바꿔요. 37번에서 자세히 배워요.
+- 거꾸로 가는 환원 :: C=O를 alcohol로 되돌리는 것은 NaBH4와 LiAlH4예요. NaBH4는 순해서 aldehyde와 ketone만, LiAlH4는 세서 ester와 acid까지 바꿔요. 37단원에서 자세히 배워요.
 Q 2차 alcohol을 Jones 시약으로 산화하면? ; ketone ; aldehyde ; carboxylic acid
 ! 1차는 물이 없으면 aldehyde, 있으면 acid. 2차는 ketone. 3차는 산화되지 않아요.
 W Jones reagent|CrO3와 H2SO4, 물|1차 alcohol을 acid까지 산화해요.|

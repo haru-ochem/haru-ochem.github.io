@@ -37,7 +37,7 @@ const C=[
 {h:'alkene과 alkyne',e:'Alkene and alkyne',p:'탄소 사이 이중결합이 있으면 *alkene*, 삼중결합이 있으면 *alkyne*이에요. 결합이 하나 늘 때마다 수소가 2개씩 줄어요.',m:[['[H]C([H])=C([H])[H]','ethene, C2H4'],['[H]C#C[H]','ethyne, C2H2']]},
 {h:'많이 잡을수록 짧고 세다',e:'Bond length and strength',p:'결합이 많을수록 *bond length*(결합 길이)는 짧아지고 *bond strength*(결합 세기)는 커져요. 다만 pi 결합은 sigma보다 약해서 반응할 때 먼저 끊어져요.',r:[['C–C','약 154 pm'],['C=C','약 134 pm'],['C≡C','약 120 pm']]},
 {h:'돌아가지 않는 결합',e:'Cis and trans',p:'이중결합은 pi 결합 때문에 돌아가지 못해요. 그래서 같은 쪽이면 *cis*, 반대쪽이면 *trans*로 나뉘고, 둘은 서로 다른 분자예요.',m:[['C/C=C\\C','cis-but-2-ene'],['C/C=C/C','trans-but-2-ene']]}],
-[{h:'orbital을 섞는다',e:'Hybridization',p:'*orbital*(orbital)는 전자가 머무는 공간이에요. 탄소의 s orbital과 p orbital이 섞여 똑같은 모양으로 바뀌는 것을 *hybridization*(혼성)이라고 해요. 그래서 methane의 결합 4개가 모두 같아요.',m:[['[H]C([H])([H])[H]','methane, sp3']]},
+[{h:'orbital을 섞는다',e:'Hybridization',p:'*orbital*는 전자가 머무는 공간이에요. 탄소의 s orbital과 p orbital이 섞여 똑같은 모양으로 바뀌는 것을 *hybridization*(혼성)이라고 해요. 그래서 methane의 결합 4개가 모두 같아요.',m:[['[H]C([H])([H])[H]','methane, sp3']]},
 {h:'혼성 빨리 찾기',e:'Steric number',p:'sigma 결합 수와 *lone pair*(비공유 전자쌍) 수를 더한 값이 *steric number*(입체수)예요. pi 결합은 세지 않아요. 단, 옆의 π와 공명하는 전자쌍은 세지 않아요. amide의 질소가 그래요.',r:[['4','sp3'],['3','sp2'],['2','sp']]},
 {h:'혼성이 각도를 정한다',e:'Geometry',p:'전자 묶음은 서로 가장 멀어지려고 해요. 그래서 혼성마다 *geometry*(입체 모양)와 *bond angle*(결합각)이 정해져요.',r:[['sp3, tetrahedral(정사면체)','109.5°'],['sp2, trigonal planar(평면 삼각형)','120°'],['sp, linear(직선)','180°']]},
 {h:'분자에서 찾아보기',e:'Examples',p:'이중결합 탄소는 sp2, 삼중결합 탄소는 sp예요. 섞이지 않고 남은 p orbital이 옆으로 겹쳐 pi 결합을 만들어요.',m:[['[H]C([H])=C([H])[H]','sp2, 120°'],['[H]C#C[H]','sp, 180°']]}],

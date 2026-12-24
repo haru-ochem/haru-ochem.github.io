@@ -7,7 +7,7 @@ function xyOf(s){if(!Object.hasOwn(XY,s))return null;const[a,c,b]=XY[s].split('|
 const flatten=s=>s.replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[–−⁻]/g,'-').replace(/⁺/g,'+');
 const nameOf=t=>{const f=flatten(t);let i=NAMEX[f];if(i==null&&/^[A-Z][a-z]/.test(f))i=NAMEX[f[0].toLowerCase()+f.slice(1)];return i==null?null:XYK[i]};
 const chemMemo=new Map;
-function chemParts(t){t=String(t);if(chemMemo.has(t))return chemMemo.get(t);const out=[];let at=0;const re=/(?<![A-Za-z\d])[([]?[A-Za-z\d][\w,'()[\]=≡#+₀-₉⁺⁻–−-]*/g;let m;
+function chemParts(t){t=chg(t);if(chemMemo.has(t))return chemMemo.get(t);const out=[];let at=0;const re=/(?<![A-Za-z\d])[([]?[A-Za-z\d][\w,'()[\]=≡#+₀-₉⁺⁻–−-]*/g;let m;
   while(m=re.exec(t)){let x=m[0],two=t.slice(m.index).match(/^[\w,'()[\]–−-]+ [\w,'()[\]–−-]+/)?.[0],hit=null;
     for(let y of[two,x]){if(!y)continue;for(let n=0;n<3&&y;n++){const s=nameOf(y);if(s){hit=[y,s];break}const z=y.replace(/[.,'\-–−+=]$|\)$|\]$/,'');if(z===y)break;y=z}if(!hit&&/^[([]/.test(y||'')){const y2=y.slice(1).replace(/[)\]].*$/,'');}if(hit)break}
     if(hit&&m.index>=at){if(m.index>at)out.push([t.slice(at,m.index),null]);out.push(hit);at=m.index+hit[0].length;re.lastIndex=at}}
