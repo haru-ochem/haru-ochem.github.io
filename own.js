@@ -26,9 +26,11 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.ASK=e});
 navigator.storage?.persist?.().catch(()=>{});
 // 설정의 업데이트 단추: 새 파일을 모두 받아 바꿔 끼울 때까지 기다림
 window.UPDATE=async()=>{const sw=navigator.serviceWorker;if(!sw)return true;const r=await sw.getRegistration();if(!r)return true;return new Promise(ok=>{const t=setTimeout(()=>ok(false),60000),done=()=>{clearTimeout(t);ok(true)};sw.addEventListener('controllerchange',done,{once:true});r.update().then(()=>{if(!r.installing&&!r.waiting)done()}).catch(()=>{clearTimeout(t);ok(false)})})};
-// 공유한 주소의 v가 이 폰에 남은 버전보다 새것이면, 옛 화면 대신 새 버전을 받아서 엶. 25초가 지나면 있는 것으로 엶
-{const q=new URLSearchParams(location.search),v=+q.get('v');if(v){q.delete('v');const r=String(q).replace(/%2C/gi,',');history.replaceState(history.state,'',location.pathname+(r&&'?'+r)+location.hash);
-  if(v>window.VER&&navigator.serviceWorker?.controller&&sessionStorage.getItem('ochem-want')!==String(v)){sessionStorage.setItem('ochem-want',v);window.WANT=v;addEventListener('DOMContentLoaded',()=>{const e=document.createElement('div');e.id='want';e.setAttribute('role','status');e.textContent='최신 버전을 받고 있어요';document.body.append(e);const off=()=>{window.WANT=0;e.remove()};setTimeout(off,25000);UPDATE().then(ok=>ok?setTimeout(()=>window.WANT&&location.reload(),300):off())})}}}
+// 링크로 들어온 사람은 늘 최신 버전부터. 주소의 v가 새것이거나(새 공유 주소), v가 없으면 사이트에 물어봄(예전에 보낸 주소). 25초가 지나면 있는 것으로 엶
+{const newer=v=>{if(!(v>window.VER)||window.WANT||history.state?.g||!navigator.serviceWorker?.controller)return;try{if(sessionStorage.getItem('ochem-want')===String(v))return;sessionStorage.setItem('ochem-want',v)}catch{return}
+    window.WANT=v;const e=document.createElement('div');e.id='want';e.setAttribute('role','status');e.textContent='최신 버전을 받고 있어요';document.body.append(e);const off=()=>{window.WANT=0;e.remove()};setTimeout(off,25000);UPDATE().then(ok=>ok?setTimeout(()=>window.WANT&&location.reload(),300):off())},
+  q=new URLSearchParams(location.search),v=+q.get('v'),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(v){q.delete('v');const r=String(q).replace(/%2C/gi,',');history.replaceState(history.state,'',location.pathname+(r&&'?'+r)+location.hash)}
+  addEventListener('DOMContentLoaded',()=>{newer(v);fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{window.LATEST=+d.v;if(!app)newer(+d.v)}).catch(()=>{})})}
 // 새 버전을 받으면, 막 연 참이고 아직 아무것도 누르지 않았을 때만 바로 바꿔 보여 줌
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(window.WANT||!history.state?.g||window.FIRST?.())return location.reload();fresh2=true;window.ONNEW?.()});
   // 쓰는 중에 새 버전이 왔으면, 수업 밖에서 앱을 내려놓았다가 다시 열 때 바꿔 보여 줌

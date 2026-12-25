@@ -42,7 +42,9 @@ const D={json.dumps(D)},KEEP=[N,'ochem-meta',...Object.values(D).map(x=>x[0])];
 const vn=x=>+(/^ochem-v([0-9]+)$/.exec(x)||[])[1]||0,old1=async()=>(await caches.keys()).filter(x=>vn(x)&&x!==N).sort((a,b)=>vn(b)-vn(a))[0];let USE=null;
 const main=async()=>{{if(USE)return USE;const r=await(await caches.open('ochem-meta')).match('/bad'),p=r&&await r.text()===N&&await old1();return USE=p||N}};
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys(),old1()]).then(([k,p])=>Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)&&x!==p).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys(),old1()]).then(async([k,p])=>{{await Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)&&x!==p).map(x=>caches.delete(x)));return[k,p]}}).then(async([,p])=>{{await clients.claim();
+  // 버전 40까지는 켜 둔 화면이 옛것으로 남을 수 있어, 한 번은 여기서 새 버전으로 다시 엶
+  if(p&&vn(p)<41)for(const c of await clients.matchAll({{type:'window'}}))c.navigate(c.url).catch(()=>{{}})}})));
 // 자료는 앱을 연 뒤 뒤에서 조용히 받아 둠. 실패해도 앱은 그대로 쓸 수 있고, 다음에 이어서 받음
 const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n);for(const f of L)if(!await c.match(f))await c.add(new Request(f,{{cache:'reload'}}))}}}};let filling;
 addEventListener('message',e=>{{if(e.data==='bad'){{USE=null;return e.waitUntil(caches.open('ochem-meta').then(c=>c.put('/bad',new Response(N))))}}const K=e.data==='all'?['qb','pp','vb','s3']:e.data==='qb'?['qb']:null;if(K)e.waitUntil(filling=(filling||Promise.resolve()).then(()=>fill(K)).catch(()=>{{}}))}});
