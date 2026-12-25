@@ -1,0 +1,12 @@
+#!/bin/sh
+# 올리기 전 검사 한 번에. 하나라도 어긋나면 멈춤. 쓰기: sh tools/check.sh [full]
+cd "$(dirname "$0")/.." || exit 1
+fail(){ echo "멈춤: $1"; exit 1; }
+for f in *.js qb/*.js vb/*.js; do node --check "$f" || fail "$f"; done
+cat src/*.js | cmp -s - app.js || fail "src와 app.js가 다름"
+grep -rn "uosmk.github.io/ochem" --include=*.js --include=*.html . && fail "옛 주소"
+grep -rnE "(sk-ant-|ghp_|AKIA)[A-Za-z0-9]{8}" --include=*.js --include=*.py --include=*.html . && fail "비밀 키"
+v=$(tr -dc 0-9 < version.json); grep -q "window.VER=$v;" index.html && grep -q "ochem-v$v'" sw.js || fail "버전이 서로 다름"
+OCHEM_APP="$PWD" python3 tools/smoke.py || fail "화면"
+[ "$1" = full ] && { for s in "360 640" "390 844"; do python3 tools/v15/rx.py $s | grep -q "어긋남 \[0" || fail "반응식 $s"; done; python3 tools/v28/flow.py || fail "틀린 것 흐름"; python3 tools/v33/up.py || fail "먼저 배우기"; python3 tools/v15/act.py || fail "손 문제"; python3 tools/v15/site.py || fail "사이트"; }
+echo "모두 통과 (버전 $v)"

@@ -1,5 +1,5 @@
 # 틀린 것이 많이 쌓였을 때 며칠 만에, 빠짐없이 도는지 흉내 내기
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));sys.argv=['x']
 from h8 import *
 async def main():
   async with async_playwright() as p:

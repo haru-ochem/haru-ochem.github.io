@@ -1,5 +1,5 @@
 # 틀린 것 모음 흐름: 틀림 → 내일 → 맞히면 3일 뒤 → 또 맞히면 빠짐
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));sys.argv=['x']
 from h8 import *
 async def main():
   async with async_playwright() as p:

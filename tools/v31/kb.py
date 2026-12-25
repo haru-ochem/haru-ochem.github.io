@@ -1,5 +1,5 @@
 # 자판이 올라와도 그림이 제자리에 있고 입력칸이 자판 위에 보이는지. 자판은 보이는 높이를 줄여 흉내 냄
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));sys.argv=['x']
 from h8 import *
 from PIL import Image
 FAKE="(()=>{const v=new EventTarget;v.height=innerHeight;v.offsetTop=0;v.scale=1;Object.defineProperty(window,'visualViewport',{value:v,configurable:true});window.__kb=(h,o=0)=>{v.height=innerHeight-h;v.offsetTop=o;v.dispatchEvent(new Event('resize'))}})()"

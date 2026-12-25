@@ -1,5 +1,5 @@
 # 이름과 구조 자료 검사: 그림판에 들어가는지, 맞는 답이 맞다고 나오는지, 다른 분자의 이름은 틀렸다고 나오는지
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');ONLY=len(sys.argv)>1;sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));ONLY=len(sys.argv)>1;sys.argv=['x']
 from h8 import *
 async def main():
   async with async_playwright() as p:

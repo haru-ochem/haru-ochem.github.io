@@ -1,5 +1,5 @@
 # 모든 표의 모든 칸을 앞뒤로 물어 보고 화면이 넘치거나 답이 둘인 곳을 찾음
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');W,H=int(sys.argv[1]),int(sys.argv[2]);sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));W,H=int(sys.argv[1]),int(sys.argv[2]);sys.argv=['x']
 from h8 import *
 async def main():
   async with async_playwright() as p:

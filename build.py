@@ -1,12 +1,15 @@
 # 앱 원본 폴더에서 사이트를 만듦: python3 build.py <원본 폴더> <글꼴.woff2> <seed.json> <버전>
 import sys,re,json,shutil,os,hashlib
 src,font,seed,v=sys.argv[1:5];o=os.path.dirname(os.path.abspath(__file__))+'/'
+# 화면 코드는 src/*.js를 이름 차례로 이어 붙여 app.js로 만듦
+P=sorted(x for x in os.listdir(src+'/src') if x.endswith('.js'));open(src+'/app.js','w').write(''.join(open(src+'/src/'+x).read() for x in P))
+if os.path.abspath(src)+'/'!=o: shutil.rmtree(o+'src',ignore_errors=True);shutil.copytree(src+'/src',o+'src')
 H=open(src+'/index.html').read()
 H=re.sub(r'<meta name="claude:search"[^>]*>\n?','',H)
 H=re.sub(r'<link rel="stylesheet" href="https://cdn[^>]*>','<meta name="robots" content="noindex"><meta name="description" content="유기화학을 처음부터, 하루 20분씩 배우는 앱">\n<meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbfcfe"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#16181d">\n<meta property="og:title" content="유기화학"><meta property="og:description" content="유기화학을 처음부터, 하루 20분씩 배우는 앱"><meta property="og:image" content="https://haru-ochem.github.io/icon-512.png"><meta property="og:url" content="https://haru-ochem.github.io/">\n<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">',H)
 H=H.replace('<style>','<style>\n@font-face{font-family:"Pretendard Variable";src:url(font.woff2) format("woff2");font-weight:45 920;font-display:swap}\nbody{overscroll-behavior:none;user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-webkit-user-select:text}#app{padding-bottom:env(safe-area-inset-bottom)}',1)
 H=H.replace('initial-scale=1"','initial-scale=1,viewport-fit=cover"',1)
-js=re.findall(r'<script src="([^"]+)"></script>',H)
+js=re.findall(r'<script src="([^"]+)"></script>',H)+['xy.js'] # xy.js는 첫 화면 뒤에 app.js가 불러옴
 H=H.replace('<script src="smiles','<script src="own.js"></script><script src="smiles',1)
 open(o+'index.html','w').write(H)
 for f in js: shutil.copy(src+'/'+f,o+f)

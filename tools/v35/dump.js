@@ -1,0 +1,2 @@
+const{Q:L}=require('/tmp/ld2.js');const out=[];L.forEach((A,t)=>A.forEach(o=>{if(o.t!=='choice'||!o.o||o.o.length<3||typeof o.o[0]==='string'||o.m)return;const l=o.o.map(x=>String(x[0]).length),w=l.filter((_,i)=>i!==o.a),m=Math.max(...w);if(l[o.a]>m*1.2&&l[o.a]-m>7)out.push([o.id,m,o.o[o.a][0],o.o.filter((_,i)=>i!==o.a).map(x=>x[0]).join(' / ')])}));
+require('fs').writeFileSync('long.txt',out.map(x=>x.join('|')).join('\n'));console.log(out.length)

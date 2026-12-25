@@ -1,5 +1,5 @@
 # 펼친 묶음이 구분되는지 밝은 화면과 어두운 화면으로 봄
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));sys.argv=['x']
 from h8 import *
 from PIL import Image
 import io

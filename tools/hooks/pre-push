@@ -1,0 +1,3 @@
+#!/bin/sh
+# 검사를 통과해야만 올라감. 켜기: git config core.hooksPath tools/hooks
+sh tools/check.sh

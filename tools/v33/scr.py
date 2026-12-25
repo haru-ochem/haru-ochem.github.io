@@ -1,5 +1,5 @@
 # 버전 33 새 화면: 먼저 배우기, 덩어리 섞어 풀기, 종이, 틀린 것 고르기. 쓰기: scr.py W H
-import sys;A=sys.argv[:];sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');sys.argv=['x']
+import sys;A=sys.argv[:];sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));sys.argv=['x']
 from h8 import *
 from PIL import Image
 import io

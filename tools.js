@@ -65,7 +65,7 @@ function sketch(box,st,onchange,locked){const{DX,DY,NX,NY}=GRID(),pt=(i,j)=>[26+
 // ───────── 화살표 그리기 판: 전자가 있는 곳에서 끌어 전자가 갈 곳에 놓음(톡, 톡 눌러도 됨) ─────────
 const isB=Array.isArray,eqP=(a,b)=>isB(a)===isB(b)&&(isB(a)?a[0]===b[0]&&a[1]===b[1]||a[0]===b[1]&&a[1]===b[0]:a===b),eqR=(r,m)=>eqP(r[0],m[0])&&eqP(r[1],m[1]);
 // 글자에 남아 있는 비공유 전자쌍의 수
-const LP={'HO⁻':3,'H₂O':2,'O':2,'OH':2,'HO':2,'O⁻':3,'⁺OH₂':1,'⁺OH':1,'OH⁺':1,'Br':3,'Br⁻':4,'⁻Br':4,'⁺Br':2,'Cl':3,'F':3,'⁻NH₂':2,'NH₃':1,'H₃N':1,'C⁻':1,'CH⁻':1,'CH₂⁻':1,'EtO₂CCH₂⁻':1,'CH₃OH':2,'OCH₃':2,'OEt':2,'CH₃O⁻':3,'CH₃CH₂O⁻':3,'⁻CN':1,'Nu⁻':1};
+const LP={'HO⁻':3,'H₂O':2,'O':2,'OH':2,'HO':2,'O⁻':3,'⁺OH₂':1,'⁺OH':1,'OH⁺':1,'Br':3,'Br⁻':4,'⁻Br':4,'⁺Br':2,'Cl':3,'F':3,'⁻NH₂':2,'NH₃':1,'H₃N':1,'C⁻':1,'CH⁻':1,'CH₂⁻':1,'EtO₂CCH₂⁻':1,'CH₃OH':2,'OCH₃':2,'OEt':2,'CH₃O⁻':3,'CH₃CH₂O⁻':3,'⁻CN':1,'Nu⁻':1,'H₂N':1,'H₂N⁻':2,'CH₃NH':1,'R₂N':1,'H₂NR':1,'CH₃NH₂':1,'N⁻':2,'N':1,'I⁻':4,'I':3,'CH₃O':2,'O⁺':1,'OX':2,'CH₃COCH₂⁻':1,'…CH⁻CN':1};
 const namP=(st,p)=>isB(p)?`${st.A[p[0]][0]}–${st.A[p[1]][0]} 결합`:st.A[p][0];
 // 도는 방향만 다른 정답(Diels–Alder)도 맞음
 function judgeArrows(st,mine){const sets=[st.R,...(st.alt||[])].map(need=>({need,n:need.filter(r=>mine.some(m=>eqR(r,m))).length})).sort((a,b)=>b.n-a.n),{need,n}=sets[0],ok=mine.map(m=>need.some(r=>eqR(r,m))),extra=ok.filter(x=>!x).length,s=Math.max(0,n-extra)/need.length;let m='';

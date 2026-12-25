@@ -1,7 +1,7 @@
 # 만든 사이트를 진짜처럼 열어 저장(두 벌), 두 창, 오프라인, CSP, 새 버전 바꿔 끼우기를 시험
 import asyncio,http.server,threading,json,sys,os,re
 from playwright.async_api import async_playwright
-R='/home/claude/haru-ochem.github.io';NEW={'on':0};XX=';for(const[k,g,w]of[["G",()=>G,x=>G=x],["S",()=>S,x=>S=x],["V",()=>V,x=>V=x]])Object.defineProperty(window,k,{get:g,set:w,configurable:true});Object.assign(window,{render,save,getQb});'
+R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));NEW={'on':0};XX=';for(const[k,g,w]of[["G",()=>G,x=>G=x],["S",()=>S,x=>S=x],["V",()=>V,x=>V=x]])Object.defineProperty(window,k,{get:g,set:w,configurable:true});Object.assign(window,{render,save,getQb});'
 class Q(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=R,**k)
     def log_message(s,*a):pass

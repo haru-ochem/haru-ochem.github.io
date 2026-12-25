@@ -1,5 +1,5 @@
 # 출처가 모든 문제와 변형에 바르게 나오는지, 장별 연습과 이름 쓰기 먼저 순서
-import sys;sys.path.insert(0,'/home/claude/haru-ochem.github.io/tools/v15');W,H=int(sys.argv[1]),int(sys.argv[2]);sys.argv=['x']
+import sys;sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../v15'));W,H=int(sys.argv[1]),int(sys.argv[2]);sys.argv=['x']
 from h8 import *
 from PIL import Image
 async def main():

@@ -1,0 +1,309 @@
+03-B5-21a|Constitutional
+05-26|In two different 2p orbitals, spins alike
+05-13|One s and three p mix into four equal sp3
+07-07|Lower in energy than any one contributor
+07-B2-9|A benzyl cation with + on CH2 or on the ring
+07-60|One Cl lone pair spreads into the C=C π
+07-49|Only delocalized lone pairs resonate
+08-B1-56c|A benzene ring, a C=O
+09-34|CH3SO3- spreads -1 over three oxygens
+09-B2-15|It goes almost fully right
+09-B10-42|RCO2⁻ spreads charge over two O
+09-103|From an ether oxygen lone pair to the empty 2p orbital of boron
+P09-18|CH3Li (pKaH 50) in dry diethyl ether
+P09-23|Ring strain and weak resonance destabilize it
+11-05|Torsional strain from eclipsed C–H bonds
+12-04|CH2 has two H; an sp2 C has three groups
+12-11|No, R/S and (+)/(-) are not related
+12-21|Higher atomic number ranks higher
+12-B7-11c|–CH=CH2, since it counts C, C, H
+12-B1-31|One wedge, one dash
+12-B5-41|Swap group 4 with the dash, read, and reverse
+P12-21|Both are fast at 25 °C, so no isolation
+13-101|The π bond of ethylene is the nucleophile; H of HBr the electrophile
+13-46|Oxygen has two lone pairs
+13-B6-26|C=C takes H⁺, giving a 3° cation
+13-B7-33|Forming an equal or better cation
+14-05|Bulky groups block backside attack
+14-07|Strong sp2 C–X and a blocked back side
+14-51|Cl- (bare and more basic in DMSO)
+14-B11-59|The priorities changed on inversion
+14-B11-48|Br⁻ replaces Br⁻ again and again
+14-67|C–Br cleavage to t-Bu+ and Br-
+14-B11-66|A flat cation is hit on both faces
+14-B11-34|C and N both have pairs
+14-82|SN2 is one step with no carbocation
+15-50|Its most stable chair has an axial Cl
+15-B11-18|The higher-priority groups share a side
+15-B11-51|Keeping the phenyls apart is easier
+15-B11-69|The ring holds C–D and C–Br eclipsed
+15-B11-27c|Both form one cation
+16-06|Protonation of C=C to give the cation
+16-26|No; a stable 3° cation forms at once
+16-43|The bridged ion has no free C+ center
+16-50|F2 explodes; I2 addition is unfavorable
+16-B8-43|1-Methylcyclohexene (3° cation)
+16-B8-47|Oxygen shares its charge
+16-B8-67|The next Br bridges the cation
+17-17|Thermodynamics: Keq; kinetics: rate
+17-58|Higher in energy than the reactants
+17-64|Endergonic step: late TS resembles the cation
+17-86|Transition states can be trapped when cold
+18-17|Total strain is only about 26 kJ/mol
+18-23|Axial and equatorial positions all trade places
+18-32|tert-Butyl, −C(CH3)3
+18-34|The longer C–Br bond keeps Br farther
+18-B4-20|It has no axial ring bonds
+18-B4-39|Both CH3 groups can be pseudo-equatorial
+18-B4-52|A ring cannot bridge two trans axial bonds
+18-69|All five ring groups are equatorial
+18-65|trans-Fused rings are more stable
+18-103|A boat locked by a CH2 bridge across C1 and C4
+18-90|i-Pr can turn its H over the ring
+19-17|Enantiomers boil and dissolve alike
+19-38|Yes; meso is 0°, so (+) remains
+19-41|≥2 chirality centers plus a mirror plane
+19-53|A mirror plane swaps top and bottom
+19-49|Recrystallization or chromatography
+19-60|Forms diastereomeric salts to separate
+19-45|No; it has no chirality centers
+19-B5-38|−x, and unknown
+19-64|An achiral carbon one step from being chiral
+19-84|Racemization through a flat enolate
+20-13|Not always; CIP ranks decide
+20-20|Two groups on each C=C end
+20-111|A benzene ring, with an IHD of 4
+20-48|Severe clash of two cis tert-butyl groups
+20-B7-15a|2-Methylpropene
+20-92|sp2 and flat; E/Z by CIP; stabler gives less heat
+20-B7-49|Two tert-butyl groups clash far more
+P20-21|Endergonic; late TS; reverse 60 kJ/mol
+20-B7-50|Six carbons cannot span a trans C=C
+20-B7-52|A larger ring spans it more easily
+21-B8-51d|CH3 and OH end up trans by syn add
+21-B8-33|A ring and a cation
+21-84|Two diastereomeric racemic alcohols
+22-15|NMO renews the toxic, costly OsO4
+22-31|trans-1,1-Dichloro-2,3-dimethylcyclopropane
+22-68|Almost nothing; it is very slow
+22-B8-66|A ring holding both O atoms forms
+22-B18-11|O adds in one step, shape kept
+22-B14-63|Two CHO groups, cis
+22-B9-12b|Lindlar; O3; Zn
+23-16|C=O is much stronger than C=C
+24-29|1. NaNH2; 2. CH3CH2Br; 3. H2, Lindlar
+24-52|It takes the O–H proton instead
+24-70|It adds carbons and turns into many groups
+25-13|F2 explodes; I• attack is too uphill
+25-32|Its three-electron TS is very high
+25-B10-34|The flat radical has two faces
+P25-21|Allylic radical CH2=CH–CH•CH3
+P25-15|The trans vinyl anion has less crowding
+25-N10-901|Sea life such as algae
+26-65|3° halides are hindered and eliminate
+26-73|It stays as the by-product R–Cu
+26-71|Boronic acids tolerate water and many groups
+26-86|Identical; both are (S)
+27-05|S is polarizable; CH3SH is acidic
+27-09|H⁻ is tiny, so it only takes H⁺
+27-08|A weak base, bare in DMF
+27-23|Strong sp2 C–X bond, blocked back side
+27-34|Only the allylic one, by SN2
+27-53|SN2 is blocked; the solvent helps the cation
+27-B11-13a|SN1: stable cation, acidic
+27-B11-13b|SN2: good nucleophile, aprotic
+27-B11-30|SN1, E1
+27-90|Back side and C=C blocked
+27-87|One alkene, set by anti H and Br
+28-02|(1) Did the skeleton change? (2) Which groups changed?
+28-16|It alone puts a leaving group on alkanes
+28-91|A trans alkene gives a racemic diol
+P28-04|4-Bromotoluene + PhB(OH)2 + Pd, base
+29-09|Electron shift through σ bonds
+29-26|Swapping one Cl for H breaks symmetry
+29-32|The C–Br and C–Cl dipoles differ
+29-42|Pentane has more surface contact
+29-B2-53|In trans, the two dipoles cancel
+29-62|Carboxylic acids pair up as dimers
+29-63|Ethanol > Dimethyl ether > Propane
+29-72|Br has more electrons to polarize
+29-92|Two tails favor a flat bilayer
+29-87|Ca2+ and Mg2+ form insoluble soap salts
+30-33|The bridged ring keeps the cis geometry
+30-21|Racemic (2R,3R) and (2S,3S) mixture
+P30-02|Neutral C=O structure with full octets
+P30-18|The –OH proton destroys PhMgBr first
+31-12|They wrap the cation, freeing the anion
+31-B11-31|It attacks the next C from behind
+31-B18-68|H⁻ adds; O⁻ expels Br⁻
+31-63|Only trans lets O⁻ attack from the back
+31-88|Protect OH as OTMS, then use TBAF
+32-11|Gives a stabilized allylic cation
+32-B14-28|From the 3° allylic cation
+32-71|Forms S–S links between chains
+32-B14-21|A retro Diels–Alder
+32-B14-34|Its CH3 is in the way in s-cis
+32-B14-36|1,4 versus 1,3 placement
+32-B14-38|Larger rings twist the diene
+32-B14-39|The CHO group withdraws electrons
+33-10|It bends into a tub shape
+33-51|Ring current deshields outer H
+33-43|Both of its rings become aromatic
+33-B16-60|The C=C passes CN's pull to the ring
+33-B16-37|It attacks as an electrophile
+33-72|Two peaks near 700 and 750
+33-69|Its lone pair is outside the 6π
+33-B16-42|At the tert-butyl carbon
+33-B16-65|OH directs mostly para
+33-85|Two 6π Cp- rings give Fe 18 electrons
+34-23|Breaking C–C next to C=O into R–C≡O+
+34-27|Two C=O bands, 1810 and 1760
+34-29|Strong H-bonded dimers weaken O–H
+34-50|Exact mass gives the exact formula
+34-66|Ring strain raises its C=O band
+34-B12-28|Yes, their bonds are alike
+34-B12-29|No, they are different compounds
+34-B12-31b|C–H at 2720 cm⁻¹
+34-B12-7a|C=O of a ketone
+34-B12-8a|The broad O–H near 3500 cm⁻¹
+34-B12-8c|The acid's O–H is far broader
+34-B13-71|An ester plus a C=C
+34-B13-32|¹H spans about 10 ppm, ¹³C about 220
+34-91|Chemical shifts of CH2 and CH3
+35-41|When neighbors have different J values
+35-B14-65|N extends the conjugation
+P35-22|CH2=CH–OH⁺•, by McLafferty
+P35-12|The ring N, since both N share charge
+35-N12-911|Its flight time
+36-B15-29|Cyclopropenyl cation
+36-B16-44|Internal SNAr on the ring
+36-62|H2 over Pd/C at low pressure
+36-B16-58b|The Friedel–Crafts step
+36-79|A 14C label giving 50:50 products
+36-92|1) SO3/H2SO4; 2) Br2; 3) H3O+, heat
+37-11|Mg metal in dry ether or THF
+37-B16-75|NO2 shares the − charge
+37-B17-5|NO2 stabilizes the alkoxide
+41-89|It leaves as very stable DCU
+41-V60-C11|Phenoxide is a better leaving group
+42-01|RCOOH ends as unreactive RCOO⁻
+42-09|(R)-2-butanol, retention at carbon
+42-32|Low ring strain allows an equilibrium
+42-50|1) EtNH2, DCC; 2) LiAlH4
+42-43|The N lone pair resonates into C=O
+42-B21-40|Acyl substitution
+42-B21-41|A carboxylate resists hydride
+P42-19|KMnO4 keeps C7; NaCN adds one C
+P42-14|A cyclic anhydride (succinic anhydride)
+43-B22-18|A bridgehead C=C is strained
+43-B22-29|Forming a benzene ring
+43-B22-30|An enediol
+43-B22-24|The acid bromide hands Br to the acid
+43-B22-19|Perpendicular to that plane
+43-B22-33|It is a strong base
+43-B22-62|Internal SN2 of an enolate
+43-B25-69c|Tautomerization
+43-94|Conjugated enol with H-bonds
+43-95|No acidic OH, and a mild base works
+44-12|Mostly unreacted acetone (~98%)
+44-B23-43|An O⁻ on the β carbon
+44-B23-49c|A benzene ring with two aldehydes
+44-77|Cut C=C; =O on beta-C, H2 on alpha-C
+45-06|Ethyl 2-methylpropanoate
+45-12|Only esters carry an –OR leaving group
+45-19|Ethyl benzoate (PhCOOEt)
+45-50|A hard enolate also adds 1,2
+45-41|Diethyl malonate enolate
+45-44|Enolate of the acceptor
+45-B23-58b|Only one ester has α H
+45-B23-60|The first has no α H between
+45-97|They are neutral, soft nucleophiles
+45-94|Loss of CO2 drives the reaction
+46-20|Its lone pair spreads into the ring
+46-44|N-Methylbenzylamine (2° amine)
+46-B24-38|Imine formation, then an aldol step
+46-B24-52|para NO2 takes the pair
+46-94|Acid makes PhNH3+, a meta-director
+46-84|Acid adds H+ at C2 of pyrrole
+P46-05|PhCHO and acetone
+P46-35|1. Pyrrolidine; 2. MVK; 3. H3O+
+46-N24-901|It becomes an ammonium salt
+46-N24-911|To stop after one Br adds
+47-N25-924|All large groups equatorial
+47-B25-8a|Move every chirality-center OH across
+48-N25-930|Ac2O, pyridine
+48-N25-944|A hemiacetal
+48-B25-49d|An acetal carbon with two OR groups
+48-B25-25a|It opens that ring and makes an alcohol
+48-N25-949|Their C2 becomes a flat C=O
+48-N25-959|So that only one OH can react
+49-N26-929|Folding goes; sequence stays
+49-B26-2|Sulfur outranks COOH, so priorities change
+49-B26-51|It shares its charge
+49-N26-908|It is an amide, not an acid
+49-N26-932|A greasy patch now seeks another
+49-B26-7|Use a chiral H2 catalyst
+49-B26-53|The C–N bond rotates slowly when cool
+50-N26-944|To activate the COOH
+50-N26-948|They form a salt
+50-B26-47|Moving a group between molecules
+51-N27-901|By solubility in nonpolar solvents
+51-N27-907|A fatty acid salt
+51-N27-922|Four fused rings, 6-6-6-5
+51-N27-912|The center is nonpolar
+51-N27-916|It acetylates the COX enzyme
+51-B27-20e|Glycerol and three long alcohols
+51-B27-21a|CH3OH with acid
+51-N27-906|Trans chains pack more tightly
+51-B27-15|H⁺ adds, then a C=C attacks the cation
+51-B27-16|A carbocation moves a C–C bond
+52-N28-923|Acyl substitution
+52-B28-11|Three rings share the cation's charge
+52-N28-929|It offers a 3′ end to extend
+52-N28-911|The strands can be opened without damage
+52-B28-16|NH3 adds; base leaves
+52-B28-24|It spans two codons, so is not read
+53-N29-909|Losing CO2 drives the step
+53-N29-922|β-Oxidation
+53-B29-32|Large molecules are cut into small ones
+53-B29-7|When ADP takes a phosphate
+53-B29-44|Some steps are too downhill to reverse
+54-N30-925|A strong C=O forms
+54-N30-919|Signs match at one end only
+54-N30-921|Both bonds form at once
+55-N31-907|All side groups are on one side
+55-N31-914|Any two ends can join any time
+55-N31-910|The chain end takes a chain H
+55-N31-918|Flat chains tied by H-bonds
+55-B31-19|It links different chains
+55-B31-32|A thermoset, linked in three directions
+37-B18-30|It takes an O lone pair
+37-B18-9|I⁻ and Br⁻ attack far better
+37-90|Add BuMgBr (from 1-bromobutane) to PhCHO; H3O+
+38-36|Chloral (CCl3CHO)
+38-B19-6|NO2 makes the C=O more δ+
+38-106|The chiral enzyme offers one face of C=O to H⁻
+39-17|Low pH ties up the amine; high pH keeps OH
+39-26|A protonated imine with a lysine -NH2 residue
+39-B24-44|Michael; acyl transfer
+39-B4-61|Both axial on the same face
+39-75|H > 3° > 2° ≈ phenyl > 1° > methyl
+39-80|A hydride ion (H:-) from the OH- adduct
+P39-03|4-Methoxyphenyl acetate (the aryl migrates)
+40-11|Acid is -oic acid, ketone is oxo-
+40-B20-42|The first CO2⁻ is now farther away
+40-B20-6|The OH pulls electrons by σ bonds
+40-B20-3|Dilute NaOH
+40-B20-10a|Mg; CO2; H3O⁺
+41-29|Cl withdraws and hardly donates back
+41-23|It repels Nu⁻, and O²⁻ cannot leave
+41-32|H+ on C=O oxygen makes the carbon more δ+
+41-33|RCOO⁻ is a much better leaving group
+41-B18-71a|Acyl substitution
+41-B21-30|Acetyl azide, with a more δ+ C
+41-B21-75|RCO2⁻ attacks CH3; N2 leaves
+41-B23-40|Hydrolysis, then closing
+41-B21-11|It takes up the HCl
+33-72|Two peaks, 700 and 750 cm-1
+34-27|C=O at 1810 and 1760 cm-1
+36-92|1) SO3/H2SO4; 2) Br2/FeBr3; 3) H3O+, Δ
