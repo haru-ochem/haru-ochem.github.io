@@ -1,6 +1,6 @@
 'use strict';
 // ───────── 물질 이름과 식 → 구조 그림. 자료는 db.js ─────────
-// xy.js의 한 줄 → 원자와 결합. 원자 글자 뒤 숫자는 수소, +/-는 전하
+// xy.js의 단일결합 → 원자와 결합. 원자 글자 뒤 숫자는 수소, +/-는 전하
 function xyOf(s){if(!Object.hasOwn(XY,s))return null;const[a,c,b]=XY[s].split('|'),n=c.split(',').map(Number);
   return{P:a.split(' ').map((t,k)=>{const m=t.match(/^([A-Z][a-z]?|\*)(\d*)([+-]?)/);return{e:m[1],h:+m[2]||0,c:m[3]==='+'?1:m[3]==='-'?-1:0,x:n[2*k],y:n[2*k+1],nb:[]}}),B:b?b.split(' ').map(t=>{const m=t.match(/^(\d+)(.)(\d+)$/);return[+m[1],+m[3],m[2]]}):[]}}
 // 글에서 물질을 찾음. [글자, 구조 또는 null]…

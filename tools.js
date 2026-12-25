@@ -9,8 +9,12 @@ function same(x,y){x=ringy(x);y=ringy(y);const n=x.e.length;if(n!==y.e.length||x
   const go=i=>{if(i===n)return true;for(let j=0;j<n;j++)if(!used[j]&&sig(x,A,i)===sig(y,B,j)&&map.every((k,l)=>A[i][l]===B[j][k])){used[j]=true;map.push(j);if(go(i+1))return true;map.pop();used[j]=false}return false};return go(0)}
 // 이어진 조각마다 따로 나눔(생성물이 둘인 문제)
 function parts(g){const C=g.e.map((_,i)=>i);let ch=1;while(ch){ch=0;for(const[a,b]of g.b){const m=Math.min(C[a],C[b]);if(C[a]!==m||C[b]!==m){C[a]=C[b]=m;ch=1}}}return[...new Set(C)].map(k=>{const I=C.flatMap((c,i)=>c===k?[i]:[]),at=new Map(I.map((v,i)=>[v,i]));return{e:I.map(i=>g.e[i]),c:I.map(i=>g.c?.[i]||0),b:g.b.filter(x=>at.has(x[0])).map(([a,b,o])=>[at.get(a),at.get(b),o])}})}
+// 영어 이름 뒤에 붙는 말. butane은 '이에요', acid는 '예요'
+const nmE=n=>/(acid|ide|ate|ether|ose|er|a|y)$/.test(n)?'예요':'이에요';
+// 그린 분자의 이름 찾기
+const nmFind=g=>{const k=[...g.e].sort().join('');for(const D of NMD)for(const x of D[7])if(!/[\/\\]/.test(x[0])){const y=molG(x[0]);if([...y.e].sort().join('')===k&&same(g,y))return x}};
 function judge(g,target,q={}){const KO={C:'탄소',N:'질소',O:'산소',Br:'bromine',Cl:'염소',F:'fluorine',I:'iodine',S:'황',B:'붕소',P:'인'},t=molG(target),n=g.e.length;if(!n)return{s:0,m:'아직 그린 것이 없어요.'};
-  const deg=g.e.map((_,i)=>g.b.reduce((s,[a,b,o])=>s+(a===i||b===i?o:0),0)),mx=i=>VALQ(g.e[i],g.c?.[i],deg[i]),over=deg.findIndex((d,i)=>d>mx(i));if(over>=0)return{s:0,m:`${KO[g.e[over]]} 하나에 선이 ${deg[over]}개예요. ${KO[g.e[over]]}의 손은 ${mx(over)}개뿐이에요.${g.e[over]==='N'&&!g.c?.[over]?' +를 가진 N이면 전하를 붙이세요.':''}`,at:over};
+  const deg=g.e.map((_,i)=>g.b.reduce((s,[a,b,o])=>s+(a===i||b===i?o:0),0)),mx=i=>VALQ(g.e[i],g.c?.[i],deg[i]),over=deg.findIndex((d,i)=>d>mx(i));if(over>=0)return{s:0,m:`${KO[g.e[over]]} 하나에 선이 ${deg[over]}개예요. ${KO[g.e[over]]}의 결합은 ${mx(over)}개뿐이에요.${g.e[over]==='N'&&!g.c?.[over]?' +를 가진 N이면 전하를 붙이세요.':''}`,at:over};
   const GP=parts(g),TP=parts(t);if(TP.length===1&&GP.length>1)return{s:0,m:'그림이 두 조각으로 나뉘어 있어요. 한 분자는 모두 이어져야 해요.'};
   if(TP.length>1){const L=[...TP];let hit=0;for(const x of GP){const i=L.findIndex(y=>same(x,y));if(i>=0){L.splice(i,1);hit++}}if(hit===TP.length&&GP.length===TP.length)return{s:1,m:'정확해요. 두 생성물이 모두 맞아요.'};if(hit)return{s:.5,m:GP.length<TP.length?'그린 하나는 맞았어요. 생성물이 하나 더 있어요.':'하나는 맞았어요. 나머지 하나를 다시 보세요.'};if(GP.length<TP.length&&!(q.start&&same(g,molG(q.start))))return{s:0,m:'생성물은 둘이에요. 끊어진 두 조각을 따로 그려 보세요.'}}
   if(same(g,t))return{s:1,m:'정확해요. 이어진 순서까지 모두 같아요.'};
@@ -19,7 +23,7 @@ function judge(g,target,q={}){const KO={C:'탄소',N:'질소',O:'산소',Br:'bro
   for(const k of['C','O','N','Br','Cl','S','I','F','B','P']){const a=g.e.filter(x=>x===k).length,b=t.e.filter(x=>x===k).length;if(a!==b)return{s:0,m:`${KO[k]} 수가 달라요. ${b}개여야 하는데 ${a}개를 그렸어요.`}}
   const H=x=>x.e.reduce((s,e,i)=>{const u=x.b.reduce((z,[a,b,o])=>z+(a===i||b===i?o:0),0);return s+VALQ(e,x.c?.[i],u)-u},0);if(H(g)!==H(t))return{s:0,m:'원자 수는 맞지만 이중결합, 삼중결합이나 고리의 수가 달라요.'};
   if((g.c||[]).some(Boolean)||t.c.some(Boolean)){const N0={...g,c:null},T0={...t,c:null};if(same(N0,T0))return{s:.5,m:'이어진 순서는 맞아요. 전하의 자리를 다시 보세요. 전하 단추를 고르고 원자를 누르면 +, −가 바뀌어요.'}}
-  const iso=M.find(m=>!/c/.test(m[0].replace(/Cl/g,''))&&same(g,molG(m[0])));return{s:.5,m:`분자식은 같지만 이어진 순서가 달라요.${iso?` 그린 것은 ${iso[1]}예요.`:''} 구조 이성질체를 그린 셈이라 절반 점수예요.`}}
+  const iso=M.find(m=>!/c/.test(m[0].replace(/Cl/g,''))&&same(g,molG(m[0])))||nmFind(g);return{s:.5,m:`분자식은 같지만 이어진 순서가 달라요.${iso?` 그린 것은 ${iso[1]}${nmE(iso[1])}.`:''} 구조 이성질체를 그린 셈이라 절반 점수예요.`}}
 // ───────── 구조 그리기 판: 끌면 결합, 결합을 톡 누르면 한 줄·두 줄·세 줄 ─────────
 const GRID=()=>({DX:38,DY:44,NX:8,NY:innerHeight<700?4:5});
 // 출발 물질을 점판 위에 미리 놓음. 꺾인 각이 120°에 가깝고 서로 떨어진 자리를 고름

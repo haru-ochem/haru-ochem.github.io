@@ -1,0 +1,219 @@
+import re,json,sys,itertools
+from names import S
+from py2opsin import py2opsin
+from rdkit import Chem,RDLogger
+import warnings;warnings.filterwarnings('ignore');RDLogger.DisableLog('rdApp.*')
+NOPARSE={'pivaldehyde':1,'diacetyl':1,'TNT':1,'PABA':1,'GABA':1,'aspirin':1,'acetaminophen':1,'niacin':1}
+ST='meth eth prop but pent hex hept oct non dec'.split();NUM={k:i+1 for i,k in enumerate(ST)}
+stem='('+'|'.join(sorted(ST,key=len,reverse=True))+')'
+def old(n):
+    o=set()
+    m=re.match(r'^(.*?)(cyclo)?'+stem+r'(ane|an|a)?-([\d,]+)-(ene|yne|ol|one|amine|diene|diyne|diol|dione|diamine|triol|thiol|triene|diynes|enal|enoic acid|enamide)$',n)
+    if m:
+        p,c,s,a,l,e=m.groups();p=p or '';mid={'ene':'','yne':'','diene':'a','triene':'a','diyne':'a','enal':'','enoic acid':'','enamide':''}.get(e,a or '');o.add(f"{p}{'-' if p and p[-1] not in '-)' and not p.endswith(')') else ''}{l}-{c or ''}{s}{mid}{e}")
+    m=re.match(r'^(.*?)(cyclo)?'+stem+r'-(\d)-(en|yn)-(\d)-(ol|one|amine)$',n)
+    if m:
+        p,c,s,a,u,b,e=m.groups();o.add(f"{p}{'-' if p else ''}{a}-{c or ''}{s}{u}-{b}-{e}")
+    if re.search(r'\(propan-2-yl\)|propan-2-yl',n): o.add(n.replace('(propan-2-yl)','isopropyl').replace('propan-2-yl','isopropyl'))
+    return o
+rows=[]
+for k,t,d,tp,L in S:
+    for l in L.strip().split('\n'):
+        a=[x.strip() for x in l.split('|')];rows.append([k,a[0],a[1:]])
+U=sorted({x for r in rows for x in[r[1],*r[2]]}|{y for r in rows for x in[r[1],*r[2]] for y in old(x)})
+P=dict(zip(U,py2opsin(U)));can=lambda s:Chem.MolToSmiles(Chem.MolFromSmiles(s)) if s else None
+flat=lambda s:Chem.MolToSmiles(Chem.MolFromSmiles(s),isomericSmiles=False) if s else None
+def kek(s):
+    m=Chem.MolFromSmiles(s);Chem.Kekulize(m,clearAromaticFlags=True);z=Chem.MolToSmiles(m,kekuleSmiles=True)
+    return z
+# ── 이름을 조각마다 풀어 쓰기
+SUB={'methyl':'CH3','ethyl':'CH2CH3','propyl':'CH2CH2CH3','(propan-2-yl)':'CH(CH3)2','isopropyl':'CH(CH3)2','tert-butyl':'C(CH3)3','chloro':'Cl','bromo':'Br','iodo':'I','fluoro':'F','hydroxy':'OH','oxo':'=O','amino':'NH2','methoxy':'OCH3','ethoxy':'OCH2CH3','nitro':'NO2','phenyl':'benzene 고리(C6H5)','acetoxy':'OC(=O)CH3'}
+subre='|'.join(re.escape(x) for x in sorted(SUB,key=len,reverse=True))
+CNT={'di':'둘','tri':'셋','tetra':'넷'}
+def josa(w,a,b):
+    c=w[-1]
+    if '가'<=c<='힣': return a if (ord(c)-0xAC00)%28 else b
+    if w=='Br' or w.endswith('Cl'): return a
+    return b
+def locs(l):
+    v=l.split(',');u=list(dict.fromkeys(v));return '과 '.join([', '.join(x+'번' for x in u[:-1]),u[-1]+'번']) if len(u)>1 else u[0]+'번'
+def loc2(l):
+    u=list(dict.fromkeys(l.split(',')));return ', '.join(x+'번' for x in u)
+def parent(p):
+    """주사슬과 접미사 → 풀이 줄들, 못 풀면 None"""
+    m=re.match(r'^(cyclo)?'+stem+r'(.*)$',p)
+    if not m:return None
+    c,s,r=m.groups();n=NUM[s];head=f"{(c or '')+s}: "+(f"탄소 {n}개로 된 고리예요." if c else f"주사슬은 탄소 {n}개예요." if n>1 else "탄소는 1개예요.");out=[head]
+    if r=='ane':return out+["-ane: 모두 단일결합이에요."]
+    r0=r;CC=lambda a,k:f"{a}번과 {int(a)+1}번 탄소 사이가 {k}이에요."
+    m=re.match(r'^(ane|an|a)?(?:-([\d,]+)-)?(ene|yne|en|yn|diene|triene|diyne)?(.*)$',r)
+    a,l,u,rest=m.groups()
+    if u:
+        k='이중결합' if 'en' in u else '삼중결합'
+        if l: out.append(f"-{l}-{u}: "+(' '.join(CC(x,k) for x in l.split(',')) if len(l.split(','))==1 else f"{loc2(l)}에서 시작하는 {k}이 {CNT[u[:2] if u[:2]=='di' else 'tri']}이에요."))
+        else: out.append(f"-{u}: "+(f"고리의 1번과 2번 사이가 {k}이에요." if c else (f"탄소 둘 사이가 {k}이에요." if n==2 else f"1번과 2번 탄소 사이가 {k}이에요.") if n<4 else f"1번 탄소에서 시작하는 {k}이에요."))
+        l=None
+    m=re.match(r'^(?:e)?(?:-([\d,]+)-)?(.*)$',rest) if rest else None
+    e=''
+    if m:
+        l=m.group(1) or l;e=m.group(2)
+    if not e: return out if not rest else None
+    one={'ol':'OH','thiol':'SH','amine':'NH2'};two={'diol':('OH','둘'),'triol':('OH','셋'),'diamine':('NH2','둘')}
+    if e in one:
+        out.append(f"-{l+'-' if l else ''}{e}: "+(f"{l}번 탄소에 {one[e]}가 있어요." if l else f"{'고리의 1번 탄소' if c else '탄소'}에 {one[e]}가 있어요."))
+    elif e in two: out.append(f"-{l}-{e}: {loc2(l)} 탄소에 {two[e][0]}가 하나씩, 모두 {two[e][1]}이에요.")
+    elif e=='one': out.append(f"-{l+'-' if l else ''}one: "+(f"{l}번 탄소가 C=O예요." if l else ("고리의 1번 탄소가 C=O예요." if c else "그 탄소가 C=O예요." if n==1 else "1번 탄소가 C=O예요." if n==2 else "2번 탄소가 C=O예요. 자리가 하나뿐이라 번호를 적지 않아요.")))
+    elif e=='dione': out.append(f"-{l}-dione: {loc2(l)} 탄소가 모두 C=O예요.")
+    elif e=='al': out.append("-al: 1번 탄소가 CHO예요. 끝에만 오니 번호를 적지 않아요." if n>1 else "-al: 그 탄소가 CHO예요.")
+    elif e=='dial': out.append("-dial: 양 끝 탄소가 모두 CHO예요.")
+    elif e=='oic acid': out.append("-oic acid: 1번 탄소가 COOH예요." if n>1 else "-oic acid: 그 탄소가 COOH예요.")
+    elif e=='dioic acid': out.append("-dioic acid: 양 끝 탄소가 모두 COOH예요.")
+    elif e=='amide': out.append("-amide: 1번 탄소가 C(=O)N이에요.")
+    elif e=='nitrile': out.append("-nitrile: 1번 탄소가 C≡N이에요. 이 탄소도 세요.")
+    elif e=='dinitrile': out.append("-dinitrile: 양 끝 탄소가 모두 C≡N이에요.")
+    elif e=='oyl chloride': out.append("-oyl chloride: 1번 탄소가 C(=O)Cl이에요.")
+    elif e=='oyl bromide': out.append("-oyl bromide: 1번 탄소가 C(=O)Br이에요.")
+    elif e=='dioyl dichloride': out.append("-dioyl dichloride: 양 끝 탄소가 모두 C(=O)Cl이에요.")
+    elif e=='oate': out.append("-oate: 1번 탄소가 ester의 C=O예요.")
+    elif e=='dioate': out.append("-dioate: 양 끝 탄소가 모두 ester의 C=O예요.")
+    elif e=='oic anhydride': out.append("-oic anhydride: 같은 acyl 둘이 O 하나를 사이에 두고 이어져요.")
+    elif e=='dioic anhydride': out.append("-dioic anhydride: 양 끝의 C=O가 O로 이어져 고리가 돼요.")
+    else: return None
+    return out
+RING={'carbaldehyde':'CHO','carboxylic acid':'COOH','carbonitrile':'C≡N','carbonyl chloride':'C(=O)Cl','carboxylate':'ester의 C(=O)O','thiol':'SH'}
+BZ={'benzene':'benzene 고리예요.','toluene':'benzene 고리에 CH3가 있어요. 그 탄소가 1번이에요.','phenol':'benzene 고리에 OH가 있어요. 그 탄소가 1번이에요.','aniline':'benzene 고리에 NH2가 있어요. 그 탄소가 1번이에요.','benzoic acid':'benzene 고리에 COOH가 있어요. 그 탄소가 1번이에요.','benzaldehyde':'benzene 고리에 CHO가 있어요. 그 탄소가 1번이에요.','benzoyl chloride':'benzene 고리에 C(=O)Cl이 있어요. 그 탄소가 1번이에요.','pyridine':'N이 하나 든 육각 고리예요. N이 1번이에요.','furan':'O가 든 오각 고리예요. O가 1번이에요.','naphthalene':'benzene 고리 둘이 변 하나를 함께 써요.','imidazole':'N이 둘 든 오각 고리예요. H가 붙은 N이 1번이에요.','oxirane':'O가 든 삼각 고리예요. O가 1번이에요.','benzamide':'benzene 고리에 C(=O)NH2가 있어요.','benzoate':'benzene 고리의 COOH에서 온 ester예요.','acetamide':'CH3C(=O)N이에요.'}
+def subs(s):
+    """앞의 치환기들 → 줄들"""
+    out=[];
+    while s:
+        m=re.match(r"^-?(?:((?:\d|N|o|m|p)(?:,(?:\d|N))*)-)?(di|tri|tetra)?("+subre+r')(?=-|$|[a-z(])-?',s)
+        if not m:return None
+        l,c,n=m.groups();g=SUB[n];nm=(l+'-' if l else '')+(c or '')+n.strip('()')
+        if l in('o','m','p') and c=='di':w={'o':'1번과 2번(ortho)','m':'1번과 3번(meta)','p':'1번과 4번(para)'}[l];out.append(f"{nm}: {w}에 {g}{josa(g,'이','가')} 하나씩 있어요.")
+        elif l in('o','m','p'):w={'o':'바로 옆(ortho, 2번)','m':'한 칸 건너(meta, 3번)','p':'맞은편(para, 4번)'}[l];out.append(f"{nm}: {w}에 {g}{josa(g,'이','가')} 있어요.")
+        elif l and 'N' in l:out.append(f"{nm}: 질소에 {g}{josa(g,'이','가')} "+('둘 붙어요.' if c else '하나 붙어요.'))
+        elif l and c:
+            u=list(dict.fromkeys(l.split(',')));k=l.split(',')
+            if len(u)==1:t=f"{u[0]}번 탄소에 {g}{josa(g,'이','가')} {CNT[c]}이에요." if c!='tri' else f"{u[0]}번 탄소에 {g}{josa(g,'이','가')} 셋이에요."
+            elif len(u)==len(k):t=f"{loc2(l)} 탄소에 {g}{josa(g,'이','가')} 하나씩 있어요."
+            else:t='. '.join(f"{x}번 탄소에 {g}{josa(g,'이','가')} "+{1:'하나',2:'둘'}[k.count(x)] for x in u)+'예요.' ;t=t.replace('. ',', ').replace('둘예요','둘이에요')
+            out.append(f"{nm}: {t}")
+        elif l:out.append(f"{nm}: {l}번 탄소에 {g}{josa(g,'이','가')} 있어요.")
+        elif c:out.append(f"{nm}: {g}{josa(g,'이','가')} {CNT[c]}이에요.")
+        else:out.append(f"{nm}: {g}{josa(g,'이','가')} 하나 있어요.")
+        s=s[m.end():]
+    return out
+ETH={'methyl':'CH3','ethyl':'CH2CH3','propyl':'CH2CH2CH3','isopropyl':'CH(CH3)2','propan-2-yl':'CH(CH3)2','butyl':'탄소 4개의 곧은 사슬','tert-butyl':'C(CH3)3','sec-butyl':'CH(CH3)CH2CH3','cyclohexyl':'육각 고리','cyclopentyl':'오각 고리','phenyl':'benzene 고리','vinyl':'CH=CH2','benzyl':'CH2C6H5','isobutyl':'CH2CH(CH3)2'}
+def eth(x,tail):
+    m=re.match(r'^(di|tri)?(.+)$',x);
+    if m.group(1) and m.group(2) in ETH:g=ETH[m.group(2)];return[f"{x}: {tail} {g}{josa(g,'이','가')} "+('양쪽에 하나씩 있어요.' if m.group(1)=='di' else '셋 붙어요.')]
+    out=[]
+    for y in x.split(' '):
+        if y not in ETH:return None
+        g=ETH[y];out.append(f"{y}: {tail} {g}{josa(g,'이','가')} 하나 붙어요.")
+    return out
+def body(n):
+    """전체 이름 → 줄들"""
+    m=re.match(r'^\(([EZ])\)-(.*)$',n)
+    if m:
+        b=body(m.group(2));return b and b+[f"({m.group(1)}): 두 탄소에서 순위가 높은 것끼리 "+('반대쪽에 있어요.' if m.group(1)=='E' else '같은 쪽에 있어요.')]
+    for t,w in((' ether','산소에'),(' sulfide','황에')):
+        if n.endswith(t):
+            b=eth(n[:-len(t)],w);return b and [f"{t.strip()}: "+('산소 하나가 두 탄소 사이에 있어요.' if t==' ether' else '황 하나가 두 탄소 사이에 있어요.')]+b
+    if re.match(r'^[a-z-]+amine$',n) and not re.search(r'an-|ane|\d',n):
+        b=eth(n[:-5].replace('ethylmethyl','ethyl methyl'),'질소에')
+        if b:return['amine: 가운데가 질소예요.']+b
+    m=re.match(r'^(\S+) (.*(?:oate|carboxylate|acetate))$',n)
+    if m and (m.group(1) in ETH or m.group(1)=='diethyl'):
+        a,r=m.groups();x=a.replace('di','');g=ETH[x];r2=r.replace('acetate','ethanoate') if r=='acetate' else r;b=body(r2)
+        return b and ([f"acetate: ethanoate의 관용명으로, CH3C(=O)O예요."]+b if r=='acetate' else b)+[f"{a}: ester의 O에 {g}{josa(g,'이','가')} 붙어요."+(' 양쪽에 하나씩이에요.' if a[:2]=='di' else '')]
+    # 치환기 + 모체
+    for i in range(len(n)):
+        p=n[i:]
+        if i and n[i-1] not in '-)' and not re.match(r'[a-z(]',n[i]):continue
+        b=None;c=re.match(r'^(cyclo)?'+stem+r'ane('+'|'.join(RING)+r')$',p)
+        if c:b=[f"{(c.group(1) or '')+c.group(2)}: 탄소 {NUM[c.group(2)]}개로 된 고리예요." if c.group(1) else f"{c.group(2)}: 주사슬은 탄소 {NUM[c.group(2)]}개예요.",f"-{c.group(3)}: "+(f"고리에 {RING[c.group(3)]}가 있어요." if c.group(1) else f"탄소에 {RING[c.group(3)]}가 있어요.").replace('C≡N가','C≡N이').replace('Cl가','Cl이')]
+        elif p in BZ:b=[f"{p}: {BZ[p]}"]
+        else:
+            q=p.replace('propenoic','prop-2-enoic').replace('propenamide','prop-2-enamide').replace('propenenitrile','prop-2-enenitrile').replace('propenoate','prop-2-enoate').replace('propenoyl','prop-2-enoyl')
+            b=parent(q)
+        if not b:continue
+        s=subs(n[:i]) if i else []
+        if s is None:continue
+        return b+s
+    return None
+# 관용명이나 풀 수 없는 것은 손으로
+HAND=json.load(open('hand.json')) if __import__('os').path.exists('hand.json') else {}
+USED={};miss=[];OUT={};bad=0
+for r in rows:
+    k,n,al=r;base=can(P[n])
+    if not base:print('못 풂',n);bad+=1;continue
+    A=[]
+    for x in al+[y for z in[n,*al] for y in old(z)]:
+        if x in A or x==n:continue
+        c=can(P.get(x,''))
+        if x in NOPARSE or c and flat(P[x])==flat(P[n]) and (c==base or k!='ez'):A.append(x)
+        elif c is None:print('별명 못 풂',n,x)
+        else:print('별명 다름',n,x)
+    st=HAND.get(n) or body(n)
+    if not st:
+        for x in al:
+            st=body(x)
+            if st:st=[f"{n}: 통째로 외우는 관용명이에요. 규칙대로 쓰면 {x}."]+st;USED[n]=x;break
+    if not st:miss.append(n)
+    if re.search('N-|N,N',n): st=[re.sub(r'NH2가 있어요','N이 있어요',x) for x in st or []]
+    OUT.setdefault(k,[]).append([kek(base),n,A,st or []])
+# ── 탄소 번호: OPSIN이 준 자리 번호를 그림 원자 순서로 옮김
+def cand(n):
+    for x in [n,USED.get(n)]:
+        if x and (re.search(r'\d',x) or re.match(r'^[omp]-',x) or re.search(r'(al|oic acid|oate|amide|nitrile|chloride)$',x) and not re.search('benz|phen|cyclo|carb',x)): return x
+Q={}
+for k in OUT:
+    for x in OUT[k]:
+        c=cand(x[1])
+        if c and k not in('het',): Q[c]=1
+Q=list(Q);EX=dict(zip(Q,py2opsin(Q,'ExtendedSMILES')))
+def numbers(n):
+    c=cand(n);e=EX.get(c) if c else None
+    if not e:return ''
+    smi,_,lab=e.partition(' |');lab=lab.split('$_AV:')[1].split('$')[0].split(';') if '$_AV:' in lab else []
+    m=Chem.MolFromSmiles(smi)
+    if not lab or len(lab)!=m.GetNumAtoms():return ''
+    core=c.split(' ')[-1] if re.search('oate|ate$',c) else c;z=re.findall(r'(cyclo)?'+stem+r'(?=ane|an|a-|-|en|yn|o[iny]|al|e)',re.sub('methyl|ethyl|propyl|butyl|propan-2-yl|methoxy|ethoxy|propoxy|phenyl','',core));z=[q for q in z if q[1]!='non' or 'nonan' in core];bz=re.search('benz|toluene|phenol|aniline|styrene|cresol|xylene',c) and not z
+    if bz:N=6;ring=True
+    elif z:N=NUM[z[-1][1]];ring=bool(z[-1][0])
+    else:return ''
+    A=[a for a in m.GetAtoms() if a.GetSymbol()=='C'];by={i:[a.GetIdx() for a in A if lab[a.GetIdx()]==str(i)] for i in range(1,N+1)}
+    if z and not ring:by={i:[a for a in v if not m.GetAtomWithIdx(a).IsInRing()] for i,v in by.items()}
+    if re.search(r'(al|oic acid|oate|amide|nitrile|chloride)$',c) and not ring:
+        dO=lambda a:any(b.GetBondTypeAsDouble()>=2 and b.GetOtherAtomIdx(a) and m.GetAtomWithIdx(b.GetOtherAtomIdx(a)).GetSymbol() in 'ON' for b in m.GetAtomWithIdx(a).GetBonds()) or any(b.GetBondTypeAsDouble()>=2 and m.GetAtomWithIdx(b.GetOtherAtomIdx(a)).GetSymbol() in 'ON' for b in m.GetAtomWithIdx(a).GetBonds())
+        by[1]=[a for a in by[1] if dO(a)]
+    if ring:by={i:[a for a in v if m.GetAtomWithIdx(a).IsInRing()] for i,v in by.items()}
+    ad=lambda a,b:m.GetBondBetweenAtoms(a,b) is not None
+    best=None
+    def go(p):
+        nonlocal best
+        if best:return
+        if len(p)==N:
+            if not ring or N<3 or ad(p[0],p[-1]):best=p[:]
+            return
+        for a in by[len(p)+1]:
+            if a not in p and (not p or ad(p[-1],a)):go(p+[a])
+    go([])
+    if not best:return None
+    mp={a:i+1 for i,a in enumerate(best)};Chem.Kekulize(m,clearAromaticFlags=True)
+    if '/' not in EX[c]: pass
+    t=Chem.MolToSmiles(m,kekuleSmiles=True);o=json.loads(m.GetProp('_smilesAtomOutputOrder').replace(',]',']'));return t,','.join(str(mp.get(a,'')) for a in o)
+bad=[]
+for k in OUT:
+    for x in OUT[k]:
+        r=numbers(x[1])
+        if r is None:bad.append(x[1])
+        elif r and r[0]!=x[0]:bad.append((x[1],r[0],x[0]))
+        x.append(r[1] if r and r[0]==x[0] else '')
+print('번호 못 붙임',bad)
+print('풀이 없음',len(miss),miss)
+json.dump(OUT,open('nm.json','w'),ensure_ascii=False)
+if len(sys.argv)>1:
+    for k in OUT:
+        for x in OUT[k]:print(x[1],'|',x[0],'|',', '.join(x[2]),'|',' '.join(x[3]))
