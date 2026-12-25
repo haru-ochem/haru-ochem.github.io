@@ -54,9 +54,9 @@ function Quiz(){const s=S,q=s.q,ex=s.mode==='exam',sec=h('section.pad.grow.quiz'
     const more1=true;
     sec.append(h('div.res.'+(g.ok?'good':q.dk?'soft2':'bad'),null,h('div.vrow',null,h('p.verdict',null,g.ok?s.mv>0?`정답이에요. ${STEPS[s.lv][0]} 단계로 올라가요`:s.hit>=3&&s.stage==='quiz'?`${s.hit}번 이어서 맞혔어요`:'정답이에요':q.type==='number'?`${q.dk?'':'아쉬워요. '}정답은 ${num(q.answer)}${NOU.test(q.unit||'')?numEnd(q.answer):(/^[가-힣]|^°$/.test(q.unit)?'':' ')+q.unit}`:q.dk?'정답을 보여 줄게요':g.pts?'절반 맞았어요':'아쉬워요'),more1&&!(s.kd==='bz'&&!look)&&h('button.link',{on:()=>solve(q,s.qt)},'자세한 풀이')),
       key&&h('p',{richc:key}),inl&&(q.nm!=null?nmParts([0,0,0,st,0,0,0,q.nc,q.nk]):h('ol.sol',null,st.map(x=>h('li',{richc:x})))),q.page&&h('p.small',null,`교재 ${q.page}쪽`),
-      look?[h('div.nav',null,h('button.alt.pv0',{'aria-label':'이전 문제',disabled:s.look===0,on:()=>turn(-1)},chev()),va&&btn('변형 문제',()=>startVar(q,s.qt),'alt'),btn(s.look<s.log.length-1?'다음':'결과로',()=>turn(1)||leave()))]:
+      look?[h('div.nav',null,h('button.alt.pv0',{'aria-label':'이전 문제',disabled:s.look===0,on:()=>turn(-1)},chev()),va&&btn('비슷한 문제 더',()=>startVar(q,s.qt),'alt'),btn(s.look<s.log.length-1?'다음':'결과로',()=>turn(1)||leave()))]:
       s.kind==='dev'||s.kd==='bz'?null:
-      h('div.nav',null,va&&btn('변형 4개',()=>startVar(q,s.qt),'alt'),btn(last?(s.mode==='les'?'수업 끝내기':'결과 보기'):'다음 문제',step))))}
+      h('div.nav',null,va&&btn('비슷한 문제 더',()=>startVar(q,s.qt),'alt'),btn(last?(s.mode==='les'?'수업 끝내기':'결과 보기'):'다음 문제',step))))}
   // 그림이 없는 문제는 물음과 보기가 멀어지지 않게 위로 붙임
   if(!box.querySelector('.mol,.fig,svg,table,.m3,.sch'))box.classList.add('txt');
   return sec}

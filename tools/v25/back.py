@@ -46,7 +46,7 @@ async def main():
     await go('표 셋째 화면',['자료','#.hub .item:nth-child(1)','#.list .item:nth-child(5)'],5)
     await go('표 외우기 중',['자료','#.hub .item:nth-child(1)','#.list .item:nth-child(5)','#.stkb .go'],6)
     await go('나 → 기록과 앱',['나','기록과 앱'],4)
-    await go('문제 → 전공책 → 장',['문제','문제 모음','#.list .item:nth-child(1)'],5)
+    await go('문제 → 전공책 → 장',['문제','전공책 문제','#.list .item:nth-child(1)'],5)
     await go('나 → 자세한 기록',['나','자세한 기록'],4)
     await start();await pg.locator('.herob button').click();await pg.wait_for_timeout(500);print('수업',await where(),'→',' → '.join(await bk(3)))
     print('오류',er);await b.close()

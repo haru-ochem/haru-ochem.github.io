@@ -48,7 +48,7 @@ function VPick(){const f=vfNow(),n=vPool(f).length,sg=(t,k,L,v=L.map((_,i)=>i))=
   return h('section.pad.grow.vpg',null,V.qErr&&h('p.small',{role:'alert'},V.qErr),h('div.list',null,row('단원',vScope(f.u),vPickU),row('유형',f.F?.length?f.F.length===1?VF[f.F[0]][0]:`${VF[f.F[0]][0]} 외 ${f.F.length-1}개`:big?'모두':'단원을 고르면 고를 수 있어요',big?vPickF:null)),
     h('div.vsg',null,sg('난이도','lv',VLV),sg('방식','ty',VTY),sg('문제','st',VST),sg('개수','n',VN,VN)),
     h('div.nav.vgo',null,h('p.small',{role:'status'},n?`조건에 맞는 문제 ${n.toLocaleString()}개`:f.u==null&&!vIn(null).length?'수업을 하나 끝내거나 단원을 직접 골라 주세요':f.st===2?'틀린 변형이 없어요':f.st===3?'약한 유형이 없어요. 유형마다 세 문제 넘게 풀면 가려져요':'조건에 맞는 문제가 없어요. 하나만 넓혀 보세요'),btn(`${Math.min(f.n,n)||f.n}문제 풀기`,()=>vGo(f),'go',{disabled:!n})))}
-function PVar(){if(V.tab!=='unit')return[subBar('ex','문제 모음'),pickS(4),VPick()];
+function PVar(){if(V.tab!=='unit')return[subBar('ex','유형별 문제'),pickS(2),VPick()];
   const t=V.vt,F=famsAt(t).sort((a,b)=>famOpen(b,t)-famOpen(a,t));
   return[bar(h('button.back',{on:()=>{dir=-1;V={tab:'unit',t:V.t,sg:1};render()}},chev(),h('span.cut',null,'변형 문제')),h('span.small.nw',{rich:chName(t)})),h('section.pad.grow.sc',null,V.qErr&&h('p.small',{role:'alert'},V.qErr),famRows(F,t)),
     h('div.pad.stkb',null,h('div.nav',null,btn('섞어서 풀기',()=>varMix(t),'go')))]}
