@@ -12,7 +12,7 @@ function parts(g){const C=g.e.map((_,i)=>i);let ch=1;while(ch){ch=0;for(const[a,
 // 영어 이름 뒤에 붙는 말. butane은 '이에요', acid는 '예요'
 const nmE=n=>/(acid|ide|ate|ether|ose|er|a|y)$/.test(n)?'예요':'이에요';
 // 그린 분자의 이름 찾기
-const nmFind=g=>{const k=[...g.e].sort().join('');for(const D of NMD)for(const x of D[7])if(!/[\/\\]/.test(x[0])){const y=molG(x[0]);if([...y.e].sort().join('')===k&&same(g,y))return x}};
+const nmFind=g=>{const k=[...g.e].sort().join(''),nh=g.e.length;for(const D of NMD)for(const x of D[7])if(!/[\/\\]/.test(x[0])&&(x[0].match(/[A-Z]/g)||[]).length===nh){const y=molG(x[0]);if([...y.e].sort().join('')===k&&same(g,y))return x}};
 function judge(g,target,q={}){const KO={C:'탄소',N:'질소',O:'산소',Br:'bromine',Cl:'염소',F:'fluorine',I:'iodine',S:'황',B:'붕소',P:'인'},t=molG(target),n=g.e.length;if(!n)return{s:0,m:'아직 그린 것이 없어요.'};
   const deg=g.e.map((_,i)=>g.b.reduce((s,[a,b,o])=>s+(a===i||b===i?o:0),0)),mx=i=>VALQ(g.e[i],g.c?.[i],deg[i]),over=deg.findIndex((d,i)=>d>mx(i));if(over>=0)return{s:0,m:`${KO[g.e[over]]} 하나에 선이 ${deg[over]}개예요. ${KO[g.e[over]]}의 결합은 ${mx(over)}개뿐이에요.${g.e[over]==='N'&&!g.c?.[over]?' +를 가진 N이면 전하를 붙이세요.':''}`,at:over};
   const GP=parts(g),TP=parts(t);if(TP.length===1&&GP.length>1)return{s:0,m:'그림이 두 조각으로 나뉘어 있어요. 한 분자는 모두 이어져야 해요.'};
