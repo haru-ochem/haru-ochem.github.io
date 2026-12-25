@@ -8,7 +8,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=APP,**k)
     def log_message(s,*a):pass
     def do_GET(s):
-        if s.path.startswith('/sw.js'):s.send_error(404)
+        if s.path.startswith('/sw.js'):s.send_response(200);s.send_header('content-type','text/javascript');s.end_headers();s.wfile.write(b'')
         elif s.path.startswith('/app.js'):
             d=open(APP+'/app.js').read().rstrip();d=(d[:-1]+X).encode();s.send_response(200);s.send_header('content-type','text/javascript');s.end_headers();s.wfile.write(d)
         else:super().do_GET()
