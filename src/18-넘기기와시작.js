@@ -30,7 +30,7 @@ let lastTab=0;
 const seat=()=>S?.q&&S.stage==='quiz'?{q:S.q,y:$('.quiz .opts')?.getBoundingClientRect().top,t:$('.quiz .qt')?.getBoundingClientRect().top}:null;let sat=null;
 // 한 화면이 잘못되어도 앱 전체가 멈추지 않게, 돌아갈 단추를 보여 줌. 기록은 그대로
 function oops(){const app=$('#app');app.replaceChildren(bar(h('h2',null,'유기화학')),Object.assign(h('p.note',{role:'status'}),{id:'note'}),h('main.mid',null,h('section.pad.grow.card',null,h('div.head',null,h('h1.h',null,'이 화면을 열지 못했어요'),h('p.read',null,'기록은 그대로 있어요. 첫 화면으로 돌아가거나 앱을 다시 열어 주세요.')),h('div.nav',null,btn('다시 열기',()=>location.reload(),'alt'),btn('첫 화면으로',()=>{S=null;V={tab:'home'};G.cur=null;render()})))));notice()}
-function render(){const was=sat;sat=null;closePop();try{render0()}catch(e){console.error(e);logErr(e.message,whereAm());oops()}fit();showInk();sat=seat();if(was&&sat&&was.q===sat.q&&S.graded&&!was.g)for(const[k,e]of[['y','.quiz .opts'],['t','.quiz .qt']])if(Math.abs(was[k]-sat[k])>2)mo($(e),[{transform:`translateY(${was[k]-sat[k]}px)`},{transform:'none'}],300);if(sat)sat.g=!!S.graded}
+function render(){const was=sat;sat=null;closePop();try{render0();window.BOOTED?.()}catch(e){console.error(e);logErr(e.message,whereAm());oops()}fit();showInk();sat=seat();if(was&&sat&&was.q===sat.q&&S.graded&&!was.g)for(const[k,e]of[['y','.quiz .opts'],['t','.quiz .qt']])if(Math.abs(was[k]-sat[k])>2)mo($(e),[{transform:`translateY(${was[k]-sat[k]}px)`},{transform:'none'}],300);if(sat)sat.g=!!S.graded}
 let TRAIL=[],last=null;const PG=p=>PICKT.includes(p)?'pick':TESTT.includes(p)?'test':p,vKey=v=>v.tab==='home'?'home':[v.tab,v.sub,v.tool==='star'?'list':v.tool==='mol'?'model':v.tool,PG(v.p),v.ch,v.k,v.m,v.tool==='pairs'?v.p:'',v.open,v.t,v.toc?'c':'',v.tab==='unit'?v.sg:'',v.vt].join('|');
 // 화면이 바뀔 때마다 앞 화면을 쌓음. 앞 화면으로 돌아온 것이면 하나 뺌
 function trail(d){if(S)return;const k=vKey(V);if(last&&last.k!==k){if(TRAIL.at(-1)?.k===k)TRAIL.pop();else if(d>=0&&!last.v.ob&&last.v.tab!=='dev')TRAIL.push(last);if(TRAIL.length>20)TRAIL.shift()}let v;try{v=structuredClone(V)}catch{v={...V}}delete v.qErr;delete v.wipe;last={k,v}}
@@ -61,7 +61,7 @@ function stack(m){if(innerHeight<700||m.scrollHeight>m.clientHeight)return;for(c
   r.classList.add('stk');window.figFit=1;for(const z of[1,.8,.64]){for(const e of E)fig(e,e._d[0],Math.round(170*z),{big:true});if(m.scrollHeight<=m.clientHeight)break}window.figFit=0;
   if(m.scrollHeight>m.clientHeight){r.classList.remove('stk');for(const e of E)fig(e,e._d[0],e._d[1],{big:true})}}}
 // 한 화면 맞춤: 글자 크기는 늘 같고, 자리가 남으면 그림만 조금 키움. 넘치면 간격과 글자를 한 단계씩 줄임
-function fit(){const a=$('#app'),m=a.querySelector('.mid'),s=m?.querySelector('.grow');if(!s||a.querySelector('.sheet')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range')return;
+function fit(){const a=$('#app'),m=a.querySelector('.mid'),s=m?.querySelector('.grow');if(s&&!a.querySelector('.sheet')){const n=s.lastElementChild;s.classList.remove('ovf');if(n?.matches('.nav')&&!s.matches('.sc')&&s.children.length>1)queueMicrotask(()=>{if(s.isConnected&&m.scrollHeight>m.clientHeight+2)s.classList.add('ovf')})}if(!s||a.querySelector('.sheet')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range')return;
   const c=['t1','t2','t3','t4'],z=v=>s.style.setProperty('--z',v),H=()=>[...m.children].reduce((a,e)=>a+(e.matches('.peek,.inkover')?0:e.offsetHeight),0),ok=()=>H()<=m.clientHeight+1&&s.scrollWidth<=s.clientWidth+1&&!tight1(s);a.classList.remove(...c);z(1);if(G.font||s.matches('.sc'))return;
   const q=s.matches('.quiz')&&S?.q;if(q){s.classList.remove('col','only');if(q.options&&!q.options[0].s&&(!S.graded||q.col)){s.classList.add('col');q.col=ok();if(!q.col)s.classList.remove('col')}}
   if(ok()){if(S&&(q||s.matches('.card'))&&s.querySelector('.fig svg,.qm svg'))for(const v of[1.3,1.2,1.1]){z(v);if(ok()&&(!s.matches('.kb')||s.querySelector('.kbx').getBoundingClientRect().bottom<=innerHeight-300))return}z(1);return}
@@ -79,8 +79,8 @@ const goBack=()=>{const sh=$('.sheet .grab .ico'),b=$('.bar .back');if(document.
   else if(S){if(S.stage==='ob'&&!S.pg&&!G.ob&&!DEV)return false;if(S.mode==='les'&&S.stage==='concept'&&shift(-1)){dir=-1;render()}else leave()}
   else if(b&&(V.lr||V.pp))b.click();else if(b&&TRAIL.length){dir=-1;V=TRAIL.at(-1).v;render()}else if(b)b.click();else if(V.tab==='dev'&&!DEV?.real)devOff();else if(V.tab!=='home')go('home');else return false;return true};
 addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});document.fonts?.ready.then(fit);addEventListener('focusout',()=>setTimeout(fit,60));
-// 구조식 좌표 전체(2.5MB)는 첫 화면을 띄운 뒤에 받음
-const xyLoad=n=>{const e=document.createElement('script');e.src='xy.js';e.onload=()=>{chemMemo.clear();if(!document.querySelector('.sheet')&&!(S&&S.stage==='quiz'&&document.activeElement?.tagName==='INPUT'))render()};e.onerror=()=>{e.remove();if(n<4)setTimeout(()=>xyLoad(n+1),2000*n)};document.head.append(e)};
+// 구조식 좌표는 둘로 나눠 첫 화면을 띄운 뒤에 받음
+const xyLoad=(n,f='xy.js')=>{const e=document.createElement('script');e.src=f;e.onload=()=>{chemMemo.clear();if(f==='xy.js')setTimeout(()=>xyLoad(1,'xy2.js'),30);if(f==='xy2.js')return;if(!document.querySelector('.sheet')&&!(S&&S.stage==='quiz'&&document.activeElement?.tagName==='INPUT'))render()};e.onerror=()=>{e.remove();if(n<4)setTimeout(()=>xyLoad(n+1,f),2000*n)};document.head.append(e)};
 render();requestAnimationFrame(()=>setTimeout(()=>xyLoad(1),30));connect();use('tts').then(t=>{voice=t});use('downloads').then(d=>{saver=d;if(d&&!S&&V.tab==='me')render()});
 // 폰의 뒤로 가기: 열린 창 → 앞 화면 → 첫 화면 → 한 번 더 누르면 꺼짐
 // 브라우저는 손을 대지 않고 쌓은 자리를 건너뛰어 앱을 닫아 버림. 그래서 화면을 누를 때 여러 칸을 미리 쌓아 두고, 뒤로 갈 때마다 한 칸씩 씀

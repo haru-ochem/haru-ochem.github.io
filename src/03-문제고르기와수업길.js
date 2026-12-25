@@ -47,7 +47,12 @@ const ownQ=(c,q)=>({type:'choice',g:'k',question:q[0],ko:q[0],hint:'',options:q[
 const okN=(o,max=-1)=>o.N==null||o.N<=max||learned(o.N),okQ=(t,o,max)=>o.t!=='essay'&&!G.banned.includes(o.q.slice(0,60)+'|'+(o.t==='choice'&&o.m||o.id))&&okN(o,max)&&(o.U==null||lesDone(t,o.U)),tpl=q=>q.replace(/[\d(].*/,'').slice(0,28);
 const preW=s=>[...new Map(s.pages.flatMap(p=>p.b!=null&&COURSE[p.co].L[p.b].w||[]).map(w=>[w[0],w])).values()];
 // 준비 과정의 낱말은 읽고 끝내지 않고 바로 세 개를 물어봄
-function preChecks(s){const W=preW(s),A=shuffle([...W]).slice(0,3);return A.map((w,i)=>{const oth=f=>shuffle(W.filter(x=>x!==w)).slice(0,3).map(x=>[f(x),`${x[0]}의 뜻은 ${x[1]}${/[가-힣]$/.test(x[1])&&(x[1].charCodeAt(x[1].length-1)-44032)%28?'이에요':'예요'}.`]),q=i%2?ownQ(null,[`"${w[2]||w[1]}"에 맞는 말은 무엇일까요?`,[[w[0],''],...oth(x=>x[0])],`${w[0]}, ${w[1]}. ${w[2]||''}`]):ownQ(null,[`${w[0]}의 뜻은 무엇일까요?`,[[w[1],''],...oth(x=>x[1])],`${w[0]}, ${w[1]}. ${w[2]||''}`]);return{topic:0,q:{...mix(q),g:'w'}}})}
+const endK=x=>/[가-힣]$/.test(x)&&(x.charCodeAt(x.length-1)-44032)%28>0,wdMean=x=>`${x[0]}의 뜻은 ${x[1]}${endK(x[1])?'이에요':'예요'}.`,wdSay=x=>wdMean(x)+(x[2]?` ${x[2]}${endK(x[2])?'을':'를'} 말해요.`:'');
+const preQ=(w,W,b)=>{const oth=f=>shuffle(W.filter(x=>x!==w)).slice(0,3).map(x=>[f(x),wdMean(x)]),q=b?ownQ(null,[`"${w[2]||w[1]}"에 맞는 말은 무엇일까요?`,[[w[0],''],...oth(x=>x[0])],wdSay(w)]):ownQ(null,[`${w[0]}의 뜻은 무엇일까요?`,[[w[1],''],...oth(x=>x[1])],wdSay(w)]);return{topic:0,q:{...mix(q),g:'w'}}};
+const preChecks=s=>{const W=preW(s);return shuffle([...W]).slice(0,3).map((w,i)=>preQ(w,W,i%2))};
+// 준비 과정을 이미 아는 사람: 수업마다 하나씩 물어, 맞힌 수업은 끝낸 것으로 함
+function preSkip(){dir=1;const Q=[];PRE0.forEach(([c,a,b],i)=>{if(lesDone(-1,i))return;const P=COURSE[c].L.slice(a,b+1),W=P.flatMap(p=>p.w||[]),A=P.filter(p=>p.ask);if(A.length){const p=pick(A),[q,ok,...no]=p.ask;Q.push({topic:0,pi:i,q:{...mix(ownQ(null,[q,[[ok,''],...no.map(x=>[x,''])],p.p.replaceAll('*','')])),g:'w'}})}else if(W.length>3)Q.push({...preQ(pick(W),W,0),pi:i})});if(!Q.length)return;S=fresh('review',{title:'건너뛰기 확인',kind:'drill',kd:'pre',queue:Q});load()}
+function preSkipEnd(s){const no=new Set(s.queue.filter((u,k)=>!s.res[k]?.ok).map(u=>u.pi)),asked=new Set(s.queue.map(u=>u.pi));let n=0;PRE0.forEach((_,i)=>{if(lesDone(-1,i)||no.has(i)||!asked.has(i)&&no.size)return;G.les[lesKey(-1,i)]='0';n++});s.skN=n;if(PRE0.every((_,i)=>lesDone(-1,i))){G.skipPre=1;G.basic??=day();for(const k of['n','r','w'])G.pre[k]??=day()}}
 async function toChecks(){const s=S,t=s.ct;if(t<0){if(preW(s).length<4||s.ask0)return lesEnd();s.stage='quiz';s.begun=true;s.queue=preChecks(s);s.n0=s.queue.length;s.i=0;return load()}const L=LES[t][s.li],own=shuffle([...(L.q||[])]).slice(0,s.ask0?3:2),cs=[L.c,...(L.x||[])];s.stage='quiz';s.q=null;s.begun=true;s.wait='문제를 고르고 있어요';render();
   let B=[];try{const m=G.qb[t]||{},v=o=>{const x=m[(o.s-1)+o.id];return x==null?0:x===0?1:2},A=shuffle((await getQb(t)).filter(o=>o.t!=='essay'&&!G.banned.includes(o.q.slice(0,60)+'|'+(o.t==='choice'&&o.m||o.id))&&okN(o)&&!(o.U>s.li&&!lesDone(t,o.U))&&cs.includes(o.c)&&o.s<=4)).sort((a,b)=>v(a)-v(b)||a.s-b.s),n=Math.max(2,4-own.length),D=new Set;for(const o of A)if(B.length<n&&!D.has(tpl(o.q))){D.add(tpl(o.q));B.push(o)}for(const o of A)if(B.length<n&&!B.includes(o))B.push(o);B.sort((a,b)=>a.s-b.s)}catch{}
   if(S!==s)return;famLoad([...new Set([...B.flatMap(o=>o.v||[]),...cs.flatMap(c=>famsAt(t,c))])]).catch(()=>{});s.queue=[...own.map(q=>({topic:t,q:mix(ownQ(L.c,q))})),...B.map(o=>({topic:t,q:{...mix(toQ(t,o)),step:o.s-1}}))];s.n0=s.queue.length;if(!s.queue.length)return lesEnd();s.i=0;load()}
@@ -87,8 +92,8 @@ const toQ=(t,o)=>{const q={qid:o.id,g:'q1',key:o.id,v:o.v,sg:o.t==='number'&&(o.
   else if(o.t==='number')Object.assign(q,{smiles:o.m||'',answer:o.a,unit:o.u,tol:o.l||0});
   else if(o.t==='tap')Object.assign(q,{code:o.m,want:o.w,need:o.n,why:o.y});
   else if(o.t==='charge')Object.assign(q,{code:o.m,want:o.w});
-  else Object.assign(q,{rx:o.x||'',start:o.f,target:o.g,traps:o.p});
-  if(o.al)q.alt=o.al;if(o.bk)q.bk=o.bk;return q};
+  else Object.assign(q,{rx:o.x||'',start:o.f,target:o.g,traps:o.p,ster:/[@\/\\]/.test(o.g)});
+  if(o.al)q.alt=o.al;if(o.bk)q.bk=o.bk;if(o.bk2)q.bk2=o.bk2;return q};
 const hits=(t,k)=>Object.entries(G.qb[t]||{}).filter(([i,v])=>v===1&&(k==null||+i[0]===k)).length,qAll=t=>QBN[t].reduce((a,b)=>a+b,0);
 const NOQ='문제를 받지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.';
 async function climb(t,lv){dir=1;const v=V;let L;try{L=(await getQb(t)).filter(o=>okQ(t,o)&&cardSeen(t,o.c))}catch{v.qErr=NOQ;if(V===v&&!S)render();return}

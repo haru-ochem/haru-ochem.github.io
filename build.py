@@ -3,26 +3,28 @@ import sys,re,json,shutil,os,hashlib
 src,font,seed,v=sys.argv[1:5];o=os.path.dirname(os.path.abspath(__file__))+'/'
 # 화면 코드는 src/*.js를 이름 차례로 이어 붙여 app.js로 만듦
 P=sorted(x for x in os.listdir(src+'/src') if x.endswith('.js'));open(src+'/app.js','w').write(''.join(open(src+'/src/'+x).read() for x in P))
-if os.path.abspath(src)+'/'!=o: shutil.rmtree(o+'src',ignore_errors=True);shutil.copytree(src+'/src',o+'src')
+if os.path.abspath(src)+'/'!=o: M=open(o+'src/MAP.md').read() if os.path.exists(o+'src/MAP.md') else '';shutil.rmtree(o+'src',ignore_errors=True);shutil.copytree(src+'/src',o+'src');open(o+'src/MAP.md','w').write(M)
 H=open(src+'/index.html').read()
 H=re.sub(r'<meta name="claude:search"[^>]*>\n?','',H)
 H=re.sub(r'<link rel="stylesheet" href="https://cdn[^>]*>','<meta name="robots" content="noindex"><meta name="description" content="유기화학을 처음부터, 하루 20분씩 배우는 앱">\n<meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbfcfe"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#16181d">\n<meta property="og:title" content="유기화학"><meta property="og:description" content="원자 하나부터 전공책 문제까지, 하루 20분씩 배우는 무료 앱"><meta property="og:type" content="website"><meta property="og:site_name" content="유기화학"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://haru-ochem.github.io/card.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="유기화학 앱 소개 그림. 원자 하나부터 전공책 문제까지"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="유기화학"><meta name="twitter:description" content="원자 하나부터 전공책 문제까지, 하루 20분씩 배우는 무료 앱"><meta name="twitter:image" content="https://haru-ochem.github.io/card.png"><meta property="og:url" content="https://haru-ochem.github.io/">\n<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">',H)
 H=H.replace('<style>','<style>\n@font-face{font-family:"Pretendard Variable";src:url(font.woff2) format("woff2");font-weight:45 920;font-display:swap}\nbody{overscroll-behavior:none;user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-webkit-user-select:text}#app{padding-bottom:env(safe-area-inset-bottom)}',1)
 H=H.replace('initial-scale=1"','initial-scale=1,viewport-fit=cover"',1)
-js=re.findall(r'<script src="([^"]+)"></script>',H)+['xy.js'] # xy.js는 첫 화면 뒤에 app.js가 불러옴
+js=re.findall(r'<script src="([^"]+)"></script>',H)+['xy.js','xy2.js'] # xy.js와 xy2.js는 첫 화면 뒤에 app.js가 불러옴
 H=H.replace('<script src="smiles','<script src="own.js"></script><script src="smiles',1)
 open(o+'index.html','w').write(H)
 for f in js: shutil.copy(src+'/'+f,o+f)
 if os.path.abspath(font)!=o+'font.woff2': shutil.copy(font,o+'font.woff2')
+# 두 번 이어서 첫 화면을 못 띄우면 세 번째에는 폰에 남아 있는 앞 버전으로 돌아감(sw.js의 bad)
+BOOT=";(function(){try{var k='ochem-boot',b=JSON.parse(localStorage.getItem(k)||'{}'),w=navigator.serviceWorker;if(b.v!==VER)b={v:VER,n:0};b.n++;window.BOOTED=function(){window.BOOTED=null;localStorage.setItem(k,'{\"v\":'+VER+',\"n\":0}')};if(b.n>2&&w&&w.controller){b.n=0;w.controller.postMessage('bad');setTimeout(function(){location.reload()},900)}localStorage.setItem(k,JSON.stringify(b))}catch(e){}})()"
 open(o+'seed.js','w').write('window.SEED='+open(seed).read()+';\n');
 F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','font.woff2','own.js','seed.js']+js
-H=open(o+'index.html').read().replace('<script src="own.js">','<script>window.VER='+v+'</script><script src="seed.js"></script><script src="own.js">');open(o+'index.html','w').write(H)
+H=open(o+'index.html').read().replace('<script src="own.js">','<script>window.VER='+v+BOOT+'</script><script src="seed.js"></script><script src="own.js">');open(o+'index.html','w').write(H)
 # 문제(qb), 변형(vb), 입체 좌표(s3): 앱 본체와 따로 담아, 바뀐 묶음만 다시 받게 함
 D={}
-for d in('qb','vb','s3'):
+for d in('qb','vb','s3','pp'):
     shutil.rmtree(o+d,ignore_errors=True);shutil.copytree(src+'/'+d,o+d);L=sorted(os.listdir(o+d),key=lambda x:int(x[:-3]))
     D[d]=['ochem'+d+'-'+hashlib.sha256(b''.join(open(o+d+'/'+f,'rb').read() for f in L)).hexdigest()[:10],[d+'/'+f for f in L]]
-H=open(o+'index.html').read().replace('window.VER='+v,'window.VER='+v+';window.NDATA='+str(sum(len(x[1]) for x in D.values())));open(o+'index.html','w').write(H)
+H=open(o+'index.html').read().replace('window.VER='+v+';','window.VER='+v+';window.NDATA='+str(sum(len(x[1]) for x in D.values()))+';');open(o+'index.html','w').write(H)
 # 이 사이트의 파일만 돌게 함(CSP). 글 속에 쓴 스크립트는 내용 표식으로만 허락
 import base64
 H=open(o+'index.html').read();HS=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',H,re.S))
@@ -33,16 +35,19 @@ for f in os.listdir(o):
 open(o+'sw.js','w').write(f"""// 앱 전체를 폰에 담아 두어 인터넷이 없어도 열리게 함. build.py가 만드는 파일
 const N='ochem-v{v}',F={json.dumps(F)};
 // 자료 묶음마다 이름에 내용 표식을 붙여, 바뀌지 않은 묶음은 다시 받지 않음
-const D={json.dumps(D)},KEEP=[N,...Object.values(D).map(x=>x[0])];
+const D={json.dumps(D)},KEEP=[N,'ochem-meta',...Object.values(D).map(x=>x[0])];
+// 앱 본체는 앞 버전 하나를 남겨 둠. 새 버전이 첫 화면을 못 띄우면 그것으로 돌아감
+const vn=x=>+(/^ochem-v([0-9]+)$/.exec(x)||[])[1]||0,old1=async()=>(await caches.keys()).filter(x=>vn(x)&&x!==N).sort((a,b)=>vn(b)-vn(a))[0];let USE=null;
+const main=async()=>{{if(USE)return USE;const r=await(await caches.open('ochem-meta')).match('/bad'),p=r&&await r.text()===N&&await old1();return USE=p||N}};
 addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys(),old1()]).then(([k,p])=>Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)&&x!==p).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // 자료는 앱을 연 뒤 뒤에서 조용히 받아 둠. 실패해도 앱은 그대로 쓸 수 있고, 다음에 이어서 받음
 const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n);for(const f of L)if(!await c.match(f))await c.add(new Request(f,{{cache:'reload'}}))}}}};let filling;
-addEventListener('message',e=>{{const K=e.data==='all'?['qb','vb','s3']:e.data==='qb'?['qb']:null;if(K)e.waitUntil(filling=(filling||Promise.resolve()).then(()=>fill(K)).catch(()=>{{}}))}});
-addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('version.json')||u.pathname.includes('/orgo-v7/'))return;const d=u.pathname.match(/\\/(qb|vb|s3)\\/\\d+\\.js$/)?.[1];
-  e.respondWith(caches.open(d?D[d][0]:N).then(async c=>{{const r=await c.match(e.request.mode==='navigate'&&/^\\/(index\\.html)?$/.test(u.pathname)?'./':e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(d&&n.ok)c.put(e.request,n.clone());return n}}))}});
+addEventListener('message',e=>{{if(e.data==='bad'){{USE=null;return e.waitUntil(caches.open('ochem-meta').then(c=>c.put('/bad',new Response(N))))}}const K=e.data==='all'?['qb','pp','vb','s3']:e.data==='qb'?['qb']:null;if(K)e.waitUntil(filling=(filling||Promise.resolve()).then(()=>fill(K)).catch(()=>{{}}))}});
+addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('version.json')||u.pathname.includes('/orgo-v7/'))return;const d=u.pathname.match(/\\/(qb|vb|s3|pp)\\/\\d+\\.js$/)?.[1];
+  e.respondWith((d?Promise.resolve(D[d][0]):main()).then(n=>caches.open(n)).then(async c=>{{const r=await c.match(e.request.mode==='navigate'&&/^\\/(index\\.html)?$/.test(u.pathname)?'./':e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(d&&n.ok)c.put(e.request,n.clone());return n}}))}});
 """)
-M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#fbfcfe',theme_color='#fbfcfe',categories=['education'],shortcuts=[dict(name=n,url='./?go='+k,icons=[dict(src='icon-192.png',sizes='192x192',type='image/png')]) for n,k in(('이어서 배우기','next'),('오늘의 복습','rev'))]);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
+M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#fbfcfe',theme_color='#fbfcfe',categories=['education'],prefer_related_applications=False,related_applications=[dict(platform='webapp',url='https://haru-ochem.github.io/manifest.webmanifest')],screenshots=[dict(src=f'shot{i}.png',sizes='780x1688',type='image/png',form_factor='narrow',label=l) for i,l in((1,'원자 하나부터 전공책 문제까지'),(2,'개념 하나를 그림으로 배우기'),(3,'분자를 돌려 보며 풀기'))],shortcuts=[dict(name=n,url='./?go='+k,icons=[dict(src='icon-192.png',sizes='192x192',type='image/png')]) for n,k in(('이어서 배우기','next'),('오늘의 복습','rev'))]);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
 # 2026-12-23 이사: 원본 폴더에 옛 주소가 남아 있어도 나가는 파일은 늘 새 주소로 (자산 앱과 주소를 나눔)
 for f in ['index.html']+js:
     t=open(o+f,encoding='utf-8').read();n=t.replace('uosmk.github.io/ochem/','haru-ochem.github.io/')

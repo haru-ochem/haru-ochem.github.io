@@ -1,0 +1,19 @@
+// 코드 검사와 지도. 쓰기: node tools/lint.mjs [map]
+// 1) 어디에도 없는 이름을 쓰는 곳을 찾음(ESLint의 no-undef). 화면이 열려야 드러나는 오타를 미리 잡음
+// 2) map을 붙이면 src/MAP.md를 다시 만듦: 파일마다 무엇이 있고, 어느 파일의 것을 쓰는지
+import {createRequire} from 'module';import fs from 'fs';import path from 'path';
+const R=path.resolve(import.meta.dirname,'..')+'/',req=createRequire(process.env.LINT_DIR||'/tmp/lint/x.js');
+let E;try{E=req('eslint')}catch{console.log('eslint 없음: npm i --prefix /tmp/lint eslint@9');process.exit(process.env.CI?1:0)}
+const H=fs.readFileSync(R+'index.html','utf8'),J=[...H.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).filter(f=>!/\.min\.js$|^m3d\.js$/.test(f));
+const at=[];let src='';for(const f of J){if(f==='app.js'){for(const g of fs.readdirSync(R+'src').filter(x=>x.endsWith('.js')).sort())add('src/'+g)}else add(f)}
+function add(f){const t=fs.readFileSync(R+f,'utf8').replace(/^'use strict';/gm,'');at.push([src.split('\n').length,f]);src+=t+'\n;\n'}
+const web='window document navigator location history localStorage sessionStorage caches fetch URL URLSearchParams Blob File FileReader Response Request TextEncoder TextDecoder CompressionStream DecompressionStream crypto performance setTimeout clearTimeout setInterval clearInterval requestAnimationFrame cancelAnimationFrame getComputedStyle matchMedia innerWidth innerHeight scrollTo addEventListener removeEventListener dispatchEvent Event CustomEvent PointerEvent MouseEvent KeyboardEvent Element HTMLElement Node NodeFilter Range Image Audio AudioContext webkitAudioContext Notification MutationObserver ResizeObserver IntersectionObserver DOMParser XMLSerializer Path2D OffscreenCanvas structuredClone queueMicrotask alert confirm prompt console devicePixelRatio screen visualViewport self btoa atob CSS onerror open close print isSecureContext SmilesDrawer SmiDrawer claude pdfjsLib $3Dmol ClipboardItem indexedDB Worker AbortController speechSynthesis SpeechSynthesisUtterance module exports define DOMPoint scrollY M3D ORB3 IDLE'.split(' ');
+const lin=new E.Linter({configType:'flat'}),out=lin.verify(src,[{languageOptions:{ecmaVersion:'latest',sourceType:'script',globals:Object.fromEntries(web.map(x=>[x,'writable']))},linterOptions:{reportUnusedDisableDirectives:'off'},rules:{'no-undef':'error','no-dupe-keys':'error','no-unreachable':'error','no-const-assign':'error','no-func-assign':'error','no-dupe-else-if':'error','no-self-assign':'error','use-isnan':'error','valid-typeof':'error'}}]);
+const wh=l=>{let r=at[0];for(const a of at)if(a[0]<=l)r=a;return[r[1],l-r[0]+1]};
+for(const m of out)console.log(wh(m.line).join(':'),m.message);console.log('코드 검사',J.length+at.filter(a=>a[1].startsWith('src/')).length-1,'파일, 문제',out.length);
+if(process.argv[2]==='map'){const F=at.filter(a=>a[1].startsWith('src/')).map(a=>a[1]),T=Object.fromEntries(F.map(f=>[f,fs.readFileSync(R+f,'utf8')])),own={},D={};
+  for(const f of F){const N=new Set();for(const l of T[f].split('\n')){for(const m of l.matchAll(/(?:^|;)(?:async )?function\*? ?([\w$]+)/g))N.add(m[1]);const c=l.match(/^(?:const|let) ([\w$]+)/);if(c)N.add(c[1]);if(/^(?:const|let) /.test(l))for(const m of l.matchAll(/,([A-Za-z_$][\w$]*)=(?=[({[\w]*(?:=>|\())/g))N.add(m[1])}D[f]=[...N];for(const n of N)own[n]??=f}
+  const use=f=>{const w=new Set(T[f].match(/[\w$]+/g)),c={};for(const n of w)if(own[n]&&own[n]!==f)(c[own[n]]??=[]).push(n);return Object.entries(c).sort((a,b)=>b[1].length-a[1].length)};
+  const head=f=>(T[f].match(/^\/\/ (.+)/m)||[])[1]?.replace(/─/g,'').trim()||'';
+  fs.writeFileSync(R+'src/MAP.md','# 코드 지도\n\n`node tools/lint.mjs map`이 만드는 파일이에요. 직접 고치지 않아요. 파일은 이름 차례로 이어 붙어 app.js가 돼요.\n\n'+F.map(f=>`## ${f.slice(4)}\n${head(f)}\n\n- 있는 것: ${D[f].filter(n=>n.length>2).join(', ')}\n- 가져다 쓰는 곳: ${use(f).slice(0,6).map(([g,n])=>`${g.slice(4,-3)}(${n.slice(0,5).join(', ')}${n.length>5?` 밖에 ${n.length-5}개`:''})`).join(' / ')||'없음'}`).join('\n\n')+'\n');console.log('지도 src/MAP.md')}
+process.exit(out.length?1:0);

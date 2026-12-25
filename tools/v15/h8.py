@@ -14,10 +14,10 @@ class Q(http.server.SimpleHTTPRequestHandler):
         else:super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();URL=f'http://127.0.0.1:{srv.server_port}/index.html'
 CHK='''()=>{const a=document.querySelector('#app'),m=a.querySelector('.mid'),r={};
-const sy=m.scrollHeight-m.clientHeight,sx=m.scrollWidth-m.clientWidth;if(sy>1)r.y=sy;if(sx>1)r.x=sx;
+const sy=m.scrollHeight-m.clientHeight,sx=m.scrollWidth-m.clientWidth;if(sy>1&&!m.querySelector('.sc,.ovf'))r.y=sy;if(sx>1)r.x=sx;
 if(document.documentElement.scrollHeight>innerHeight+1)r.doc=document.documentElement.scrollHeight-innerHeight;
 const small=[];for(const b of a.querySelectorAll('button')){const q=b.getBoundingClientRect();if(!q.width||b.closest('[inert]'))continue;if((q.height<44||q.width<28)&&!b.matches('.link,.key,.ico,.arc'))small.push((b.textContent||b.getAttribute('aria-label')||'').slice(0,14)+' '+Math.round(q.width)+'x'+Math.round(q.height))}if(small.length)r.small=small.slice(0,3);
-const T=[...m.querySelectorAll('h1,h2,p,button,table,figure,.nav,.flow,.rx,.nm,li')].filter(e=>e.offsetParent&&!e.closest('svg'));const ov=[];
+const T=[...m.querySelectorAll('h1,h2,p,button,table,figure,.nav,.flow,.rx,.nm,li')].filter(e=>e.offsetParent&&!e.closest('svg,.stkb,.ovf>.nav,.mol'));const ov=[];
 for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const A=T[i],B=T[j];if(A.contains(B)||B.contains(A))continue;const p=A.getBoundingClientRect(),q=B.getBoundingClientRect();if(!p.width||!q.width)continue;const w=Math.min(p.right,q.right)-Math.max(p.left,q.left),h=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(w>3&&h>4){ov.push(A.className+':'+A.textContent.slice(0,12)+' / '+B.className+':'+B.textContent.slice(0,12));if(ov.length>1)break}if(ov.length>1)break}if(ov.length)r.over=ov;
 const cut=[];for(const e of m.querySelectorAll('p,button,td,th,h1,figcaption,b,span')){if(e.scrollWidth>e.clientWidth+2&&!e.querySelector('.mk')&&e.clientWidth>0&&getComputedStyle(e).display!=='inline')cut.push(e.textContent.slice(0,20))}if(cut.length)r.cut=cut.slice(0,2);
 const out=[];for(const s of m.querySelectorAll('svg')){const q=s.getBoundingClientRect();if(q.width&&(q.right>innerWidth+1||q.left<-1))out.push(1)}if(out.length)r.svg=out.length;

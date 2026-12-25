@@ -1,0 +1,129 @@
+# 코드 지도
+
+`node tools/lint.mjs map`이 만드는 파일이에요. 직접 고치지 않아요. 파일은 이름 차례로 이어 붙어 app.js가 돼요.
+
+## 01-기본.js
+작은 도구
+
+- 있는 것: day, clip, shuffle, later, btn, hold, BLANK, DEV, DEVALL, use, save, stash, unstash, pump, mig10, joinRec, quickGo, connect, tidy, NOTE, notice, goalS, savePos, posT, mark, due, missCap, missLeft, missKeep, missPick, missQ, capQ, acc, weak, streak, streakDays, nextEx, dleft, pace, week, weekSum, weekDue
+- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, lesKey, PRE0, STEPS 밖에 5개) / 06-오늘과단원(go, words, wait, nodeOf) / 16-외우기(play, m, box) / 18-넘기기와시작(render, fit, mo) / 02-기억모형(mix, cap, dn) / 17b-설치와도전(d, L)
+
+## 02-기억모형.js
+기억 모형: 망각곡선(FSRS)으로 개념마다 다시 볼 날을 정함
+
+- 있는 것: memUp, memAll, cap, voice, say, addWord, RULE, TALK, drawRule, SHAPE, LEVEL, sampler, ask, smi, clean, mix, outline, concepts
+- 가져다 쓰는 곳: 01-기본(day, n, nextEx, dleft, G 밖에 8개) / 03-문제고르기와수업길(i, lesKey, s, terms, cache) / 17b-설치와도전(d, L) / 09-이름과구조(c, nmDue) / 14-변형과풀이(a, q) / 16-외우기(m)
+
+## 03-문제고르기와수업길.js
+문제 고르기: 은행이 먼저, Claude는 원할 때만
+
+- 있는 것: idOf, tagOf, isUsed, fresh2, LOW, getSupply, wordsOf, isDone, open1, knows, unlock, PRE0, lessons, lesKey, lesName, chName, passed, nowCh, nextNode, pagesFor, rowsH, kqH, tallOf, lesMin, setPg, lesson, ownQ, okN, okQ, tpl, preW, endK, wdMean, wdSay, preQ, preChecks, preSkip, preSkipEnd, toChecks, lesEnd, toNode, openCh, LDone, CK2, koOf, peek, STEPS, getQb, toQ, hits, qAll, NOQ, climb, nextUp, moved, unitTest, newTest, apOpen, holdKey, packS, unpackS, holdS, KEEPL, trimH, doneTest, holdOf, resume, seeLast, gate, conceptsOf, covered, partReview, newPart, KINDQ, pull, kindDrill, bookQ, choose, getPool, pack, ERR, errText, cache, excerpt, terms, readPdf
+- 가져다 쓰는 곳: 01-기본(n, G, $, clip, DEVALL 밖에 10개) / 02-기억모형(ask, mix, concepts, RULE, outline 밖에 2개) / 04-채점과진행(step, fresh, review, load, leave 밖에 2개) / 11c-개념쪽(steps, lines, hasSum, reader, drawer) / 06-오늘과단원(wait, words, nextCh, missList, go) / 14-변형과풀이(q, a, famsAt, startVar)
+
+## 04-채점과진행.js
+공부 흐름
+
+- 있는 것: fresh, review, weekly, newWeek, exam, newExam, examFill, mmss, Ready, tick, endExam, KIND, kindOf, load, grade, NOU, numEnd, missF, missLoad, missAs, pure, bump, buzz, step, report, flash, leave
+- 가져다 쓰는 곳: 03-문제고르기와수업길(i, gate, nowCh, ownQ, open1 밖에 16개) / 01-기본(shuffle, n, weekDue, week, weekSum 밖에 11개) / 14-변형과풀이(q, a, vMark, varPick, likeF 밖에 2개) / 17b-설치와도전(L, exLog, d, chEnd) / 05-질문과심화(talk, essay, open) / 16-외우기(m, box, play)
+
+## 05-질문과심화.js
+질문, 더 깊이, 심화
+
+- 있는 것: here, DEEPS, getDeep, open, lookup, toClaude, talk, closeAsk, askBar, dockOf, openInk, showInk, DEEP, deeper, essay, gradeEssay
+- 가져다 쓰는 곳: 01-기본($, G, h, n, day 밖에 4개) / 03-문제고르기와수업길(s, i, excerpt, errText, moved 밖에 3개) / 11c-개념쪽(turn, lay, ICO, memo, steps 밖에 2개) / 02-기억모형(ask, TALK, drawRule, smi, say 밖에 2개) / 04-채점과진행(step, exam, report, fresh) / 18-넘기기와시작(render, fit, mo, calm)
+
+## 06-오늘과단원.js
+화면
+
+- 있는 것: TABS, icoB, bar, segs, wait, sayB, nodeOf, nextCh, gapL, inGap, nextLes, ahead, Today, WeekRow, Unit, UnitLes, UnitQ, UnitSum, missList, words, wordNext, Words, Toc
+- 가져다 쓰는 곳: 03-문제고르기와수업길(i, lessons, lesKey, pagesFor, lesMin 밖에 24개) / 01-기본(h, n, $, btn, G 밖에 12개) / 16-외우기(play, m, inPlay, box, gl 밖에 4개) / 08-문제탭과복습(FLAME, someDone, daily, meter, cardGet 밖에 3개) / 17b-설치와도전(d, chRow, askIn, errNew, L) / 04-채점과진행(exam, weekly, fresh, leave, buzz)
+
+## 07-첫실행.js
+처음 열었을 때: 소개 → 수준 확인 → 시작 위치
+
+- 있는 것: LOGO, Onb, minLeft, startAt, setStart, levelTest, placeGo, placeAim, placeQ, placeNext, placeBar, left, Placed, Week
+- 가져다 쓰는 곳: 01-기본($, h, later, btn, dleft 밖에 8개) / 03-문제고르기와수업길(s, i, PRE0, isDone, NOQ 밖에 3개) / 17b-설치와도전(d, INS, InsBody, L) / 11-나와기록(OWN_IN, INAPP, toChrome, toSafari) / 16-외우기(box, m, play) / 06-오늘과단원(IC, go, wait)
+
+## 08-문제탭과복습.js
+연습
+
+- 있는 것: GOI, ROW, uName, meter, PARTS, LOCK, exGo, subBar, STRIP, PICKT, pickS, missS, testS, someDone, ROW1, SUBP, Practice, mixUp, daily, pickRev, blitz, bzEnd, FLAME, sparkle, skLine, cardOpen, cardGet, Cards, missRun, PMiss, rowB, BKT, bkKeys, bkAll, bkDone, bkRef, vsOf, vsNo, vsLike, bkNo, bkV, bkVn, bkSum, bkOn, bookCh, famRow, PBook, PKind, HAND, V3F, v3n, solidDrill, PHand, handOf, handN, drill, PNot, PPart, PExam, PMem
+- 가져다 쓰는 곳: 01-기본(h, $, n, G, acc 밖에 12개) / 14-변형과풀이(PVar, a, famOpen, vWeak, vMiss 밖에 11개) / 03-문제고르기와수업길(i, getQb, okQ, s, toQ 밖에 10개) / 16-외우기(lock, m, play, puzList, deckOf 밖에 4개) / 09-이름과구조(c, PNm, nmReady, nmWrong, nmAll 밖에 3개) / 04-채점과진행(exam, step, fresh, review, load 밖에 3개)
+
+## 09-이름과구조.js
+이름과 구조: 이름을 보고 그리고, 그림을 보고 이름을 씀
+
+- 있는 것: NMI, nmBit, nmDone, nmAll, NMS, nmReady, nmOk, nmNext, nmWrong, NMP, nmMark, nmKey, nmQ, nmCards, nmWhole, nmChunk, nmNew, nmTeach, cardRow, boldS, ruleOl, NmLearn, nmGo, nmStart, nmRun, nmPaper, nmOne, nmGrp, capN, nmDue, NMB, nmMore, SRI, nmView, nmDot, nmParts, nmFull1, nmSheet, nmFind0, RNG, PNm, NmMissP, ppGo, PaperSet, NFC, NmStage, nmN, nmD, nmS, NMX, nmChk, nameUI
+- 가져다 쓰는 곳: 01-기본(G, n, N, due, missKeep 밖에 11개) / 08-문제탭과복습(sm, drill, GOI, subBar, ROW1 밖에 2개) / 06-오늘과단원(go, bar, I, icoB, IC) / 03-문제고르기와수업길(s, nowCh, i, terms) / 04-채점과진행(fresh, review, load, grade) / 02-기억모형(mix, dn, say)
+
+## 10-자료.js
+자료
+
+- 있는 것: refGo, SRCH, srch, Ref, Model, stage3, TGN, tabKnow, tabRow, Tabl, TSPLIT, tbParts, nums, scaleOf, tableOf, FACT, tokT, sameish, TNO, TOL, factsOf, tabOpts, tabOn, tabQuiz, tabNext, tabPick, TabQ, PTab, refSheet
+- 가져다 쓰는 곳: 01-기본(n, $, N, h, G 밖에 6개) / 03-문제고르기와수업길(s, koOf, peek, openCh, i 밖에 4개) / 08-문제탭과복습(Cards, ROW, subBar, STRIP, meter 밖에 2개) / 04-채점과진행(step, fresh, review, buzz, leave) / 16-외우기(m, box, play, setBox) / 11-나와기록(Road, Pairs, NoteList, Stars)
+
+## 11-나와기록.js
+공부 기록
+
+- 있는 것: weakCh, MeRec, memMap, toolBar, Pairs, Road, noteS, Stars, NoteList, exportNote, saveNote, saver, BOOKTO, LINKTO, INAPP, toChrome, toSafari, OWN_IN, recordOf, goodRec, squeeze
+- 가져다 쓰는 곳: 01-기본(G, n, nextEx, h, $ 밖에 7개) / 03-문제고르기와수업길(s, isDone, wk, nowCh, nextNode 밖에 3개) / 08-문제탭과복습(GOI, meter, missRun, subBar, uName 밖에 1개) / 14-변형과풀이(a, vWeak, vGo, VF0, q) / 06-오늘과단원(bar, nodeOf, go, words, sayB) / 11c-개념쪽(chev, table, ICO, lay)
+
+## 11b-설정과책.js
+설정: 네 묶음. 묶음마다 한 화면
+
+- 있는 것: LOOKS, setLook, SETS, Setup, OFFT, errs, logErr, whereAm, tellErr, share, checkUp, Dates, CANF, Book, plan
+- 가져다 쓰는 곳: 01-기본(G, h, nextEx, save, n 밖에 7개) / 11-나와기록(OWN_IN, saver, saveNote, LINKTO, INAPP 밖에 4개) / 03-문제고르기와수업길(i, cache, nowCh, PRE0, isDone 밖에 2개) / 04-채점과진행(fresh, buzz, flash, exam, load) / 17b-설치와도전(d, L, INS, InsBody) / 16-외우기(m, play, can, tell)
+
+## 11c-개념쪽.js
+수업 화면
+
+- 있는 것: chev, Lesson, bodyOf, ICO, drawer, memo, hasSum, steps, seqOf, pagesOf, pageNo, shift, turned, turn, stair, figs, lines, lay, reader, rowsOf, prevB, keyQ, KeyPage, forgot, sayAll, PSay, sayGo, Say, LesPage, WhyPage, FILL, cardBody, Concept, exam1, backToQ, table, rxn, rxFit, flowOf
+- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, UT, STEPS, peek 밖에 8개) / 01-기본(h, $, n, G, btn 밖에 7개) / 04-채점과진행(leave, step, mmss, Ready, fresh 밖에 3개) / 06-오늘과단원(bar, words, Words, go, wait) / 12-수업과문제화면(Quiz, Basic, tiles, askUI, flipQ) / 16-외우기(Game, Puzzle, m, play, box)
+
+## 12-수업과문제화면.js
+준비 과정: 구조식, 이름, 기호와 영어
+
+- 있는 것: preDone, tiles, askUI, toGame, c_ok, Basic, spoil, tapText, flipQ, Quiz, qMols, oMols, pics0, SOLV
+- 가져다 쓰는 곳: 01-기본(G, h, shuffle, $, n 밖에 6개) / 13-손으로푸는문제(schemeOf, specOf, drawUI, arrowUI, tapUI 밖에 6개) / 11c-개념쪽(ICO, reader, figs, rxn, flowOf 밖에 5개) / 03-문제고르기와수업길(s, i, open1, unlock, preW 밖에 4개) / 04-채점과진행(buzz, exam, grade, NOU, numEnd 밖에 2개) / 16-외우기(play, deckOf, known, box, m 밖에 2개)
+
+## 13-손으로푸는문제.js
+손으로 푸는 문제
+
+- 있는 것: tools, rgtOf, paperOk, onPaper, turnMol, CALM, PPQ, PPW, ppMiss, paperUI, selfUI, essayQ, drawUI, tapUI, chargeUI, orderUI, schemeOf, SPL, specOf, face, rankUI, matchUI, arrowUI, setLook2, lookAt, Look, walk
+- 가져다 쓰는 곳: 01-기본(h, $, G, n, later 밖에 4개) / 11c-개념쪽(turn, ICO, rxn, stair, lay) / 04-채점과진행(exam, grade, step, buzz) / 16-외우기(m, box, tell, play) / 18-넘기기와시작(mo, calm, render, fit) / 03-문제고르기와수업길(s, i, terms)
+
+## 14-변형과풀이.js
+변형 문제: 문제 하나를 같은 원리의 다른 문제로 이어 풀기
+
+- 있는 것: VBQ, getVb, famHas, famsAt, famOpen, FNEG, STOPW, tok, likeF, vSeen, vRun, vNum, vMiss, vWeak, vMark, toV, famsOf, varPick, startVar, varNow, VF0, vfNow, vUnits, vIn, vPool, vGo, nextV, famRun, varMix, vDone, vSet, vPickU, vPickF, VPick, PVar, optFace, HOWS, solve
+- 가져다 쓰는 곳: 01-기본($, n, G, shuffle, notice 밖에 5개) / 03-문제고르기와수업길(s, tpl, i, toQ, NOQ 밖에 1개) / 08-문제탭과복습(vsLike, uName, drill, GOI, subBar 밖에 1개) / 04-채점과진행(step, fresh, review, load) / 11c-개념쪽(ICO, drawer, chev, reader) / 16-외우기(can, m, box)
+
+## 15-입체와개발자모드.js
+입체로 보기: 문제와 설명에 나온 분자를 어디서든 돌려 봄
+
+- 있는 것: NO3, s3Able, solids, pageSolids, open3, v3on, two, say0, cubes, devOn, devOff, OLDK, keepOld, oldRec, devRec, devBack, SETK, blankRec, devShift, devStart, devPick, devScr, devL, DEVK, devList, devGo, devUnit, devTo, devFind, Dev, devBar
+- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, lessons, lesKey, lesName 밖에 8개) / 01-기본($, n, h, DEV, G 밖에 6개) / 04-채점과진행(fresh, exam, review, step, load 밖에 1개) / 14-변형과풀이(q, a, toV) / 11c-개념쪽(lay, ICO, drawer) / 06-오늘과단원(wait, go, bar)
+
+## 16-외우기.js
+외우기 게임: 짝 맞추기 → 고르기를 그만둘 때까지 되풀이
+
+- 있는 것: RUN, deckLock, deckOf, mkey, box, known, setBox, inPlay, play, cleared, nextRound, scored, tell, knownSheet, Game, deckRow, lock, can, buildRound, pzOpen, puzList, puzzle, pzNext, Puzzle, pzWhy, chemLite
+- 가져다 쓰는 곳: 01-기본(n, $, G, day, savePos 밖에 4개) / 03-문제고르기와수업길(PRE0, i, wk, wordsOf, open1 밖에 3개) / 06-오늘과단원(words, go, sayB) / 04-채점과진행(fresh, buzz, leave) / 18-넘기기와시작(render, mo, calm) / 11c-개념쪽(shift, drawer, ICO)
+
+## 17-주간복습과서술형.js
+주간 복습: 한 주 돌아보기 → 문제
+
+- 있는 것: Recap, toCard, Talk, minus, ansOf, mineOf, ansRow, redo, again, Result, Essay
+- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, peek, wk, climb 밖에 13개) / 08-문제탭과복습(drill, someDone, solidDrill, blitz, bookCh 밖에 3개) / 01-기본(n, G, week, h, $ 밖에 2개) / 04-채점과진행(load, step, leave, fresh, review 밖에 2개) / 14-변형과풀이(q, a, startVar, vGo, VF0) / 17b-설치와도전(d, L, chOf, chSend)
+
+## 17b-설치와도전.js
+앱으로 설치: 링크로 들어온 사람에게 먼저 권하고, 설치한 앱을 열면 그다음 화면부터 이어짐
+
+- 있는 것: INS, insOn, insSet, install, openApp, SHR, insHow, InsBody, askIn, errNew, bits, grown, Grow, exLog, exUp, chOf, chSend, chGet, chRow, someIn, chGo, chEnd, turnable, thumbs, turnSheet
+- 가져다 쓰는 곳: 01-기본(h, btn, G, n, $ 밖에 2개) / 11-나와기록(INAPP, toChrome, toSafari, OWN_IN, LINKTO) / 03-문제고르기와수업길(i, s, getQb, toQ, NOQ) / 04-채점과진행(flash, review, step, fresh, load) / 11c-개념쪽(ICO, shift, drawer) / 06-오늘과단원(wait, go)
+
+## 18-넘기기와시작.js
+좌우로 밀어 넘기기: 손가락을 1:1로 따라오고, 놓은 속도로 넘어가거나 돌아옴
+
+- 있는 것: still, PAGED, ghost, commit, pager, calm, lastTab, seat, oops, render, TRAIL, vKey, trail, render0, stack, fit, tight1, kbSync, goBack, xyLoad
+- 가져다 쓰는 곳: 01-기본(later, $, G, n, h 밖에 6개) / 11c-개념쪽(cT, Concept, steps, bodyOf, shift 밖에 4개) / 06-오늘과단원(go, bar, Today, Unit, TABS 밖에 1개) / 05-질문과심화(showInk, open, talk, essay, askBar 밖에 1개) / 03-문제고르기와수업길(s, peek, idOf, i) / 15-입체와개발자모드(Dev, cubes, devBar, devOff)

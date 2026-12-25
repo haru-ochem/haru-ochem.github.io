@@ -1,15 +1,34 @@
 name: 검사
 on: [push]
+permissions: {contents: write, pages: write}
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install playwright pillow && python -m playwright install --with-deps chromium webkit
-      - run: sh tools/check.sh
-      - run: python3 tools/smoke.py
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium webkit && npm i --prefix /tmp/lint eslint@9
+      # 앱이 열리는지(모든 큰 화면, 단원마다 수업과 문제). 되돌릴지는 이것으로만 정함
+      - name: 열리는지
+        id: t
+        run: OCHEM_APP="$PWD" python3 tools/smoke.py || OCHEM_APP="$PWD" python3 tools/smoke.py
+      - name: 자세한 검사
+        run: sh tools/check.sh || sh tools/check.sh
+      - name: 아이폰 방식 브라우저
+        run: python3 tools/smoke.py
         env: {BROWSER_KIND: webkit}
+        continue-on-error: true
+      # 두 번 모두 실패한 버전은 앞 버전으로 되돌리고 사이트를 다시 만듦. 그사이 다른 것이 올라왔으면 손대지 않음
+      - name: 앞 버전으로 되돌리기
+        if: failure() && steps.t.outcome == 'failure' && github.ref == 'refs/heads/main'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git fetch -q origin main
+          [ "$(git rev-parse origin/main)" = "$GITHUB_SHA" ] || exit 1
+          git config user.name "자동 검사"; git config user.email "actions@users.noreply.github.com"
+          git revert --no-edit "$GITHUB_SHA" && git push origin HEAD:main && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          exit 1

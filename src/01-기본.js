@@ -20,7 +20,7 @@ function hold(el,fn){let t,x,y,held=false;const stop=()=>{clearTimeout(t);el.cla
   el.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault()}},true)}
 
 // ───────── 기억하기(저장) ─────────
-const BLANK={topic:0,stats:{},done:{},words:[],notes:[],wrong:[],miss:[],exams:{},vf:null,days:{},plan:null,book:null,cur:null,reports:0,recent:[],banned:[],essays:[],packs:{},basic:null,brief:false,weeks:{},basicAt:0,pre:{},preAt:{},skips:{},mem:{},used:{},qb:{},qe:{},un:{},kn:{},cv:{},auto:true,look:0,snd:true,bk:'',news:'',stars:[],memos:{},font:0,exs:[],checks:{},pace:{s:11,q:45},ai:false,les:{},lv:{},kt:{},at:null,ob:null,tip:0,skipPre:0,vr:{},mm:{},gap:[],back:null,ks:{},mc:[],bz:null,tx:{},hold:{},last:{},nm:{},nr:{},nf:{},rev:0};
+const BLANK={topic:0,stats:{},done:{},words:[],notes:[],wrong:[],miss:[],exams:{},vf:null,days:{},plan:null,book:null,cur:null,reports:0,recent:[],banned:[],essays:[],packs:{},basic:null,brief:false,weeks:{},basicAt:0,pre:{},preAt:{},skips:{},mem:{},used:{},qb:{},qe:{},un:{},kn:{},cv:{},auto:true,look:0,snd:true,bk:'',news:'',stars:[],memos:{},font:0,exs:[],checks:{},pace:{s:11,q:45},ai:false,les:{},lv:{},kt:{},at:null,ob:null,tip:0,skipPre:0,vr:{},mm:{},gap:[],back:null,ks:{},mc:[],bz:null,tx:{},hold:{},last:{},nm:{},nr:{},nf:{},gw:{},sf:[0,0],exh:{},dw:{},rev:0};
 let DEV=null; // 개발자 모드일 때만 값이 있음
 // 기록을 손본 뒤에는 진짜 기록 그대로 보여 줌(DEV.real), 그 밖에는 모두 열어 둠
 const DEVALL=()=>!!DEV&&(!DEV.real||!!DEV.k);
@@ -93,7 +93,7 @@ const nextEx=()=>G.exs.filter(x=>x[1]>=day()).sort((a,b)=>a[1]<b[1]?-1:1)[0],dle
 const pace=(k,ms)=>{const x=ms/1000;if(x>1.5&&x<240)G.pace[k]=Math.round((G.pace[k]*.9+x*.1)*10)/10};
 
 const week=(n=0)=>{const k=(new Date().getDay()+6)%7;return Array.from({length:7},(_,i)=>day(i-k+7*n))};
-const weekSum=n=>{const D=week(n),o={days:D.map(d=>G.days[d]?.q||0),q:0,n:0,ok:0,ts:new Set};for(const d of D){const x=G.days[d];if(!x)continue;o.q+=x.q||0;if(x.ok!=null){o.n+=x.q;o.ok+=x.ok}for(const t of x.ts||[])o.ts.add(t)}
+const weekSum=n=>{const D=week(n),o={days:D.map(d=>G.days[d]?.q||0),q:0,n:0,ok:0,ts:new Set};for(const d of D){const x=G.days[d];if(!x)continue;o.q+=x.q||0;if(x.ok!=null){o.n+=x.q-(x.sn||0);o.ok+=x.ok-(x.so||0)}for(const t of x.ts||[])o.ts.add(t)}
   for(const t in G.done)if(D.includes(G.done[t]))o.ts.add(+t);o.ts=[...o.ts].sort((a,b)=>a-b);o.done=Object.keys(G.done).filter(t=>D.includes(G.done[t])).map(Number);o.wrong=G.wrong.filter(w=>D.includes(w.d));o.words=G.words.filter(w=>D.includes(w.d));return o};
 // 일요일이면 이번 주, 월~수에는 지난주에 못 한 복습을 알려 줌
 const weekDue=()=>{const k=(new Date().getDay()+6)%7;if(k===6&&!G.weeks[week()[0]])return 0;if(k<3&&!G.weeks[week(-1)[0]]&&weekSum(-1).q)return-1;return null};

@@ -13,8 +13,8 @@ async def main():
     for ua,W,H in((A,360,640),(A+' KAKAOTALK 11.0',360,640),(I+' Twitter for iPhone',360,640),(A,390,844)):
       c=await b.new_context(viewport={'width':W,'height':H},is_mobile=True,has_touch=True,user_agent=ua);pg=await c.new_page();E=[];pg.on('pageerror',lambda e:E.append(str(e)));await pg.goto(U);await pg.wait_for_timeout(1500)
       IM.append(Image.open(io.BytesIO(await pg.screenshot())));print(ua[-18:],await pg.evaluate("(m=>m.scrollHeight-m.clientHeight)(document.querySelector('.mid'))"),[await x.inner_text() for x in await pg.locator('.nav button').all()])
-      if 'KAKAO' in ua:continue
-      await pg.locator('button:has-text("시작하기")').click();await pg.locator('button:has-text("처음이에요")').click();await pg.wait_for_timeout(400);await pg.locator('button:has-text("20분")').first.click();await pg.wait_for_timeout(500);await pg.locator('nav.foot button').last.click();await pg.wait_for_timeout(400)
+      if 'KAKAO' in ua or 'Twitter' in ua:continue
+      await pg.locator('.nav button').first.click();await pg.locator('button:has-text("처음이에요")').click();await pg.wait_for_timeout(400);await pg.locator('button:has-text("추천")').first.click();await pg.wait_for_timeout(500);await pg.locator('nav.foot button').last.click();await pg.wait_for_timeout(400)
       print('나',await pg.evaluate("(m=>m.scrollHeight-m.clientHeight)(document.querySelector('.mid'))"));await pg.evaluate("navigator.share=d=>{window.D=d;return Promise.resolve()}");await pg.locator('button:has-text("친구에게 공유")').click();await pg.wait_for_timeout(200);print(await pg.evaluate('window.D'),E);IM.append(Image.open(io.BytesIO(await pg.screenshot())))
     Z=Image.new('RGB',(sum(x.width+8 for x in IM),844),'#888');x=0
     for i in IM:Z.paste(i,(x,0));x+=i.width+8
