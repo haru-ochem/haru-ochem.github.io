@@ -93,5 +93,6 @@ if(window.SNAP)setTimeout(()=>{if(window.SNAP)render()},1500);else render();requ
 window.ONNEW=()=>{window.NEWV=1;if(IDLE()&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()};
 // 저절로 바뀐 뒤 처음 열면 한 번 알려 줌
 if(OWN&&window.VER)try{const k='ochem-ver',o=+localStorage.getItem(k);localStorage.setItem(k,window.VER);if(o&&o<window.VER){window.UPD=1;setTimeout(()=>{window.UPD=0;$('.upd.ok')?.remove();fit()},6000)}}catch{}
-window.IDLE=()=>!S&&!DEV&&!document.querySelector('.sheet');
+window.FIRST=()=>S?.stage==='ob'&&!G.ob;
+window.IDLE=()=>(!S||S.stage==='ob'&&!G.ob)&&!DEV&&!document.querySelector('.sheet');
 }

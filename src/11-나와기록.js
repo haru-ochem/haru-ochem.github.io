@@ -50,6 +50,8 @@ function exportNote(){const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<
 let saver=null;async function saveNote(){const v=V;try{await saver.save({filename:'ochem1-summary.html',data:new Blob([exportNote()],{type:'text/html'})});v.out='파일로 저장했어요. 열어서 인쇄할 수 있어요.'}catch(e){v.out=/cancel|declin|denied/.test(String(e?.code))?'저장을 취소했어요.':'저장하지 못했어요. 다시 시도해 주세요.'}if(!S&&V===v)render()}
 const BOOKTO='https://openstax.org/details/books/organic-chemistry';
 const LINKTO='https://haru-ochem.github.io/';
+// 보내는 주소에 지금 올라와 있는 가장 새 버전 번호를 붙임. 받는 폰에 옛 버전이 남아 있으면 먼저 새것을 받고(own.js), 메신저의 옛 소개 사진도 새로 읽힘
+const newV=async()=>{let n=+window.VER||0;try{n=Math.max(n,+(await(await fetch('version.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(900)})).json()).v||0)}catch{}return n},linkV=async q=>{const n=await newV(),p=[q,n&&'v='+n].filter(Boolean).join('&');return LINKTO+(p&&'?'+p)};
 const INAPP=OWN&&/Android/.test(navigator.userAgent)&&/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\/|Twitter|Barcelona|DaumApps/i.test(navigator.userAgent),INIOS=OWN&&/iPhone|iPad/.test(navigator.userAgent)&&/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\/|Twitter|Barcelona|DaumApps/i.test(navigator.userAgent),toChrome=()=>{location.href=`intent://haru-ochem.github.io/${location.search}#Intent;scheme=https;package=com.android.chrome;end`},toSafari=()=>{const u=LINKTO+location.search;location.href=/KAKAOTALK/i.test(navigator.userAgent)?'kakaotalk://web/openExternal?url='+encodeURIComponent(u):u.replace('https:','x-safari-https:')};
 const OWN_IN=()=>matchMedia('(display-mode: standalone)').matches;
 // 기록에서 책 정보만 빼고 옮김

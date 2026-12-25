@@ -65,14 +65,14 @@
 ## 11-나와기록.js
 공부 기록
 
-- 있는 것: weakCh, MeRec, memMap, toolBar, Pairs, Road, noteS, Stars, NoteList, exportNote, saveNote, saver, BOOKTO, LINKTO, INAPP, toChrome, toSafari, OWN_IN, recordOf, goodRec, squeeze
-- 가져다 쓰는 곳: 01-기본(G, n, nextEx, h, $ 밖에 7개) / 03-문제고르기와수업길(s, isDone, wk, nowCh, nextNode 밖에 3개) / 08-문제탭과복습(GOI, meter, missRun, subBar, uName 밖에 1개) / 14-변형과풀이(a, vWeak, vGo, VF0, q) / 06-오늘과단원(bar, nodeOf, go, words, sayB) / 11c-개념쪽(chev, table, ICO, lay)
+- 있는 것: weakCh, MeRec, memMap, toolBar, Pairs, Road, noteS, Stars, NoteList, exportNote, saveNote, saver, BOOKTO, LINKTO, newV, INAPP, toChrome, toSafari, OWN_IN, recordOf, goodRec, squeeze
+- 가져다 쓰는 곳: 01-기본(G, n, nextEx, h, $ 밖에 7개) / 03-문제고르기와수업길(s, isDone, wk, nowCh, nextNode 밖에 4개) / 08-문제탭과복습(GOI, meter, missRun, subBar, uName 밖에 1개) / 14-변형과풀이(a, vWeak, vGo, VF0, q) / 06-오늘과단원(bar, nodeOf, go, words, sayB) / 11c-개념쪽(chev, table, ICO, lay)
 
 ## 11b-설정과책.js
 설정: 네 묶음. 묶음마다 한 화면
 
 - 있는 것: LOOKS, setLook, SETS, Setup, OFFT, errs, logErr, whereAm, tellErr, share, PUSHOK, pushSet, checkUp, Dates, CANF, Book, plan
-- 가져다 쓰는 곳: 01-기본(G, h, nextEx, save, n 밖에 7개) / 11-나와기록(OWN_IN, saver, saveNote, LINKTO, INAPP 밖에 4개) / 03-문제고르기와수업길(i, cache, nowCh, PRE0, isDone 밖에 2개) / 04-채점과진행(fresh, buzz, flash, exam, load) / 17b-설치와도전(d, L, INS, InsBody) / 16-외우기(m, play, can, tell)
+- 가져다 쓰는 곳: 01-기본(G, h, nextEx, save, n 밖에 7개) / 11-나와기록(OWN_IN, saver, saveNote, INAPP, LINKTO 밖에 4개) / 03-문제고르기와수업길(i, cache, nowCh, PRE0, isDone 밖에 2개) / 04-채점과진행(fresh, buzz, flash, exam, load) / 17b-설치와도전(d, L, INS, InsBody) / 16-외우기(m, play, can, tell)
 
 ## 11c-개념쪽.js
 수업 화면
@@ -120,7 +120,7 @@
 앱으로 설치: 링크로 들어온 사람에게 먼저 권하고, 설치한 앱을 열면 그다음 화면부터 이어짐
 
 - 있는 것: INS, insOn, insSet, install, openApp, SHR, insHow, InsBody, askIn, errNew, bits, grown, Grow, exLog, exUp, chOf, chSend, chGet, chRow, someIn, chGo, chEnd, turnable, thumbs, turnSheet
-- 가져다 쓰는 곳: 01-기본(h, btn, G, n, $ 밖에 2개) / 11-나와기록(INAPP, toChrome, toSafari, OWN_IN, LINKTO) / 03-문제고르기와수업길(i, s, getQb, toQ, NOQ) / 04-채점과진행(flash, review, step, fresh, load) / 11c-개념쪽(ICO, shift, drawer) / 06-오늘과단원(wait, go)
+- 가져다 쓰는 곳: 01-기본(h, btn, G, n, $ 밖에 2개) / 03-문제고르기와수업길(i, s, getQb, toQ, NOQ) / 04-채점과진행(flash, review, step, fresh, load) / 11-나와기록(INAPP, toChrome, toSafari, OWN_IN) / 11c-개념쪽(ICO, shift, drawer) / 06-오늘과단원(wait, go)
 
 ## 18-넘기기와시작.js
 좌우로 밀어 넘기기: 손가락을 1:1로 따라오고, 놓은 속도로 넘어가거나 돌아옴

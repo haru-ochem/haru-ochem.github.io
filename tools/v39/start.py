@@ -34,5 +34,12 @@ async def main():
     ev=lambda:s0.send('ServiceWorker.dispatchPeriodicSyncEvent',{'origin':U.rstrip('/'),'registrationId':reg[0],'tag':'ver'});nt=lambda:pg.evaluate("navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(L=>L.map(n=>n.title+' / '+n.body))")
     await ev();await pg.wait_for_timeout(700);n0=await nt();NEW[0]=1;await ev();await pg.wait_for_timeout(3000);n1=await nt();print('알림',n0,n1);assert not n0 and len(n1)==1
     await pg.wait_for_timeout(3000);await pg.goto(U);await pg.wait_for_timeout(1300);t=await pg.evaluate("[window.VER,document.querySelector('.upd.ok')?.textContent]");print('바뀐 뒤',t);IM.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'));assert t[0]==int(V)+1 and '마쳤어요' in (t[1] or '')
+    # 옛 버전이 남은 폰이 공유 주소로 들어오면 새 버전부터. 처음 정하는 화면에서도 저절로 바뀜
+    for q in('?v=%d'%(int(V)+1),''):
+      NEW[0]=0;c=await b2.new_context(viewport={'width':390,'height':844});pg=await c.new_page();await pg.goto(U);await pg.evaluate("navigator.serviceWorker.ready.then(()=>new Promise(r=>setTimeout(r,2500)))")
+      NEW[0]=1;await pg.goto(U+q);w=await pg.locator('#want').count();await pg.wait_for_timeout(300)
+      if q:IM.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'))
+      else:await pg.locator('.nav button').first.click()
+      await pg.wait_for_timeout(7000);t=await pg.evaluate("[window.VER,location.search,document.querySelector('#app').innerText.slice(0,20),document.querySelectorAll('#want').length]");print('공유 주소' if q else '처음 화면에서',w,t);assert t[0]==int(V)+1 and t[1]=='' and not t[3] and bool(q)==bool(w)
     Z=Image.new('RGB',(len(IM)*398,844),'#888');[Z.paste(x,(i*398,0)) for i,x in enumerate(IM)];Z.save('/tmp/start.png')
 asyncio.run(main())
