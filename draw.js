@@ -155,10 +155,14 @@ function mol(el,s,max,bare){s=String(s??'').trim();
   if(s[0]==='~'){s=s.slice(1);bare=true}
   if(s[0]==='@'){const v=special(s.slice(1)),b=v.getAttribute('viewBox').split(' ').map(Number);el.replaceChildren(v);el.hidden=false;tight(v,b);const c=v.viewBox.baseVal,W=el.clientWidth||300,wide=v.dataset.wide,mh=wide&&innerHeight>=740&&!window.figFit?Math.max(max,176):max,k=Math.min(mh/c.height,W/c.width,c.width>220?1.15:1.35);v.setAttribute('width',(c.width*k).toFixed(1));v.setAttribute('height',(c.height*k).toFixed(1));v.style.width=v.style.maxHeight='';return}
   if(!s){el.replaceChildren();el.hidden=true;return}fig(el,(bare?'~':'')+s+(s.includes('!')?'':'!'),max)}
+// 그림을 종이처럼 돌리고 뒤집음. t.m 뒤집힘, t.r 도. 글자는 늘 바로 섬. 뒤집을 때 쐐기와 점선을 서로 바꾸므로 같은 분자로 남음
+function turnG({P,E},t){const a=t.r*Math.PI/180,c=Math.cos(a),s=Math.sin(a);for(const p of P){const x=t.m?-p.x:p.x,y=p.y;p.x=x*c-y*s;p.y=x*s+y*c}if(t.m)for(const e of E)e.w=e.w==='^'?'v':e.w==='v'?'^':e.w}
+// 어느 쪽으로 돌려도 크기가 그대로이게 가장 먼 두 원자의 거리로 배율을 정함
+const spanG=({P})=>{let d=0;for(const p of P)for(const q of P)d=Math.max(d,Math.hypot(p.x-q.x,p.y-q.y));return d};
 function fig(el,code,max,o={}){code=String(code).trim();
   if(code[0]==='@')return mol(el,code,max);if(!code.includes('!')&&!o.tap&&code[0]!=='+')code+='!';
   let[s,fl='',lab3='']=code.split('!');let bare=s[0]==='~';const full=s[0]==='+';if(bare||full)s=s.slice(1);if(fl.includes('n'))bare=true;if(full)s=chem(s).full;
   const exp=full||s.includes('[H]');if(!exp&&s.includes('.')&&!fl&&!lab3)return put2d(el,s.split('.'),max,o.big?1.3:1.15,{bare});
-  let g=null;try{g=graph(s)}catch{}if(!g){el.replaceChildren();el.hidden=true;return}const{P,E}=g;if(exp){line(P,E)}const hid=/h/.test(fl),star=(fl.match(/\*([\d,]+)/)||[])[1],heavy=P.map((_,i)=>i).filter(i=>P[i].e!=='H');
+  let g=null;try{g=graph(s)}catch{}if(!g){el.replaceChildren();el.hidden=true;return}const{P,E}=g;if(exp){line(P,E)}if(o.turn)turnG(g,o.turn);const hid=/h/.test(fl),star=(fl.match(/\*([\d,]+)/)||[])[1],heavy=P.map((_,i)=>i).filter(i=>P[i].e!=='H');
   const on=new Set([...(star?star.split(',').map(i=>heavy[+i]):[]),...(/H/.test(fl)?P.map((_,i)=>i).filter(i=>P[i].e==='H'):[])]),GR=lab3?lab3.split(';').map(x=>{const[a,b]=x.split('=');return[a?a.split(',').map(i=>heavy[+i]):[],b]}):[];
-  const c=compose(g,{bare,hid,exp,num:/n/.test(fl),nums:/n[\d,]*\d/.test(fl)?fl.match(/n([\d,]+)/)[1].split(','):null,lp:/l/.test(fl),on,GR,tap:o.tap,qs:o.qs,ans:o.ans}),z=Math.min(o.tap?1.7:o.big?1.3:1.15,max/c.box[3],(el.clientWidth||300)/c.box[2]);el.replaceChildren(svgOf(c,z,o));el.hidden=false}
+  const c=compose(g,{bare,hid,exp,num:/n/.test(fl),nums:/n[\d,]*\d/.test(fl)?fl.match(/n([\d,]+)/)[1].split(','):null,lp:/l/.test(fl),on,GR,tap:o.tap,qs:o.qs,ans:o.ans}),dg=o.turn&&spanG(g)+34,z=o.turn?Math.min(1.3,max/dg,(el.clientWidth||300)/dg):Math.min(o.tap?1.7:o.big?1.3:1.15,max/c.box[3],(el.clientWidth||300)/c.box[2]);el.replaceChildren(svgOf(c,z,o));el.hidden=false}

@@ -9,7 +9,7 @@ const N=T.length,LAST=N-1,OWN=!!window.OWN; // OWN: 사이트에서 설치한 �
 let later=[],dir=0; // 화면에 붙은 뒤에 그려야 하는 그림
 function h(tag,p,...kids){const[t,...c]=tag.split('.'),e=document.createElement(t||'div');if(c.length)e.className=c.join(' ');
   for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;
-    if(k==='on')e.onclick=v;else if(k==='rich')rich(e,v);else if(k==='richc')richC(e,v);else if(k==='bold')bold(e,v);else if(k==='html')e.innerHTML=v;else if(k==='mol'){e._s=v[0];later.push(()=>mol(e,...v))}else if(k==='draw'){e._d=v;later.push(()=>fig(e,v[0],v[1],{big:true}))}else if(k==='hold')hold(e,v);else if(k==='css')e.style.cssText=v;else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v===true?'':v)}
+    if(k==='on')e.onclick=v;else if(k==='rich')rich(e,v);else if(k==='richc')richC(e,v);else if(k==='bold')bold(e,v);else if(k==='html')e.innerHTML=v;else if(k==='mol'){e._s=v[0];later.push(()=>mol(e,...v))}else if(k==='draw'){e._d=v;later.push(()=>fig(e,v[0],v[1],{big:true}))}else if(k==='turn1')later.push(()=>fig(e,v[0],v[1],{turn:v[2]}));else if(k==='hold')hold(e,v);else if(k==='css')e.style.cssText=v;else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v===true?'':v)}
   for(const k of kids.flat(3))if(k!=null&&k!==false)e.append(k);return e}
 const btn=(t,on,c='go',p)=>h('button.'+c,{on,...p},h('span',{rich:t}));
 function hold(el,fn){let t,x,y,held=false;const stop=()=>{clearTimeout(t);el.classList.remove('press')};

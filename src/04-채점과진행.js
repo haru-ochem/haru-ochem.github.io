@@ -24,7 +24,7 @@ const KIND=['개념','세기 실수','영어','실수로 누름'],kindOf=q=>q.ty
 function load(last){const s=S;s.graded=null;s.err=null;s.sure=0;
   const slot=s.queue[s.i];s.slot=slot;s.qt=slot?slot.topic:s.topic;
   if(!s.i)missLoad(s.queue.flatMap(u=>u.miss?[u.miss]:[]));
-  s.q=slot?.word?mix(wordQ(slot.word)):slot?.miss?missAs(slot):slot?.q?slot.q:choose(s,s.qt,s.mode==='exam'?EX[s.kind].step:1,last||(slot?.card!=null?{card:slot.card}:null));s.q.inKo=false;s.q.optKo={};s.q.hinted=0;delete s.q.cut;delete s.q.pad;delete s.q.mine;delete s.q.say;delete s.q.dk;delete s.q.try1;delete s.q.oth;delete s.q.pp;delete s.q.on;nmPaper(s);if(s.q.nm!=null)delete s.q.w;delete s.q.out;s.t0=Date.now();s.q.open=false;dir=1;holdS(s);if(!s.q.kq&&G.tip<4)G.tip++;render();const vk=s.q.vk;if(vk&&VF[vk]&&!VBL[VF[vk][1]-1])famLoad([vk]).then(()=>{if(S===s&&!s.graded)render()}).catch(()=>{})}
+  s.q=slot?.word?mix(wordQ(slot.word)):slot?.miss?missAs(slot):slot?.q?slot.q:choose(s,s.qt,s.mode==='exam'?EX[s.kind].step:1,last||(slot?.card!=null?{card:slot.card}:null));s.q.inKo=false;s.q.optKo={};s.q.hinted=0;delete s.q.cut;delete s.q.pad;delete s.q.mine;delete s.q.say;delete s.q.dk;delete s.q.try1;delete s.q.oth;delete s.q.pp;delete s.q.on;delete s.q.tn;delete s.q.ti;nmPaper(s);if(s.q.nm!=null)delete s.q.w;delete s.q.out;s.t0=Date.now();s.q.open=false;dir=1;holdS(s);if(!s.q.kq&&G.tip<4)G.tip++;render();const vk=s.q.vk;if(vk&&VF[vk]&&!VBL[VF[vk][1]-1])famLoad([vk]).then(()=>{if(S===s&&!s.graded)render()}).catch(()=>{})}
 function grade(pick,part){const s=S,q=s.q;if(!q||s.graded)return;
   if(s.t0)pace('q',Date.now()-s.t0);const pts=part??(pick===q.answer?1:0),ok=pts===1,t=s.qt,k=s.slot?.miss;
   const pl=s.kind==='place';s.undo={stats:clone(G.stats),miss:clone(G.miss),wrong:clone(G.wrong),days:clone(G.days),mm:clone(G.mm),nm:clone(G.nm||{}),nr:clone(G.nr||{})};if(s.kd==='bz'){const d=mark();d.q++;d.ok=(d.ok||0)+(ok?1:0);if(q.vk)vMark(q.vk,q.vi,ok);s.graded={ok,pick,pts};s.log.push({q,t,pick,ok,pts});s.pop=true;s.res.push({t,ok});s.hit=ok?(s.hit||0)+1:0;buzz(ok);SOUND.play(ok?'right':'wrong',s.hit-1);save();render();setTimeout(()=>{if(S===s&&s.stage==='quiz'&&s.graded)step()},ok?450:1500);return}if(q.kt)G.kt[q.kt]=ok||G.kt[q.kt]===1?1:0;if(s.kind==='up')moved(ok);
@@ -46,7 +46,7 @@ const numEnd=n=>/[2459]$/.test(String(n))?'예요':'이에요';
 // 틀린 문제: 다음 날은 같은 문제, 그다음부터는 같은 유형의 다른 문제. 외운 답이 아니라 원리를 확인하려고
 const missF=m=>m.box>0?m.q.vk?[m.q.vk]:(m.q.v||[]).slice(0,2):[],missLoad=L=>famLoad([...new Set(L.flatMap(missF))]).catch(()=>{});
 function missAs(u){const m=u.miss,F=missF(m).filter(k=>VBL[VF[k][1]-1]);u.nv=0;if(F.length){const x=varPick(m.q,m.topic,F.sort((a,b)=>likeF(m.q,b)-likeF(m.q,a)).slice(0,1),1)[0];if(x){u.nv=1;return x.q}}return mix(clone(m.q))}
-const pure=q=>{const p=clone(q);for(const k of['inKo','optKo','hinted','open','cut','pad','mine','w','out','say','dk','col','try1','oth','pp','on','mine'])delete p[k];return p};
+const pure=q=>{const p=clone(q);for(const k of['inKo','optKo','hinted','open','cut','pad','mine','w','out','say','dk','col','try1','oth','pp','on','mine','tn','ti'])delete p[k];return p};
 const bump=()=>{while(G.topic<N&&G.done[G.topic])G.topic++};
 const buzz=ok=>{if(G.vib===false)return;try{navigator.vibrate?.(ok?10:[12,40,12])}catch{}};
 function step(){const s=S,g=s.graded;

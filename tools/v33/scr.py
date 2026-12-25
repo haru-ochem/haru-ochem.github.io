@@ -26,7 +26,7 @@ async def main():
     await ev("__.nmGo('x',[[22,0,2],[22,1,2],[22,2,2],[22,3,2],[22,4,2]],{one:1})");await shot('통째1')
     await ev("(()=>{__.V={tab:'ex',p:'nm',k:9,seg:0,cd:1};__.render()})()");await shot('ether 조각')
     await ev("(()=>{for(const c in __.NMC)(__.G.nf??={})[c]=1;for(let k=0;k<23;k++)__.G.nf['r'+k]=1;__.G.paper=true;__.V={tab:'ex',p:'nm',k:1,seg:2};__.nmGo('그리기',[[1,5,1],[5,2,1]],{k:1,b:1,j:0})})()");await shot('종이 문제')
-    await tap('정답 보기');await shot('종이 정답');await tap('다르게 그렸어요');await shot('종이 채점')
+    n=await pg.evaluate("(__.S.q.target.replace(/Cl/g,'').match(/[Cc]/g)||[]).length");await pg.locator('.nav.same button').filter(has_text=f'{n}개').first.click();await shot('종이 정답');await tap('다르게 그렸어요');await shot('종이 채점')
     print('종이 기록',await ev("JSON.stringify(__.G.nr[__.NMD[1][7][5][1]+'|1'])"))
     await ev("(()=>{__.S=null;__.ppGo(1,0)})()");await shot('종이 한 장');await tap('정답과 맞춰 보기');await shot('맞춰 보기')
     for i in range(await ev("__.V.pp.L.length")):await pg.locator('.ppr .segc').nth(i).locator('button').nth(0 if i<2 else 1).click()
