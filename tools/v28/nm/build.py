@@ -2,12 +2,17 @@ import json,sys,re,os,types
 sys.argv=['x']
 from names import S
 from rules import R,G,NOTE
-D=json.load(open('nm.json'));[x[3].append(NOTE[x[1]]) for k in D for x in D[k] if x[1] in NOTE];no=set(json.load(open('nodraw.json'))) if os.path.exists('nodraw.json') else set()
+D=json.load(open('nm.json'));[x[3].append(NOTE[x[1]]) for k in D for x in D[k] if x[1] in NOTE];FX=json.load(open('fixl.json'));[x.__setitem__(3,FX[x[1]]) for k in D for x in D[k] if x[1] in FX];no=set(json.load(open('nodraw.json'))) if os.path.exists('nodraw.json') else set()
 src=open('/home/claude/haru-ochem.github.io/tools/v10/mk2d.py').read();a=src.index('src=open');b=src.index('def rot');m=types.ModuleType('mk');exec(src[:a]+src[b:],m.__dict__)
 XY=open('/home/claude/app/xy.js').read()
 keys=[y for y in [x[0] for k in D for x in D[k]]+[v[0] for v in json.load(open('flip.json')).values()] if '"'+y.replace('\\','\\\\')+'":"' not in XY]
+from cards import C,need
+# R(별표)는 나머지 분자
+keys+=[c[1] for c in C.values() if '"'+c[1].replace('\\','\\\\')+'":"' not in XY]
 OUT=m.run(sorted(set(keys)));print('새 그림',len(OUT),'못 만듦',m.bad)
 rows=[]
+def ND(k,x):
+    o,w,b=need(k,x);assert not b,(k,x[1],b);return ' '.join(o+(['w'] if w else []))
 FL=json.load(open('flip.json'))
 from rdkit import Chem
 import collections
@@ -74,6 +79,9 @@ for k,t,d,tp,_ in S:
         L=sorted(L,key=lambda x:(round(sc(x)-pr[min(x[1],FL.get(x[1],['',x[1]])[1])]*0,1)//3,pr[min(x[1],FL.get(x[1],['',x[1]])[1])]))
     if k=='chain':L=sorted(D[k],key=lambda x:Chem.MolFromSmiles(x[0]).GetNumHeavyAtoms())
     names=[x[1] for x in L];assert all(e in names for e in ex),(k,ex)
-    rows.append([k,t,d,tp,hint,ru,[names.index(e) for e in ex],[[x[0],x[1],[a for a in dict.fromkeys(re.sub(r'(\)|(?:yl|oxy|thio))(?=\d)',r'\1-',a) for a in x[2]) if a!=x[1]],x[3],x[4],1 if x[1] in no else 0,FL.get(x[1],0) if k=='ez' else 0,split(x),kinds(x[3])] for x in L]])
+    rows.append([k,t,d,tp,hint,ru,[names.index(e) for e in ex],[[x[0],x[1],[a for a in dict.fromkeys(re.sub(r'(\)|(?:yl|oxy|thio))(?=\d)',r'\1-',a) for a in x[2]) if a!=x[1]],x[3],x[4],1 if x[1] in no else 0,FL.get(x[1],0) if k=='ez' else 0,split(x),kinds(x[3]),ND(len(rows)+1,x)] for x in L]])
 js="'use strict';\n// ───────── 이름과 구조: 단계마다 규칙과 분자. tools/v28이 만듦(이름은 OPSIN으로 구조와 맞춰 봄) ─────────\n// [열쇠, 제목, 한 줄, 단원, 힌트, 규칙, 보기, [구조, 이름, 또 맞는 이름, 풀이, 탄소 번호, 그리기 제외, E/Z 짝, 접미사 원자;앞가지 원자, 풀이 줄의 갈래]]\nconst NMD="+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+";\nconst NMG="+json.dumps(G,ensure_ascii=False,separators=(',',':'))+";\nObject.assign(XY,"+json.dumps(OUT,separators=(',',':'))+");\n"
+OUT={k:(re.sub(r'(^| )\*(?=[ |])',r'\1R',v) if '*' in k else v) for k,v in OUT.items()}
+js=re.sub(r'Object\.assign\(XY,.*\);\n',lambda m:'Object.assign(XY,'+json.dumps(OUT,separators=(',',':'))+');\n',js)
+js+='// 문제 전에 먼저 배우는 이름 조각(cards.py): 열쇠: [이름, 그림, 다른 이름, 설명]. 분자마다 열 번째 칸에 필요한 열쇠, w는 이름을 통째로 외우는 분자\nconst NMC='+json.dumps({k:list(v) for k,v in C.items()},ensure_ascii=False,separators=(',',':'))+';\n'
 open('/home/claude/app/nm.js','w').write(js);print(len(js)//1024,'KB',sum(len(r[7]) for r in rows))

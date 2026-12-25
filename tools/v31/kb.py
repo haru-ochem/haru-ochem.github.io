@@ -9,6 +9,7 @@ async def main():
     F=[];bad=0;n=0
     for W,H,K in((360,640,280),(360,740,300),(390,844,336),(412,915,340)):
       b,pg=await open_(p,W,H,False,dpr=1);ev=pg.evaluate;await ev(FAKE);await ev("window.visualViewport.addEventListener('resize',()=>__.kbSync())")
+      await pg.evaluate(NOL)
       async def one(tag,shot):
         nonlocal bad,n
         await pg.wait_for_timeout(250);a=await ev(R);i='#nmi' if await pg.locator('#nmi').count() else '#num';await ev(f"document.querySelector('{i}').focus()");await ev(f"__kb({K})");await pg.wait_for_timeout(150);c=await ev(R);n+=1

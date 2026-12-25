@@ -5,6 +5,7 @@ from PIL import Image
 async def main():
   async with async_playwright() as p:
     b,pg=await open_(p,W,H,False,dpr=1);ev=pg.evaluate;F=[]
+    await pg.evaluate(NOL)
     async def s(n):
       await pg.wait_for_timeout(400);f=f'/tmp/u{len(F)}.png';await pg.screenshot(path=f);F.append(f);c=await ev(CHK);c and print(len(F),n,c)
     # 자료 전체
@@ -23,13 +24,13 @@ async def main():
             await ev("__.grade(-1)");await pg.wait_for_timeout(100)
             if i==0:await s('답')
             await ev("__.step()");await pg.wait_for_timeout(150);await s('다음')
-    await ev("(()=>{__.S=null;__.G.nm={};__.V={tab:'ex',p:'nm'};__.render()})()");await s('이름과 구조');print('다음 할 것',await ev("__.nmNext()"))
+    await ev("(()=>{__.S=null;__.G.nm={};__.V={tab:'ex',p:'nm'};__.render()})()");await pg.evaluate(NOL);await s('이름과 구조');print('다음 할 것',await ev("__.nmNext()"))
     await ev("__.V={tab:'ex',p:'nm',k:0,seg:0};__.render()");await s('규칙');await pg.locator('text="이름 쓰기 시작"').click();await s('이름 쓰기 칸')
     await ev("__.nmRun(0,2,0)")
     for i in range(14):
       if await ev("__.S.stage")!='quiz':break
       await ev("__.grade(__.S.q.name,1)");await ev("__.step()");await pg.wait_for_timeout(60)
-    await s('이름 결과');t=await pg.locator('.resu .nav button').all_inner_texts();print(t);await pg.locator('.resu .nav button').last.click();await s('이어서 그리기');print(await ev("[__.S.q.type,__.S.nr]"))
+    await s('이름 결과');t=await pg.locator('.resu .nav button').all_inner_texts();print(t);await pg.locator('.resu .nav button').last.click();await s('이어서 그리기');print(await ev("JSON.stringify(__.S?__.S.nr:__.V)"))
     print(pg.errs);J=[Image.open(f) for f in F];n=8;c=Image.new('RGB',((W+8)*n,(H+8)*-(-len(J)//n)),(200,205,220))
     for i,j in enumerate(J):c.paste(j,((W+8)*(i%n),(H+8)*(i//n)))
     c.save(f'/tmp/u{W}.png')
