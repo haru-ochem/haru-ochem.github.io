@@ -13,15 +13,15 @@ def sec(n):
             z=re.sub(r'\s+',' ',P[i])
             for h in re.finditer(re.escape(n)+' '+re.escape(t),z):
                 if not re.search(r'(FIGURE|TABLE|MECHANISM|Section) $',z[:h.start()]) :return i-17,n+' '+t
-V=json.loads(subprocess.run(['node','-e','const {V}=require("/tmp/ld.js");const D={};for(const t in V)for(const k in V[t])D[k]=V[t][k].map(o=>[o.q,(o.rx||[]).join(">"),(o.o&&o.a!=null&&o.t==="choice"?(o.o[o.a]||[])[0]:"")]);console.log(JSON.stringify(D))'],capture_output=True,text=True).stdout)
+V=json.loads(subprocess.run(['node','-e','const {V}=require("/tmp/ld.js");const D={};for(const t in V)for(const k in V[t])D[k]=V[t][k].map(o=>[o.q,(o.rx||[]).join(">"),(o.o&&o.a!=null&&o.t==="choice"?(o.o[o.a]||[])[0]:""),o.m||(o.rx||[""])[0]||""]);console.log(JSON.stringify(D))'],capture_output=True,text=True).stdout)
 assert set(V)==set(M),(set(V)^set(M))
 S={};out={};cnt=collections.Counter()
 for k,v in M.items():
     ex={}
-    for i,(q,rx,an) in enumerate(V[k]):
+    for i,(q,rx,an,mo) in enumerate(V[k]):
         r=v
         for pat,to in O.get(k,[]):
-            if re.search(pat,q) or rx and re.search(pat,rx):r=to;break
+            if re.search(pat[2:],mo) if pat.startswith('m:') else re.search(pat,q) or rx and re.search(pat,rx):r=to;break
         if r!=v:ex.setdefault(r,[]).append(i)
         cnt['책에 없음' if not r else '절' if r[0]=='§' else '문제']+=1
         if r and r[0]!='§':c,n=r.split('-');assert n in R[c],(k,r)
