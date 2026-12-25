@@ -2,7 +2,7 @@
 G=[('기본 뼈대',['chain','branch1','branch2','ring']),('halogen과 다중결합',['halide','alkene','ez','alkyne']),('산소와 질소',['alcohol','ether','amine']),('C=O가 있는 분자',['ald','ket','acid','ester','amide','acyl']),('benzene과 여러 작용기',['benz1','benz2','multi']),('특별한 고리와 유명한 분자',['het','bi','bio'])]
 R={
 'chain':(['탄소 수마다 정해진 어간이 있어요. 1 meth, 2 eth, 3 prop, 4 but, 5 pent, 6 hex, 7 hept, 8 oct, 9 non, 10 dec.','모두 단일결합이면 어간 뒤에 *-ane*를 붙여요.','그림에서는 양 끝과 꺾이는 점이 모두 탄소예요. 선이 4개면 탄소는 5개예요.'],['pentane'],'양 끝과 꺾이는 점을 하나씩 세어 보세요.'),
-'branch1':(['가장 긴 탄소 사슬이 *주사슬*이에요. 꺾여 있어도 이어서 세요.','주사슬 밖으로 나온 탄소가 치환기예요. 1개 methyl, 2개 ethyl, 3개 propyl.','치환기가 가까운 끝에서 번호를 시작해요.','*번호-치환기* 다음에 주사슬 이름을 붙여 써요. 번호와 글자 사이는 하이픈이에요.'],['2-methylbutane','3-ethylhexane'],'가장 긴 사슬부터 찾고, 치환기가 가까운 끝에서 번호를 매기세요.'),
+'branch1':(['가장 긴 탄소 사슬이 *주사슬*이에요. 꺾여 있어도 이어서 세요.','주사슬 밖으로 나온 탄소가 치환기예요. 1개 methyl, 2개 ethyl, 3개 propyl.','번호는 *치환기에 가까운 쪽 끝*부터 세요. 왼쪽, 오른쪽은 상관없어요. 양쪽에서 세어 보고 치환기 번호가 작은 쪽을 고르세요.','*번호-치환기* 다음에 주사슬 이름을 붙여 써요. 번호와 글자 사이는 하이픈이에요.'],['2-methylbutane','3-ethylhexane'],'가장 긴 사슬부터 찾고, 치환기가 가까운 끝에서 번호를 매기세요.'),
 'branch2':(['같은 치환기가 둘이면 di, 셋이면 tri, 넷이면 tetra를 붙여요.','번호는 치환기마다 하나씩 적어요. 같은 탄소에 둘이면 2,2처럼 두 번 적어요.','다른 치환기는 *알파벳 순서*로 적어요. di, tri는 순서에서 빼요. ethyl이 methyl보다 먼저예요.','번호의 묶음을 견주어 처음 달라지는 곳에서 더 작은 쪽을 골라요.'],['2,2,4-trimethylpentane','3-ethyl-2-methylpentane'],'주사슬, 번호, 치환기의 알파벳 순서를 차례로 확인하세요.'),
 'ring':(['고리로 이어진 사슬은 앞에 *cyclo*를 붙여요.','치환기가 하나면 그 자리가 1번이라 번호를 적지 않아요.','치환기가 둘이면 번호의 합이 가장 작게 돌고, 같으면 알파벳이 앞선 것이 1번이에요.'],['methylcyclohexane','1-ethyl-3-methylcyclohexane'],'고리의 탄소를 세고, 치환기 사이가 가까운 쪽으로 번호를 매기세요.'),
 'halide':(['F fluoro, Cl chloro, Br bromo, I iodo. halogen은 언제나 *치환기*로 적어요.','번호는 alkyl 치환기와 똑같이 처리해요. halogen이라고 먼저가 아니에요.','bromo, chloro, methyl도 알파벳 순서로 적어요.','간단한 것은 *alkyl halide* 꼴로도 불러요. 2-bromopropane은 isopropyl bromide예요.'],['2-bromo-3-methylbutane','2-chloro-2-methylpropane'],'halogen과 탄소 치환기를 똑같이 보고 번호를 매기세요.'),
@@ -24,3 +24,6 @@ R={
 'het':(['규칙보다 *통째로 외우는* 이름이에요. 고리의 크기, 든 원자, 이중결합을 함께 기억해요.','오각 고리: N pyrrole, O furan, S thiophene. 육각 고리에 N 하나는 pyridine이에요.','N이 둘이면 오각은 imidazole, 육각은 pyrimidine(1번과 3번), pyrazine(1번과 4번)이에요.','번호는 N, O, S가 1번이고, 그 옆 탄소부터 2번이에요.','benzene 둘이 붙으면 naphthalene, benzene과 pyrrole이면 indole이에요.'],['pyridine','2-methylfuran'],'고리가 몇 각인지, 어떤 원자가 들었는지 보세요.'),
 'bi':(['두 고리가 탄소 *둘*을 함께 쓰면 *bicyclo*, 탄소 *하나*만 함께 쓰면 *spiro*예요.','bicyclo는 함께 쓰는 두 탄소 사이의 다리가 셋이에요. 다리마다 탄소 수를 세어 큰 것부터 대괄호에 적어요.','어간은 고리 전체의 탄소 수예요. [2.2.1]이면 2+2+1에 함께 쓰는 둘을 더해 7개, heptane이에요.','번호는 함께 쓰는 탄소에서 1번을 시작해 가장 긴 다리부터 돌아요.','spiro는 함께 쓰는 하나를 빼고 두 고리의 탄소 수를 작은 것부터 적어요.'],['bicyclo[2.2.1]heptane','spiro[4.5]decane'],'두 고리가 함께 쓰는 탄소가 몇 개인지 먼저 보세요.'),
 'bio':(['원서에 자주 나오는 분자들이에요. 이름은 *통째로 외워요*.','아미노산은 가운데 탄소에 NH2와 COOH가 붙어요. 나머지 *곁사슬*만 다르니 그것만 외우면 돼요.','핵산 염기는 고리가 하나인 cytosine, thymine, uracil과 둘인 adenine, guanine으로 나눠요.','terpene은 탄소가 10개, 15개처럼 *5의 배수*예요. menthol, limonene, camphor가 모두 10개예요.'],['threonine','limonene'],'고리의 모양과 붙어 있는 작용기를 짝지어 기억하세요.')}
+
+# 보기 분자의 풀이 끝에 붙는 한 줄(버전 30). build.py가 붙임
+NOTE={'2-methylbutane': '오른쪽부터 세면 CH3가 2번, 왼쪽부터 세면 3번이에요. 더 작은 2번을 써요.', '3-ethylhexane': '오른쪽부터 세면 CH2CH3가 3번, 왼쪽부터 세면 4번이에요. 더 작은 3번을 써요.'}

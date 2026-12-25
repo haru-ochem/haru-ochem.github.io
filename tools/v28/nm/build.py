@@ -1,8 +1,8 @@
 import json,sys,re,os,types
 sys.argv=['x']
 from names import S
-from rules import R,G
-D=json.load(open('nm.json'));no=set(json.load(open('nodraw.json'))) if os.path.exists('nodraw.json') else set()
+from rules import R,G,NOTE
+D=json.load(open('nm.json'));[x[3].append(NOTE[x[1]]) for k in D for x in D[k] if x[1] in NOTE];no=set(json.load(open('nodraw.json'))) if os.path.exists('nodraw.json') else set()
 src=open('/home/claude/haru-ochem.github.io/tools/v10/mk2d.py').read();a=src.index('src=open');b=src.index('def rot');m=types.ModuleType('mk');exec(src[:a]+src[b:],m.__dict__)
 XY=open('/home/claude/app/xy.js').read()
 keys=[y for y in [x[0] for k in D for x in D[k]]+[v[0] for v in json.load(open('flip.json')).values()] if '"'+y.replace('\\','\\\\')+'":"' not in XY]
