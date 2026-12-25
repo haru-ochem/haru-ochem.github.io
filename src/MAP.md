@@ -71,7 +71,7 @@
 ## 11b-설정과책.js
 설정: 네 묶음. 묶음마다 한 화면
 
-- 있는 것: LOOKS, setLook, SETS, Setup, OFFT, errs, logErr, whereAm, tellErr, share, checkUp, Dates, CANF, Book, plan
+- 있는 것: LOOKS, setLook, SETS, Setup, OFFT, errs, logErr, whereAm, tellErr, share, PUSHOK, pushSet, checkUp, Dates, CANF, Book, plan
 - 가져다 쓰는 곳: 01-기본(G, h, nextEx, save, n 밖에 7개) / 11-나와기록(OWN_IN, saver, saveNote, LINKTO, INAPP 밖에 4개) / 03-문제고르기와수업길(i, cache, nowCh, PRE0, isDone 밖에 2개) / 04-채점과진행(fresh, buzz, flash, exam, load) / 17b-설치와도전(d, L, INS, InsBody) / 16-외우기(m, play, can, tell)
 
 ## 11c-개념쪽.js
@@ -125,5 +125,5 @@
 ## 18-넘기기와시작.js
 좌우로 밀어 넘기기: 손가락을 1:1로 따라오고, 놓은 속도로 넘어가거나 돌아옴
 
-- 있는 것: still, PAGED, ghost, commit, pager, calm, lastTab, seat, oops, render, TRAIL, vKey, trail, render0, stack, fit, tight1, kbSync, goBack, xyLoad
-- 가져다 쓰는 곳: 01-기본(later, $, G, n, h 밖에 6개) / 11c-개념쪽(cT, Concept, steps, bodyOf, shift 밖에 4개) / 06-오늘과단원(go, bar, Today, Unit, TABS 밖에 1개) / 05-질문과심화(showInk, open, talk, essay, askBar 밖에 1개) / 03-문제고르기와수업길(s, peek, idOf, i) / 15-입체와개발자모드(Dev, cubes, devBar, devOff)
+- 있는 것: still, PAGED, ghost, commit, pager, calm, lastTab, seat, oops, snapT, render, TRAIL, vKey, trail, render0, stack, fit, tight1, kbSync, goBack, xyLoad
+- 가져다 쓰는 곳: 01-기본(later, $, G, n, h 밖에 7개) / 11c-개념쪽(cT, Concept, steps, bodyOf, shift 밖에 4개) / 06-오늘과단원(go, bar, wait, Today, Unit 밖에 2개) / 05-질문과심화(showInk, open, talk, essay, askBar 밖에 1개) / 03-문제고르기와수업길(s, peek, idOf, i) / 11b-설정과책(LOOKS, logErr, whereAm, setLook)

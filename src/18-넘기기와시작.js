@@ -30,7 +30,9 @@ let lastTab=0;
 const seat=()=>S?.q&&S.stage==='quiz'?{q:S.q,y:$('.quiz .opts')?.getBoundingClientRect().top,t:$('.quiz .qt')?.getBoundingClientRect().top}:null;let sat=null;
 // 한 화면이 잘못되어도 앱 전체가 멈추지 않게, 돌아갈 단추를 보여 줌. 기록은 그대로
 function oops(){const app=$('#app');app.replaceChildren(bar(h('h2',null,'유기화학')),Object.assign(h('p.note',{role:'status'}),{id:'note'}),h('main.mid',null,h('section.pad.grow.card',null,h('div.head',null,h('h1.h',null,'이 화면을 열지 못했어요'),h('p.read',null,'기록은 그대로 있어요. 첫 화면으로 돌아가거나 앱을 다시 열어 주세요.')),h('div.nav',null,btn('다시 열기',()=>location.reload(),'alt'),btn('첫 화면으로',()=>{S=null;V={tab:'home'};G.cur=null;render()})))));notice()}
-function render(){const was=sat;sat=null;closePop();try{render0();window.BOOTED?.()}catch(e){console.error(e);logErr(e.message,whereAm());oops()}fit();showInk();sat=seat();if(was&&sat&&was.q===sat.q&&S.graded&&!was.g)for(const[k,e]of[['y','.quiz .opts'],['t','.quiz .qt']])if(Math.abs(was[k]-sat[k])>2)mo($(e),[{transform:`translateY(${was[k]-sat[k]}px)`},{transform:'none'}],300);if(sat)sat.g=!!S.graded}
+// 앱을 켜면 준비되는 동안 지난번 오늘 화면을 그대로 보여 줌(index.html의 snap). 준비되면 진짜로 바꿈
+let snapT;const snapSave=()=>{clearTimeout(snapT);if(!OWN||DEV)return;if(S?.stage==='ob')return localStorage.removeItem('ochem-snap');if(S||V.tab!=='home'||store==='wait')return;snapT=setTimeout(()=>{if(S||V.tab!=='home'||document.querySelector('.sheet,.pop,.mol.sk'))return;const a=$('#app').cloneNode(true);a.querySelectorAll('.upd,.err').forEach(e=>e.remove());try{localStorage.setItem('ochem-snap',JSON.stringify({v:window.VER,l:LOOKS[G.look||0],c:a.className,f:G.font||0,h:a.innerHTML}))}catch{localStorage.removeItem('ochem-snap')}},900)};
+function render(){if(window.SNAP){window.SNAP=0;still=1;$('#app').inert=false}const was=sat;sat=null;closePop();try{render0();window.BOOTED?.()}catch(e){console.error(e);logErr(e.message,whereAm());oops()}fit();showInk();sat=seat();if(was&&sat&&was.q===sat.q&&S.graded&&!was.g)for(const[k,e]of[['y','.quiz .opts'],['t','.quiz .qt']])if(Math.abs(was[k]-sat[k])>2)mo($(e),[{transform:`translateY(${was[k]-sat[k]}px)`},{transform:'none'}],300);if(sat)sat.g=!!S.graded;snapSave()}
 let TRAIL=[],last=null;const PG=p=>PICKT.includes(p)?'pick':TESTT.includes(p)?'test':p,vKey=v=>v.tab==='home'?'home':[v.tab,v.sub,v.tool==='star'?'list':v.tool==='mol'?'model':v.tool,PG(v.p),v.ch,v.k,v.m,v.tool==='pairs'?v.p:'',v.open,v.t,v.toc?'c':'',v.tab==='unit'?v.sg:'',v.vt].join('|');
 // 화면이 바뀔 때마다 앞 화면을 쌓음. 앞 화면으로 돌아온 것이면 하나 뺌
 function trail(d){if(S)return;const k=vKey(V);if(last&&last.k!==k){if(TRAIL.at(-1)?.k===k)TRAIL.pop();else if(d>=0&&!last.v.ob&&last.v.tab!=='dev')TRAIL.push(last);if(TRAIL.length>20)TRAIL.shift()}let v;try{v=structuredClone(V)}catch{v={...V}}delete v.qErr;delete v.wipe;last={k,v}}
@@ -38,7 +40,7 @@ function render0(){trail(dir);setLook();SOUND.set(G.snd!==false);const app=$('#a
   const kids=(S?Lesson():{home:Today,unit:()=>V.p?SUBP():Unit(),ex:Practice,ref:Ref,me:Me,dev:Dev}[V.tab]()).flat().filter(Boolean),mid=h('main.mid'+(G.font?'.f'+G.font:''));
   app.replaceChildren(kids[0],Object.assign(h('p.note',{role:'status'}),{id:'note'}),mid);mid.append(...kids.slice(1));
   if(S){if(['concept','quiz','essay'].includes(S.stage)&&!(S.mode==='les'&&S.ct<0&&S.cT==null)&&S.kind!=='place'){if(!same&&!S.busy){S.sheet=false;S.ask=0;S.talk=[];S.tErr=null}app.append(h('div.ask'));askBar()}}
-  else if(V.tab!=='dev'&&!DEV?.k)app.append(h('nav.foot',null,TABS.map(([k,n])=>h('button',{'aria-current':V.tab===k?'page':null,on:()=>go(k),html:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${I[k]}"/></svg>${n}`}))));
+  else if(V.tab!=='dev'&&!DEV?.k)app.append(window.NEWV&&!V.ob?h('div.upd',{role:'status'},h('span',null,'새 버전이 나왔어요'),h('button',{on:()=>{save();location.reload()}},'업데이트')):window.UPD&&!V.ob?h('div.upd.ok',{role:'status'},h('span',null,`버전 ${window.VER} 업데이트를 마쳤어요`)):'',h('nav.foot',null,TABS.map(([k,n])=>h('button',{'aria-current':V.tab===k?'page':null,on:()=>go(k),html:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${I[k]}"/></svg>${n}`}))));
   for(const f of later)f();stack(mid);cubes(mid);if(DEV&&!DEV.nobar&&V.tab+(S?1:'')!=='dev')app.append(devBar());if(!same)mid.scrollTop=0;notice();if(PAGED())pager(mid);
   // 바뀐 것만 움직임
   if(!same){const sec=mid.querySelector('.card,.grow')||mid.firstElementChild;
@@ -81,13 +83,15 @@ const goBack=()=>{const sh=$('.sheet .grab .ico'),b=$('.bar .back');if(document.
 addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});document.fonts?.ready.then(fit);addEventListener('focusout',()=>setTimeout(fit,60));
 // 구조식 좌표는 둘로 나눠 첫 화면을 띄운 뒤에 받음
 const xyLoad=(n,f='xy.js')=>{const e=document.createElement('script');e.src=f;e.onload=()=>{chemMemo.clear();if(f==='xy.js')setTimeout(()=>xyLoad(1,'xy2.js'),30);if(f==='xy2.js')return;if(!document.querySelector('.sheet')&&!(S&&S.stage==='quiz'&&document.activeElement?.tagName==='INPUT'))render()};e.onerror=()=>{e.remove();if(n<4)setTimeout(()=>xyLoad(n+1,f),2000*n)};document.head.append(e)};
-render();requestAnimationFrame(()=>setTimeout(()=>xyLoad(1),30));connect();use('tts').then(t=>{voice=t});use('downloads').then(d=>{saver=d;if(d&&!S&&V.tab==='me')render()});
+if(window.SNAP)setTimeout(()=>{if(window.SNAP)render()},1500);else render();requestAnimationFrame(()=>setTimeout(()=>xyLoad(1),30));connect();use('tts').then(t=>{voice=t});use('downloads').then(d=>{saver=d;if(d&&!S&&V.tab==='me')render()});
 // 폰의 뒤로 가기: 열린 창 → 앞 화면 → 첫 화면 → 한 번 더 누르면 꺼짐
 // 브라우저는 손을 대지 않고 쌓은 자리를 건너뛰어 앱을 닫아 버림. 그래서 화면을 누를 때 여러 칸을 미리 쌓아 두고, 뒤로 갈 때마다 한 칸씩 씀
 {const DEEP=12,at=()=>{try{return history.state?.g||0}catch{return 0}},fill=()=>{try{for(let g=at()+1;g<=DEEP;g++)history.pushState({g},'')}catch{}};let was=at(),quit=0;
   for(const e of['pointerup','click'])addEventListener(e,()=>{fill();was=at();quit=0},true);
   addEventListener('popstate',()=>{const g=at(),back=g<was;was=g;if(!back||quit)return;if(goBack())return;
     const n=$('#note');n.textContent='한 번 더 누르면 앱이 꺼져요.';n.hidden=false;fit();setTimeout(notice,2500);if(g>0){quit=1;history.go(-g)}})}
-window.ONNEW=()=>{window.NEWV=1;if(IDLE()&&V.tab==='home')render()};
+window.ONNEW=()=>{window.NEWV=1;if(IDLE()&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()};
+// 저절로 바뀐 뒤 처음 열면 한 번 알려 줌
+if(OWN&&window.VER)try{const k='ochem-ver',o=+localStorage.getItem(k);localStorage.setItem(k,window.VER);if(o&&o<window.VER){window.UPD=1;setTimeout(()=>{window.UPD=0;$('.upd.ok')?.remove();fit()},6000)}}catch{}
 window.IDLE=()=>!S&&!DEV&&!document.querySelector('.sheet');
 }
