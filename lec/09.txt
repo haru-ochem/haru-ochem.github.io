@@ -20,7 +20,9 @@ Q cis alkene이 목표면 마지막 걸음은? ; H2, Lindlar ; Na, NH3 ; H2, Pd/
 ! 길이 막히면 alkene으로 바꿔 보세요. 빼고 다시 붙이면 작용기를 옆으로 옮길 수 있어요.
 ## 29
 = 전기음성도와 극성 | Electronegativity and polarity | after:1
-- 전자를 당기는 힘의 표 :: *electronegativity*(전기음성도)는 결합의 전자를 자기 쪽으로 당기는 힘이에요. 표에서 오른쪽 위로 갈수록 커요. F가 4.0으로 가장 크고 O 3.5, N 3.0, C 2.5, H 2.1이에요.
+- 전자를 당기는 힘 :: *electronegativity*(전기음성도)는 결합의 전자를 자기 쪽으로 끄는 힘이에요. 힘이 센 원자가 δ−, 약한 원자가 δ+가 돼요.
+f @dip:C,O::
+- 주기율표에서 눌러 보기 :: F, O, N, C, H부터 차례로 눌러 값을 익혀 보세요. 두 원소를 켜면 차이도 나와요.
 f @eneg:F,O,N,C,H::
 - 차이로 결합을 나눠요 :: 두 원자의 값 차이가 0.5보다 작으면 *nonpolar covalent*, 0.5에서 2 사이면 *polar covalent*, 2보다 크면 ionic으로 봐요. C–H는 0.4라 nonpolar, C–O는 1.0이라 polar예요.
 t 결합|차이|종류 // C–H|0.4|nonpolar covalent // C–Cl|0.5|polar covalent // C–O|1.0|polar covalent // Na–Cl|2.1|ionic

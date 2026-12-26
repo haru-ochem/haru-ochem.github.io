@@ -35,7 +35,7 @@ const rowsH=x=>lines(x).reduce((a,l)=>a+Math.ceil(l.replaceAll('*','').length/Ma
 // 첫 쪽 위에 두는 핵심 질문의 높이
 const kqH=q=>Math.ceil(q.length/Math.max(17,(Math.min(innerWidth,480)-80)/16))*24+48;
 // 이 쪽이 차지할 높이. 0이면 합치지 않음
-function tallOf(t,i,p){const L=LES[t][i];if(p.y)return L.m?0:rowsH(L.y)+40+(innerHeight>=700&&molsIn(L.y,1).length?140:0);const c=C[t][p.c],x=(c.st||c.s)?.[p.k];if(!x||x.E||x.A||x.N||x.ask&&(x.f||x.X||x.t||innerHeight<700)||x.t&&x.t.length>6)return 0;
+function tallOf(t,i,p){const L=LES[t][i];if(p.y)return L.m?0:rowsH(L.y)+40+(innerHeight>=700&&molsIn(L.y,1).length?140:0);const c=C[t][p.c],x=(c.st||c.s)?.[p.k];if(!x||x.E||x.A||x.N||/^@(eneg|ladder)/.test(x.f?.[0]?.[0]||'')||x.ask&&(x.f||x.X||x.t||innerHeight<700)||x.t&&x.t.length>6)return 0;
   const strip=!x.f&&!x.t&&!x.X&&!x.F&&!x.ask&&!x.r&&innerHeight>=640&&molsIn(x.p,1).length;return 36+rowsH(x.p)+(x.f?(x.f.length>2?120:x.f.length>1?160:150):0)+(x.X?x.X.length*(/\+/.test(x.X[0][0]+x.X[0][2])||(x.X[0][0]+x.X[0][2]).length>24?150:100):0)+(x.F?x.F.length*46:0)+(x.t?x.t.length*44+8:0)+(x.r?x.r.length*44:0)+(x.ask?(x.ask.slice(1).every(y=>y.length<8)?130:250):0)+(strip?145:0)+(c.p&&!hasSum(c)&&p.k===steps(c)-1?60:0)}
 const lesMin=(t,i)=>{const p=pagesFor(t,i).reduce((a,x)=>a+(x.g?2:1),0);return Math.max(1,Math.round((p*G.pace.s+(t<0?0:4)*G.pace.q*.8)/60))};
 function setPg(){const s=S,p0=s.pages[s.pg];if(!p0.w)s.kw=0;const p=p0.g?p0.g.find(x=>x.c!=null)||p0.g[0]:p0;if(p.b!=null){s.course=p.co;s.at=p.b}else if(p.c!=null){s.card=p.c;s.step=p.k}else s.card=LES[s.ct][s.li].c}

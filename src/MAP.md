@@ -65,8 +65,14 @@
 ## 10-자료.js
 자료
 
-- 있는 것: refGo, SRCH, srch, Ref, Model, stage3, TGN, tabKnow, tabRow, Tabl, TSPLIT, tbParts, nums, scaleOf, tableOf, FACT, tokT, sameish, TNO, TOL, factsOf, tabOpts, tabOn, tabQuiz, tabNext, tabPick, TabQ, PTab, refSheet
+- 있는 것: refGo, SRCH, srch, Ref, Model, stage3, TGN, tabKnow, tabRow, Tabl, TSPLIT, tbParts, nums, scaleOf, tableOf, FACT, tokT, sameish, TNO, TOL, splitEl, factsOf, tabOpts, tabOn, tabQuiz, tabNext, tabPick, TabQ, PTab, refSheet
 - 가져다 쓰는 곳: 01-기본(n, $, N, h, G 밖에 6개) / 03-문제고르기와수업길(s, koOf, peek, openCh, i 밖에 4개) / 08-문제탭과복습(Cards, ROW, subBar, STRIP, meter 밖에 2개) / 04-채점과진행(step, fresh, review, buzz, leave) / 16-외우기(m, box, play, setBox) / 11-나와기록(Road, Pairs, NoteList, Stars)
+
+## 10b-눌러보기.js
+눌러 보는 주기율표와 pKa 사다리
+
+- 있는 것: ELS, ELX, ELM, elV, elMet, ELK, elJ, elWhy, elSay, elTab, LADL, SUPN, pkN, pkaLad, tapFig
+- 가져다 쓰는 곳: 01-기본(N, $, h, n, shuffle) / 16-외우기(m, box, play) / 06-오늘과단원(I, go) / 03-문제고르기와수업길(s, i) / 14-변형과풀이(a, q) / 17b-설치와도전(d, L)
 
 ## 11-나와기록.js
 공부 기록

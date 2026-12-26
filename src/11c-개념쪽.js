@@ -28,7 +28,7 @@ function shift(d){const s=S;if(s.stage==='concept'){if(s.mode==='les'&&s.cT==nul
 function turned(d){const s=S;if(s.stage==='concept'&&s.mode==='les'&&s.cT==null&&!lesDone(s.ct,s.li))G.cur={k:lesKey(s.ct,s.li),p:s.pg};if(d>0&&s.t1)pace('s',Date.now()-s.t1);savePos()}
 function turn(d){const k=shift(d);if(!k)return false;dir=d;turned(d);render();return true}
 const stair=(n,k)=>h('span.stair',{role:'img','aria-label':`${n}계단 중 ${k+1}번째`},Array.from({length:n},(_,i)=>h('i'+(i<=k?'.d':''),{css:`height:${8+Math.round(16*i/Math.max(1,n-1))}px`})));
-const figs=(L,big,fn)=>h('div.fig.row2',null,L.map(([m,t])=>h('figure',null,h('div.mol',{draw:[m,big,fn]}),t&&h('figcaption',{rich:t}))));
+const figs=(L,big,fn)=>L.length===1&&tapFig(L[0][0])||h('div.fig.row2',null,L.map(([m,t])=>h('figure',null,h('div.mol',{draw:[m,big,fn]}),t&&h('figcaption',{rich:t}))));
 // 첫 문장은 크게, 나머지는 한 줄에 한 문장씩. 결론 문장은 띠로 보여 줌
 const lines=t=>String(t).split(/(?<=[가-힣)][.?!])\s+/).filter(Boolean);
 function lay(t,c='',put=boldC){const L=lines(t),e=h('div.read.lay'+c);L.forEach((x,i)=>{const p=h('p'+(i===0&&L.length>1?'.lead':/^(그래서|따라서|그러니)/.test(x)?'.so':''));put(p,x);e.append(p)});return e}

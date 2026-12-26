@@ -26,24 +26,28 @@ const TGN=['기초','반응','분석과 입체','생체와 고분자'],tabKnow=x
 function Tabl(){if(V.k==null){const g=V.seg||0;return[subBar('ref','표 모음'),STRIP(TGN,g,k=>{V={tab:'ref',tool:'tab',seg:k}}),h('section.pad.grow.sc',null,h('div.list',null,TABLES.map((x,i)=>x.g===g&&tabRow(x,()=>{dir=1;V={tab:'ref',tool:'tab',k:i,seg:g};render()}))))]}
   const x=TABLES[V.k],[a,b]=tabKnow(x),z=G.tx?.[TNO(x)],go=()=>{dir=-1;V=V.mm?{tab:'ex',p:'mem',seg:5}:V.f?{tab:'ref',f:V.f}:{tab:'ref',tool:'tab',seg:x.g};render()};
   return[bar(h('button.back',{on:go},chev(),h('span.cut',{rich:x.n})),h('button.link',{'aria-pressed':String(!!V.hd),on:()=>{V.hd=!V.hd;dir=0;render()}},V.hd?'모두 보이기':'가리고 보기')),
-    h('section.pad.grow.sc.tabp',null,h('p.small',{rich:V.hd?'첫 칸만 보고 떠올린 뒤, 가린 칸을 눌러 맞춰 보세요.':x.d}),...tableOf(x,V.hd),
+    h('section.pad.grow.sc.tabp',null,h('p.small',{rich:V.hd?x.n==='전기음성도'?'값을 떠올린 뒤 칸을 눌러 맞춰 보세요.':'첫 칸만 보고 떠올린 뒤, 가린 칸을 눌러 맞춰 보세요.':x.n==='pKa'?'왼쪽에서 산, 오른쪽에서 염기를 하나씩 눌러 보세요. 위로 갈수록 강산이에요.':x.d}),...tableOf(x,V.hd,V.tf??={}),
       h('p.small.tlw',null,'배우는 곳 ',x.t.slice(0,3).map(t=>h('button.link',{on:()=>openCh(t),rich:chName(t)})))),
     h('div.pad.stkb',null,h('div.tkm',null,meter(Math.round(a/b*100)),h('span.small.nw',null,z?`시험 ${z[0]}점, 외운 칸 ${a} / ${b}`:`외운 칸 ${a} / ${b}`)),h('div.nav',null,btn('시험 보기',()=>tabQuiz([x],1),'alt'),btn('외우기',()=>tabQuiz([x]))))]}
 // 두 벌을 나란히 적은 표는 둘로 나눔. 유전 암호표는 codon마다, 전이상태는 두 칸을 합쳐 한 칸으로 물음
-const TSPLIT={'전기음성도':1,'명명법의 어간':1,'고리 무리와 A값':2},TGRP={'아미노산 스무 가지':{0:'비극성',9:'극성',15:'산성',17:'염기성'},'고분자':{0:'한 끝에서 자람',5:'아무 곳에서나 이어짐'}},
+const TSPLIT={'명명법의 어간':1,'고리 무리와 A값':2},TGRP={'아미노산 스무 가지':{0:'비극성',9:'극성',15:'산성',17:'염기성'},'고분자':{0:'한 끝에서 자람',5:'아무 곳에서나 이어짐'}},
   TSCALE={'pKa':[1,-10,50,'오른쪽에 있을수록 약산이에요.'],'α 수소의 pKa':[1,0,30,'오른쪽에 있을수록 H를 제거하기 어려워요.'],'결합 길이와 세기':[2,0,1000,'막대가 오른쪽에 있을수록 강한 결합이에요.'],'IR':[0,3700,1500,'왼쪽이 3700, 오른쪽이 1500 cm⁻¹'],'C=O의 IR':[1,1850,1630,'왼쪽이 1850, 오른쪽이 1630 cm⁻¹'],'¹H NMR':[0,12,0,'왼쪽이 12, 오른쪽이 0 ppm'],'¹³C NMR':[0,220,0,'왼쪽이 220, 오른쪽이 0 ppm']};
-const tbParts=x=>{const m=TSPLIT[x.n],L=x.r.map(r=>r.slice(0,2)),R=x.r.map(r=>r.slice(2));return!m?[[x.h,x.r]]:m===1?[[x.h.slice(0,2),[...L,...R].sort((a,b)=>x.n==='전기음성도'?parseFloat(b[1])-parseFloat(a[1]):0)]]:[[x.h.slice(0,2),L],[x.h.slice(2),R]]},
+const tbParts=x=>{const m=TSPLIT[x.n],L=x.r.map(r=>r.slice(0,2)),R=x.r.map(r=>r.slice(2));return!m?[[x.h,x.r]]:m===1?[[x.h.slice(0,2),[...L,...R]]]:[[x.h.slice(0,2),L],[x.h.slice(2),R]]},
   tbAsk=x=>x.n==='유전 암호표'?[[['codon','아미노산'],x.r.flatMap(r=>['U','C','A','G'].map((c,i)=>[r[0]+c,r[i+1]]))]]:x.n==='고리형 협동 반응의 규칙'?[[['반응',x.h[2],x.h[3]],x.r.map(r=>[`${r[0]}, 전자쌍 ${r[1]}`,r[2],r[3]])]]:tbParts(x);
 const nums=v=>(String(v).replace(/−/g,'-').match(/^-?\d[\d.]*(~\d[\d.]*)?(, \d+)*$/)?String(v).replace(/−/g,'-').match(/(^-)?\d+(\.\d+)?/g).map(Number):null);
 const scaleOf=(v,[,a,b])=>{const n=nums(v);if(!n)return null;const p=n.map(z=>Math.max(0,Math.min(100,(z-a)/(b-a)*100))),l=Math.min(...p),w=Math.max(...p)-l;return h('i.scb',{'aria-hidden':'true'},String(v).includes(',')?p.map(q=>h('i',{css:`left:calc(${q.toFixed(1)}% - 3px);width:6px`})):h('i',{css:w>1?`left:${l.toFixed(1)}%;width:max(6px,${w.toFixed(1)}%)`:`left:calc(${l.toFixed(1)}% - 3px);width:6px`}))};
-function tableOf(x,hide){const sc=TSCALE[x.n],gr=TGRP[x.n],cd=x.n==='유전 암호표',key=x.n==='고리형 협동 반응의 규칙'?2:1;
+function tableOf(x,hide,full){const note=()=>x.k&&h('div.tkn',null,h('b',null,'기억할 것'),h('p',{richc:x.k}));
+  if(x.n==='전기음성도')return[elTab({all:!hide,full:!!full,st:full?full[hide?'h':'e']??={}:{}}),note()];if(x.n==='pKa'&&!hide)return[pkaLad(x.r,{stick:!!full,st:full?full.p??={}:{}}),note()];
+  const sc=TSCALE[x.n],gr=TGRP[x.n],cd=x.n==='유전 암호표',key=x.n==='고리형 협동 반응의 규칙'?2:1;
   return[...tbParts(x).map(([H,Rw])=>h('div.tbx',null,h('table.c'+H.length+(cd?'.cdn':''),null,h('thead',null,h('tr',null,H.map(z=>h('th',{scope:'col',rich:z})))),h('tbody',null,Rw.map((r,i)=>[gr?.[i]&&h('tr.grp1',null,h('th',{colspan:String(H.length),rich:gr[i]})),h('tr',null,r.map((z,k)=>{const cv=hide&&k>=key,m=String(z).match(/^\[(.+)\]$/),c=h('div',null,m?h('div.mol',{draw:[m[1],44]}):h('span',{richc:z}),sc?.[0]===k&&scaleOf(z,sc));return h('td'+(cv?'.cv':'')+(cd&&z==='끝'?'.stop':''),cv?{role:'button',tabindex:0,'aria-label':'가린 칸, 누르면 보여요',on:e=>{const t=e.currentTarget;t.classList.toggle('on');t.setAttribute('aria-label',t.classList.contains('on')?z:'가린 칸, 누르면 보여요')}}:{},c)}))]))))),
-    sc?.[3]&&h('p.small',null,/요\.$/.test(sc[3])?sc[3]:`막대는 ${sc[3]}예요.`),x.k&&h('div.tkn',null,h('b',null,'기억할 것'),h('p',{richc:x.k}))].filter(Boolean)}
+    sc?.[3]&&h('p.small',null,/요\.$/.test(sc[3])?sc[3]:`막대는 ${sc[3]}예요.`),note()].filter(Boolean)}
 // 외울 것 하나: 표의 한 칸. 첫 칸을 보고 다른 칸을 맞히거나(앞으로), 다른 칸을 보고 첫 칸을 맞힘(거꾸로)
 const FACT={},tokT=v=>String(v).split(/,\s*/),sameish=(a,b)=>{if(a===b)return true;const A=nums(a),B=nums(b);if(A&&B){const[p,q,r,t]=[Math.min(...A),Math.max(...A),Math.min(...B),Math.max(...B)];if(A.length>1||B.length>1)return p<=t&&r<=q;return Math.abs(p-r)<=Math.abs(p)*(Math.abs(p)>1000?.012:.03)}
   const x=tokT(a),y=tokT(b),in1=(u,v)=>u.every(z=>v.includes(z)),nah=['아니요','거의 아님'];return in1(x,y)||in1(y,x)||[[a,b],[b,a]].some(([u,v])=>v.endsWith(' '+u)||v.startsWith(u+' ')||v.startsWith(u+'('))||nah.includes(a)&&nah.includes(b)};
 const TNO=x=>OLDT[x.n]?.[0]??x.n,TOL=(x,v)=>{const m=OLDT[x.n]?.[1];return m?.[v]??(m&&v.includes(', 전자쌍 ')?v.split(', 전자쌍 ').map(w=>m[w]??w).join(', 전자쌍 '):v)};
-const factsOf=x=>FACT[x.n]??=tbAsk(x).flatMap(([H,Rw],p)=>Rw.flatMap((r,i)=>r.slice(1).map((v,j)=>({x,p,i,j:j+1,id:`${TNO(x)}|${TOL(x,r[0])}|${TOL(x,H[j+1])}`,k:r[0],v,H,r})))).filter(f=>f.v.replace(/^-/,'').toLowerCase()!==f.k.toLowerCase()&&tabOpts(f,0));
+// 두 원소를 한 줄에 적던 때 외운 기록을 원소마다 나눠 이어 줌
+const splitEl=()=>{for(const[a,...L]of[['N, Cl','N','Cl'],['C, S','C','S']]){const k=e=>`T:전기음성도|${e}|값`,m=G.mem[k(a)];if(m)for(const e of L)G.mem[k(e)]??=[...m]}return[]};
+const factsOf=x=>FACT[x.n]??=(x.n==='전기음성도'?splitEl():[]).concat(tbAsk(x).flatMap(([H,Rw],p)=>Rw.flatMap((r,i)=>r.slice(1).map((v,j)=>({x,p,i,j:j+1,id:`${TNO(x)}|${TOL(x,r[0])}|${TOL(x,H[j+1])}`,k:r[0],v,H,r})))).filter(f=>f.v.replace(/^-/,'').toLowerCase()!==f.k.toLowerCase()&&tabOpts(f,0)));
 // 보기 넷. 답과 겹치거나 헷갈릴 만큼 가까운 것은 뺌
 function tabOpts(f,back){const[H,Rw]=tbAsk(f.x)[f.p],wide=f.x.n==='SN1 SN2 E1 E2',ans=back?f.k:f.v,P=back?Rw.filter(r=>r[0]!==f.k&&!sameish(r[f.j],f.v)).map(r=>r[0]):Rw.filter(r=>!(nums(f.k)&&sameish(r[0],f.k))).flatMap(r=>wide?r.slice(1):[r[f.j]]),L=[];for(const v of shuffle([...new Set(P)]))if(!sameish(v,ans)&&!L.some(z=>sameish(z,v))&&L.length<3)L.push(v);
   return L.length?shuffle([ans,...L]):null}
