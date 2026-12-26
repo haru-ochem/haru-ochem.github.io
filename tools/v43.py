@@ -9,6 +9,7 @@ async def main():
     async def s(n):
       await pg.wait_for_timeout(250);IM.append(Image.open(io.BytesIO(await pg.screenshot())));c=await ev(CHK)
       if c:BAD.append((n,c))
+    tap0=lambda x:pg.locator(f'#app button:has-text("{x}")').first.click()
     cell=lambda x:pg.locator(f'.elg button:has(b:text-is("{x}"))').first
     val=lambda x:ev("x=>[...document.querySelectorAll('.elg button')].find(b=>b.querySelector('b').textContent===x)?.querySelector('span')?.textContent??null",x)
     say=lambda:pg.locator('.els').inner_text()
@@ -23,7 +24,11 @@ async def main():
         await pg.locator('.ladg button').nth(0).click();r=await pg.locator('.lads b').inner_text();assert '잘 가요' in r,r;await s('사다리');continue
       assert await val('O') is None;await cell('O').click();assert await val('O')=='3.5';await cell('O').click();assert await val('O') is None
       await cell('O').click();await cell('H').click();x=await say();assert '차이 1.4' in x,x;await s('두 원소')
-    await ev("(()=>{__.S=null;__.V={tab:'ref',tool:'tab',seg:0,k:TABLES.findIndex(x=>x.n==='전기음성도')};__.render()})()");assert await val('F')=='4.0';await cell('Li').click();await cell('F').click();assert 'ionic' in await say();await s('표')
+    await ev("(()=>{__.S=null;__.V={tab:'ref',tool:'tab',seg:0,k:TABLES.findIndex(x=>x.n==='전기음성도')};__.render()})()")
+    assert await val('F') is None, '표 모음도 처음에는 가려져 있어야 해요'
+    await cell('F').click();assert await val('F')=='4.0';await cell('F').click();assert await val('F') is None;await s('표, 눌러 보기')
+    await tap0('모두 보이기');assert await val('F')=='4.0' and await val('Na')=='0.9';await cell('Li').click();await cell('F').click();assert 'ionic' in await say();await s('표, 모두 보이기')
+    await tap0('모두 가리기');assert await val('F') is None
     tap=lambda x:pg.locator(f'#app button:has-text("{x}")').first.click()
     await tap('원자 크기');await s('크기');await tap('원자가 전자');await cell('Ne').click();assert '안정' in await say();await s('원자가 전자');await tap('전기음성도') if 0 else await pg.locator('.segc button').first.click()
     await tap('전이 금속 보기');await cell('Pd').click();assert '2.2' in await say();await s('전이 금속');await tap('주요 원소 보기')
@@ -34,7 +39,9 @@ async def main():
         for x in A:
           if await cell(x).count() and not await ev("[...document.querySelectorAll('.elc button')].some(b=>b.textContent==='다음 문제'&&!b.disabled)"):await cell(x).click()
       V=[float(await val(x)) for x in (await say()).split('\n')[0].split(' > ')];assert V==sorted(V,reverse=True) and len(set(V))==4,V
-    await s('순서 끝');await tap('그만하기');await tap('가리고 보기');assert await val('F') is None and await val('Ga')=='1.6';await cell('F').click();assert await val('F')=='4.0';await cell('F').click();assert await val('F') is None;await s('가리기')
+    await s('순서 끝');await tap('그만하기')
+    assert await val('F') is None and await val('Ga')=='1.6', '순서 맞히기에서 나온 뒤에도 가려져 있어야 해요'
+    await cell('F').click();assert await val('F')=='4.0';await cell('F').click();assert await val('F') is None;await s('가리기')
     n=await ev("(()=>{const x=TABLES.find(x=>x.n==='전기음성도');return __.factsOf(x).map(f=>f.id)})()");print('외울 칸',len(n));assert len(n)==19
     await tap('외우기');await s('외우기')
     await ev("(()=>{__.S=null;__.V={tab:'ref',tool:'tab',seg:0,k:TABLES.findIndex(x=>x.n==='pKa')};__.render()})()");await s('pKa 표')
