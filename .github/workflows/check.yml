@@ -12,19 +12,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install playwright pillow && python -m playwright install --with-deps chromium webkit && npm i --prefix /tmp/lint eslint@9
-      # 앱이 열리는지(모든 큰 화면, 단원마다 수업과 문제). 되돌릴지는 이것으로만 정함
+      # 앱이 열리는지(모든 큰 화면, 단원마다 수업과 문제). 이것이나 자세한 검사가 두 번 모두 실패하면 앞 버전으로 되돌림
       - name: 열리는지
         id: t
         run: OCHEM_APP="$PWD" python3 tools/smoke.py || OCHEM_APP="$PWD" python3 tools/smoke.py
       - name: 자세한 검사
+        id: d
         run: sh tools/check.sh || sh tools/check.sh
-      - name: 아이폰 방식 브라우저
-        run: python3 tools/smoke.py
-        env: {BROWSER_KIND: webkit}
-        continue-on-error: true
       # 두 번 모두 실패한 버전은 앞 버전으로 되돌리고 사이트를 다시 만듦. 그사이 다른 것이 올라왔으면 손대지 않음
       - name: 앞 버전으로 되돌리기
-        if: failure() && steps.t.outcome == 'failure' && github.ref == 'refs/heads/main'
+        if: failure() && (steps.t.outcome == 'failure' || steps.d.outcome == 'failure') && github.ref == 'refs/heads/main'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           git fetch -q origin main
@@ -32,3 +29,8 @@ jobs:
           git config user.name "자동 검사"; git config user.email "actions@users.noreply.github.com"
           git revert --no-edit "$GITHUB_SHA" && git push origin HEAD:main && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
           exit 1
+      # 아이폰 방식은 두 번 해 보고, 그래도 실패하면 검사 결과에 빨갛게 남김. 되돌리지는 않음(브라우저를 내려받다 실패할 때가 있어서)
+      - name: 아이폰 방식 브라우저
+        if: always() && steps.t.outcome == 'success'
+        run: python3 tools/smoke.py || python3 tools/smoke.py
+        env: {BROWSER_KIND: webkit}

@@ -10,13 +10,9 @@ This repository hosts the organic chemistry web app published at `https://haru-o
 4. **Verify before reporting done:** Always run `.agents/skills/verify/SKILL.md` (mirrored at `.claude/skills/verify/SKILL.md`) and include real command/CI output as evidence.
 5. **Decision gates & concise reports:** Stop only when a real architectural choice is needed (present options + rationale). Keep reports short: **Done / Verified / Remaining / Needs Decision**.
 
-## Hard Invariants (Aligned with `CLAUDE.md` & `.github/workflows/check.yml`)
+## Repository Rules
 
-1. **Single-app organization:** Keep only this organic chemistry app in `haru-ochem`. Never push app updates to legacy `uosmk/ochem`.
-2. **Preserve study progress key:** Never rename or break `ochem:state` in client storage.
-3. **Zero legacy URL leaks:** Confirm `grep -rn "uosmk.github.io/ochem" --include="*.js" --include="*.html" .` returns zero matches (`build.py` handles migration).
-4. **Safe Git workflow:** Always `git fetch` and build on top of latest `origin/main`. **Never force push.**
-5. **Existing CI safety net (`.github/workflows/check.yml`):** Every push runs `tools/smoke.py` and `tools/check.sh` (auto-reverts `main` if `smoke.py` fails twice). Use `[skip ci]` only for pure non-code doc/rule commits.
+All rules for this repository live in one file: read [`CLAUDE.md`](CLAUDE.md) first and follow it (deploy from `main`, keep the `ochem:state` key, `git fetch` first, never force push, run `sh tools/check.sh` before pushing). Add or change rules there, not here.
 
 ## Shared AI OS Context
 
