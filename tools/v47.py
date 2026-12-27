@@ -12,7 +12,9 @@ async def main():
     L=await ev("LES.map((l,t)=>l.map((_,i)=>[t,i,__.lesKey(t,i)])).flat()");assert len({x[2] for x in L})==len(L),'수업 이름이 겹침'
     for t,i,k in L:
       n=await ev(f"(()=>{{__.lesson({t},{i});return __.S.pages.length}})()")
-      for q in range(n):
+      q=-1
+      while q+1<await ev('__.S.pages.length'):
+        q+=1;n=await ev('__.S.pages.length')
         await ev(f"(()=>{{const s=__.S;s.pg={q};__.setPg();__.render()}})()");N+=1
         c=await ev(CHK) or {}
         for x in('small','stray'):c.pop(x,None)
@@ -21,6 +23,8 @@ async def main():
         if c2:c['nomol']=c2
         c3=await ev("[...document.querySelectorAll('#app .mid .tb')].map(x=>x.scrollWidth-x.clientWidth).filter(x=>x>1)")
         if c3:c['wide']=c3
+        c5=await ev("(()=>{const m=document.querySelector('#app .mid'),y=m.querySelector('.nav')?.getBoundingClientRect().top??innerHeight;return[...m.querySelectorAll('.opts button,td')].filter(b=>b.offsetParent&&!b.closest('.nav')&&b.getBoundingClientRect().bottom>y+2).length})()")
+        if c5:c['hide']=c5
         c4=await ev("(document.querySelector('#app .mid').innerText.match(/~[A-Za-z(\\[]\\S*/g))||[]")
         if c4:c['raw']=c4
         if c:BAD.append((k,q,n,c))

@@ -72,5 +72,5 @@ function leave(){const s=S;dir=-1;const out=()=>{S=s.kind==='var'?s.from||null:n
   if(s.stage==='concept'&&s.cT!=null)return backToQ();if(s.mode==='peek'){S=s.from;return render()}
   if(s.stage==='look'){s.stage='result';return render()}if(s.stage==='talk'&&s.back){s.stage=s.back;s.back=null;return render()}
   if(s.stage==='quiz'&&holdS(s)){out();return flash('여기까지 저장했어요. 다음에 이어서 풀 수 있어요.')}
-  if(s.mode==='les'&&['concept','quiz'].includes(s.stage)&&!lesDone(s.ct,s.li)&&!s.ask0){G.cur={k:lesKey(s.ct,s.li),p:s.stage==='quiz'?s.pages.length-1:s.pg};save()}
+  if(s.mode==='les'&&['concept','quiz'].includes(s.stage)&&!lesDone(s.ct,s.li)&&!s.ask0){G.cur={k:lesKey(s.ct,s.li),p:s.stage==='quiz'?s.pages.filter(p=>!p.xp).length-1:pgOf(s)};save()}
   if(s.mode==='les'&&!['home','unit'].includes(V.tab))V={tab:'home'};out()}

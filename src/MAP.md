@@ -24,7 +24,7 @@
 공부 흐름
 
 - 있는 것: fresh, review, weekly, newWeek, exam, newExam, examFill, mmss, Ready, tick, endExam, KIND, kindOf, load, grade, NOU, numEnd, missF, missLoad, missAs, pure, bump, buzz, step, report, flash, leave
-- 가져다 쓰는 곳: 03-문제고르기와수업길(i, gate, nowCh, ownQ, open1 밖에 16개) / 01-기본(shuffle, n, weekDue, week, weekSum 밖에 11개) / 14-변형과풀이(q, a, vMark, varPick, likeF 밖에 2개) / 17b-설치와도전(L, exLog, d, chEnd) / 05-질문과심화(talk, essay, open) / 16-외우기(m, box, play)
+- 가져다 쓰는 곳: 03-문제고르기와수업길(i, gate, nowCh, ownQ, open1 밖에 16개) / 01-기본(shuffle, n, weekDue, week, weekSum 밖에 11개) / 14-변형과풀이(q, a, vMark, varPick, likeF 밖에 2개) / 17b-설치와도전(L, exLog, d, chEnd) / 18-넘기기와시작(render, mo, fit, pgOf) / 05-질문과심화(talk, essay, open)
 
 ## 05-질문과심화.js
 질문, 더 깊이, 심화
@@ -90,7 +90,7 @@
 수업 화면
 
 - 있는 것: chev, Lesson, bodyOf, ICO, drawer, memo, hasSum, steps, seqOf, pagesOf, pageNo, shift, turned, turn, stair, figs, lines, lay, reader, rowsOf, prevB, keyQ, KeyPage, forgot, sayAll, PSay, sayGo, Say, asEx, exLeft, moreEx, nextEx1, LesPage, WhyPage, FILL, cardBody, Concept, exam1, backToQ, table, rxn, rxFit, flowOf
-- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, UT, STEPS, peek 밖에 11개) / 01-기본(h, $, n, G, btn 밖에 7개) / 04-채점과진행(leave, step, mmss, Ready, fresh 밖에 3개) / 06-오늘과단원(bar, words, Words, go, wait) / 12-수업과문제화면(Quiz, Basic, tiles, askUI, flipQ) / 16-외우기(Game, Puzzle, m, play, box)
+- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, UT, STEPS, peek 밖에 11개) / 01-기본(h, $, n, G, btn 밖에 7개) / 04-채점과진행(leave, step, mmss, Ready, fresh 밖에 3개) / 06-오늘과단원(bar, words, Words, go, wait) / 12-수업과문제화면(Quiz, Basic, askUI, tiles, flipQ) / 16-외우기(Game, Puzzle, m, play, box)
 
 ## 12-수업과문제화면.js
 준비 과정: 구조식, 이름, 기호와 영어
@@ -137,5 +137,5 @@
 ## 18-넘기기와시작.js
 좌우로 밀어 넘기기: 손가락을 1:1로 따라오고, 놓은 속도로 넘어가거나 돌아옴
 
-- 있는 것: still, PAGED, ghost, commit, pager, calm, lastTab, seat, oops, snapT, render, TRAIL, vKey, trail, render0, stack, fit, tight1, kbSync, goBack, xyLoad
-- 가져다 쓰는 곳: 01-기본(later, $, G, n, h 밖에 7개) / 11c-개념쪽(cT, Concept, steps, bodyOf, shift 밖에 4개) / 06-오늘과단원(go, bar, wait, Today, Unit 밖에 2개) / 05-질문과심화(showInk, open, talk, essay, askBar 밖에 1개) / 03-문제고르기와수업길(s, peek, idOf, i) / 11b-설정과책(LOOKS, logErr, whereAm, setLook)
+- 있는 것: still, PAGED, ghost, commit, pager, calm, lastTab, seat, oops, snapT, render, TRAIL, vKey, trail, render0, stack, splitPg, pgOf, fit, tight1, kbSync, goBack, xyLoad
+- 가져다 쓰는 곳: 01-기본(later, $, G, n, h 밖에 8개) / 11c-개념쪽(cT, Concept, steps, bodyOf, shift 밖에 5개) / 06-오늘과단원(go, bar, wait, Today, Unit 밖에 2개) / 05-질문과심화(showInk, open, talk, essay, askBar 밖에 1개) / 03-문제고르기와수업길(s, peek, idOf, i, setPg) / 11b-설정과책(LOOKS, logErr, whereAm, setLook)

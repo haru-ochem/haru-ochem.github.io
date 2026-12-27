@@ -3,7 +3,7 @@
 const ACT={},act=(t,q)=>{(ACT[t]??=[]).push({terms:[],smiles:'',page:'',...q})};
 const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const i=x.indexOf(':');return[x.slice(0,i).trim(),x.slice(i+1).trim()]}));
 // 자리 짚기: 주제~카드|하나(any) 또는 모두(all)|질문|번역|구조|정답 자리|힌트|풀이|자리별 까닭(*는 나머지)
-`0~2|any|Tap the atom with two lone pairs.|비공유 전자쌍이 둘인 원자를 누르세요.|NCCO|3|결합이 2개인 원자예요.|O는 원자가 전자 6개 중 2개를 결합에 쓰고 4개가 두 쌍으로 남아요.|0:N에는 한 쌍만 있어요.;*:중성 탄소에는 비공유 전자쌍이 없어요.
+`0~2|any|Tap the atom with two lone pairs.|lone pair가 둘인 원자를 누르세요.|NCCO|3|결합이 2개인 원자예요.|O는 원자가 전자 6개 중 2개를 결합에 쓰고 4개가 두 쌍으로 남아요.|0:N에는 한 쌍만 있어요.;*:중성 탄소에는 lone pair가 없어요.
 0~0|any|Tap the atom that forms three bonds.|결합을 3개 만드는 원자를 누르세요.|OCCN|3|결합이 3개인 원자를 찾으세요.|중성 N은 결합을 3개 만들어요. 여기서는 C 하나, H 둘이에요.|0:O는 결합을 2개 만들어요.;*:탄소는 결합을 4개 만들어요.
 18~2|all|This is 2,3-dibromobutane. Tap both chiral centers.|2,3-dibromobutane이에요. chiral center 둘을 모두 누르세요.|CC(Br)C(Br)C|1,3|치환기 넷이 모두 다른 탄소예요.|두 중심이 R과 S로 짝을 이루면 안에 대칭면이 생겨 meso 화합물이 돼요.|*:이 자리는 chiral center가 아니에요.
 1~2|any|Tap the carbon that has no hydrogens.|수소가 하나도 없는 탄소를 누르세요.|CC(C)(C)CC|1|선이 4개 모인 탄소를 찾으세요.|탄소의 결합 4개를 모두 다른 탄소가 잡아서 수소가 없어요.|4:선이 2개라 수소가 2개 숨어 있어요.;*:끝의 탄소는 선이 1개라 수소가 3개예요.
@@ -30,7 +30,7 @@ const kv=s=>Object.fromEntries((s||'').split(';').filter(Boolean).map(x=>{const 
 12~2|any|Tap the atom that gives its electron pair.|전자쌍을 내주는 원자를 누르세요.|CCCN|3|lone pair가 있는 원자예요.|N의 lone pair가 친핵체로 나서요.|*:내줄 lone pair가 없어요.
 13~0|any|Tap the leaving group.|이탈기를 누르세요.|OCCCBr|4|떠난 뒤에 안정한 것이에요.|Br⁻은 약염기라 잘 떠나요. OH⁻는 강한 염기라 못 떠나요.|0:OH⁻는 강한 염기라 그대로는 거의 못 떠나요.;*:탄소는 떠나지 않아요.
 13~1|any|Tap the carbon where SN2 is faster.|SN2가 더 빠른 탄소를 누르세요.|BrCCCC(C)(C)Br|1|뒤쪽이 입체장애가 작은 곳을 찾으세요.|1차 탄소는 뒤쪽이 열려 있어요. 3차는 막혀서 SN2가 거의 안 돼요.|4:3차라서 뒤쪽이 CH3들로 막혀 있어요.;*:이탈기가 붙은 탄소를 고르세요.
-13~3|any|Tap the carbon that forms a carbocation first.|탄소양이온이 먼저 되는 탄소를 누르세요.|BrCCCC(C)(C)Br|4|+를 도와줄 이웃이 많은 쪽이에요.|3차 carbocation이 1차보다 훨씬 안정해서 이쪽 Br이 먼저 떠나요.|1:1차 carbocation은 너무 불안정해서 거의 안 생겨요.;*:이탈기가 붙은 탄소를 고르세요.
+13~3|any|Tap the carbon that forms a carbocation first.|carbocation이 먼저 되는 탄소를 누르세요.|BrCCCC(C)(C)Br|4|+를 도와줄 이웃이 많은 쪽이에요.|3차 carbocation이 1차보다 훨씬 안정해서 이쪽 Br이 먼저 떠나요.|1:1차 carbocation은 너무 불안정해서 거의 안 생겨요.;*:이탈기가 붙은 탄소를 고르세요.
 14~0|all|Tap every carbon that carries a beta hydrogen.|β-수소가 있는 탄소를 모두 누르세요.|CC(Br)CC|0,3|이탈기가 붙은 탄소의 바로 옆이에요.|Br이 붙은 탄소가 alpha, 그 이웃이 beta예요.|1:Br이 붙은 α-탄소예요.;4:한 칸 더 떨어져 있어요.;*:탄소가 아니에요.
 14~5|any|NaOCH2CH3 causes E2. Tap the carbon that loses H for the major product.|NaOCH2CH3로 E2가 일어나요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|1|더 많이 붙은 alkene이 되는 쪽이에요.|이 탄소가 H를 잃으면 탄소가 셋 붙은 2-methylbut-2-ene이 돼요. Zaitsev rule이에요.|3,4:덜 붙은 alkene이 되어 부생성물이에요.;0:이탈기 옆 탄소가 아니에요.;*:이탈기가 붙은 탄소에는 H가 없어요.
 14~5|any|The base is bulky tert-butoxide. Tap a carbon that loses H for the major product.|염기가 부피 큰 tert-butoxide예요. 주생성물이 되려면 어느 탄소가 H를 잃을까요?|CCC(C)(C)Br|3,4|부피가 큰 염기가 쉽게 닿는 H예요.|부피가 커서 바깥쪽 CH3의 H를 제거해요. 덜 붙은 2-methylbut-1-ene이 많아요.|1:사슬 안쪽이라 부피가 큰 염기가 닿기 어려워요.;*:β-탄소가 아니에요.

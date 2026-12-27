@@ -429,7 +429,7 @@ function leave(){const s=S;dir=-1;const out=()=>{S=s.kind==='var'?s.from||null:n
   if(s.stage==='concept'&&s.cT!=null)return backToQ();if(s.mode==='peek'){S=s.from;return render()}
   if(s.stage==='look'){s.stage='result';return render()}if(s.stage==='talk'&&s.back){s.stage=s.back;s.back=null;return render()}
   if(s.stage==='quiz'&&holdS(s)){out();return flash('여기까지 저장했어요. 다음에 이어서 풀 수 있어요.')}
-  if(s.mode==='les'&&['concept','quiz'].includes(s.stage)&&!lesDone(s.ct,s.li)&&!s.ask0){G.cur={k:lesKey(s.ct,s.li),p:s.stage==='quiz'?s.pages.length-1:s.pg};save()}
+  if(s.mode==='les'&&['concept','quiz'].includes(s.stage)&&!lesDone(s.ct,s.li)&&!s.ask0){G.cur={k:lesKey(s.ct,s.li),p:s.stage==='quiz'?s.pages.filter(p=>!p.xp).length-1:pgOf(s)};save()}
   if(s.mode==='les'&&!['home','unit'].includes(V.tab))V={tab:'home'};out()}
 // ───────── 질문, 더 깊이, 심화 ─────────
 const here=()=>{const s=S,c=C[s.topic??s.qt][s.card||0];const at=s.stage==='talk'?s.back:s.stage;return s.q&&at!=='concept'?`지금 보는 문제: ${s.q.question}${s.q.rx?` 출발 물질 ${s.q.start||'없음'}, 시약 ${s.q.rx}.`:s.q.scheme?` 반응식 ${s.q.scheme.join(' >> ')}.`:s.q.smiles||s.q.code?` 그림 ${s.q.smiles||s.q.code}.`:''}${s.graded?` (이미 채점함, 정답: ${s.q.options?s.q.options[s.q.answer].text||s.q.options[s.q.answer].s:s.q.answer??s.q.solution})`:' (아직 안 풀었으니 정답은 말하지 말고 생각할 길만 알려 준다)'}`:`지금 보는 개념: ${c.e}. ${(c.st&&(s.step||0)<c.st.length&&!G.brief?c.st[s.step||0].p:c.p||c.s[0].p).replaceAll('*','')}`};
@@ -1169,7 +1169,7 @@ const seqOf=t=>ORD[t]||C[t].map((_,i)=>i),cT=s=>s.cT??s.topic,pagesOf=t=>seqOf(t
 function shift(d){const s=S;if(s.stage==='concept'){if(s.mode==='les'&&s.cT==null){const n=s.pg+d;if(n<0||n>=s.pages.length)return false;s.pg=n;setPg();return true}const n=steps(C[cT(s)][s.card]),k=Math.min(s.step||0,n-1)+d;if(k<0||k>=n)return false;s.step=k;return true}
   if(s.stage==='look'){if(s.look+d<0||s.look+d>=s.log.length)return false;setLook2(s.look+d);return true}return false}
 // 넘긴 뒤에 할 일: 배운 곳 기억하기
-function turned(d){const s=S;if(s.stage==='concept'&&s.mode==='les'&&s.cT==null&&!lesDone(s.ct,s.li))G.cur={k:lesKey(s.ct,s.li),p:s.pg};if(d>0&&s.t1)pace('s',Date.now()-s.t1);savePos()}
+function turned(d){const s=S;if(s.stage==='concept'&&s.mode==='les'&&s.cT==null&&!lesDone(s.ct,s.li))G.cur={k:lesKey(s.ct,s.li),p:pgOf(s)};if(d>0&&s.t1)pace('s',Date.now()-s.t1);savePos()}
 function turn(d){const k=shift(d);if(!k)return false;dir=d;turned(d);render();return true}
 const stair=(n,k)=>h('span.stair',{role:'img','aria-label':`${n}계단 중 ${k+1}번째`},Array.from({length:n},(_,i)=>h('i'+(i<=k?'.d':''),{css:`height:${8+Math.round(16*i/Math.max(1,n-1))}px`})));
 const figs=(L,big,fn)=>L.length===1&&tapFig(L[0][0])||h('div.fig.row2',null,L.map(([m,t])=>h('figure',null,h('div.mol',{draw:[m,big,fn]}),t&&h('figcaption',{rich:t}))));
@@ -1206,15 +1206,15 @@ function LesPage(){const s=S,p=s.pages[s.pg],last=s.pg===s.pages.length-1,done=(
   if(p.g){const t=s.ct,L=LES[t][s.li],open=p.g.some(z=>{const x=z.c!=null&&(C[t][z.c].st||C[t][z.c].s)?.[z.k];return x?.ask&&!(s.qa??={})[z.c+'.'+z.k]?.ok});
     return h('section.pad.grow.card.duo2',null,KQ,p.g.map(z=>h('div.part2',null,z.y?[h('h1.h.pt',null,'왜 그럴까'),reader(L.y,1),innerHeight>=700&&(A=>A.length>0&&figs(A.map(([a,b])=>[b,a]),88))(molsIn(L.y,3))]:cardBody(t,z.c,z.k))),h('div.nav',null,s.pg>0&&prevB(),btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),open?'alt':'go')))}
   if(p.y)return WhyPage(last?done:null);
-  const t=s.ct,c=C[t][s.card],x=(c.st||c.s)?.[s.step],E=x?.E&&(s.xE?.[s.pg]?.at(-1)||x.E),rv=(s.rv??={})[s.pg]??0,n=E?E.e.length+1:0,qa=x?.ask?(s.qa??={})[s.card+'.'+s.step]??={}:null,wait=x?.ask&&!qa.ok;
-  return h('section.pad.grow.card'+(E?'.exs':''),null,KQ,E?exam1(E,rv,E.o&&{at:(s.xp??={})[s.pg],on:i=>{s.xp[s.pg]=i;s.rv[s.pg]=99;buzz(!!E.o[i][2]);SOUND.play(E.o[i][2]?'right':'wrong');render()}}):cardBody(t,s.card,s.step),h('div.nav',null,s.pg>0&&prevB(),E&&rv<n?btn(rv?'다음 줄 보기':E.o?'모르겠어요, 풀이 보기':'풀이 보기',()=>{s.rv[s.pg]=rv+1;const top=$('.mid').scrollTop;render();$('.mid').scrollTop=top},rv||!E.o?'go':'alt'):E&&moreEx(s,t,s.card,x.E)&&btn('예시 하나 더',()=>nextEx1(s,t,s.card,x.E),'alt'),btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),wait?'alt':'go')))}
+  const t=s.ct,c=C[t][s.card],x=(c.st||c.s)?.[s.step],E=x?.E&&(s.xE?.[s.pg]?.at(-1)||x.E),rv=(s.rv??={})[s.pg]??0,n=E?E.e.length+1:0,qa=x?.ask?(s.qa??={})[s.card+'.'+s.step]??={}:null,wait=x?.ask&&!qa.ok&&p.q0!==1;
+  return h('section.pad.grow.card'+(E?'.exs':''),null,KQ,E?exam1(E,rv,E.o&&{at:(s.xp??={})[s.pg],on:i=>{s.xp[s.pg]=i;s.rv[s.pg]=99;buzz(!!E.o[i][2]);SOUND.play(E.o[i][2]?'right':'wrong');render()}}):p.q0===2?askUI(x.ask,qa):cardBody(t,s.card,s.step,p.q0),h('div.nav',null,s.pg>0&&prevB(),E&&rv<n?btn(rv?'다음 줄 보기':E.o?'모르겠어요, 풀이 보기':'풀이 보기',()=>{s.rv[s.pg]=rv+1;const top=$('.mid').scrollTop;render();$('.mid').scrollTop=top},rv||!E.o?'go':'alt'):E&&moreEx(s,t,s.card,x.E)&&btn('예시 하나 더',()=>nextEx1(s,t,s.card,x.E),'alt'),btn(last?'확인 문제 풀기':'다음',()=>last?done():turn(1),wait?'alt':'go')))}
 function WhyPage(end){const s=S,L=LES[s.ct][s.li];return h('section.pad.grow.card.why',null,h('h1.h.pt',null,'왜 그럴까'),L.m&&stage3(L.m,{les:1}),reader(L.y,1),!L.m&&innerHeight>=700&&(A=>A.length>0&&figs(A.map(([a,b])=>[b,a]),A.length>1?88:112))(molsIn(L.y,3)),h('div.nav',null,s.pg>0&&prevB(),btn(end?'확인 문제 풀기':'다음',()=>end?end():turn(1))))}
 // 개념 카드 한 쪽의 내용
 const FILL=/^(배운 것을 바로 확인해요\.?|방금 본 [^.]*떠올려 보세요\.?)$/;
-function cardBody(t,ci,k){const s=S,c=C[t][ci],n=steps(c),x=c.s?c.s[k]:c.st&&k<c.st.length?c.st[k]:null,tall=innerHeight>=740&&!s.pages?.[s.pg]?.g,sum=hasSum(c)&&k===n-1,qa=x?.ask?(s.qa??={})[ci+'.'+k]??={}:null,txt=x?x.p:c.p,noFig=!x?.E&&!x?.A&&!x?.f&&!x?.t&&!x?.X&&!x?.N&&!x?.F&&!x?.ask&&!x?.r,strip=x&&noFig&&innerHeight>=640?molsIn(txt,3):[];
-  return[sum&&h('div.head',null,h('h1.h',{rich:c.h})),x?.h&&!/^바로 확인/.test(x.h)&&h('h1.h.pt',{rich:x.h}),x?.E?exam1(x.E):!(x?.ask&&FILL.test(txt.trim()))&&reader(txt,!!x?.h),
+function cardBody(t,ci,k,q0){const s=S,c=C[t][ci],n=steps(c),x0=c.s?c.s[k]:c.st&&k<c.st.length?c.st[k]:null,x=q0===3?{...x0,t:null,F:null}:q0===4?{h:x0.h,p:'',t:x0.t,F:x0.F}:x0,tall=innerHeight>=740&&!s.pages?.[s.pg]?.g,sum=hasSum(c)&&k===n-1,qa=x?.ask?(s.qa??={})[ci+'.'+k]??={}:null,txt=x?x.p:c.p,noFig=!x?.E&&!x?.A&&!x?.f&&!x?.t&&!x?.X&&!x?.N&&!x?.F&&!x?.ask&&!x?.r,strip=x&&noFig&&innerHeight>=640?molsIn(txt,3):[];
+  return[sum&&h('div.head',null,h('h1.h',{rich:c.h})),x?.h&&!/^바로 확인/.test(x.h)&&h('h1.h.pt',{rich:x.h}),x?.E?exam1(x.E):!(q0===4||x?.ask&&FILL.test(txt.trim()))&&reader(txt,!!x?.h),
     x?.A&&h('div.fig',null,mech(x)),x?.N&&tiles(x.N),x?.f&&figs(x.f,x.f.length>2?80:tall?(x.f.length>1?128:190):108),x?.X&&rxn(x.X,tall),x?.F&&flowOf(x.F),x?.t&&table(x.t),
-    x?.r&&rowsOf(x.r),x?.ask&&askUI(x.ask,qa),strip.length>0&&figs(strip.map(([a,b])=>[b,a]),strip.length>1?88:112),
+    x?.r&&rowsOf(x.r),x?.ask&&!q0&&askUI(x.ask,qa),strip.length>0&&figs(strip.map(([a,b])=>[b,a]),strip.length>1?88:112),
     c.st&&c.p&&!hasSum(c)&&k===n-1&&h('p.so.one',{richc:c.p}),sum&&c.m&&figs(c.m,tall?(c.m.length>1?112:128):88),sum&&c.r&&rowsOf(c.r),sum&&c.t&&table(c.t)].flat().filter(Boolean)}
 // 펼쳐 보기: 문제에서 개념으로 갔을 때, 사전이나 별표에서 열었을 때
 function Concept(){const s=S;if(s.mode==='les'&&s.cT==null)return LesPage();const t=cT(s),c=C[t][s.card],n=steps(c),k=Math.min(s.step||0,n-1),back=s.cT!=null,end=()=>back?backToQ():leave();s.t1=Date.now();
@@ -1746,8 +1746,13 @@ function render0(){trail(dir);setLook();SOUND.set(G.snd!==false);const app=$('#a
 function stack(m){if(innerHeight<700||m.scrollHeight>m.clientHeight)return;for(const r of m.querySelectorAll('.card .row2')){const E=[...r.querySelectorAll('.mol')],V=E.map(e=>e.querySelector('svg[data-wide]'));if(E.length<2||E.length>3||!V.some(v=>v&&v.getBoundingClientRect().width/v.viewBox.baseVal.width<.8))continue;
   r.classList.add('stk');window.figFit=1;for(const z of[1,.8,.64]){for(const e of E)fig(e,e._d[0],Math.round(170*z),{big:true});if(m.scrollHeight<=m.clientHeight)break}window.figFit=0;
   if(m.scrollHeight>m.clientHeight){r.classList.remove('stk');for(const e of E)fig(e,e._d[0],e._d[1],{big:true})}}}
+// 작은 화면에서 한 쪽이 다 들어가지 않으면 물음(또는 묶인 쪽)을 다음 쪽으로 넘김. 보기가 아래 단추에 가려지지 않게. xp는 이렇게 늘어난 쪽
+function splitPg(){const s=S;if(!s||s.stage!=='concept'||s.mode!=='les'||s.cT!=null||s.ct<0)return false;const p=s.pages[s.pg];if(!p||p.q0)return false;let N=null;
+  if(p.g)N=p.g.map((z,i)=>({...z,xp:i>0||p.xp?1:0}));else if(p.c!=null){const c=C[s.ct][p.c],x=(c.st||c.s)?.[p.k];if(x?.ask&&!x.E&&!FILL.test((x.p||'').trim()))N=[{...p,q0:1},{...p,q0:2,xp:1}];else if(x&&!x.E&&!x.ask&&x.p&&(x.t||x.F))N=[{...p,q0:3},{...p,q0:4,xp:1}]}
+  if(!N)return false;s.pages.splice(s.pg,1,...N);setPg();render();return true}
+const pgOf=s=>s.pg-s.pages.slice(0,s.pg+1).filter(p=>p.xp).length;
 // 한 화면 맞춤: 글자 크기는 늘 같고, 자리가 남으면 그림만 조금 키움. 넘치면 간격과 글자를 한 단계씩 줄임
-function fit(){const a=$('#app'),m=a.querySelector('.mid'),s=m?.querySelector('.grow');if(s&&!a.querySelector('.sheet')){const n=s.lastElementChild;s.classList.remove('ovf');if(n?.matches('.nav')&&!s.matches('.sc')&&s.children.length>1)queueMicrotask(()=>{if(s.isConnected&&m.scrollHeight>m.clientHeight+2)s.classList.add('ovf')})}if(!s||a.querySelector('.sheet')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range')return;
+function fit(){const a=$('#app'),m=a.querySelector('.mid'),s=m?.querySelector('.grow');if(s&&!a.querySelector('.sheet')){const n=s.lastElementChild;s.classList.remove('ovf');if(n?.matches('.nav')&&!s.matches('.sc')&&s.children.length>1)queueMicrotask(()=>{if(s.isConnected&&m.scrollHeight>m.clientHeight+2&&!splitPg())s.classList.add('ovf')})}if(!s||a.querySelector('.sheet')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range')return;
   const c=['t1','t2','t3','t4'],z=v=>s.style.setProperty('--z',v),H=()=>[...m.children].reduce((a,e)=>a+(e.matches('.peek,.inkover')?0:e.offsetHeight),0),ok=()=>H()<=m.clientHeight+1&&s.scrollWidth<=s.clientWidth+1&&!tight1(s);a.classList.remove(...c);z(1);if(G.font||s.matches('.sc'))return;
   const q=s.matches('.quiz')&&S?.q;if(q){s.classList.remove('col','only');if(q.options&&!q.options[0].s&&(!S.graded||q.col)){s.classList.add('col');q.col=ok();if(!q.col)s.classList.remove('col')}}
   if(ok()){if(S&&(q||s.matches('.card'))&&s.querySelector('.fig svg,.qm svg'))for(const v of[1.3,1.2,1.1]){z(v);if(ok()&&(!s.matches('.kb')||s.querySelector('.kbx').getBoundingClientRect().bottom<=innerHeight-300))return}z(1);return}
