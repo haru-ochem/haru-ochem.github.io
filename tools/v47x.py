@@ -7,7 +7,7 @@ async def main():
     await ev("(async()=>{for(let i=0;i<100&&!window.XYON;i++)await new Promise(r=>setTimeout(r,100))})()")
     for t in range(await ev('LES.length')):
       for i in range(await ev(f'LES[{t}].length')):
-        q=await ev(f"(()=>{{__.lesson({t},{i});return __.S.pages.findIndex(p=>p.c!=null&&(C[{t}][p.c].st||C[{t}][p.c].s)?.[p.k]?.E)}})()")
+        await ev(f'__.lesson({t},{i})');q=await ev(f"(()=>{{return __.S.pages.findIndex(p=>p.c!=null&&(C[{t}][p.c].st||C[{t}][p.c].s)?.[p.k]?.E)}})()")
         if q<0:continue
         await ev(f"(()=>{{const s=__.S;s.pg={q};__.setPg();(s.rv??={{}})[{q}]=99;__.render()}})()")
         try:await pg.wait_for_function("__.S.xL?.[__.S.card]",timeout=8000);await pg.wait_for_timeout(30)
