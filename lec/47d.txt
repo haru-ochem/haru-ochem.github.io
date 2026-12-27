@@ -136,7 +136,7 @@ x 붙은 것이 다음 자리를 정해요 ::
 s 붙은 것이 다음 자리를 정해요, 한눈에 :: 표로 다시 볼게요. => 자리와 속도를 한 표로 :: 앞에서 본 자리 규칙에 속도까지 더한 표예요.
 + $
 - 시범: 생성물 네 개 맞히기 :: 치환기가 무엇을 하는지 먼저 정하고, 그다음 시약이 무엇을 붙이는지 보세요. ortho와 para는 함께 나와요. CH3처럼 작으면 둘이 섞이고, 치환기나 시약이 크면 덜 비좁은 para가 주로 나와요.
-t 재료와 시약|보내는 곳|주생성물 // toluene + HNO3, H2SO4|o, p|2-nitrotoluene과 4-nitrotoluene // nitrobenzene + Cl2, FeCl3|m|1-chloro-3-nitrobenzene // anisole + CH3COCl, AlCl3|o, p|4-methoxyacetophenone // benzoic acid + HNO3, H2SO4|m|3-nitrobenzoic acid
+t 재료와 시약|보내는 곳|주생성물 // toluene + HNO3, H2SO4|o, p|2-nitrotoluene과 4-nitrotoluene // nitrobenzene + Cl2, FeCl3|m|1-chloro-3-nitrobenzene // anisole + CH3COCl, AlCl3|o, p|1-(4-methoxyphenyl)ethan-1-one // benzoic acid + HNO3, H2SO4|m|3-nitrobenzoic acid
 Q Br2, FeBr3와 가장 빨리 반응하는 것은? ; anisole ; benzene ; nitrobenzene
 ## 34.3
 x 여섯 H짜리 두 줄과

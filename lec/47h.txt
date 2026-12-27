@@ -1,0 +1,289 @@
+// 버전 51: 설명이 짧던 수업에 시범과 자료를 더함
+## 3.6
++ halogen이 붙을
+- 종이 없이 손가락으로 세기 :: 밖에서는 폰으로 모으세요. 뼈대를 고르고 점을 누르면 그 자리에 붙어요. 이미 만든 것과 같으면 몇 번과 같은지 알려 줘요. 이성질체 문제에는 모두 이 단추가 있어요. C6H14로 해 보세요. 사슬 6칸부터 한 칸씩 줄이면 돼요.
+f @iso:03-14:C6H14 모아 보기
+## 4.2
++ $
+- 다른 원자와도 똑같아요 :: 탄소끼리만의 이야기가 아니에요. C–O도 C–N도 줄이 늘수록 짧고 세져요. 그래서 그림의 줄 수만 보면 길이의 차례를 말할 수 있어요.
+t 짝|단일|이중|삼중 // C와 C|153 pm|134 pm|120 pm // C와 N|147 pm|127 pm|116 pm // C와 O|143 pm|122 pm|보통 없음
+Q acetone에서 산소와 탄소의 거리는 ethanol의 C–O와 견주면? ; 더 짧아요 ; 더 길어요 ; 같아요
+## 8.1
++ $
+- 시범: 산소 양쪽만 보고 가르기 :: 사슬이 길어도 산소 양쪽만 보면 돼요. H가 하나라도 있으면 alcohol, 둘 다 탄소면 ether예요.
+t 구조|산소 양쪽|무리 // [~CCCCO]|C, H|alcohol // [~CC(C)OC]|C, C|ether // [~C1CCOC1]|C, C|고리 ether
+Q CH3OCH2CH2OH에 들어 있는 것은? ; ether와 alcohol 둘 다 ; alcohol만 ; ether만
+## 8.5
++ halogen이 붙으면
+- 비슷하지만 alkyl halide가 아닌 것 :: halogen이 C=C의 탄소나 benzene 고리에 바로 붙은 것은 따로 불러요. *vinyl halide*와 *aryl halide*예요. sp2 탄소는 halogen을 더 세게 붙들어서 alkyl halide처럼 바뀌지 않아요. 한 칸 떨어져 있으면 다시 alkyl halide예요.
+f ~CCBr::alkyl halide && ~C=CBr::vinyl halide && Brc1ccccc1::aryl halide
+Q alkyl halide인 것은? ; CH2=CHCH2Br ; CH2=CHBr ; C6H5Br
+## 16.5
++ 이번에는 분자가
+- 어떤 상대를 공격할까 :: 상대는 전자가 부족한 *electrophile*(친전자체)이에요. +를 가진 것만이 아니에요. δ+인 H도, 빈 orbital이 있는 B도 전자쌍을 받을 수 있어요. 앞으로 만날 첨가 반응은 이 표의 상대만 바꾼 것이에요.
+t 상대|전자가 부족한 까닭 // H–Br의 H|Br이 전자를 끌어 δ+ // Br–Br|π 전자가 다가오면 한쪽이 δ+로 밀림 // BH3의 B|바깥 전자가 6개라 자리가 하나 빔
+Q alkene이 HBr에서 먼저 붙잡는 것은? ; H ; Br ; 둘을 한꺼번에
+## 17.4
++ $
+- 시범: 그림에서 숫자 둘 읽기 :: 출발이 10, 전이상태가 95, 도착이 −30이라고 해 볼게요. ΔG‡는 출발에서 꼭대기까지라 95 − 10 = 85 kJ/mol이에요. ΔG°는 출발에서 도착까지라 −30 − 10 = −40 kJ/mol이에요. 도착은 ΔG‡와 상관이 없어요.
+f @ep:10,출발;95,전이상태;-30,도착
+Q 같은 그림에서 거꾸로 가는 반응의 에너지 장벽은? ; 125 kJ/mol ; 85 kJ/mol ; 40 kJ/mol
+- 네 가지로 나눠 보기 :: 두 숫자가 따로 움직이니 경우는 넷이에요. 잘 되는 반응이란 둘 다 좋은 첫 줄이에요. 둘째 줄처럼 장벽만 높으면 가열하거나 촉매를 써요. 셋째 줄은 아무리 데워도 생성물이 적어요.
+t ΔG°|ΔG‡|무슨 일이 생기나 // −|낮음|빨리, 많이 생겨요 // −|높음|유리하지만 가만히 있어요. 다이아몬드가 흑연으로 안 바뀌는 까닭이에요 // +|낮음|금방 평형에 닿지만 생성물이 적어요 // +|높음|거의 일어나지 않아요
+## 20.6
++ 작은 고리에는
+- 왜 여덟 칸부터일까 :: trans가 되려면 이중결합 양쪽의 사슬이 서로 반대쪽으로 나가야 해요. 그 둘을 고리의 남은 탄소로 이어야 하니 길이가 모자라면 닿지 않아요. 육각 고리는 남은 탄소가 넷이라 어림없고, 팔각 고리는 여섯이라 겨우 닿아요.
+t 고리|남은 탄소|trans // 6각|4개|못 만들어요 // 8각|6개|무리가 크지만 담아 둘 수 있어요 // 12각|10개|편하게 들어가요
++ 다리목에는
+- 시범: 될 수 있는 자리 찾기 :: norbornane에 이중결합을 넣어 볼게요. 다리목이 아닌 두 탄소 사이면 괜찮아요. 이것이 norbornene이에요. 다리목이 하나라도 끼면 p가 비틀려 겹치지 못해요.
+f ~C1CC2C=CC1C2::norbornene, 괜찮아요
+F 다리목 탄소 둘을 찾아요 > 이중결합의 두 탄소가 다리목인지 봐요 > 하나라도 다리목이고 고리가 작으면 못 만들어요
+Q 다리목 탄소에 +나 이중결합이 오기 어려운 공통된 까닭은? ; 평면이 될 수 없어서 ; 탄소가 모자라서 ; H가 없어서
+## 21.4
++ $
+- 시범: 고리에서 자리와 면 함께 정하기 :: 1-methylcyclohex-1-ene에 Br2와 물을 넣어 볼게요. OH는 탄소가 많이 붙은 1번, Br은 2번이에요. 물이 Br 다리의 반대쪽에서 들어왔으니 OH와 Br은 trans예요.
+X CC1=CCCCC1 ; Br2, H2O ; C[C@]1(O)CCCC[C@@H]1Br ; OH와 Br이 trans
+F Br⁺가 다리처럼 걸쳐요 > 물이 탄소가 많이 붙은 쪽을 반대편에서 쳐요 > H⁺를 잃어 OH가 돼요
+Q cyclohexene에 Cl2와 물을 넣으면 OH와 Cl의 관계는? ; trans ; cis ; 섞여 나와요
+## 21.7
++ 분자 안의 OH가
+- 시범: 고리 크기 미리 세기 :: 분자 안의 OH가 들어올 때는 O까지 넣어 고리를 세요. pent-4-en-1-ol에 Br2를 쓰면 O가 4번 탄소로 들어와요. O와 1, 2, 3, 4번 탄소로 오각 고리가 되고 Br은 5번에 남아요.
+X ~C=CCCCO ; Br2 ; ~BrCC1CCCO1 ; 오각 고리 ether
+Q hex-5-en-1-ol에 산을 넣어 고리가 되면 몇 각일까요? ; 6각 ; 5각 ; 7각
+## 22.3
++ 산소 하나를
+- 산소는 어디에서 오나 :: peroxyacid는 carboxylic acid보다 산소가 하나 더 많아요. O–O 결합이 약해서 끝의 산소 하나를 이중결합에 넘겨요. 넘기고 나면 carboxylic acid가 남아요. 이름이 긴 mCPBA도 같은 무리예요.
+f CC(=O)OO::peroxyacid && CC(=O)O::산소를 넘긴 뒤
+X C1=CCCCC1 ; mCPBA ; C1CCC2OC2C1 ; 같은 면에 한꺼번에
+Q cis-but-2-ene으로 만든 epoxide의 CH3 둘은? ; cis 그대로 ; trans로 바뀜 ; 섞임
+## 22.5
++ $
+- 시범: 결합을 세어 판정하기 :: 두 탄소를 한꺼번에 세요. halogen과 N은 O처럼 세면 돼요. O 쪽이 늘면 산화, H만 늘면 환원이에요. 하나씩 늘었다면 서로 지워져 둘 다 아니에요.
+t 반응|O, X 쪽|H 쪽|판정 // alkene + H2|그대로|+2|환원 // alkene + OsO4|+2|그대로|산화 // alkene + Br2|+2|그대로|산화 // alkene + H2O|+1|+1|둘 다 아님
+Q propene에 HBr을 붙이는 것은? ; 산화도 환원도 아님 ; 산화 ; 환원
+## 22.6
++ syn과 anti
+- 시범: 그림으로 옮기기 :: 고리를 종이에 눕히고 붙은 둘만 그리세요. syn이면 둘 다 쐐기, anti면 하나는 쐐기, 하나는 점선이에요. 거울상이 함께 생길 때도 하나만 그리면 돼요.
+X C1=CCCCC1 ; OsO4, NMO ; O[C@H]1CCCC[C@H]1O ; syn, cis-diol && C1=CCCCC1 ; Br2 ; Br[C@H]1CCCC[C@@H]1Br ; anti, trans
+Q cyclopentene에 mCPBA, 그다음 H3O⁺를 쓰면? ; trans-diol ; cis-diol ; epoxide 그대로
+## 22.9
++ 탄소 하나를
+- 시범: 모양이 그대로 남아요 :: 사슬 alkene에 써 볼게요. cis-but-2-ene의 CH3 둘은 같은 쪽이었으니 고리에서도 같은 면이에요. 두 결합이 한꺼번에 생겨서 중간에 돌아갈 틈이 없어요. 탄소는 하나 늘어 5개예요.
+X C/C=C\C ; CH2I2, Zn(Cu) ; C[C@@H]1C[C@@H]1C ; cis && C/C=C/C ; CH2I2, Zn(Cu) ; C[C@H]1C[C@@H]1C ; trans
+Q cyclohexene(C6)에 CH2I2와 Zn(Cu)를 쓰면 탄소는 몇 개가 될까요? ; 7개 ; 6개 ; 8개
+## 25.2
++ Br·은 이
+- 시범: 비율을 숫자로 내기 :: propane으로 해 볼게요. 자리마다 H의 수에 H 하나의 빠르기를 곱하고, 전체로 나누면 돼요. Cl2는 1차 H를 1이라 할 때 2차가 3.8쯤이고, Br2는 82쯤이에요.
+t 자리|H 수|Cl2|Br2 // CH3(1차)|6개|6 × 1 = 6|6 × 1 = 6 // CH2(2차)|2개|2 × 3.8 = 7.6|2 × 82 = 164 // 2차 생성물의 비율||56%|96%
+Q Cl2로 한 가지만 많이 얻고 싶다면 어떤 분자가 좋을까요? ; H가 모두 같은 자리인 분자 ; 3차 H가 있는 분자 ; 사슬이 긴 분자
+## 27.0
++ I⁻는 탄소는
+- 네 무리로 넣는 법 :: 처음 보는 시약도 두 가지만 물으면 자리가 정해져요. 짝산의 pKa가 11보다 크면 강염기로 봐요. S, I, Br, CN, N3처럼 물렁하거나 가늘면 강한 친핵체예요. 덩치가 크면 친핵성은 지워요.
+F 짝산의 pKa를 떠올려요 > 11보다 크면 강염기예요 > 크기가 큰지 봐요. 크면 염기로만 일해요 > 염기가 약하면 I, S, CN, N3인지 봐요
+t 시약|짝산의 pKa|무리 // CH3S⁻|10|친핵체만 // HC≡C⁻|25|강염기이자 친핵체 // CH3COO⁻|5|약한 친핵체
+Q CH3CH2O⁻(짝산 pKa 16)는 어느 무리일까요? ; 강염기이자 친핵체 ; 친핵체만 ; 둘 다 약함
+## 27.1
++ 3차는 뒤가
+- 차수가 숨어 있는 기질 :: 차수만 세면 틀리는 것이 셋 있어요. allylic과 benzylic은 1차라도 +가 안정해서 SN1도 돼요. neopentyl은 1차지만 옆이 꽉 막혀 SN2가 거의 안 돼요. sp2 탄소에 붙은 halogen은 SN1도 SN2도 안 돼요.
+f ~C=CCBr::allylic: SN1과 SN2 모두 && ~CC(C)(C)CBr::neopentyl: 거의 반응 안 함 && ~C=CBr::vinyl: 둘 다 안 됨
+Q benzyl bromide가 methanol 속에서 천천히 바뀌었어요. 가능한 길은? ; SN1 ; E2 ; 일어날 수 없어요
+## 29.2
++ 화살표는
+- 시범: 붙은 뒤의 전하 적기 :: 전자쌍을 준 쪽은 +, 받은 쪽은 −가 돼요. 준 원자는 혼자 쓰던 두 전자를 나눠 쓰게 되어 하나를 잃은 셈이에요. 받은 원자는 하나를 얻은 셈이에요. 전체 전하는 그대로 0이에요.
+X COC ; BF3 ; C[O+](C)[B-](F)(F)F
+Q NH3와 BF3가 붙은 뒤 −는 어디에 적을까요? ; B ; N ; F
+## 30.0
++ 몇 개를
+- 시범: 전체 탄소 수 구하기 :: 두 고리의 크기를 더하고 함께 쓴 탄소를 빼면 돼요. 함께 쓴 탄소를 두 번 셌기 때문이에요. 이름의 끝을 정할 때 바로 쓰여요.
+t 만나는 법|계산|탄소 // 오각과 오각, spiro|5 + 5 − 1|9개 // 육각과 육각, fused|6 + 6 − 2|10개 // norbornane, 오각과 오각이 셋을 함께|5 + 5 − 3|7개
+Q 육각 고리 둘이 spiro로 만나면 탄소는? ; 11개 ; 12개 ; 10개
++ 고리에 다리를
+- 네 고리가 겹친 스테로이드 :: 콜레스테롤과 호르몬의 뼈대예요. 육각 고리 셋과 오각 고리 하나가 변을 함께 쓰며 이어져요. 변을 셋 함께 쓰니 6 + 6 + 6 + 5에서 2를 세 번 빼 17개예요. 고리가 서로 묶여 납작하고 단단해요.
+f ~C1CCC2C(C1)CCC1C2CCC2CCCC12::스테로이드의 뼈대, 탄소 17개
+## 30.2
++ 탄소는 결합이
+- 전하가 0인지 직접 세어 보기 :: 형식전하를 구해 보면 두 탄소의 차이가 보여요. carbene은 전자쌍이 하나 있어 0이고, carbocation은 전자쌍이 없어 +1이에요. 둘 다 바깥 전자가 6개라 전자를 몹시 원해요.
+t 종류|원자가 전자 − 전자쌍의 전자 − 결합 수|전하 // CH2(carbene)|4 − 2 − 2|0 // CH3⁺(carbocation)|4 − 0 − 3|+1 // CH3⁻(carbanion)|4 − 2 − 3|−1
+Q carbene이 alkene과 만날 때 하는 일은? ; 전자쌍을 주면서 받기도 해요 ; 받기만 해요 ; 주기만 해요
+## 30.3
++ 끝에 있는
+- 시범: 조각에서 거꾸로 찾기 :: 나온 산의 COOH 탄소끼리 삼중결합으로 이으면 돼요. 산이 한 가지뿐이면 양쪽이 같은 alkyne이에요. CO2가 나왔다면 그쪽은 사슬의 끝이에요.
+t 나온 것|원래 alkyne // acetic acid + butanoic acid|hex-2-yne // propanoic acid만|hex-3-yne // pentanoic acid + CO2|hex-1-yne
+Q 나온 산이 butanoic acid뿐이에요. 원래 alkyne은? ; oct-4-yne ; but-1-yne ; hex-3-yne
+## 30.5
++ halogen 대신
+- 실험실 시약의 몸속 짝 :: 하는 일로 짝을 지으면 처음 보는 이름도 겁나지 않아요. CH3I가 하던 일은 S에 CH3를 단 SAM이 해요. 물속에서도 안전하고, 효소 안에서만 반응하도록 순해졌어요.
+t 하는 일|실험실|몸속 // CH3를 건넴(SN2)|CH3I|SAM, S에 붙은 CH3 // 이탈기|Br⁻, TsO⁻|diphosphate // C=C에 H 붙이기|H2, Pd|NADPH의 H⁻와 H⁺
+Q SAM에서 CH3가 옮겨 갈 때 떠나는 것은? ; 중성인 황 화합물 ; Br⁻ ; OH⁻
+## 30.6
++ bicyclo[2.2.1]
+- 시범: 이름에서 그림으로 :: bicyclo[3.1.0]hexane을 그려 볼게요. 3 + 1 + 0에 다리목 2를 더하면 탄소는 6개예요. 점 둘을 찍고 셋짜리 길, 하나짜리 길, 바로 잇는 길을 차례로 그리면 돼요. 0은 다리목끼리 바로 붙었다는 뜻이에요.
+f ~C1CC2CC2C1::[3.1.0], 6개 && ~C1CCC2CCCCC2C1::[4.4.0], 10개
+F 숫자를 더하고 2를 더해 탄소를 세요 > 다리목 둘을 찍어요 > 큰 숫자부터 길을 이어요
+Q bicyclo[3.2.1]의 탄소는 모두 몇 개일까요? ; 8개 ; 6개 ; 7개
+## 30.7
++ cis를 넣을
+- 시범: cis-but-2-ene에 OsO4 :: 순서대로 말로 풀어 볼게요. cis라서 CH3 둘이 같은 쪽이에요. OsO4는 OH 둘을 같은 면에 붙여요. 그러면 OH끼리, CH3끼리, H끼리 나란해져서 가운데에 거울면이 생겨요. 그래서 meso예요.
+X C/C=C\C ; OsO4, NMO ; C[C@@H](O)[C@H](C)O ; syn, meso
+F alkene이 cis인지 trans인지 봐요 > 시약이 syn인지 anti인지 봐요 > 같은 짝(cis와 syn, trans와 anti)이면 meso예요
+Q trans-but-2-ene에서 meso diol을 얻으려면? ; mCPBA 다음 H3O⁺ ; OsO4 ; H2, Pd
+## 30.8
++ 끊어졌는지만
+- 시범: 같은 출발, 다른 결과 :: (R)-butan-2-ol에서 OH를 CN으로 바꿔 볼게요. TsCl을 거치면 뒤집히는 것은 NaCN 단계 한 번이에요. PBr3를 거치면 Br이 붙을 때 한 번, CN이 붙을 때 또 한 번, 두 번 뒤집혀요.
+X CC[C@@H](C)O ; 1) TsCl 2) NaCN ; CC[C@H](C)C#N ; 한 번, S && CC[C@@H](C)O ; 1) PBr3 2) NaCN ; CC[C@@H](C)C#N ; 두 번, R
+Q OH의 자리에 배열이 그대로인 N3를 달고 싶어요. 알맞은 길은? ; PBr3 다음 NaN3 ; TsCl 다음 NaN3 ; NaN3만
+## 31.0
++ sodium 금속을
+- 산으로 볼 때와 염기로 볼 때 :: alcohol은 물처럼 두 얼굴이 있어요. 강염기를 만나면 H를 내주고, 강산을 만나면 lone pair로 H를 받아요. H를 받아 OH2⁺가 되어야 물로 떠날 수 있어요.
+f CC[O-]::H를 내줌, 친핵체 && CCO::중성 && CC[OH2+]::H를 받음, 좋은 이탈기
+t 만난 것|alcohol이 되는 것|다음에 할 수 있는 일 // Na, NaH|alkoxide RO⁻|halide를 쳐서 ether // H2SO4, HBr|ROH2⁺|물이 떠나 alkene이나 halide
+Q NaOH로 ethanol을 모두 ethoxide로 바꿀 수 없는 까닭은? ; ethanol과 물의 산성이 비슷해서 ; NaOH가 약산이라서 ; ethanol에 H가 없어서
+## 33.1
++ 시약 다섯
+- 시범: 목표를 보고 시약 고르기 :: 고리에 새로 붙은 원자 하나만 보세요. N이면 질산, S면 황산과 SO3, 탄소면 AlCl3예요. 탄소가 C=O라면 acid chloride를 써요.
+X c1ccccc1 ; HNO3, H2SO4 ; O=[N+]([O-])c1ccccc1 && c1ccccc1 ; SO3, H2SO4 ; O=S(=O)(O)c1ccccc1 && c1ccccc1 ; Cl2, FeCl3 ; Clc1ccccc1
+Q benzene에서 C6H5COCH2CH3를 만들 시약은? ; CH3CH2COCl, AlCl3 ; CH3CH2CH2Cl, AlCl3 ; CH3CH2COOH, Br2
+## 33.4
++ NBS와 빛을
+- 시범: 사슬이 길어도 결과는 같아요 :: KMnO4는 benzylic 자리에서 사슬을 통째로 잘라요. propylbenzene도, ethylbenzene도 benzoic acid가 돼요. tert-butylbenzene은 benzylic H가 없어서 그대로예요. 사슬이 둘이면 COOH도 둘이에요.
+X CCCc1ccccc1 ; KMnO4, H2O ; O=C(O)c1ccccc1 && CCc1ccccc1 ; NBS, 빛 ; CC(Br)c1ccccc1 && Cc1ccc(C)cc1 ; KMnO4, H2O ; O=C(O)c1ccc(C(=O)O)cc1
+Q tert-butylbenzene에 KMnO4를 쓰면? ; 변하지 않아요 ; benzoic acid ; phenol
+## 33.5
++ 이중결합처럼
+- 150이라는 숫자는 어디서 오나 :: H2를 하나 붙일 때 cyclohexene은 118 kJ/mol을 내놓아요. 이중결합이 셋이면 셋을 곱해 356쯤이어야 해요. 그런데 benzene은 206만 내놓아요. 모자란 150이 처음부터 그만큼 더 낮은 곳에 있었다는 뜻이에요.
+t 물질|H2|나온 열(kJ/mol) // cyclohexene|1개|118 // cyclohexa-1,3-diene|2개|230 // benzene|3개|206
+Q cyclohexadiene보다 benzene이 H2를 더 많이 먹는데 열은 덜 나와요. 무슨 뜻일까요? ; benzene이 훨씬 안정해요 ; benzene이 불안정해요 ; 실험이 틀렸어요
+## 35.1
++ 짧은 물결일수록
+- 시범: 에너지를 숫자로 :: 에너지(kJ/mol)는 1.20 × 10⁻⁴을 파장(m)으로 나누면 돼요. 결합 하나를 끊는 데 350쯤 드는 것과 견줘 보세요. UV만 결합을 끊을 만큼 세고, IR과 라디오파는 흔들거나 뒤집기만 해요.
+t 빛|파장|에너지(kJ/mol) // UV|217 nm|553 // IR, C=O|5.8 µm|21 // 라디오파, 500 MHz|0.60 m|0.0002
+Q IR을 쬐어도 분자가 부서지지 않는 까닭은? ; 에너지가 결합 세기보다 훨씬 작아서 ; 파장이 짧아서 ; 분자가 IR을 받지 않아서
+## 35.6
++ J 값의
+- 줄 수는 곱해서 세요 :: 이웃이 두 종류이고 J가 서로 다르면 n + 1을 종류마다 구해 곱해요. CH3–CH=CH–의 가운데 H라면 CH3 때문에 4줄, 건너편 =CH 때문에 2줄이라 모두 8줄이에요. J가 우연히 같으면 이웃을 모두 더해 n + 1로 돌아와요.
+t 신호|이웃|줄 수 // CH2=CH–의 안쪽 H|H 하나, H 하나|2 × 2 = 4 // CH3–CH=CH–의 안쪽 H|H 셋, H 하나|4 × 2 = 8 // CH3CH2CH2–의 가운데|J가 같은 H 다섯|5 + 1 = 6
+Q 이웃이 CH2 하나와 =CH 하나이고 J가 달라요. 줄 수는? ; 6줄 ; 4줄 ; 5줄
+## 36.4
++ −가 NO2까지
+- 시범: 빠르기 차례가 거꾸로예요 :: 4-nitrochlorobenzene에 CH3O⁻를 쓰면 Cl 자리에 OCH3가 들어와요. 이때는 F가 가장 빨라요. 느린 단계가 떠나는 것이 아니라 붙는 것이라, 탄소를 더 δ+로 만드는 F가 유리하기 때문이에요. SN2와 반대예요.
+X O=[N+]([O-])c1ccc(Cl)cc1 ; NaOCH3 ; COc1ccc([N+](=O)[O-])cc1 ; 붙고 나서 떠남
+Q 가장 빨리 바뀌는 것은? ; 1-fluoro-4-nitrobenzene ; 1-iodo-4-nitrobenzene ; fluorobenzene
+## 36.5
++ 기억할 규칙이
+- 시범: 4-nitrobenzoic acid와 3-nitrobenzoic acid :: 출발은 둘 다 toluene이에요. CH3는 ortho, para로 보내니 먼저 nitro를 넣고 나중에 산화하면 para예요. 먼저 산화하면 COOH가 meta로 보내서 meta예요. 시약은 같고 순서만 달라요.
+X Cc1ccccc1 ; 1) HNO3, H2SO4 2) KMnO4 ; O=C(O)c1ccc([N+](=O)[O-])cc1 ; para && Cc1ccccc1 ; 1) KMnO4 2) HNO3, H2SO4 ; O=C(O)c1cccc([N+](=O)[O-])c1 ; meta
+Q benzene에서 3-bromonitrobenzene을 만들려면 먼저 넣을 것은? ; NO2 ; Br ; 순서는 상관없어요
+## 36.10
++ 말면 관
+- 쌓인 모양이 쓰임을 정해요 :: 같은 탄소인데 쓰임이 다른 까닭은 이어진 모양이에요. 결합이 사방으로 뻗으면 단단하고, 한 장 안에서만 이어지면 미끄러져요. 전기는 한 장에 퍼진 π 전자가 나르니 sp2일 때만 흘러요.
+t 성질|까닭|쓰는 곳 // 단단함|sp3가 사방으로 이어짐|다이아몬드 날 // 미끄러짐|장 사이가 약한 힘|연필심, 윤활제 // 전기가 흐름|한 장에 퍼진 π 전자|전극
+Q C60에서 탄소가 휘어 공이 되게 하는 것은? ; 오각형 ; 육각형 ; 이중결합
+## 39.1
++ 강염기와 가열하면
+- 비슷한 시약과 구별하기 :: C=O를 CH2로 바꾸는 길은 Wolff–Kishner이고, NaBH4는 OH까지만 가요. 염기 속에서 끓이니 염기에 약한 것이 있으면 쓸 수 없어요. ester는 풀리고, 이탈기가 있으면 제거가 일어나요.
+X ~CC(=O)c1ccccc1 ; NaBH4 ; ~CC(O)c1ccccc1 ; OH까지 && ~CC(=O)c1ccccc1 ; N2H4, KOH, 가열 ; ~CCc1ccccc1 ; CH2까지
+Q ketone과 1차 bromide가 함께 있는 분자에 이 반응을 쓰기 어려운 까닭은? ; 강염기가 HBr을 빼내서 ; ketone이 반응하지 않아서 ; N2가 안 나와서
+## 40.6
++ 옛 이름 다섯
+- 뼈대에 번호가 있는 옛 이름 :: 옛 이름에서는 COOH 바로 옆 탄소를 α라고 해요. 정식 이름의 2번 탄소와 같아요. 그래서 α-chloropropionic acid는 2-chloropropanoic acid예요. β는 3번, γ는 4번이에요.
+f CC(Cl)C(=O)O::α, 곧 2번 && ClCCC(=O)O::β, 곧 3번
+Q β-hydroxybutyric acid의 OH는 몇 번 탄소에 있을까요? ; 3번 ; 2번 ; 4번
+## 41.6
++ 네모난 중간체를
+- aldehyde와 갈리는 곳 :: 첫 단계는 aldehyde와 똑같아요. 다른 것은 그다음이에요. 유도체에는 떠날 Y가 있어서 C=O가 되살아나요. aldehyde의 H나 ketone의 R은 떠날 수 없어 O⁻가 그대로 남고, H⁺를 받아 OH가 돼요.
+t 출발|떠날 수 있는 것|결과 // CH3COCl|Cl⁻|C=O가 되살아남(치환) // CH3COOCH3|CH3O⁻|C=O가 되살아남(치환) // CH3CHO|없음|OH로 남음(첨가) // CH3COCH3|없음|OH로 남음(첨가)
+Q CH3COCl에 CH3OH를 넣으면 나오는 것은? ; methyl acetate ; acetone ; CH3CH(OH)Cl
+## 43.7
++ 산이면 한 번
+- 시범: 같은 ketone, 다른 조건 :: acetophenone으로 견줘 볼게요. acetic acid 속에서는 Br이 하나만 붙어요. NaOH 속에서는 셋이 붙은 뒤 CBr3가 떨어져 benzoate가 남아요.
+X CC(=O)c1ccccc1 ; Br2, CH3COOH ; O=C(CBr)c1ccccc1 ; 하나에서 멈춤 && CC(=O)c1ccccc1 ; Br2, NaOH ; O=C([O-])c1ccccc1 ; CHBr3가 빠짐
+Q ketone의 α에 Br을 하나만 달고 싶을 때 알맞은 조건은? ; Br2와 산 ; Br2와 NaOH ; HBr과 과산화물
+## 45.2
++ C=O 둘 사이에
+- 시범: 생성물에서 두 재료 찾기 :: 1,5-dicarbonyl을 보면 거꾸로 잘라요. C=O 둘 사이에 끼어 있던 탄소와 그 옆 CH2 사이를 자르면 돼요. CH2 쪽 조각에는 C=C를 되돌려 enone을 만들고, 다른 조각에는 H를 달면 두 재료가 나와요.
+X CCOC(=O)CC(C)=O ; CH2=CHCOCH3, NaOCH2CH3 ; CCOC(=O)C(CCC(C)=O)C(C)=O
+F 두 C=O 사이의 탄소 셋을 찾아요 > 친핵체였던 탄소와 옆 CH2 사이를 잘라요 > CH2 쪽은 C=C–C=O로 되돌려요 > 다른 쪽에는 H를 달아요
+Q Michael 반응에서 받는 쪽이 될 수 없는 것은? ; 2-methylprop-1-ene ; but-3-en-2-one ; acrylonitrile
+## 45.3
++ enone에 붙고
+- 세 단계를 표로 :: 단계마다 하는 일이 하나씩이에요. 첫 단계는 켜기, 둘째는 붙이기, 셋째는 되돌리기예요. amine은 마지막에 그대로 돌아오니 잠깐 빌려 쓴 셈이에요.
+t 단계|시약|분자에 생기는 일 // 1|pyrrolidine|ketone이 enamine이 됨 // 2|enone|α-탄소가 β-탄소에 붙음 // 3|H2O|C=N⁺가 풀려 ketone이 돌아옴
+Q 이 방법에 1차 amine을 쓰면 안 되는 까닭은? ; enamine이 아니라 imine이 돼서 ; amine이 너무 약해서 ; 물에 녹지 않아서
+## 45.5
++ acetyl CoA 둘이
+- 왜 ester가 아니라 thioester일까 :: S는 커서 C=O에 전자를 잘 못 나눠 줘요. 그래서 thioester의 C=O는 ketone처럼 공격을 잘 받고, α-H도 더 잘 떨어져요. RS⁻는 RO⁻보다 약염기라 떠나기도 쉬워요. 순한 몸속 조건에 딱 맞아요.
+X CC(=O)SC+CC(=O)SC ; 효소 ; CC(=O)CC(=O)SC ; CoA 대신 SCH3로 그림
+t 견줄 점|ester|thioester // α-H의 pKa|25|21 // 떠나는 것|RO⁻(짝산 16)|RS⁻(짝산 10)
+Q thioester가 ester보다 반응성이 큰 까닭은? ; S가 C=O에 전자를 잘 못 줘서 ; S가 가벼워서 ; C=S가 있어서
+## 46.0
++ N에 다른
+- 시범: 차수 세기에서 자주 틀리는 셋 :: N에 붙은 탄소만 세요. 그 탄소가 몇 차인지는 상관없어요. 고리에 든 N은 고리 쪽 탄소를 둘로 세요.
+f ~CC(C)(C)N::1차 amine && ~C1CCNCC1::2차, piperidine && ~CCN(CC)CC::3차, triethylamine
+Q cyclohexylamine은 몇 차 amine일까요? ; 1차 ; 2차 ; 3차
+## 46.3
++ 물이 붙으면
+- 시범: 두 길의 탄소 수 견주기 :: pentanamide로 해 볼게요. LiAlH4를 쓰면 C=O가 CH2가 되어 탄소가 그대로 5개예요. Br2와 NaOH를 쓰면 C=O가 CO2로 사라져 4개예요. 시약만 보고 탄소 수를 말할 수 있어야 해요.
+X ~CCCCC(N)=O ; LiAlH4 ; ~CCCCCN ; 5개 그대로 && ~CCCCC(N)=O ; Br2, NaOH, H2O ; ~CCCCN ; 4개로 줄어듦
+Q benzamide에 Br2와 NaOH를 쓰면? ; aniline ; benzylamine ; benzoic acid
+## 47.2
++ 맨 아래 십자
+- 시범: 처음 보는 당에서 정하기 :: 이름을 몰라도 돼요. C=O가 위로 갔는지 확인하고 맨 아래에서 두 번째 탄소만 보세요. CH2OH는 입체중심이 아니라서 건너뛰어요.
+f @fis:CHO|HO,H|H,OH|CH2OH|2::OH가 오른쪽, D && @fis:CHO|H,OH|HO,H|CH2OH|2::OH가 왼쪽, L
+F C=O가 위에 있는지 봐요 > 맨 아래 CH2OH는 건너뛰어요 > 그 위 탄소의 OH가 오른쪽이면 D예요
+Q D 당에서 C2의 OH만 좌우로 바꾸면? ; 여전히 D ; L로 바뀜 ; 거울상이 됨
+## 48.0
++ ether로 막을
+- C1의 것만 다르게 풀려요 :: 다섯 자리에 모두 OCH3를 달고 묽은 산을 넣으면 C1의 것만 떨어져요. C1은 O가 둘 붙은 acetal이고, 나머지는 보통 ether이기 때문이에요. 이 차이로 당이 어디에서 이어져 있었는지 알아내요.
+X COCC1OC(OC)C(OC)C(OC)C1OC ; H3O⁺ ; COCC1OC(O)C(OC)C(OC)C1OC ; C1만 풀림
+Q 묽은 산에 가장 잘 풀리는 것은? ; C1의 OCH3 ; C6의 OCH3 ; C3의 OCH3
+## 50.1
++ DCC가
+- 보호하지 않으면 네 가지가 섞여요 :: Ala와 Leu를 그냥 섞어 DCC를 넣으면 누가 앞에 설지 정할 수 없어요. 그래서 반응하면 안 되는 끝을 하나씩 가려 두는 거예요. 가리고 나면 남은 NH2와 COOH가 하나씩이라 답도 하나예요.
+t 앞(N 쪽)|뒤(C 쪽)|결과 // Ala|Leu|Ala-Leu, 원하는 것 // Leu|Ala|Leu-Ala // Ala|Ala|Ala-Ala // Leu|Leu|Leu-Leu
+f ~CC(NC(=O)OC(C)(C)C)C(=O)O::Boc-Ala: NH2를 가림 && ~COC(=O)C(N)CC(C)C::Leu methyl ester: COOH를 가림
+Q Gly-Phe를 만들 때 NH2를 가려야 할 쪽은? ; Gly ; Phe ; 둘 다
+## 50.2
++ 네 동작의
+- 시범: 적는 순서와 만드는 순서는 거꾸로 :: 펩타이드는 N 끝부터 적지만 구슬에서는 C 끝부터 만들어요. Val-Ala-Phe라면 Phe를 먼저 묶고, Ala를 잇고, 마지막에 Val을 이어요. 이름을 오른쪽부터 읽으면 돼요.
+F Phe를 구슬에 묶어요 > 탈보호하고 Boc-Ala를 이어요 > 탈보호하고 Boc-Val을 이어요 > 구슬에서 제거하면 Val-Ala-Phe
+Q Gly-Leu-Ser를 만들 때 구슬에 처음 묶는 것은? ; Ser ; Gly ; Leu
++ 기계가
+- 한 번에 99%여도 부족해요 :: 잇는 일이 되풀이되면 수득률이 곱해져요. 99%라도 100번 되풀이하면 제대로 된 사슬은 37%뿐이에요. 그래서 시약을 넉넉히 써서 99.5%를 넘기려고 애써요.
+t 되풀이한 횟수|한 번에 99%|한 번에 95% // 20번|82%|36% // 50번|61%|8% // 100번|37%|1%
+## 50.4
++ 하는 일로
+- 시범: 하는 일을 보고 무리 맞히기 :: 효소 이름은 몰라도 돼요. 무엇이 어떻게 바뀌는지 한마디로 말해 보면 무리가 나와요. ATP를 써서 잇는지, 그냥 붙거나 떨어지는지를 가려야 ligase와 lyase가 갈려요.
+t 효소|하는 일|무리 // lactate dehydrogenase|OH를 C=O로|oxidoreductase // hexokinase|ATP의 인산을 glucose로|transferase // lipase|지방을 물로 끊기|hydrolase // aldolase|C–C를 떼거나 붙이기|lyase
+Q ATP를 써서 pyruvate에 CO2를 붙이는 효소의 무리는? ; ligase ; lyase ; hydrolase
+## 51.1
++ 머리와 꼬리
+- 머리와 꼬리를 구조에서 찾기 :: 전하가 있는 쪽이 머리, 탄소가 길게 이어진 쪽이 꼬리예요. 비누도 합성 세제도 이 모양은 같고 머리만 달라요. 꼬리가 짧으면 기름을 못 잡고, 너무 길면 물에 안 녹아서 12개에서 18개쯤이 알맞아요.
+f ~CCCCCCCCCCCC(=O)[O-]::비누, 머리는 COO⁻ && ~CCCCCCCCCCCCOS(=O)(=O)[O-]::합성 세제, 머리는 OSO3⁻
+Q sodium acetate CH3COONa가 비누가 못 되는 까닭은? ; 꼬리가 너무 짧아서 ; 머리에 전하가 없어서 ; 물에 안 녹아서
+## 52.2
++ 한 방향으로만
+- 두 가닥이 다르게 만들어져요 :: 새 가닥은 5′에서 3′로만 자라는데 두 틀은 방향이 반대예요. 그래서 하나는 풀리는 쪽을 따라 끊김 없이 자라요. 다른 하나는 거꾸로 짧은 토막을 여러 번 만들고, 효소 DNA ligase가 이어 붙여요.
+t 가닥|자라는 모습 // leading strand|풀리는 쪽으로 한 번에 쭉 // lagging strand|반대쪽으로 짧은 토막 여럿, 나중에 이음
+Q lagging strand의 토막(Okazaki fragment)을 잇는 효소는? ; DNA ligase ; DNA polymerase ; lipase
+## 52.3
++ 어느 가닥을
+- 시범: 틀에서 mRNA 적기 :: 문제에서 틀 가닥만 줄 때가 많아요. 3′ 쪽부터 읽으면서 짝을 적으면 mRNA가 5′부터 나와요. A의 짝은 U, T의 짝은 A예요.
+F 틀을 3′ → 5′ 방향으로 놓아요. 3′-TACGGA-5′ > 짝을 하나씩 적어요. T는 A, A는 U, C는 G > 5′-AUGCCU-3′가 mRNA예요
+Q 틀이 3′-GCAT-5′일 때 mRNA는? ; 5′-CGUA-3′ ; 5′-CGTA-3′ ; 5′-GCAU-3′
+## 53.4
++ α-keto acid는
+- 탄소를 따라가 보기 :: pyruvate의 탄소 셋이 어디로 가는지 보세요. COO⁻는 CO2로 떠나요. C=O 탄소는 thioester의 C=O가 되고, CH3는 그대로 남아요. glucose 하나에서 pyruvate가 둘이니 모두 두 배예요.
+X CC(=O)C(=O)[O-] ; CoA-SH, NAD⁺, 효소 ; CC(=O)SC ; CO2가 빠짐. CoA 대신 SCH3로 그림
+t pyruvate의 탄소|가는 곳 // COO⁻|CO2 // C=O|acetyl의 C=O // CH3|acetyl의 CH3
+Q glucose 하나가 acetyl CoA까지 가면 CO2는 모두 몇 개 나올까요? ; 2개 ; 1개 ; 6개
+## 53.6
++ 거의 거꾸로
+- 왜 그대로 거꾸로 못 갈까 :: glycolysis가 잘 가는 것은 크게 내려가는 단계가 셋 있어서예요. 거꾸로 가려면 그만큼 올라가야 하니 ATP를 써서 다른 길을 만들어요. 그래서 버는 것보다 쓰는 것이 훨씬 많아요.
+t 길|glucose 하나에 // glycolysis|ATP 2개를 벌어요 // gluconeogenesis|ATP와 GTP를 합쳐 6개를 써요
+Q 두 길이 한 세포에서 함께 돌면 어떻게 될까요? ; 에너지만 버려요 ; glucose가 두 배로 늘어요 ; 아무 변화가 없어요
+## 54.0
++ 세 종류
+- 시범: 셋을 가르는 물음 둘 :: 분자가 둘인지 먼저 물어요. 둘이면 cycloaddition이에요. 하나라면 고리가 새로 생기거나 열렸는지 봐요. 그렇다면 electrocyclic, 아니면 σ 결합이 자리만 옮긴 sigmatropic이에요.
+X C=CC=CC=C ; 열 ; C1=CCCC=C1 ; electrocyclic && C=CCOc1ccccc1 ; 열 ; C=CCc1ccccc1O ; sigmatropic
+F 분자가 둘인가요? 둘이면 cycloaddition > 고리가 새로 생기거나 열렸나요? 그렇다면 electrocyclic > σ 결합의 자리만 바뀌었나요? sigmatropic
+Q cyclobutene이 열에 열려 buta-1,3-diene이 됐어요. 종류는? ; electrocyclic ; cycloaddition ; sigmatropic
