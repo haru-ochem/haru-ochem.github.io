@@ -410,8 +410,54 @@ function lookup(text,t0){const x=text.toLowerCase(),cut=w=>w.replace(/(이란|�
   const W=[...new Set(x.match(/[a-z]{3,}|[a-z]+\d|[가-힣]{2,}/g)||[])].map(cut).filter(w=>w.length>1&&!/^(뭐|무엇|무슨|어떻게|왜|뜻|설명|알려|차이|이거|그거|the|and|what|why|how|does|are)/.test(w));
   let best=null,top=g?0:2.5;C.forEach((cs,t)=>cs.forEach((c,i)=>{const hd=(c.h+' '+c.e).toLowerCase(),p=(c.p||'').toLowerCase();let n=g&&g.t===t&&g.c===i?2.6:0;for(const w of W)n+=hd.includes(w)?3:p.includes(w)?1:0;if(n&&t===t0)n+=.5;if(n>top){top=n;best=[t,i]}}));return best}
 function toClaude(text){const s=S,q=`유기화학을 처음 배우는 학생이에요. 쉬운 한국어로, 화학 용어는 영어로 짧게 설명해 주세요.\n배우는 주제: ${T[s.topic??s.qt][0]}. ${here().slice(0,400)}\n질문: ${text}`;navigator.clipboard?.writeText(q).catch(()=>{});window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener')}
+const MCP_URL='https://ehcvmmtolsvdgwbfptkk.supabase.co/functions/v1/mcp';
+async function askMcpOffline(question,sessionState){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)throw new Error('offline');
+  const ac=new AbortController,tm=setTimeout(()=>ac.abort(),20000);
+  try{
+    const res=await fetch(MCP_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:'ask_offline',arguments:{question,...(sessionState?{session_state:sessionState}:{})}}}),signal:ac.signal});
+    if(!res.ok)throw new Error('http '+res.status);
+    const raw=await res.text();
+    if(raw.length>200000)throw new Error('response too large');
+    let rpc;
+    if((res.headers.get('content-type')||'').includes('text/event-stream')){
+      const m=raw.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).filter(Boolean).pop();
+      if(!m)throw new Error('empty sse');
+      rpc=JSON.parse(m);
+    }else rpc=JSON.parse(raw);
+    if(rpc?.error)throw new Error(rpc.error.message||'rpc error');
+    const result=rpc?.result;
+    if(!result||result.isError)throw new Error('mcp error');
+    let payload=result.structuredContent;
+    if(!payload||typeof payload!=='object'){
+      const txt=result.content?.[0]?.text;
+      if(typeof txt!=='string')throw new Error('empty content');
+      payload=JSON.parse(txt);
+    }
+    if(!payload||payload.ok===false)throw new Error('mcp failed');
+    return payload;
+  }finally{clearTimeout(tm)}
+}
 async function talk(text){const s=S;text=text.trim().slice(0,400);if(!text||s.busy)return;
-  if(OWN){const t=s.topic??s.qt,f=lookup(text,t),c=f&&C[f[0]][f[1]],turn={u:text,own:1,a:c?`${c.h}. ${(c.p||c.s[0].p).replaceAll('*','')}`:'앱 안에는 맞는 설명이 없어요. 낱말을 바꿔 묻거나 Claude에게 물어보세요.'};s.talk.push(turn);s.sheet=true;s.draft='';if(c){G.notes.unshift({d:day(),t:f[0],q:text.slice(0,120),a:turn.a.slice(0,400)});save()}return askBar(true)}
+  if(OWN){const t=s.topic??s.qt;s.busy=true;s.tErr=null;s.draft='';const turn={u:text};s.talk.push(turn);s.sheet=true;askBar(true);
+    try{
+      const ctx=!s.mcpState?(()=>{try{return here().slice(0,260)}catch{return''}})():'',qText=ctx?`${ctx}\n질문: ${text}`:text;
+      const r=await askMcpOffline(qText,s.mcpState||null);
+      const ans=typeof r.answer==='string'?r.answer.trim():'';
+      if(r.answered===false||r.abstained===true||!ans)throw new Error('abstain');
+      const why=Array.isArray(r.why)?r.why.map(x=>String(x||'').trim()).filter(Boolean).join(' / '):typeof r.why==='string'?r.why.trim():'';
+      const cause=typeof r.decisive_cause==='string'?r.decisive_cause.trim():'';
+      const extra=[cause&&!ans.includes(cause)?`핵심 원인: ${cause}`:'',why&&!ans.includes(why)?`근거: ${why}`:''].filter(Boolean);
+      turn.a=[ans,...extra].join('\n');
+      s.mcpState=r.session_state??null;
+      const sm=smi(r.state?.activeMolecules?.[0]?.smiles);if(sm)turn.s=sm;
+      G.notes.unshift({d:day(),t:t??0,q:text.slice(0,120),a:turn.a.slice(0,400)});save();
+    }catch{
+      const f=lookup(text,t),c=f&&C[f[0]][f[1]];turn.own=1;
+      turn.a=c?`${c.h}. ${(c.p||c.s[0].p).replaceAll('*','')}`:'앱 안에는 맞는 설명이 없어요. 낱말을 바꿔 묻거나 Claude에게 물어보세요.';
+      if(c){G.notes.unshift({d:day(),t:f[0],q:text.slice(0,120),a:turn.a.slice(0,400)});save()}
+    }
+    s.busy=false;if(S===s)askBar(true);return}
   const before=s.talk.at(-1),reply=!!before?.c,first=!s.talk.length;s.busy=true;s.tErr=null;s.draft='';const turn={u:text};s.talk.push(turn);s.sheet=true;askBar(true);
   const t=s.topic??s.qt;try{const b=await excerpt(t,here()),r=await ask(`${TALK}
 주제: ${T[t][0]}. ${here()}
@@ -433,7 +479,7 @@ function askBar(moved){const s=S,bar=$('.ask');if(!bar||!s)return;if(moved)$('.s
     if(x?.a){body.append(lay(x.a,'',richC));if(x.own)body.append(h('div.nav',null,btn('Claude에게 물어보기',()=>toClaude(x.u),'alt')),h('p.small',null,'Claude 앱이 열려요. 질문은 복사해 두니 비어 있으면 붙여 넣으세요.'));if(x.c)body.append(h('p.chk',null,h('b',null,'확인 질문 하나'),h('span',{rich:x.c})))}else if(s.busy)body.append(wait('답을 생각하고 있어요'));
     if(s.tErr)body.append(h('p',{role:'alert'},s.tErr));
     bar.before(sh);if(x?.s){const m=h('div.mol');body.insertBefore(m,body.querySelector('.chk'));mol(m,x.s,72)}
-    const first=moved&&!old;sh.shut=sheetFeel(sh,()=>{if(S!==s)return;s.sheet=false;s.ask=0;s.talk=s.busy?s.talk:[];s.tErr=null;askBar();fit()},first?null:{x:old?.feel?.x||0,v:old?.feel?.v||0});
+    const first=moved&&!old;sh.shut=sheetFeel(sh,()=>{if(S!==s)return;s.sheet=false;s.ask=0;if(!s.busy){s.talk=[];s.mcpState=null}s.tErr=null;askBar();fit()},first?null:{x:old?.feel?.x||0,v:old?.feel?.v||0});
     if(!first&&moved&&x?.a)for(const e of body.children)mo(e,[{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}])}
   if(!s.ask&&!s.sheet&&!s.busy){bar.className='ask dock';bar.replaceChildren(...dockOf());return}bar.className='ask';
   const ta=h('textarea',{id:'say',rows:1,'aria-label':'질문',placeholder:x?.c?'답해 보거나 닫고 계속하세요':x?.a?'더 궁금하면 이어서 물어보세요':OWN?'낱말을 적으면 설명을 찾아 줘요':'궁금한 걸 바로 물어보세요',value:s.draft||'',oninput:e=>{s.draft=e.target.value},onkeydown:e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();talk(ta.value)}else if(e.key==='Escape'&&s.sheet)closeAsk()}});
@@ -1809,7 +1855,7 @@ function trail(d){if(S)return;const k=vKey(V);if(last&&last.k!==k){if(TRAIL.at(-
 function render0(){trail(dir);setLook();SOUND.set(G.snd!==false);const app=$('#app'),key=S?S.stage+S.mode+(S.stage==='concept'?`${S.mode==='les'&&S.cT==null?'L'+S.ct+'.'+S.li+'.'+S.pg:cT(S)+'.'+S.card+'.'+(S.step||0)}`:S.stage==='ob'?S.pg:S.stage==='ldone'?S.li:S.stage==='look'?S.look:S.stage==='game'||S.stage==='puz'?S.n:'')+(S.stage==='talk'?`${S.kind2}${S.lv??''}${S.busy?'w':''}`:'')+(S.q&&S.stage==='quiz'?idOf(S.q):''):V.tab+(V.t??'')+'.'+(V.sg??'')+(V.open??'')+(V.u??'')+(V.seg??'')+(V.pg??'')+(V.tool??'')+(V.sub??'')+(V.p??'')+(V.r??'')+(V.m??'')+(V.map??'')+(V.o2?'b':'')+(V.toc?'c':'')+(V.k??'')+(V.t2??'')+(V.vu??'')+'.'+(V.vt??''),same=render.key===key||!!still,d0=dir;still=0;render.key=key;dir=0;later=[];
   const kids=(S?Lesson():{home:Today,unit:()=>V.p?SUBP():Unit(),ex:Practice,ref:Ref,me:Me,dev:Dev}[V.tab]()).flat().filter(Boolean),mid=h('main.mid'+(G.font?'.f'+G.font:''));
   app.replaceChildren(kids[0],Object.assign(h('p.note',{role:'status'}),{id:'note'}),mid);mid.append(...kids.slice(1));
-  if(S){if(['concept','quiz','essay'].includes(S.stage)&&!(S.mode==='les'&&S.ct<0&&S.cT==null)&&S.kind!=='place'){if(!same&&!S.busy){S.sheet=false;S.ask=0;S.talk=[];S.tErr=null}app.append(h('div.ask'));askBar()}}
+  if(S){if(['concept','quiz','essay'].includes(S.stage)&&!(S.mode==='les'&&S.ct<0&&S.cT==null)&&S.kind!=='place'){if(!same&&!S.busy){S.sheet=false;S.ask=0;S.talk=[];S.mcpState=null;S.tErr=null}app.append(h('div.ask'));askBar()}}
   else if(V.tab!=='dev'&&!DEV?.k)app.append(window.NEWV&&!V.ob?h('div.upd',{role:'status'},h('span',null,'새 버전이 나왔어요'),h('button',{on:()=>{save();location.reload()}},'업데이트')):window.UPD&&!V.ob?h('div.upd.ok',{role:'status'},h('span',null,`버전 ${window.VER} 업데이트를 마쳤어요`)):'',h('nav.foot',null,TABS.map(([k,n])=>h('button',{'aria-current':V.tab===k?'page':null,on:()=>go(k),html:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${I[k]}"/></svg>${n}`}))));
   for(const f of later)f();stack(mid);cubes(mid);if(DEV&&!DEV.nobar&&V.tab+(S?1:'')!=='dev')app.append(devBar());if(!same)mid.scrollTop=0;notice();if(PAGED())pager(mid);
   // 바뀐 것만 움직임
