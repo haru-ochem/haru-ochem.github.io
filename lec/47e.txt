@@ -1,0 +1,174 @@
+## 37.3
++ $
+- 활용: 산의 세기로 셋을 나누기 :: benzoic acid, phenol, cyclohexanol이 ether에 함께 녹아 있어요. 약한 염기부터 차례로 쓰면 하나씩 물로 옮겨 가요. 먼저 NaHCO3로 benzoic acid만, 그다음 NaOH로 phenol을 옮겨요. 마지막까지 ether에 남는 것이 cyclohexanol이에요.
+F NaHCO3로 흔들어요. benzoic acid가 물로 가요 > 남은 ether를 NaOH로 흔들어요. phenol이 물로 가요 > ether에는 cyclohexanol만 남아요 > 물층마다 HCl을 넣어 되돌려요
+Q 처음부터 NaOH를 쓰면 어떻게 될까요? ; benzoic acid와 phenol이 함께 물로 가요 ; 아무것도 안 옮겨 가요 ; cyclohexanol만 물로 가요
+## 37.4
++ $
+- 시범: 어느 쪽이 halide가 되나 :: C–O 양쪽에 무엇이 붙었는지 보고 정해요. 3차가 있으면 그쪽이 떠나 halide가 돼요. benzene에 붙은 쪽은 절대 끊기지 않아 phenol로 남아요. 둘 다 아니면 입체장애가 작은 쪽이에요.
+t ether|볼 것|HI를 쓰면 // CH3OCH2CH3|methyl이 가장 작음|CH3I + ethanol // (CH3)3COCH3|3차가 있음|(CH3)3CI + methanol // C6H5OCH3|aryl이 있음|phenol + CH3I
+Q benzyl phenyl ether에 HBr을 쓰면? ; phenol과 benzyl bromide ; bromobenzene과 benzyl alcohol ; 반응하지 않아요
+## 38.6
++ $
+- 활용: 처음 보는 시약이 와도 :: C=O 문제는 시약 이름을 몰라도 풀 수 있어요. 시약에서 전자쌍을 내줄 원자를 찾아 C=O의 탄소에 잇고, O에는 H를 붙이면 첫 생성물이 나와요. 그다음 떠날 것이 있는지만 보면 돼요.
+F 시약에서 −나 lone pair가 있는 원자를 찾아요 > 그 원자를 C=O의 탄소에 이어요 > O⁻를 OH로 바꿔요 > 떠날 것이 있으면 C=O를 되살려요
+X ~CCC=O ; NaC≡CH 다음 H3O⁺ ; ~CCC(O)C#C
+Q acetone에 NaSH가 붙는다면 새로 생기는 결합은? ; C–S ; O–S ; C–Na
+## 38.3
++ $
+- 활용: 빠르기 차례 맞히기 :: 친핵체가 붙는 빠르기를 줄 세우는 문제예요. H가 둘인 formaldehyde가 가장 빠르고, 치환기가 늘수록 느려져요. 바로 옆에 Cl처럼 당기는 원자가 있으면 δ+가 커져 빨라져요.
+t 화합물|까닭|차례 // Cl3CCHO|Cl 셋이 당김|1 // CH3CHO|치환기 하나|2 // CH3COCH3|치환기 둘|3 // (CH3)3CCOC(CH3)3|꽉 막힘|4
+Q benzaldehyde와 acetaldehyde 가운데 더 빠른 것은? ; acetaldehyde ; benzaldehyde ; 똑같아요
+## 38.4
++ $
+- 시범: aldehyde에서 탄소 하나 많은 산으로 :: benzaldehyde에 HCN을 붙이고 산과 물로 끓이면 OH와 COOH가 이웃한 산이 돼요. 아몬드에서 이름이 온 mandelic acid예요. 목표에 이런 모습이 보이면 cyanohydrin을 떠올리세요.
+X O=Cc1ccccc1 ; NaCN, HCl ; N#CC(O)c1ccccc1 && N#CC(O)c1ccccc1 ; H3O⁺, 가열 ; O=C(O)C(O)c1ccccc1
+Q lactic acid CH3CH(OH)COOH를 이 방법으로 만들 출발 물질은? ; acetaldehyde ; acetone ; propanal
+## 39.6
++ $
+- 시범: 거꾸로 두 재료 찾기 :: imine은 C=N을, enamine은 C–N을 자르면 돼요. 탄소에는 =O를, 질소에는 H를 돌려주세요. enamine은 C=C를 먼저 단일결합으로 되돌려야 C=O의 자리가 보여요.
+f CCN=C1CCCCC1::imine: cyclohexanone + ethylamine && C1CCC(=CC1)N1CCCC1::enamine: cyclohexanone + pyrrolidine
+F C=N을 찾아 잘라요 > 탄소에 =O를 달아요 > 질소에 H 둘을 달아요 > amine이 1차인지 확인해요
+Q CH3CH=NCH3를 만들 재료는? ; acetaldehyde와 methylamine ; formaldehyde와 ethylamine ; acetone과 ammonia
+## 39.2
++ $
+- 시범: ester만 바꾸고 ketone은 지키기 :: ketone과 ester가 함께 있는데 ester만 alcohol로 바꾸고 싶어요. LiAlH4는 둘 다 건드려요. 그래서 ketone을 먼저 acetal로 가려요. acetal은 ester보다 ketone에서 훨씬 잘 생겨요. 환원한 뒤 산과 물로 되돌려요.
+X ~CC(=O)CCC(=O)OC ; 1) HOCH2CH2OH, 산 2) LiAlH4 3) H3O⁺ ; ~CC(=O)CCCO
+F ketone을 acetal로 가려요 > LiAlH4로 ester를 환원해요 > H3O⁺로 acetal을 풀어요
+Q 거꾸로 ketone만 바꾸고 ester를 지키려면? ; NaBH4를 그냥 써요 ; acetal로 ester를 가려요 ; LiAlH4를 두 배로 써요
+## 39.3
++ $
+- 시범: 어느 쪽을 ylide로 할까 :: 목표 alkene의 C=C를 자르면 짝이 둘 나와요. 한쪽은 C=O로, 다른 쪽은 ylide로 써요. ylide는 SN2로 만드니 halide가 methyl이나 1차인 쪽을 고르세요. methylenecyclohexane이라면 ylide가 CH2 쪽이에요.
+f ~C=C1CCCCC1::목표
+t 자르는 법|halide|좋은가 // cyclohexanone + Ph3P=CH2|CH3Br, methyl|네 // formaldehyde + 고리 ylide|bromocyclohexane, 2차|덜 좋음
+Q 2-methylbut-2-ene을 만들 좋은 짝은? ; acetone과 Ph3P=CHCH3 ; acetaldehyde와 Ph3P=C(CH3)2 ; acetone과 Ph3P=CH2
+## 40.1
++ $
+- 시범: 산 넷 줄 세우기 :: 끄는 원자가 있는지, 몇 개인지, 얼마나 가까운지를 차례로 봐요. 모두 carboxylic acid라 이 세 가지만으로 갈려요.
+t 산|볼 것|pKa // Cl2CHCOOH|Cl 둘, 바로 옆|1.3 // ClCH2COOH|Cl 하나, 바로 옆|2.9 // ClCH2CH2COOH|Cl 하나, 한 칸 멀리|4.0 // CH3CH2COOH|없음|4.9
+Q FCH2COOH와 BrCH2COOH 가운데 더 강산은? ; FCH2COOH ; BrCH2COOH ; 똑같아요
+## 40.2
++ $
+- 시범: 비율을 직접 구하기 :: pH 5.76에서 acetic acid의 A⁻는 몇 %일까요? pKa가 4.76이라 차이가 1이에요. 10¹이니 A⁻ 대 HA가 10 대 1이에요. 모두 11 가운데 10이라 91%예요. 거꾸로 비율을 알면 pH도 구할 수 있어요.
+F pH에서 pKa를 빼요. 5.76 − 4.76 = 1 > 10의 제곱으로 바꿔요. 10 대 1 > 전체로 나눠요. 10 ÷ 11 = 91%
+Q pH가 pKa보다 2 작으면 HA는 약 몇 %일까요? ; 99% ; 1% ; 50%
+## 40.8
++ $
+- 시범: 탄소를 세어 길 고르기 :: 1-bromobutane에서 pentanoic acid로 가면 4개에서 5개로 하나 늘었어요. 1차 halide라 NaCN도 Grignard도 돼요. 2-bromo-2-methylpropane에서 2,2-dimethylpropanoic acid라면 3차라 Grignard와 CO2만 돼요.
+X ~CC(C)(C)Br ; 1) Mg, ether 2) CO2 3) H3O⁺ ; ~CC(C)(C)C(=O)O
+Q HOCH2CH2CH2Br에서 탄소가 하나 많은 산을 만들려면? ; NaCN 다음 H3O⁺ ; Mg 다음 CO2 ; KMnO4
+## 41.0
+s 이어지면 acid anhydride이에요. => 이어지면 acid anhydride예요.
+s *acid anhydride*(acid anhydride) => *acid anhydride*(산 무수물)
+## 41.2
+= 왜 이 순서일까 | amide로 acid chloride를 바로 만들 수 없는 까닭은? | N이 전자쌍을 C=O에 많이 나눠 주고 NH2⁻는 떠나지 못해요. 반응성이 가장 작아서 위로 올라갈 수 없어요.
+x 계단을 내려가는 것은
++ $
+- 활용: 되는 반응과 안 되는 반응 고르기 :: 화살표의 왼쪽과 오른쪽에서 유도체를 하나씩 찾아 순서표에 놓아요. 내려가면 되고 올라가면 안 돼요. 안 되는 반응이 보이면 산으로 갔다가 SOCl2로 다시 올라가는 길을 적으면 돼요.
+t 반응|방향|되나 // CH3COCl + CH3OH → ester|내려감|네 // ester + NH3 → amide|내려감|네 // ester + NaCl → acid chloride|올라감|아니요 // amide + CH3OH → ester|올라감|아니요
+Q acetic anhydride로 바로 만들 수 있는 것은? ; ethyl acetate ; acetyl chloride ; 아무것도 없어요
+## 41.7
+s Fischer: 산과 alcohol로 바로 :: acid와 alcohol에 강산을 조금 넣고 끓이면 ester가 돼요. 평형이라 alcohol을 넘치게 넣거나 물을 빼 줘야 해요. ester의 => 산소는 어디서 왔을까 :: Fischer esterification으로 만든 ester를 볼게요. ester의
++ $
+- 활용: 두 길 가운데 고르기 :: ester 하나를 만들어도 길이 둘이에요. alcohol이 싸고 간단하면 Fischer로 충분해요. alcohol이 비싸거나 부피가 크거나, 분자가 산에 약하면 acid chloride를 거쳐요.
+t 상황|고를 길 // methyl ester, methanol이 넉넉함|Fischer // 귀한 alcohol을 남김없이 써야 함|SOCl2 다음 alcohol, pyridine // amide가 목표|SOCl2 다음 amine 2당량
+Q benzoic acid와 tert-butyl alcohol로 ester를 만들려면? ; SOCl2 다음 alcohol과 pyridine ; 강산을 넣고 끓이기 ; NaOH를 넣기
+## 41.5
+s acid anhydride은 조금 => acid anhydride는 조금
+## 42.6
++ $
+- 시범: 쪼갠 조각 둘 맞히기 :: ester를 쪼개는 문제는 어디를 자를지만 알면 돼요. C=O와 단일결합 O 사이를 자르고, C=O 쪽에는 OH를, O 쪽에는 H를 달아요. aspirin을 쪼개면 salicylic acid와 acetic acid가 돼요.
+X ~CC(=O)Oc1ccccc1C(=O)O ; NaOH, H2O 다음 H3O⁺ ; O=C(O)c1ccccc1O
+F C=O와 O 사이를 잘라요 > C=O 쪽에 OH를 달아 산으로 > O 쪽에 H를 달아 alcohol이나 phenol로
+Q isopropyl benzoate를 NaOH로 쪼갠 뒤 산을 넣으면? ; benzoic acid와 propan-2-ol ; benzyl alcohol과 propanoic acid ; benzaldehyde와 propan-2-ol
+## 42.7
+x 단백질을 잇는 끈
+s 양쪽에 작용기가 있으면 길어져요 :: 양 끝에 => 양쪽에 작용기가 있으면 길어져요 :: amide와 ester를 되풀이해 이으면 긴 사슬이 돼요. 양 끝에
+x 바로 확인
++ $
+- 시범: 되풀이 단위에서 재료 찾기 :: 고분자의 한 토막을 주고 재료를 묻는 문제예요. amide나 ester의 C=O 옆을 모두 자르면 돼요. C=O 쪽에는 OH를, N이나 O 쪽에는 H를 달면 두 재료가 나와요.
+F 되풀이되는 토막을 찾아요 > C=O와 N 또는 O 사이를 모두 잘라요 > C=O에는 OH를, N과 O에는 H를 달아요
+t 토막|재료 둘 // –CO(CH2)4CO–NH(CH2)6NH–|HOOC(CH2)4COOH, H2N(CH2)6NH2 // –CO–C6H4–CO–OCH2CH2O–|terephthalic acid, ethylene glycol
+Q –CO(CH2)8CO–NH(CH2)6NH–의 산 쪽 재료에는 탄소가 몇 개일까요? ; 10개 ; 8개 ; 6개
+! 작용기가 양쪽에 있는 둘을 섞으면 끝없이 이어져 nylon과 polyester가 돼요. C=O 옆을 자르면 재료가 보여요.
+## 42.5
+s acid anhydride은 C=O가 => acid anhydride는 C=O가
+## 43.0
++ $
+- 활용: alpha H 세기 :: enol이 될 수 있는지, 몇 자리에서 반응할지는 alpha H를 세면 나와요. C=O 바로 옆 탄소만 보고, 거기 붙은 H만 세요. 하나도 없으면 enol도 aldol도 안 돼요.
+t 화합물|alpha 탄소|alpha H // CH3COCH3|2개|6개 // CH3COCH2CH3|2개|5개 // C6H5COCH3|1개, 고리는 빼요|3개 // (CH3)3CCHO|1개|0개
+Q 염기성 D2O에 오래 두면 butan-2-one의 H는 몇 개가 D로 바뀔까요? ; 5개 ; 3개 ; 8개
+## 43.8
+q malonic ester + CH3CH2Br => 5
+x malonic ester 길
+x acetoacetic ester 길
+= LDA로 바로 붙이기
+s LDA로 한 번에 :: => 모두 enolate로 바꾼 다음 ::
++ $
+- 활용: 양쪽이 다른 ketone이라면 :: 2-methylcyclohexanone에는 alpha 자리가 둘이에요. 차가운 LDA는 부피가 커서 덜 막힌 쪽 H를 빨리 제거해요. 순한 염기로 따뜻하게 두면 되돌아가며 더 안정한, 치환기 많은 enolate에 모여요. 32단원의 빠른 길과 안정한 길이 여기서도 나와요.
+t 조건|생기는 enolate|CH3I를 넣으면 // LDA, −78 °C|덜 치환된 쪽|2,6-dimethylcyclohexanone // 순한 염기, 상온|더 치환된 쪽|2,2-dimethylcyclohexanone
+Q LDA와 −78 °C에서 pentan-2-one에 CH3I를 넣으면? ; hexan-3-one ; 3-methylpentan-2-one ; hexan-2-one
+! LDA는 H만 빨리 제거해 모두 enolate로 바꿔요. 차가우면 덜 막힌 쪽이에요. 그다음 1차 halide를 SN2로 붙여요.
+Y LDA가 C=O를 공격하지 않는 까닭은 N에 isopropyl 둘이 붙어 너무 크기 때문이에요. 탄소에는 못 다가가고 바깥에 드러난 H만 집어 가요. 짝산의 pKa가 36이라 19인 alpha H를 남김없이 제거해요.
+## 43.5
++ $
+- 활용: 목표를 보고 길 고르기 :: 목표가 산이면 malonic, methyl ketone이면 acetoacetic이에요. 그다음 C=O 옆 탄소까지 표시하고 남는 것이 붙일 halide예요. 치환기가 둘이면 halide도 둘이에요.
+t 목표|길|halide // CH3CH2CH2CH2COOH|malonic|1-bromopropane // C6H5CH2CH2COCH3|acetoacetic|benzyl bromide // CH3CH2CH(CH3)COOH|malonic, 두 번|CH3I와 CH3CH2Br
+F C=O와 바로 옆 탄소에 표시해요. 시약에서 온 부분이에요 > 나머지가 halide에서 온 R이에요 > R이 methyl이나 1차인지 확인해요
+Q hexanoic acid를 malonic ester로 만들 halide는? ; 1-bromobutane ; 1-bromohexane ; 1-bromopropane
+## 44.6
+x 한쪽은 주고 한쪽은 받아요 ::
+s 한쪽은 주고 한쪽은 받아요, 차례로 :: 한 단계씩 따라가 보세요. => 손으로 그리는 차례 :: 메커니즘을 매번 그리지 않아도 이 차례면 생성물이 나와요. propanal 둘로 해 보면 2번 탄소가 α예요.
+x 거꾸로 자르기
+f 손으로 그리는 차례 | ~CCC=O::propanal && ~CCC(O)C(C)C=O::aldol 생성물
++ $
+- 흔한 실수: 끝 탄소로 잇기 :: propanal의 aldol에서 끝의 CH3로 잇는 답이 자주 나와요. 이어지는 것은 언제나 C=O 바로 옆 탄소예요. 그래서 생성물에는 CH3가 가지로 남아요. 사슬이 6개로 곧게 이어졌다면 틀린 거예요.
+f ~CCC(O)C(C)C=O::맞음, α로 이음 && ~CCC(O)CCC=O::틀림, 끝 탄소로 이음
+Q butanal의 aldol 생성물에서 가지로 남는 치환기는? ; ethyl ; methyl ; propyl
+## 44.3
++ $
+- 시범: 자르는 연습 셋 :: 이중결합의 어느 쪽이 alpha인지부터 정하세요. C=O에 바로 붙은 쪽이 alpha예요. 잘라서 나온 둘이 같은지, 한쪽에 alpha H가 없는지까지 보면 좋은 길인지 알 수 있어요.
+t 목표|재료|깔끔한가 // CH3CH=CHCHO|acetaldehyde 둘|네, 같은 것 // C6H5CH=CHCHO|benzaldehyde + acetaldehyde|네, 한쪽에 alpha H 없음 // C6H5CH=CHCOCH3|benzaldehyde + acetone|네, 한쪽에 alpha H 없음
+Q (CH3)2C=CHCOCH3를 만들 재료는? ; acetone 둘 ; acetone과 acetaldehyde ; propanal 둘
+## 44.5
++ $
+- 시범: 고리 크기 세는 법 :: heptane-2,6-dione을 볼게요. 공격하는 α-탄소를 1번으로 두고 상대 C=O의 탄소까지 세어요. 끝의 CH3로 공격하면 6개, 안쪽 CH2로 공격하면 4개예요. 6각이 이겨요. 물이 빠지면 3-methylcyclohex-2-enone이에요.
+X ~CC(=O)CCCC(C)=O ; NaOH, 가열 ; CC1=CC(=O)CCC1
+F α-탄소를 모두 표시해요 > 하나마다 반대쪽 C=O까지 세요 > 5각이나 6각이 되는 것을 골라요 > 물을 빼 C=C를 그려요
+Q octane-2,7-dione이 주로 만드는 고리는? ; 5각 ; 7각 ; 3각
+## 45.6
++ $
+- 시범: 생성물 그리는 차례 :: ethyl propanoate 둘로 해 볼게요. 한쪽의 α-탄소를 다른 쪽 C=O 탄소에 잇고, 받은 쪽의 OCH2CH3를 지워요. aldol과 다른 점은 마지막에 OR을 지우고 C=O를 그대로 두는 것뿐이에요.
+X ~CCC(=O)OCC ; 1) NaOCH2CH3 2) H3O⁺ ; ~CCC(=O)C(C)C(=O)OCC
+F 주는 쪽의 α-탄소를 찾아요 > 받는 쪽의 C=O 탄소에 이어요 > 받는 쪽의 OR을 지워요 > 남은 ester는 그대로 둬요
+Q ethyl acetate의 Claisen 생성물은? ; ethyl acetoacetate ; ethyl butanoate ; acetone
+## 45.7
+s 두 칸 건너에 붙어요 :: enone에는 공격받는 자리가 둘이에요. C=O 탄소에 바로 붙으면 1,2, 끝의 β-탄소에 붙으면 1,4예요. 안정한 enolate나 R2CuLi, amine은 1,4로 가요. enolate가 1,4로 붙는 것을 *Michael reaction*이라고 해요. 생성물은 C=O 둘이 1,5로 떨어진 *1,5-dicarbonyl*이에요. => 무엇이 어디로 가나 :: 지금까지 나온 친핵체를 붙는 자리로 나눠 모았어요. 급한 것은 1,2로, 순한 것은 1,4로 가요.
++ $
+- 활용: 육각 enone을 보고 재료 찾기 :: Robinson의 생성물에서는 재료 둘이 바로 보여요. C=C를 자르면 aldol 앞이 되고, 거기서 α와 β 사이를 한 번 더 자르면 Michael 앞이에요. 네 탄소가 enone에서, 나머지가 주는 ketone에서 왔어요.
+F 고리의 C=C를 잘라 1,5-dicarbonyl로 되돌려요 > C=O에서 세어 α와 β 사이를 잘라요 > CH2=CH–C(=O)CH3가 나오면 맞아요
+Q Robinson에서 고리에 탄소 넷을 주는 재료로 가장 흔한 것은? ; but-3-en-2-one ; acetone ; ethyl acetate
+## 46.0
+x alcohol은 OH 달린 탄소를
+x tert-butylamine은
++ 0
+- 차수는 N에서 세요 :: 29단원에서 본 대로 amine의 차수는 N에 붙은 탄소의 수예요. 이름에도 드러나요. 1차는 치환기 하나에 amine, 2차와 3차는 가장 긴 것을 주사슬로 두고 나머지를 N-으로 적어요.
+f ~CCCN::propylamine, 1차 && ~CCCNC::N-methyl​propylamine, 2차 && ~CCCN(C)C::N,N-dimethyl​propylamine, 3차
+## 46.6
++ $
+- 활용: 분자 속 N 가운데 어디에 H⁺가 붙을까 :: 약 분자에는 N이 여럿 있는 일이 많아요. N마다 전자쌍이 놀고 있는지만 보면 돼요. nicotine에는 고리 안의 sp2 N과 sp3 N이 있어요. sp3 쪽의 짝산 pKa가 8, sp2 쪽이 3이라 sp3에 먼저 붙어요.
+f CN1CCCC1c1cccnc1::nicotine, 위쪽 sp3 N이 먼저
+F N을 모두 표시해요 > C=O 옆이면 빼요 > 고리로 퍼지거나 sp2면 뒤로 미뤄요 > 남은 sp3 N이 답이에요
+Q lidocaine에는 amide의 N과 3차 amine의 N이 있어요. 산과 만나는 것은? ; 3차 amine의 N ; amide의 N ; 둘 다 똑같이
+## 46.4
+x NH2를 H로 바꿀
+## 46.8
++ $
+- 시범: para에 CN 놓기 :: p-methylbenzonitrile을 만들어 볼게요. CN은 고리에 바로 붙일 수 없어요. 그래서 toluene에 nitro를 붙이고, NH2로 바꾸고, diazonium으로 만든 뒤 CuCN을 써요. CH3가 para로 보내 준 자리를 그대로 이어받아요.
+X Cc1ccccc1 ; HNO3, H2SO4 ; Cc1ccc(cc1)[N+](=O)[O-] && Cc1ccc(cc1)[N+](=O)[O-] ; 1) Fe, HCl 2) NaNO2, HCl 3) CuCN ; Cc1ccc(cc1)C#N
+Q 같은 길로 p-methylphenol을 만들려면 마지막에 무엇을 쓸까요? ; Cu2O와 물 ; H3PO2 ; CuBr
+## 46.7
++ $
+- 활용: 목표 amine에서 길 고르기 :: 먼저 출발 물질과 탄소 수를 견줘요. 같으면 azide나 Gabriel, 하나 많으면 nitrile, 하나 적으면 Hofmann이에요. C=O가 있는 재료라면 reductive amination이 가장 짧아요.
+t 출발|목표|길 // 1-bromobutane|butylamine|NaN3, 다음 LiAlH4 // 1-bromobutane|pentylamine|NaCN, 다음 LiAlH4 // pentanamide|butylamine|Br2, NaOH // cyclohexanone|N-methylcyclohexylamine|CH3NH2, NaBH3CN
+Q benzyl bromide에서 2-phenylethylamine을 만들려면? ; NaCN 다음 LiAlH4 ; NaN3 다음 LiAlH4 ; NH3를 넉넉히

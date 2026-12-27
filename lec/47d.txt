@@ -1,0 +1,197 @@
+## 26.2
++ $
+- 활용: 이 분자로 만들 수 있을까 :: Grignard 시약을 만들기 전에 분자 안을 먼저 살펴요. H를 내놓을 자리나 δ+인 C=O가 있으면 스스로 반응해 버려요. ether와 alkene은 괜찮아요. 안 되는 것이 있으면 보호하거나 다른 길을 찾아야 해요.
+t 분자|걸리는 곳|만들 수 있나 // CH3OCH2CH2CH2Br|없음|네 // CH2=CHCH2CH2Br|없음|네 // HOCH2CH2CH2Br|O–H|아니요 // CH3COCH2CH2Br|C=O|아니요
+Q Mg를 넣어 Grignard 시약을 만들 수 있는 것은? ; p-bromoanisole ; p-bromophenol ; p-bromobenzoic acid
+## 26.3
++ $
+- 시범: 어디를 잘라 만들까 :: 2-methylhexane을 두 조각으로 만들어 볼게요. 구리 시약과 만나는 halide는 1차가 좋아요. 그래서 갈라진 쪽을 구리 시약으로, 곧은 쪽을 halide로 잡아요. isopropyl 셋과 butyl 넷을 이으면 탄소 7개가 돼요.
+X ~CCCCBr ; (i-Pr)2CuLi ; ~CCCCC(C)C
+F 목표의 탄소를 세요. 7개 > 갈라진 곳 바로 옆을 잘라요. 3개와 4개 > 갈라진 조각은 구리 시약으로 > 곧은 조각은 1-bromobutane으로
+## 27.0
+x OH⁻와 CH3O⁻는 둘 다
+## 27.1
+x 순서를 정해 두면
+## 27.3
+x 고리에서는 모양도 따져요
+## 27.5
++ 시범 3
+- 빠르게 다섯 문제 :: 표를 가리고 답을 먼저 말해 보세요. 가운데 칸이 갈림길이에요. 차수로 끝나는 것이 셋, 시약까지 봐야 하는 것이 둘이에요.
+t 문제|갈린 곳|답 // CH3Br + OH⁻|methyl|SN2 // 1차 + CN⁻|1차, 작은 친핵체|SN2 // 2차 + CH3S⁻|2차, 약염기|SN2 // 2차 + CH3CH2O⁻|2차, 강염기|E2 // 3차 + OH⁻|3차, 강염기|E2
+Q bromocyclohexane에 t-BuOK를 쓰면? ; E2로 cyclohexene ; SN2로 ether ; SN1로 alcohol
+## 28.3
++ $
+- 시범: OH를 옆 탄소로 옮기기 :: propan-2-ol로 propan-1-ol을 만들어 볼게요. 탄소 수는 같으니 작용기만 옮기면 돼요. 물을 빼서 alkene을 만들고, 이번에는 거꾸로 붙는 borane 길로 물을 넣어요. 뺐다가 다시 붙이는 두 단계예요.
+X ~CC(C)O ; H2SO4, 가열 ; ~CC=C && ~CC=C ; BH3 다음 H2O2, NaOH ; ~CCCO
+- 시범: ethyne에서 pentan-2-one까지 :: 탄소가 2개에서 5개로 늘었으니 C–C를 잇는 단계가 있어요. 목표는 끝에서 두 번째에 C=O가 있는 methyl ketone이에요. 바로 앞은 pent-1-yne에 물을 붙이는 단계예요. 그 앞은 ethyne과 1-bromopropane이에요.
+F 목표: pentan-2-one > 바로 앞: pent-1-yne, HgSO4와 산 > 그 앞: ethyne에 NaNH2, 다음 1-bromopropane > 앞으로 걸어 보며 확인해요
+Q 같은 pent-1-yne에서 pentanal이 필요하면 마지막에 무엇을 쓸까요? ; 큰 borane 다음 H2O2, NaOH ; HgSO4와 산 ; H2와 Lindlar
+## 29.0
+= 전자 배치로 이온과 틀린 그림 알아보기 | F⁻과 Na⁺의 전자 배치는 왜 똑같을까요? | F는 하나를 얻고 Na는 하나를 잃어 둘 다 전자가 10개예요. 그래서 1s2 2s2 2p6으로 같아요.
+x 원자 속 전자에게는
+x orbital 하나에는 둘까지만
+x 아래층부터 채워요
+x 탄소는 전자가 6개예요
++ 0
+- 이온은 전자 수만 고쳐요 :: 1단원에서 전자를 채우는 차례를 배웠어요. 이온도 똑같아요. −면 전자를 더하고 +면 뺀 다음 처음부터 채우면 돼요. 흔한 이온은 거의 모두 He, Ne, Ar과 같은 배치가 돼요. 그래서 안정해요.
+t 이온|전자 수|전자 배치 // Li⁺|2개|1s2 // F⁻|10개|1s2 2s2 2p6 // Na⁺|10개|1s2 2s2 2p6 // Cl⁻|18개|1s2 2s2 2p6 3s2 3p6
+Q O²⁻의 전자 배치는? ; 1s2 2s2 2p6 ; 1s2 2s2 2p4 ; 1s2 2s2 2p2
+- 틀린 배치 골라내기 :: 바닥상태가 아닌 배치를 고르라는 문제가 자주 나와요. 규칙 셋을 하나씩 대어 보면 돼요. 낮은 곳이 비어 있거나, 한 orbital에 같은 방향으로 둘이 있거나, 빈 p를 두고 먼저 짝을 지었으면 틀린 거예요.
+t 배치|깨진 규칙 // 1s2 2s1 2p3|2s가 비었는데 2p를 채움, aufbau // 1s에 ↑↑|방향이 같음, Pauli // 2p에 ↑↓, 빈칸, 빈칸|짝부터 지음, Hund
+## 29.1
+s 줄다리기를 떠올려 보세요. => 결합의 전자를 두고 두 원자가 줄다리기를 한다고 생각해 보세요.
+## 29.6
+x 전자를 당기는 힘
++ $
+- 활용: 분자가 polar인지 정하는 차례 :: 결합만 보고 답하면 CCl4에서 틀려요. 먼저 모양을 그리고, 화살표가 지워지는지 봐요. cis와 trans가 다른 것도 이 때문이에요. cis-1,2-dichloroethene은 두 Cl이 같은 쪽이라 남고, trans는 반대쪽이라 지워져요.
+f Cl/C=C\Cl::cis, 남아요 && Cl/C=C/Cl::trans, 0이에요
+F 극성 결합을 찾아 화살표를 그려요 > 분자의 모양을 떠올려요 > 반대쪽끼리 지워요 > 남으면 polar예요
+Q dipole moment가 0인 것은? ; BF3 ; NH3 ; CHCl3
+## 29.2
+= Lewis acid를 반응에서 찾기
+x Brønsted는 H⁺를
+x BF3의 붕소는 전자가
+x ether의 산소는 전자쌍이
++ 0
+- 화살표는 늘 염기에서 산으로 :: 9단원에서 전자쌍을 주면 Lewis base, 받으면 Lewis acid라고 배웠어요. 반응식을 볼 때 이 눈으로 다시 읽어 보세요. 화살표의 꼬리가 있는 쪽이 base, 머리가 닿는 쪽이 acid예요.
+t 만나는 둘|Lewis base|Lewis acid // CH3OCH3 + BF3|O의 lone pair|B // acetone + H⁺|O의 lone pair|H⁺ // Cl⁻ + AlCl3|Cl의 lone pair|Al // CH2=CH2 + H⁺|π 전자|H⁺
+Q cyclohexanone에 AlCl3를 넣으면 Al은 어디에 붙을까요? ; O ; C=O의 C ; 고리의 CH2
+## 29.3
+x 물이 끓을 때 O–H는
+## 29.4
+= 차수를 숫자로 쓰기 | 분자 하나에 1차, 2차, 3차 H가 몇 개씩 있는지 왜 셀까요? | H의 종류마다 반응하는 빠르기가 다르기 때문이에요. radical 반응의 비율도, NMR의 신호도 여기서 시작해요.
+x methyl, ethyl은 이미
+x propyl은 끝으로
+x butyl은 넷이에요
+x 차수는 그 탄소에
++ 0
+- 이름에서 차수 읽기 :: 10단원에서 외운 이름에는 차수가 들어 있어요. sec은 2차, tert는 3차예요. isobutyl은 갈라져 있지만 붙은 자리는 1차라는 점만 조심하세요. 차수를 알면 14단원의 SN2가 되는지도 바로 나와요.
+t 치환기|붙은 탄소|bromide의 SN2 // butyl, isobutyl|1차|됨 // sec-butyl, isopropyl|2차|느림 // tert-butyl|3차|안 됨
+- H도 차수로 세요 :: H의 차수는 그 H가 붙은 탄소의 차수예요. 2-methylbutane에서 세어 볼게요. CH3가 셋이라 1차 H가 9개, CH2가 하나라 2차 H가 2개, CH가 하나라 3차 H가 1개예요. 모두 12개라 C5H12와 맞아요.
+f ~CCC(C)C::1차 9, 2차 2, 3차 1
+F CH3를 세요. 3 × 3 = 9 > CH2를 세요. 1 × 2 = 2 > CH를 세요. 1 > 더해서 분자식과 견줘요. 12
+Q 2,2-dimethylpropane의 1차 H는 몇 개일까요? ; 12개 ; 9개 ; 4개
+## 29.5
+s (결합성 orbital)예요 => (결합성 orbital)이에요
+s (반결합성 orbital)고 => (반결합성 orbital)이고
+s (분자 orbital)가 둘 => (분자 orbital)이 둘
++ $
+- 활용: 이 분자는 있을 수 있을까 :: 전자를 채워 보면 결합이 생기는지 알 수 있어요. 낮은 쪽 전자에서 높은 쪽 전자를 빼고 2로 나눈 값이 결합 수예요. H2는 낮은 쪽에만 둘이라 1이에요. He2는 양쪽에 둘씩이라 0이에요. 그래서 He은 혼자 다녀요.
+t 분자|낮은 쪽|높은 쪽|결합 수 // H2|2개|0개|1 // H2⁺|1개|0개|½ // He2|2개|2개|0, 생기지 않음
+Q He2⁺는 전자가 3개예요. 결합 수는? ; ½ ; 0 ; 1
+## 29.11
++ TLC로 엿보기
+- 시범: Rf 재고 읽기 :: 점은 출발선에서 1.5 cm, 용매는 5.0 cm 올라갔어요. 1.5 ÷ 5.0 = 0.30이 Rf예요. 반응을 확인할 때는 출발 물질과 반응액을 나란히 찍어요. 출발 물질의 점이 사라지면 반응이 끝난 거예요. ketone을 alcohol로 환원했다면 새 점은 더 아래에 있어요.
+F 출발선에서 점까지 재요. 1.5 cm > 출발선에서 용매까지 재요. 5.0 cm > 나눠요. 0.30 > 출발 물질의 점과 견줘요
+Q alcohol을 ketone으로 산화하면 새 점의 Rf는? ; 커져요 ; 작아져요 ; 그대로예요
+## 30.0
+= 두 고리가 만나는 세 가지 방법
+x 고리에 치환기가 하나면
+x 알파벳이 앞선 치환기를
+x 고리 둘이 변 하나를 나누면
++ 0
+- 몇 개를 함께 쓰나 :: 두 고리가 탄소를 몇 개 함께 쓰는지 보면 셋으로 나뉘어요. 하나만 함께 쓰면 spiro, 이웃한 둘을 함께 쓰면 fused, 떨어진 둘을 함께 쓰면 bridged예요. 18단원의 decalin이 fused예요.
+f ~C1CCC2(C1)CCCC2::spiro, 탄소 하나 && ~C1CCC2CCCCC2C1::fused, 이웃한 둘 && C1CC2CCC1C2::bridged, 떨어진 둘
+Q 두 고리가 변 하나를 함께 쓰면? ; fused ; spiro ; bridged
+! 탄소 하나를 함께 쓰면 spiro, 이웃한 둘이면 fused, 떨어진 둘이면 bridged예요. *norbornane*은 다리를 놓은 *polycyclic*(다환) 분자예요.
+## 30.2
+x Cl 없는 고리를 원하면
+## 31.5
++ $
+- 시범: 한 분자에 alcohol이 셋 :: 1차, 2차, 3차 OH가 함께 있는 분자에 PCC를 넉넉히 쓰면 어떻게 될까요? OH마다 붙은 탄소의 H를 세면 돼요. 1차는 H가 둘이라 aldehyde, 2차는 하나라 ketone, 3차는 없어서 그대로예요.
+X ~OCCC(O)CCC(C)(C)O ; PCC ; ~O=CCC(=O)CCC(C)(C)O
+Q 이 분자를 Jones 시약으로 산화하면 1차 OH는? ; COOH가 돼요 ; CHO에서 멈춰요 ; 그대로예요
+## 31.2
++ $
+- 활용: 목표 ether를 두 가지로 잘라 보기 :: C–O가 둘이니 자르는 방법도 둘이에요. 둘 다 적고 halide 쪽이 methyl이나 1차인 것을 고르세요. 고리에 바로 붙은 halide는 SN2가 안 되니, phenol은 언제나 alkoxide 쪽이에요.
+t 목표|되는 짝|안 되는 짝 // isopropyl methyl ether|isopropoxide + CH3I|CH3O⁻ + 2-bromopropane, E2 // anisole|phenoxide + CH3I|CH3O⁻ + bromobenzene, 반응 안 함
+Q ethyl phenyl ether를 만들 짝은? ; phenoxide와 bromoethane ; ethoxide와 bromobenzene ; ethanol과 benzene
+## 31.3
++ $
+- 시범: 같은 epoxide, 다른 생성물 :: 2,2-dimethyloxirane은 한쪽 탄소가 3차, 다른 쪽이 CH2예요. CH3O⁻를 쓰면 CH2 쪽으로 들어가고, CH3OH와 산을 쓰면 3차 쪽으로 들어가요. OH는 언제나 공격받지 않은 탄소에 남아요.
+X CC1(C)CO1 ; NaOCH3, CH3OH ; ~COCC(C)(C)O && CC1(C)CO1 ; H2SO4, CH3OH ; ~COC(C)(C)CO
+Q 이 epoxide를 묽은 산과 물로 열면? ; OH 둘이 이웃한 diol ; aldehyde ; alkene
+## 32.0
+x 이중결합이 둘인 분자가
+x 두 칸 넘게 떨어지면
++ $
+- 활용: 수소화열로 안정한 정도 재기 :: 이중결합 둘이 남남이라면 열도 두 배여야 해요. but-1-ene 하나가 126 kJ/mol이니 둘이면 252예요. 그런데 buta-1,3-diene은 236만 나와요. 부족한 16이 이어져서 얻은 안정함이에요.
+t 분자|예상한 열|잰 열 // penta-1,4-diene|252|253, 남남 // buta-1,3-diene|252|236, 16만큼 안정
+Q 같은 탄소 수의 diene 가운데 수소화열이 가장 작은 것은? ; conjugated인 것 ; isolated인 것 ; cumulated인 것
+## 32.6
+x 화살표 셋이 한 바퀴 ::
+s 화살표 셋이 한 바퀴, 차례로 :: 한 단계씩 따라가 보세요. => 그리는 차례 :: 앞에서 본 고리 만들기를 손으로 그리는 차례예요. 이런 반응을 *cycloaddition*이라고 해요.
++ 잘 되는 짝
+- 활용: 생성물에서 두 재료 찾기 :: 육각 고리에 이중결합이 하나 있으면 Diels–Alder를 떠올리세요. 이중결합의 양옆 탄소까지가 diene 넷이에요. 남은 둘이 dienophile이에요. 당기는 치환기는 거의 dienophile 쪽에 있어요.
+X ~C=CC=C ; propenal, 가열 ; O=CC1CC=CCC1
+F 고리의 이중결합을 찾아요 > 양옆 탄소까지 넷을 표시해요. diene이에요 > 넷과 나머지 둘 사이의 결합 두 개를 지워요 > 두 조각에 이중결합을 되돌려요
+Q cyclohex-4-ene-1,2-dicarboxylic anhydride의 dienophile은? ; maleic anhydride ; buta-1,3-diene ; cyclopentadiene
+## 33.6
++ 셋으로 갈려요
+- 시범: 네 가지를 차례로 대어 보기 :: cyclohepta-1,3,5-triene과 그 양이온을 견줘 볼게요. 둘 다 이중결합이 셋이라 π 전자는 6개예요. 하지만 앞의 것은 고리에 CH2가 있어 p가 끊겨요. 양이온은 그 탄소가 빈 p라서 한 바퀴 이어져요.
+t 확인할 것|cycloheptatriene|양이온 // 고리|예|예 // 모두 p|아니요, CH2|예, 빈 p // 평면|따질 필요 없음|예 // π 전자|6개|6개 // 결론|nonaromatic|aromatic
+Q cyclopenta-1,3-diene이 방향족이 아닌 까닭은? ; 고리에 sp3 탄소가 있어서 ; π 전자가 6개라서 ; 고리가 아니라서
+## 33.7
+x 붙은 것이 다음 자리를 정해요 ::
+s 붙은 것이 다음 자리를 정해요, 한눈에 :: 표로 다시 볼게요. => 자리와 속도를 한 표로 :: 앞에서 본 자리 규칙에 속도까지 더한 표예요.
++ $
+- 시범: 생성물 네 개 맞히기 :: 치환기가 무엇을 하는지 먼저 정하고, 그다음 시약이 무엇을 붙이는지 보세요. ortho와 para는 함께 나와요. CH3처럼 작으면 둘이 섞이고, 치환기나 시약이 크면 덜 비좁은 para가 주로 나와요.
+t 재료와 시약|보내는 곳|주생성물 // toluene + HNO3, H2SO4|o, p|o-nitrotoluene과 p-nitrotoluene // nitrobenzene + Cl2, FeCl3|m|m-chloronitrobenzene // anisole + CH3COCl, AlCl3|o, p|p-methoxyacetophenone // benzoic acid + HNO3, H2SO4|m|m-nitrobenzoic acid
+Q Br2, FeBr3와 가장 빨리 반응하는 것은? ; anisole ; benzene ; nitrobenzene
+## 34.3
+x 여섯 H짜리 두 줄과
+## 34.6
+x 용수철처럼 진동해요
+x 가장 먼저 1700 근처
++ $
+- 활용: 반응이 됐는지 IR로 보기 :: 구조를 모를 때만 IR을 쓰는 것은 아니에요. 반응 앞뒤를 재서 사라진 봉우리와 새로 생긴 봉우리를 견주면 끝났는지 알 수 있어요. 실험실에서 훨씬 자주 하는 일이에요.
+t 반응|사라지는 것|생기는 것 // alcohol의 산화|3300의 넓은 O–H|1715의 C=O // ketone의 환원|1715의 C=O|3300의 넓은 O–H // 끝 alkyne을 alkane으로|2120과 3300의 뾰족한 것|없음
+Q cyclohexanol을 산화했는데 3300이 넓게 남아 있어요. 무슨 뜻일까요? ; 반응이 덜 끝났어요 ; ketone만 남았어요 ; 고리가 열렸어요
+## 34.8
++ 시범: C4H8O2
+- 시범: C9H10O :: IR에 1690의 강한 봉우리, 1H NMR에 1.2(3H, 세 줄), 3.0(2H, 네 줄), 7.4–8.0(5H)이에요. 불포화도가 5라는 것이 큰 단서예요. benzene이 4, C=O가 1이라 고리나 이중결합이 더 있을 수 없어요.
+f ~CCC(=O)c1ccccc1::답: propiophenone
+F 불포화도 5 = benzene 4 + C=O 1이에요 > 7–8의 5H는 치환기가 하나인 benzene이에요 > 세 줄 3H와 네 줄 2H는 CH3CH2–예요 > 3.0은 C=O 옆이에요 > 이으면 C6H5–CO–CH2CH3예요
+- 시범: C3H8O :: 불포화도가 0이니 C=O도 고리도 없어요. IR의 3350이 넓으면 alcohol, 비어 있으면 ether예요. 넓은 봉우리가 있고 1H NMR에 1.2(6H, 두 줄), 4.0(1H, 일곱 줄)이 보이면 답은 하나예요.
+f ~CC(O)C::답: propan-2-ol
+F 불포화도 0, C=O는 없어요 > 3350이 넓어서 alcohol이에요 > 두 줄 6H와 일곱 줄 1H는 (CH3)2CH–예요 > OH를 붙이면 propan-2-ol이에요
+Q C3H8O인데 IR의 3300 근처가 비어 있어요. 무엇일까요? ; ethyl methyl ether ; propan-1-ol ; acetone
+## 35.0
++ $
+- 활용: 빠진 무게로 조각 맞히기 :: M⁺에서 봉우리까지의 차이를 구하면 무엇이 떨어졌는지 보여요. butan-2-one은 72예요. 57과 43에 봉우리가 있다면 15와 29가 빠진 거예요. C=O의 양쪽이 한 번씩 끊긴 자국이에요.
+t 빠진 무게|떨어진 것 // 15|CH3 // 18|H2O, alcohol // 29|CH3CH2 또는 CHO // 43|C3H7 또는 CH3CO // 77|C6H5
+F M⁺을 찾아요. 72 > 72 − 57 = 15, 72 − 43 = 29 > CH3와 CH2CH3가 C=O 양쪽에 있어요
+Q M⁺이 88인 alcohol에서 70에 봉우리가 있어요. 무엇이 빠졌을까요? ; H2O ; CH3 ; C2H5
+## 35.6
+x 간격이 같으면 짝이에요
+s 이웃이 두 종류면 두 번 갈라져요 :: 양옆의 H가 서로 다르면 한쪽 때문에 갈라진 줄이 다른 쪽 때문에 또 갈라져요. 이중결합의 H가 대표예요. 두 번 갈라져 사중선이 되면 *doublet of doublets*라고 해요. => J 값의 표 :: 두 번 갈라지는 신호는 이중결합의 H에서 가장 자주 만나요.
++ $
+- 시범: 이중결합 H 하나의 그림 그리기 :: CH2=CH–C6H5에서 안쪽 H를 볼게요. 이웃 H가 둘인데 하나는 trans, 하나는 cis예요. 먼저 17 Hz로 둘로 나누고, 저마다 11 Hz로 다시 나눠요. 그래서 높이가 비슷한 네 줄이 돼요. n+1이라면 세 줄이라 다른 모양이에요.
+F 이웃을 모두 적어요. trans H와 cis H > 큰 J로 먼저 나눠요. 17 Hz, 2줄 > 작은 J로 저마다 나눠요. 11 Hz, 모두 4줄
+Q 두 줄로 갈라진 =CH 신호의 J가 10 Hz예요. 이중결합은? ; cis ; trans ; 알 수 없어요
+## 35.9
+x 물결의 세 숫자
++ $
+- 시범: 파장에서 에너지까지 :: buta-1,3-diene은 217 nm를 흡수해요. 1 mol로 치면 E = 1.20 × 10⁻⁴ ÷ λ(m) kJ/mol이에요. 217 nm는 2.17 × 10⁻⁷ m라 약 553 kJ/mol이에요. C–C 결합 377보다 커요. UV가 피부와 플라스틱을 상하게 하는 까닭이에요.
+t 빛|λ|1 mol의 에너지 // UV|217 nm|약 553 kJ/mol // 초록빛|500 nm|약 240 kJ/mol // IR, C=O|5.8 μm|약 21 kJ/mol
+Q 파장이 두 배로 길어지면 에너지는? ; 절반이 돼요 ; 두 배가 돼요 ; 그대로예요
+## 36.1
+x cyclopentadiene은 탄소
++ $
+- 활용: 이온이 되고 싶어 하는 고리 찾기 :: 4n+2에서 몇 개 모자라거나 넘치는지 보면 어떤 이온이 되기 쉬운지 짐작할 수 있어요. 전자를 더해서 맞으면 음이온, 빼서 맞으면 양이온이에요.
+t 고리|지금 π 전자|이렇게 되면 방향족 // 오각 C5H6|4개|H⁺를 잃고 6개 // 칠각 C7H7Br|6개|Br⁻이 떠나 빈 p가 생김 // 삼각 C3H3Cl|2개|Cl⁻이 떠나 빈 p가 생김 // 팔각 C8H8|8개|전자 둘을 받아 10개
+Q cyclooctatetraene이 K 금속에서 전자를 둘 받으면? ; 평면인 방향족 dianion이 돼요 ; 고리가 끊어져요 ; antiaromatic이 돼요
+## 36.7
+x 치환기가 둘이면
+## 36.8
++ 바꿔 쓰는 기술 셋
+- 시범: nitrobenzoic acid의 meta와 para :: 출발은 둘 다 toluene, 시약도 둘 다 HNO3와 KMnO4예요. 차례만 달라요. 먼저 nitro를 붙이면 CH3가 para로 보내고, 먼저 산화하면 COOH가 meta로 보내요.
+X Cc1ccccc1 ; 1) HNO3, H2SO4 2) KMnO4 ; O=C(O)c1ccc(cc1)[N+](=O)[O-] && Cc1ccccc1 ; 1) KMnO4 2) HNO3, H2SO4 ; O=C(O)c1cccc(c1)[N+](=O)[O-]
+Q m-bromoaniline을 만들 차례는? ; nitro, Br, 환원 ; nitro, 환원, Br ; Br, nitro, 환원
+## 37.7
+x 거꾸로 자르기
++ $
+- 시범: 3차 alcohol 하나, 만드는 길 셋 :: 2-phenylbutan-2-ol은 OH가 붙은 탄소에 methyl, ethyl, phenyl이 달려 있어요. 하나씩 잘라 보면 짝이 셋 나와요. 셋 다 되지만, 구하기 쉬운 ketone을 쓰는 길을 고르면 돼요.
+t 자르는 치환기|Grignard 시약|ketone // methyl|CH3MgBr|[~CCC(=O)c1ccccc1] // ethyl|CH3CH2MgBr|[CC(=O)c1ccccc1] // phenyl|C6H5MgBr|[~CCC(C)=O]
+f ~CCC(C)(O)c1ccccc1::목표, 2-phenylbutan-2-ol
+Q 같은 치환기가 둘인 3차 alcohol이면 ketone 말고 무엇으로도 만들 수 있을까요? ; ester와 2당량 ; aldehyde와 1당량 ; formaldehyde와 1당량

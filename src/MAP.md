@@ -89,8 +89,8 @@
 ## 11c-개념쪽.js
 수업 화면
 
-- 있는 것: chev, Lesson, bodyOf, ICO, drawer, memo, hasSum, steps, seqOf, pagesOf, pageNo, shift, turned, turn, stair, figs, lines, lay, reader, rowsOf, prevB, keyQ, KeyPage, forgot, sayAll, PSay, sayGo, Say, LesPage, WhyPage, FILL, cardBody, Concept, exam1, backToQ, table, rxn, rxFit, flowOf
-- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, UT, STEPS, peek 밖에 8개) / 01-기본(h, $, n, G, btn 밖에 7개) / 04-채점과진행(leave, step, mmss, Ready, fresh 밖에 3개) / 06-오늘과단원(bar, words, Words, go, wait) / 12-수업과문제화면(Quiz, Basic, tiles, askUI, flipQ) / 16-외우기(Game, Puzzle, m, play, box)
+- 있는 것: chev, Lesson, bodyOf, ICO, drawer, memo, hasSum, steps, seqOf, pagesOf, pageNo, shift, turned, turn, stair, figs, lines, lay, reader, rowsOf, prevB, keyQ, KeyPage, forgot, sayAll, PSay, sayGo, Say, asEx, exLeft, moreEx, nextEx1, LesPage, WhyPage, FILL, cardBody, Concept, exam1, backToQ, table, rxn, rxFit, flowOf
+- 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, UT, STEPS, peek 밖에 11개) / 01-기본(h, $, n, G, btn 밖에 7개) / 04-채점과진행(leave, step, mmss, Ready, fresh 밖에 3개) / 06-오늘과단원(bar, words, Words, go, wait) / 12-수업과문제화면(Quiz, Basic, tiles, askUI, flipQ) / 16-외우기(Game, Puzzle, m, play, box)
 
 ## 12-수업과문제화면.js
 준비 과정: 구조식, 이름, 기호와 영어

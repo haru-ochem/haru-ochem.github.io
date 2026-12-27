@@ -20,7 +20,7 @@ const chgM=new Map(),chg=t0=>{let t=String(t0);if(!/[-–−+]/.test(t))return t
    .replace(/–(?=[A-Z(])/g,'–\u2060')
    .replace(CBB,(m,a,r)=>a+r.replace(/-/g,'–\u2060'));
   if(chgM.size>4000)chgM.clear();chgM.set(t0,t);return t};
-const FORM=/(?<![\w.])O3(?!\w)|(?<=OAc\))2|(?<![\w.])[1-5][spdf]\d{1,2}(?![\w])|\bsp([23])\b|\bpKa\b|(?<![A-Za-z])(?!\(SN[12])(?:(?:\(?(?:Ar|Cl|Br|Na|Li|Mg|Al|Fe|Os|Hg|Cr|Mn|Zn|Pd|Pt|Cu|Sn|Ce|Ag|Cs|Si|Ti|Ca|Ph|Et|Me|Bu|Ac|R'?|[CHNOSPFIKBD])\d{0,2}\)?\d{0,2}){2,}|(?:H|Br|Cl|O|N|I|F)2)(?![a-z\d])([+]|-(?=[\s,.)이가은는을를의과와]|$))?/g;
+const FORM=/(?<![\w.])O3(?!\w)|(?<=OAc\)|Pr\))2|(?<![\w.])[1-5][spdf]\d{1,2}(?![\w])|\bsp([23])\b|\bpKa\b|(?<![A-Za-z])(?!\(SN[12])(?:(?:\(?(?:Ar|Cl|Br|Na|Li|Mg|Al|Fe|Os|Hg|Cr|Mn|Zn|Pd|Pt|Cu|Sn|Ce|Ag|Cs|Si|Ti|Ca|Ph|Et|Me|Bu|Ac|R'?|[CHNOSPFIKBD])\d{0,2}\)?\d{0,2}){2,}|(?:He|H|Br|Cl|O|N|I|F)2)(?![a-z\d])([+]|-(?=[\s,.)이가은는을를의과와]|$))?/g;
 // 음수의 빼기표는 붙임표가 아니라 −
 function rich(el,t){t=chg(t).replace(/(^|[\s(=:~,<>])-(?=\d)(?!\d(?:,\d)*-[a-z])/g,'$1−').replace(/(\d\)?) - (?=[\d(])/g,'$1 − ').replace(/(?<![\w,.-])(\d+(?:-\d+)+) ?= ?(?=[+−-]?\d)/g,(m,a)=>a.replace(/-/g,' − ')+' = ').replace(/(−\d+) C(?=[;,.)\s]|$)/g,'$1 °C').replace(/[^\s가-힣]+/g,w=>w.length>24||!/[A-Za-z]/.test(w)?w:w.replace(/([\w)\]])-(?=[\w(\[])/g,'$1-\u2060'));el.textContent='';let at=0;const add=(x,tag)=>{if(x)el.append(tag?Object.assign(document.createElement(tag),{textContent:x}):x)};
   for(const m of t.matchAll(FORM)){add(t.slice(at,m.index));at=m.index+m[0].length;

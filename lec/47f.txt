@@ -1,0 +1,41 @@
+## 47.3
++ $
+- 활용: 두 당의 사이를 말로 답하기 :: 당 둘을 주고 어떤 사이인지 묻는 문제예요. 십자를 위에서부터 견줘 바뀐 자리의 수를 세면 돼요. 모두 바뀌면 거울상, 하나만 바뀌면 epimer, 그 사이면 그냥 diastereomer예요.
+t 두 당|바뀐 자리|사이 // D-glucose와 L-glucose|넷 모두|enantiomer // D-glucose와 D-mannose|C2 하나|epimer // D-mannose와 D-galactose|C2와 C4|diastereomer
+Q D-ribose와 C2만 다른 D-arabinose의 사이는? ; epimer ; enantiomer ; 구조 이성질체
+## 48.3
++ $
+- 시범: 처음 보는 당에 대어 보기 :: 분자가 커도 확인할 것은 하나예요. 고리마다 O가 둘 붙은 탄소를 찾아, 하나라도 OH를 가졌는지 보세요. 이당류는 고리가 둘이니 두 번 확인하면 끝이에요.
+t 당|anomeric 탄소에 붙은 것|환원당 // maltose|하나는 OR 둘, 하나는 OH|맞음 // sucrose|둘 다 OR 둘|아님 // methyl glucoside|OR 둘|아님 // fructose|OH|맞음
+Q maltose의 남은 OH까지 OCH3로 바꾸면? ; 환원당이 아니게 돼요 ; 그대로 환원당이에요 ; 설탕이 돼요
+## 49.2
++ $
+- 시범: 셋을 한 번에 나누기 :: pH 6.0에서 Asp(2.77), Ala(6.01), Lys(9.74)를 전기영동에 걸어 볼게요. pH가 pI보다 높은 Asp는 −라서 (+)극으로 가요. pI가 pH와 거의 같은 Ala는 제자리예요. pH가 pI보다 낮은 Lys는 +라서 (−)극으로 가요.
+F pH와 pI를 견줘요 > pH가 더 높으면 − > pH가 더 낮으면 + > 반대 부호의 극으로 움직여요
+Q pH 9.74에서 Asp와 Lys를 나누면 움직이지 않는 것은? ; Lys ; Asp ; 둘 다 움직여요
+## 49.5
++ $
+- 활용: 조각을 겹쳐 순서 맞추기 :: 조각 셋이 나왔어요. Gly-Ala, Ala-Ser-Phe, Phe-Lys예요. 같은 아미노산이 겹치는 곳을 맞춰 한 줄로 놓아 보세요. Ala에서 한 번, Phe에서 한 번 겹쳐요. 그래서 Gly-Ala-Ser-Phe-Lys예요.
+F 조각을 위아래로 적어요 > 끝과 머리가 같은 것을 찾아요 > 겹치게 밀어 놓아요 > Edman으로 알아낸 첫 아미노산과 맞는지 봐요
+Q Val-Gly, Gly-Leu-Ala, Ala-Tyr로 만든 순서는? ; Val-Gly-Leu-Ala-Tyr ; Ala-Tyr-Val-Gly-Leu ; Gly-Leu-Ala-Val-Tyr
+## 51.4
++ $
+- 시범: menthol을 조각내기 :: menthol은 탄소 10개라 조각이 둘이에요. 가지가 있는 탄소를 먼저 찾으세요. isopropyl이 붙은 쪽에서 다섯, CH3가 붙은 쪽에서 다섯을 묶으면 남는 탄소가 없어요. 산소는 세지 않아요.
+f ~CC1CCC(C(C)C)C(O)C1::menthol, 탄소 10개
+F 탄소를 세요. 10개라 조각 둘 > 가지가 있는 탄소를 찾아요. 둘 > 가지마다 이웃해서 다섯씩 묶어요 > 남는 탄소가 없는지 봐요
+Q 탄소 20개인 terpenoid는 isoprene 조각 몇 개일까요? ; 4개 ; 2개 ; 5개
+## 53.1
++ $
+- 활용: 벌이까지 계산하기 :: 탄소 16개인 palmitic acid로 해 볼게요. 7번 자르니 FADH2 7개, NADH 7개, acetyl CoA 8개가 나와요. acetyl CoA는 저마다 회로를 한 바퀴 돌아 NADH 3개, FADH2 1개를 더 내요. 바퀴 수만 틀리지 않으면 나머지는 곱셈이에요.
+t 세는 것|식|탄소 16개 // acetyl CoA|n ÷ 2|8 // 자르는 횟수|n ÷ 2 − 1|7 // 자르며 나온 NADH|횟수와 같음|7
+Q 탄소 12개 지방산은 몇 번 자를까요? ; 5번 ; 6번 ; 12번
+## 54.4
++ $
+- 활용: 처음 보는 고리 반응 판정하기 :: 전자쌍을 세고 표에서 열인지 빛인지만 읽으면 돼요. 새로 생기는 σ가 둘이면 cycloaddition이에요. 움직이는 π 전자를 두 분자에서 따로 세어 [ ] 안에 적으세요.
+t 만나는 둘|π 전자|되는 조건 // diene + alkene|4 + 2, 3쌍|열 // alkene + alkene|2 + 2, 2쌍|빛 // diene + diene|4 + 4, 4쌍|빛 // tetraene + alkene|8 + 2, 5쌍|열
+Q anthracene 둘이 [4 + 4]로 붙으려면? ; 빛 ; 열 ; 산 촉매
+## 55.0
++ $
+- 시범: 고분자에서 monomer 찾기 :: 사슬에서 되풀이되는 두 탄소를 찾아 그 사이에 이중결합을 그리면 monomer예요. –CH2–CHCl–이 되풀이되면 CH2=CHCl이에요. 어떤 중합이 맞는지는 치환기를 보고 정해요.
+t 되풀이되는 토막|monomer|이름 // –CH2–CHCl–|[~C=CCl]|PVC // –CH2–CH(C6H5)–|[C=Cc1ccccc1]|polystyrene // –CF2–CF2–|[FC(F)=C(F)F]|Teflon
+Q –CH2–C(CH3)2–가 되풀이되는 고분자의 monomer는? ; 2-methylpropene ; propene ; but-2-ene
