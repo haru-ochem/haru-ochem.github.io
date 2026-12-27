@@ -121,7 +121,7 @@ c:[{h:'benzene 유도체의 이름',e:'Naming aromatic compounds',p:'오래된 �
 st:`간단한 것은 치환기 이름에 benzene을 붙여요.|Brc1ccccc1::bromobenzene
 자주 쓰는 것은 별명이 정식 이름이 됐어요. 이 별명에서 그 치환기가 1번이에요.|Oc1ccccc1::phenol&&Nc1ccccc1::aniline
 benzene이 치환기일 때는 *phenyl*, Ph라고 써요. CH2가 하나 끼면 *benzyl*이에요. 이름이 비슷하니 조심하세요.
-치환기가 셋 이상이면 번호를 써요. 별명이 있으면 그 자리가 1번이에요.|Cc1ccc(Br)cc1::p-bromotoluene`,ask:['benzene에 NH2가 붙은 것은?','aniline','phenol','toluene']},
+치환기가 셋 이상이면 번호를 써요. 별명이 있으면 그 자리가 1번이에요.|Cc1ccc(Br)cc1::4-bromotoluene`,ask:['benzene에 NH2가 붙은 것은?','aniline','phenol','toluene']},
 {h:'전하가 있어도 방향족',e:'Aromatic ions',p:'전자 수만 4n+2면 이온도 방향족이에요. *cyclopentadienyl anion*과 *tropylium ion*은 모두 6개예요.',r:[['5각 고리 음이온','6개, aromatic'],['5각 고리 양이온','4개, 불안정'],['7각 고리 양이온','6개, aromatic'],['8각 고리','8개, 접혀서 회피']],
 st:`cyclopentadiene은 탄소 하나가 sp3라 방향족이 아니에요. π 전자도 4개예요.|C1=CCC=C1::cyclopentadiene
 H⁺를 하나 잃으면 전자쌍이 고리에 들어와 6개가 돼요. 갑자기 방향족이 되니 H를 쉽게 내놓아요. pKa가 16으로 물과 비슷해요.|[CH-]1C=CC=C1::6개, 방향족
@@ -134,7 +134,7 @@ pyrrole은 오각 고리라 이중결합이 둘, 4개뿐이에요. N의 전자�
 빌려준 전자쌍으로 H⁺를 잡으면 방향족이 깨져요. 그래서 거의 염기가 아니에요.
 고리가 겹친 *naphthalene*과 *indole*도 방향족이에요. 좀약 냄새가 naphthalene이었어요.|c1ccc2ccccc2c1::naphthalene`,ask:['염기성이 더 강한 것은?','pyridine','pyrrole','둘이 같다']},
 {h:'세 번째 치환기의 자리',e:'Additivity of effects',p:'두 가지가 같은 자리를 가리키면 쉬워요. 다르게 가리키면 더 센 *activating group*(활성화기)이 이겨요. 둘 사이의 좁은 자리에는 잘 안 들어가요.',r:[['강한 활성','OH, NH2, OR'],['약한 활성','alkyl'],['약한 비활성','halogen'],['강한 비활성','NO2, C=O, CN']],
-st:`p-nitrotoluene을 봐요. CH3는 ortho로, NO2는 meta로 보내요. 둘 다 같은 자리를 가리켜요. 다툼이 없어요.|Cc1ccc([N+](=O)[O-])cc1::한마음
+st:`4-nitrotoluene을 봐요. CH3는 ortho로, NO2는 meta로 보내요. 둘 다 같은 자리를 가리켜요. 다툼이 없어요.|Cc1ccc([N+](=O)[O-])cc1::한마음
 다투면 전자를 많이 주는 쪽이 이겨요. OH와 CH3가 함께 있으면 OH의 말을 들어요.|Cc1ccc(O)cc1::OH가 이김
 meta로 마주 본 두 가지 사이는 비좁아요. 자리가 맞아도 거의 안 들어가요.
 I는 산화제와 함께 I2로, F는 특별한 시약으로 붙여요. SO3H는 묽은 산과 가열하면 다시 떨어져서 자리를 잠깐 막는 데 써요.`,ask:['OH와 CH3가 다투면 누구를 따르나요?','OH','CH3','반반']},
@@ -144,13 +144,13 @@ st:`benzene은 전자가 풍부해 친핵체를 싫어해요. SN2도 뒤가 고�
 −가 NO2까지 닿으려면 ortho나 para여야 해요. meta면 소용이 없어요.
 NO2가 없어도 억지로 할 수 있어요. 아주 강한 염기가 HX를 빼내 삼중결합 비슷한 *benzyne*을 만들어요. 친핵체는 두 탄소 어디로든 붙어서 생성물이 섞여요.`,ask:['benzyne 길의 순서는?','제거, 그다음 첨가','첨가, 그다음 제거','한 번에 치환']},
 {h:'순서가 전부인 합성',e:'Synthesis of substituted benzenes',p:'치환기를 붙이는 순서가 자리를 정해요. acyl group은 H2, Pd로 alkyl이 되고, NO2는 Fe와 산으로 NH2가 돼요. *catalytic hydrogenation*(촉매 수소화)을 센 조건에서 하면 고리도 cyclohexane이 돼요.',r:[['COR → CH2R','H2, Pd'],['NO2 → NH2','Fe, H3O⁺ 또는 H2'],['CH3 → COOH','KMnO4'],['Friedel–Crafts','강한 비활성기가 있으면 안 됨']],
-st:`목표가 m-chloropropylbenzene이라고 해 볼게요. propyl은 ortho, para로 보내니 먼저 붙이면 안 돼요.|CCCc1cccc(Cl)c1::목표
+st:`목표가 1-chloro-3-propylbenzene이라고 해 볼게요. propyl은 ortho, para로 보내니 먼저 붙이면 안 돼요.|CCCc1cccc(Cl)c1::목표
 meta로 보내는 C=O를 먼저 달아요. propanoyl을 붙이고, Cl을 meta에 넣고, 마지막에 C=O를 H2, Pd로 지워요.|CCC(=O)c1ccccc1::첫 단계&&CCC(=O)c1cccc(Cl)c1::둘째
 기억할 규칙이 있어요. Friedel–Crafts는 NO2 같은 강한 비활성기가 있으면 안 되고, NH2가 있어도 안 돼요.
 halogen과 alkyl은 바꿀 수 없는 치환기, NO2와 C=O는 나중에 바꿀 수 있는 치환기라고 생각하면 쉬워요.`,ask:['NO2가 이미 붙은 benzene에서 안 되는 것은?','Friedel–Crafts','bromination','nitration']}],
 q:`1|Why is cyclopentadiene unusually acidic?|cyclopentadiene은 왜 유난히 산성일까요?|Its anion is aromatic~음이온이 방향족이라서|It has an sp carbon~sp 탄소가 있어서~sp2와 sp3뿐이에요.|It has an O–H bond~O–H가 있어서~탄소와 수소뿐이에요.|Its cation is aromatic~양이온이 방향족이라서~양이온은 4개예요.|H⁺를 잃은 뒤 π 전자를 세세요.|전자쌍이 들어와 6개가 되어 방향족이 돼요.|C1=CCC=C1
 2|Which compound is the stronger base?|더 강한 염기는 무엇일까요?|pyridine~pyridine|pyrrole~pyrrole~전자쌍이 방향족에 묶여 있어요.|benzene~benzene~전자쌍이 없어요.|naphthalene~naphthalene~질소가 없어요.|자유로운 전자쌍을 찾으세요.|pyridine의 전자쌍은 고리 밖에 있어 H⁺를 받아요.
-4|Which compound reacts fastest with NaOH by addition and elimination?|NaOH와 첨가-제거로 가장 빨리 반응하는 것은 무엇일까요?|p-chloronitrobenzene~para|m-chloronitrobenzene~meta~−가 NO2에 닿지 않아요.|chlorobenzene~chlorobenzene~전자 끄는 기가 없어요.|p-chlorotoluene~para toluene~CH3는 전자를 줘요.|−를 받아 줄 치환기의 자리를 보세요.|para의 NO2가 −를 받아 안정하게 해요.
+4|Which compound reacts fastest with NaOH by addition and elimination?|NaOH와 첨가-제거로 가장 빨리 반응하는 것은 무엇일까요?|1-chloro-4-nitrobenzene~para|1-chloro-3-nitrobenzene~meta~−가 NO2에 닿지 않아요.|chlorobenzene~chlorobenzene~전자 끄는 기가 없어요.|4-chlorotoluene~para toluene~CH3는 전자를 줘요.|−를 받아 줄 치환기의 자리를 보세요.|para의 NO2가 −를 받아 안정하게 해요.
 4|What is the intermediate when chlorobenzene reacts with NaNH2?|chlorobenzene이 NaNH2와 반응할 때의 중간체는 무엇일까요?|Benzyne~benzyne|A carbocation~탄소양이온~강염기 조건이에요.|A carbene~carbene~이웃 탄소에서 H가 빠져요.|A radical~radical~전자쌍이 움직여요.|HCl이 빠지면?|이웃한 H와 Cl이 빠져 삼중결합 같은 benzyne이 돼요.
 5|How is aniline made from benzene?|benzene에서 aniline을 어떻게 만들까요?|Nitration, then reduction~nitration, 그다음 환원|NH3 and FeBr3~NH3와 FeBr3~NH2를 바로 붙일 수 없어요.|Bromination, then H2~bromination, 그다음 H2~질소가 들어오지 않아요.|KMnO4, then NH3~KMnO4, 그다음 NH3~benzene은 KMnO4에 안 변해요.|질소를 먼저 NO2로 붙이세요.|HNO3로 NO2를 달고 Fe와 산으로 NH2로 바꿔요.|Nc1ccccc1
 3|In 4-methylphenol, where does Br2 mainly go?|4-methylphenol에서 Br2는 주로 어디로 갈까요?|ortho to OH~OH의 ortho|ortho to CH3~CH3의 ortho~OH가 더 세요.|on the CH3 group~CH3에~radical 조건이 아니에요.|it replaces OH~OH를 바꿈~H를 바꿔요.|전자를 더 많이 전자 주는 기를 따르세요.|OH가 더 강한 활성화기라 그 옆으로 가요.|Cc1ccc(O)cc1`,
@@ -468,7 +468,7 @@ q:`0|What is the product when two ethanal molecules undergo an aldol addition?|e
 2|Heating an aldol product in base gives what?|aldol 생성물을 염기와 가열하면 무엇이 될까요?|A conjugated enone~conjugated enone|An ester~ester~alcohol과 산이 필요해요.|An alkyne~alkyne~물이 한 번만 빠져요.|A carboxylic acid~carboxylic acid~산화가 아니에요.|물이 빠져요.|H₂O가 빠져 C=C–C=O가 돼요.
 4|Why does benzaldehyde work well in mixed aldol reactions?|benzaldehyde는 왜 섞인 aldol에 좋을까요?|It has no alpha hydrogen~α-수소가 없어서|It has many alpha hydrogens~α-수소가 많아서~하나도 없어요.|It is a strong base~강염기라서~염기가 아니에요.|It is a ketone~ketone이라서~aldehyde예요.|enolate가 될 수 있나요?|enolate가 못 되니 공격받기만 해요.|O=Cc1ccccc1
 3|Which starting material gives 2-ethylhex-2-enal by aldol condensation?|aldol 축합으로 2-ethylhex-2-enal을 주는 원료는 무엇일까요?|butanal~butanal|propanal~propanal~탄소가 6개가 돼요.|ethanal~ethanal~탄소가 4개가 돼요.|hexanal~hexanal~탄소가 12개가 돼요.|탄소 8개를 반으로 나누세요.|butanal 둘이 이어지고 물이 빠져요.
-5|Hexane-2,5-dione is treated with base. What ring forms?|hexane-2,5-dione에 염기를 넣어요. 어떤 고리가 생길까요?|Five-membered~오각 고리|Three-membered~삼각 고리~너무 불안정해요.|Four-membered~사각 고리~너무 불안정해요.|Seven-membered~칠각 고리~탄소가 여섯뿐이에요.|1,4-diketone이에요.|3-methylcyclopent-2-enone이 생겨요.|CC(=O)CCC(C)=O
+5|Hexane-2,5-dione is treated with base. What ring forms?|hexane-2,5-dione에 염기를 넣어요. 어떤 고리가 생길까요?|Five-membered~오각 고리|Three-membered~삼각 고리~너무 불안정해요.|Four-membered~사각 고리~너무 불안정해요.|Seven-membered~칠각 고리~탄소가 여섯뿐이에요.|1,4-diketone이에요.|3-methylcyclopent-2-en-1-one이 생겨요.|CC(=O)CCC(C)=O
 0|What role does OH- play in the aldol reaction?|aldol 반응에서 OH⁻는 무슨 일을 할까요?|A base that makes the enolate~enolate를 만드는 염기|The leaving group only~이탈기일 뿐~첨가에서는 떠나지 않아요.|An oxidizing agent~산화제~전자를 빼앗지 않아요.|The solvent~용매~물이나 alcohol이 용매예요.|무엇을 제거하나요?|alpha H를 제거하고 마지막에 되돌아와요.`,
 es:`How do the conditions decide between alpha substitution and aldol condensation?|alpha 치환과 aldol 축합은 조건이 어떻게 가를까요?|LDA로 모두 enolate로 바꾸면 치환임을 말한다;염기를 조금 쓰면 C=O가 남음을 말한다;R–X를 바로 넣는다고 말한다|LDA 1당량으로 모두 enolate로 바꾸고 바로 R–X를 넣으면 공격할 C=O가 남지 않아 치환만 해요. 약염기를 조금만 쓰면 enolate와 C=O가 함께 있어 서로 이어지는 aldol이 돼요.`},
 

@@ -105,8 +105,8 @@ x acetoacetic ester 길
 = LDA로 바로 붙이기
 s LDA로 한 번에 :: => 모두 enolate로 바꾼 다음 ::
 + $
-- 활용: 양쪽이 다른 ketone이라면 :: 2-methylcyclohexanone에는 alpha 자리가 둘이에요. 차가운 LDA는 부피가 커서 덜 막힌 쪽 H를 빨리 제거해요. 순한 염기로 따뜻하게 두면 되돌아가며 더 안정한, 치환기 많은 enolate에 모여요. 32단원의 빠른 길과 안정한 길이 여기서도 나와요.
-t 조건|생기는 enolate|CH3I를 넣으면 // LDA, −78 °C|덜 치환된 쪽|2,6-dimethylcyclohexanone // 순한 염기, 상온|더 치환된 쪽|2,2-dimethylcyclohexanone
+- 활용: 양쪽이 다른 ketone이라면 :: 2-methylcyclohexan-1-one에는 alpha 자리가 둘이에요. 차가운 LDA는 부피가 커서 덜 막힌 쪽 H를 빨리 제거해요. 순한 염기로 따뜻하게 두면 되돌아가며 더 안정한, 치환기 많은 enolate에 모여요. 32단원의 빠른 길과 안정한 길이 여기서도 나와요.
+t 조건|생기는 enolate|CH3I를 넣으면 // LDA, −78 °C|덜 치환된 쪽|2,6-dimethylcyclohexan-1-one // 순한 염기, 상온|더 치환된 쪽|2,2-dimethylcyclohexan-1-one
 Q LDA와 −78 °C에서 pentan-2-one에 CH3I를 넣으면? ; hexan-3-one ; 3-methylpentan-2-one ; hexan-2-one
 ! LDA는 H만 빨리 제거해 모두 enolate로 바꿔요. 차가우면 덜 막힌 쪽이에요. 그다음 1차 halide를 SN2로 붙여요.
 Y LDA가 C=O를 공격하지 않는 까닭은 N에 isopropyl 둘이 붙어 너무 크기 때문이에요. 탄소에는 못 다가가고 바깥에 드러난 H만 집어 가요. 짝산의 pKa가 36이라 19인 alpha H를 남김없이 제거해요.
@@ -132,7 +132,7 @@ t 목표|재료|깔끔한가 // CH3CH=CHCHO|acetaldehyde 둘|네, 같은 것 // 
 Q (CH3)2C=CHCOCH3를 만들 재료는? ; acetone 둘 ; acetone과 acetaldehyde ; propanal 둘
 ## 44.5
 + $
-- 시범: 고리 크기 세는 법 :: heptane-2,6-dione을 볼게요. 공격하는 α-탄소를 1번으로 두고 상대 C=O의 탄소까지 세어요. 끝의 CH3로 공격하면 6개, 안쪽 CH2로 공격하면 4개예요. 6각이 이겨요. 물이 빠지면 3-methylcyclohex-2-enone이에요.
+- 시범: 고리 크기 세는 법 :: heptane-2,6-dione을 볼게요. 공격하는 α-탄소를 1번으로 두고 상대 C=O의 탄소까지 세어요. 끝의 CH3로 공격하면 6개, 안쪽 CH2로 공격하면 4개예요. 6각이 이겨요. 물이 빠지면 3-methylcyclohex-2-en-1-one이에요.
 X ~CC(=O)CCCC(C)=O ; NaOH, 가열 ; CC1=CC(=O)CCC1
 F α-탄소를 모두 표시해요 > 하나마다 반대쪽 C=O까지 세요 > 5각이나 6각이 되는 것을 골라요 > 물을 빼 C=C를 그려요
 Q octane-2,7-dione이 주로 만드는 고리는? ; 5각 ; 7각 ; 3각
@@ -164,9 +164,9 @@ Q lidocaine에는 amide의 N과 3차 amine의 N이 있어요. 산과 만나는 �
 x NH2를 H로 바꿀
 ## 46.8
 + $
-- 시범: para에 CN 놓기 :: p-methylbenzonitrile을 만들어 볼게요. CN은 고리에 바로 붙일 수 없어요. 그래서 toluene에 nitro를 붙이고, NH2로 바꾸고, diazonium으로 만든 뒤 CuCN을 써요. CH3가 para로 보내 준 자리를 그대로 이어받아요.
+- 시범: para에 CN 놓기 :: 4-methylbenzonitrile을 만들어 볼게요. CN은 고리에 바로 붙일 수 없어요. 그래서 toluene에 nitro를 붙이고, NH2로 바꾸고, diazonium으로 만든 뒤 CuCN을 써요. CH3가 para로 보내 준 자리를 그대로 이어받아요.
 X Cc1ccccc1 ; HNO3, H2SO4 ; Cc1ccc(cc1)[N+](=O)[O-] && Cc1ccc(cc1)[N+](=O)[O-] ; 1) Fe, HCl 2) NaNO2, HCl 3) CuCN ; Cc1ccc(cc1)C#N
-Q 같은 길로 p-methylphenol을 만들려면 마지막에 무엇을 쓸까요? ; Cu2O와 물 ; H3PO2 ; CuBr
+Q 같은 길로 4-methylphenol을 만들려면 마지막에 무엇을 쓸까요? ; Cu2O와 물 ; H3PO2 ; CuBr
 ## 46.7
 + $
 - 활용: 목표 amine에서 길 고르기 :: 먼저 출발 물질과 탄소 수를 견줘요. 같으면 azide나 Gabriel, 하나 많으면 nitrile, 하나 적으면 Hofmann이에요. C=O가 있는 재료라면 reductive amination이 가장 짧아요.

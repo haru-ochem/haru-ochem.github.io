@@ -5,7 +5,7 @@
 ## 01-기본.js
 작은 도구
 
-- 있는 것: day, clip, shuffle, later, btn, hold, BLANK, DEV, DEVALL, use, save, stash, unstash, pump, mig10, joinRec, quickGo, connect, tidy, NOTE, notice, goalS, savePos, posT, mark, due, missCap, missLeft, missKeep, missPick, missQ, capQ, acc, weak, streak, streakDays, nextEx, dleft, pace, week, weekSum, weekDue
+- 있는 것: day, clip, shuffle, later, btn, hold, BLANK, DEV, DEVALL, use, save, stash, unstash, pump, nmRen, mig10, joinRec, quickGo, connect, tidy, NOTE, notice, goalS, savePos, posT, mark, due, missCap, missLeft, missKeep, missPick, missQ, capQ, acc, weak, streak, streakDays, nextEx, dleft, pace, week, weekSum, weekDue
 - 가져다 쓰는 곳: 03-문제고르기와수업길(s, i, lesKey, PRE0, STEPS 밖에 5개) / 06-오늘과단원(go, words, wait, nodeOf) / 16-외우기(play, m, box) / 18-넘기기와시작(render, fit, mo) / 02-기억모형(mix, cap, dn) / 17b-설치와도전(d, L)
 
 ## 02-기억모형.js

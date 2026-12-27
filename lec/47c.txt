@@ -58,11 +58,11 @@ x cis가 불안정한 까닭
 t 생성물|붙은 탄소|차례 // trans-but-2-ene|2개, trans|1, 가장 많음 // cis-but-2-ene|2개, cis|2 // but-1-ene|1개|3
 Q H2를 붙일 때 가장 많은 열이 나오는 것은? ; but-1-ene ; cis-but-2-ene ; trans-but-2-ene
 ## 21.6
-= 고리에서 borane 길을 쓰면 | 1-methylcyclohexene에 borane 길을 쓰면 왜 OH와 CH3가 trans일까요? | H와 OH가 같은 면에 붙어서예요. H가 붙은 탄소의 CH3는 반대 면으로 밀려나니 OH와 CH3가 서로 반대쪽에 있어요.
+= 고리에서 borane 길을 쓰면 | 1-methylcyclohex-1-ene에 borane 길을 쓰면 왜 OH와 CH3가 trans일까요? | H와 OH가 같은 면에 붙어서예요. H가 붙은 탄소의 CH3는 반대 면으로 밀려나니 OH와 CH3가 서로 반대쪽에 있어요.
 x 수은 길에 자리옮김이
 s borane 길이 거꾸로인 까닭 :: BH3는 B와 H가 한꺼번에 같은 면에서 붙어요. 부피가 큰 B는 자리가 넓은, 덜 붙은 탄소로 가요. 나중에 H2O2와 NaOH가 B를 그 자리 그대로 OH로 바꿔요. 그래서 => 면까지 보이는 예 :: 사슬에서는 어느 면에 붙었는지 잘 드러나지 않아요. 고리로 해 보면 보여요. B는 덜 붙은 탄소로 가고, OH가 그 자리를 그대로 이어받아요. 그래서
 Y 고리에서 면이 드러나는 까닭은 고리가 돌 수 없기 때문이에요. 사슬이라면 붙은 뒤에 돌아 버려서 같은 면이었는지 알기 어려워요. 고리의 생성물이 cis인지 trans인지 보면 두 원자가 한꺼번에 같은 면으로 왔다는 증거가 돼요.
-! B는 덜 붙은 탄소로, H와 같은 면에 붙어요. 1-methylcyclohexene에서는 OH와 CH3가 trans가 돼요.
+! B는 덜 붙은 탄소로, H와 같은 면에 붙어요. 1-methylcyclohex-1-ene에서는 OH와 CH3가 trans가 돼요.
 ## 21.5
 + $
 - 시범: 같은 alkene, 다른 alcohol 셋 :: 3,3-dimethylbut-1-ene은 세 길의 차이가 모두 드러나는 분자예요. 산을 쓰면 2차 carbocation 옆의 CH3가 옮겨 와 뼈대가 바뀌어요. 수은 길은 더 붙은 탄소에, borane 길은 끝 탄소에 OH를 놓아요. 뼈대는 그대로예요.

@@ -38,7 +38,9 @@ async function pump(){if(pumping||!ref||!['on','fail'].includes(store))return;pu
     const was=store;store=ok?'on':'fail';if(ok)try{localStorage.removeItem(LK)}catch{}else stash();if(was!==store)notice();if(!ok)break}
   pumping=false}
 // 버전 9까지의 기록을 수업 단위로 옮김. 배운 것은 하나도 지우지 않음
-function mig10(){if(G.v===10)return;G.v=10;const c=G.cur;G.cur=null;if(c&&c.topic!=null){const t=c.topic,Q=seqOf(t),p=Q.indexOf(c.card);LES[t].forEach((L,i)=>{if(c.quiz||Q.indexOf(L.c)<p)G.les[lesKey(t,i)]='0'})}
+// 대표 이름이 IUPAC 2013(3판) 방식으로 바뀐 분자의 기록을 새 이름으로 옮김. 옛 이름의 표시가 있을 때만
+function nmRen(){if(typeof NMREN==='undefined')return;for(const o in NMREN){const n=NMREN[o];if(G.nm?.[o]!=null){G.nm[n]=(G.nm[n]||0)|G.nm[o];delete G.nm[o]}if(G.nf?.['w'+o]!=null){G.nf['w'+n]??=G.nf['w'+o];delete G.nf['w'+o]}for(const b of[1,2])if(G.nr?.[o+'|'+b]){G.nr[n+'|'+b]??=G.nr[o+'|'+b];delete G.nr[o+'|'+b]}}}
+function mig10(){nmRen();if(G.v===10)return;G.v=10;const c=G.cur;G.cur=null;if(c&&c.topic!=null){const t=c.topic,Q=seqOf(t),p=Q.indexOf(c.card);LES[t].forEach((L,i)=>{if(c.quiz||Q.indexOf(L.c)<p)G.les[lesKey(t,i)]='0'})}
   for(const k of['s','n','r','w']){const at=k==='s'?G.basicAt:G.preAt[k];if(at&&!preDone(k))PRE0.forEach(([x,,z],i)=>{if(x===k&&z<at)G.les[lesKey(-1,i)]='0'})}
   if(G.topic>0||['s','n','r','w'].every(k=>preDone(k)||G.skips[k]))G.skipPre=1;
   for(const t in G.qb){const k=STEPS.findIndex((_,k)=>hits(+t,k)<Math.min(8,QBN[t][k]));G.lv[t]=k<0?5:k}
@@ -63,7 +65,7 @@ async function connect(){
       if(mine.rev){ // 불러오기 전에 이미 공부했다면 둘을 합침
         joinRec(mine,mine===old||mine.rev===old?.rev);save()}
       if(!S||S.stage==='ob')render();else notice();getSupply();quickGo();
-    }else if(d&&d.rev>G.rev&&!DEV&&(S||dirty||pumping)){const m=G;G=d;joinRec(m,1)}else if(d&&d.rev>G.rev&&!DEV){G=d;mig10();if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()}
+    }else if(d&&d.rev>G.rev&&!DEV&&(S||dirty||pumping)){const m=G;G=d;joinRec(m,1);nmRen()}else if(d&&d.rev>G.rev&&!DEV){G=d;mig10();if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()}
   },off)}
 // 예전에 담긴 낱말과 틀린 문제의 번역을 지금 표기로 맞춤
 function tidy(){for(const m of[...G.miss])if(m.q?.nm!=null&&m.q.name){const w=m.q.name+'|'+(m.q.type==='name'?2:1);G.miss.splice(G.miss.indexOf(m),1);(G.nr??={})[w]??=[m.box?1:0,m.due]}for(const w of G.words){const g=GLOSS.find(g=>g.en.toLowerCase()===w.en.toLowerCase());if(g)w.ko=g.ko}for(const m of G.miss){const b=BANK[m.topic]?.concat(APP[m.topic]).find(q=>q.question===m.q?.question);if(b)m.q=mix(clone(b))}}

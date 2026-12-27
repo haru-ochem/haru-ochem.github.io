@@ -38,4 +38,4 @@ Q anthracene 둘이 [4 + 4]로 붙으려면? ; 빛 ; 열 ; 산 촉매
 + $
 - 시범: 고분자에서 monomer 찾기 :: 사슬에서 되풀이되는 두 탄소를 찾아 그 사이에 이중결합을 그리면 monomer예요. –CH2–CHCl–이 되풀이되면 CH2=CHCl이에요. 어떤 중합이 맞는지는 치환기를 보고 정해요.
 t 되풀이되는 토막|monomer|이름 // –CH2–CHCl–|[~C=CCl]|PVC // –CH2–CH(C6H5)–|[C=Cc1ccccc1]|polystyrene // –CF2–CF2–|[FC(F)=C(F)F]|Teflon
-Q –CH2–C(CH3)2–가 되풀이되는 고분자의 monomer는? ; 2-methylpropene ; propene ; but-2-ene
+Q –CH2–C(CH3)2–가 되풀이되는 고분자의 monomer는? ; 2-methylprop-1-ene ; propene ; but-2-ene
