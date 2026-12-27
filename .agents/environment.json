@@ -1,0 +1,3 @@
+{
+  "install": "node -v && python3 --version && (grep -rn \"uosmk.github.io/ochem\" --include=\"*.js\" --include=\"*.html\" . && exit 1 || echo \"Haru OChem workspace ready: zero legacy URL leaks\")"
+}
