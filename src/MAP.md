@@ -35,14 +35,14 @@
 ## 06-오늘과단원.js
 화면
 
-- 있는 것: TABS, icoB, bar, segs, wait, sayB, nodeOf, nextCh, gapL, inGap, nextLes, ahead, Today, WeekRow, Unit, UnitLes, UnitQ, UnitSum, missList, words, wordNext, Words, Toc
-- 가져다 쓰는 곳: 03-문제고르기와수업길(i, lessons, lesKey, pagesFor, lesMin 밖에 24개) / 01-기본(h, n, $, btn, G 밖에 12개) / 16-외우기(play, m, inPlay, box, gl 밖에 4개) / 08-문제탭과복습(FLAME, someDone, daily, meter, cardGet 밖에 3개) / 17b-설치와도전(d, chRow, askIn, errNew, L) / 04-채점과진행(exam, weekly, fresh, leave, buzz)
+- 있는 것: TABS, icoB, bar, segs, wait, sayB, nodeOf, nextCh, gapL, inGap, nextLes, ahead, Today, WeekRow, Unit, skipd, seedMem, skipCh, skipUndo, UnitLes, UnitQ, UnitSum, missList, words, wordNext, Words, Toc
+- 가져다 쓰는 곳: 03-문제고르기와수업길(i, lessons, lesKey, pagesFor, lesMin 밖에 24개) / 01-기본(h, n, $, btn, G 밖에 12개) / 16-외우기(play, m, inPlay, box, gl 밖에 4개) / 08-문제탭과복습(FLAME, someDone, daily, meter, cardGet 밖에 3개) / 04-채점과진행(exam, weekly, bump, fresh, leave 밖에 1개) / 17b-설치와도전(d, chRow, askIn, errNew, L)
 
 ## 07-첫실행.js
 처음 열었을 때: 소개 → 수준 확인 → 시작 위치
 
 - 있는 것: LOGO, Onb, minLeft, startAt, setStart, levelTest, placeGo, placeAim, placeQ, placeNext, placeBar, left, Placed, Week
-- 가져다 쓰는 곳: 01-기본($, h, later, btn, dleft 밖에 8개) / 03-문제고르기와수업길(s, i, PRE0, isDone, NOQ 밖에 3개) / 17b-설치와도전(d, INS, InsBody, L) / 11-나와기록(OWN_IN, INAPP, toChrome, toSafari) / 16-외우기(box, m, play) / 06-오늘과단원(IC, go, wait)
+- 가져다 쓰는 곳: 01-기본($, h, later, btn, dleft 밖에 8개) / 03-문제고르기와수업길(s, i, PRE0, isDone, NOQ 밖에 3개) / 06-오늘과단원(IC, go, skipd, seedMem, wait) / 17b-설치와도전(d, INS, InsBody, L) / 11-나와기록(OWN_IN, INAPP, toChrome, toSafari) / 16-외우기(box, m, play)
 
 ## 08-문제탭과복습.js
 연습
