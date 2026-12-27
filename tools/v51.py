@@ -4,6 +4,7 @@ from h8 import *
 async def main():
   async with async_playwright() as p:
     b,pg=await open_(p,W,H);ev=pg.evaluate
+    if os.environ.get('WIDE'):await pg.add_style_tag(content='#app *{letter-spacing:'+os.environ['WIDE']+'}')
     r=await ev("""()=>{const bad=[];let n=0;for(const id in ISO){const D=ISO[id];if(D.m){n++;continue}const M=D.a.map(molG),hit=new Set();for(const[s,bag,ar]of D.s){const seen=new Set(),go=(g,B)=>{const key=B.map(x=>x[1]).join()+'|'+g.e.join('')+g.b.map(x=>x.join('.')).sort().join();if(seen.has(key))return;seen.add(key);if(seen.size>2500)return;const L=B.filter(x=>x[1]>0);const near=Math.min(99,...g.p.flatMap((p,i)=>g.p.slice(i+1).map(q=>Math.hypot(p[0]-q[0],p[1]-q[1]))));if(near<14)bad.push([id,'겹침',near.toFixed(1),g.e.join('')+g.b.join(';')]);if(!L.length){const h=M.flatMap((m,k)=>same(g,m)?[k]:[]);if(!h.length&&!D.n)bad.push([id,'없는 구조',g.e.join('')+JSON.stringify(g.b)]);h.forEach(k=>hit.add(k));return}
       for(const[k]of L){const t=__.isoAt(g,k,ar&&__.isoArom(g),bag.some(x=>/^[ON]$/.test(x[0]))),nb=B.map(x=>x[0]===k?[k,x[1]-1]:x);for(const i of t.A)go(__.isoPut(g,k,'a',i),nb);for(const i of t.B)go(__.isoPut(g,k,'b',i),nb)}};go(__.isoNew(s),bag)}
       if(hit.size!==D.a.length)bad.push([id,'못 닿음',D.a.filter((_,k)=>!hit.has(k))]);n++}return[n,bad.length,bad.slice(0,30)]}""");print('모으기',r);assert not r[1],r
