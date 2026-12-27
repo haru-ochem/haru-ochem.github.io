@@ -1,7 +1,7 @@
 {
 "act.js": "7d96bb739e6b",
 "add22.js": "fc66b6360585",
-"app.js": "60b0bcde0ade",
+"app.js": "f7106025e061",
 "apply.js": "3d28b4509dde",
 "bank.js": "e6add6ad8792",
 "bio1.js": "e1f9997b3389",
@@ -20,9 +20,10 @@
 "figs.js": "5991a51d03b9",
 "full.js": "30e478a8ad26",
 "full2.js": "c29542e6bc28",
-"index.html": "1c4735d30c87",
+"index.html": "d8cc60decabc",
+"iso.js": "5d7a052c3bc7",
 "lec.js": "4d13f0776703",
-"lec47.js": "706d92f212f2",
+"lec47.js": "a7ac96a757ae",
 "les.js": "7534400c563a",
 "lessons.js": "6a64764c9810",
 "lexicon.js": "52c8ca8daed3",
@@ -196,7 +197,7 @@
 "vb/9.js": "9b6cfab233e8",
 "vbn.js": "942a79cf6f22",
 "vsrc.js": "66c052d56070",
-"xy.js": "99efd7b0c87a",
+"xy.js": "d8466008f215",
 "xy0.js": "15387afd3832",
 "xy2.js": "e17edecff6c5"
 }
