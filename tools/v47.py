@@ -8,6 +8,7 @@ async def main():
     b,pg=await open_(p,W,H,dpr=1);ev=pg.evaluate;BAD=[];N=0;IM=[]
     miss=await ev('L47');assert not miss,miss
     await ev("(async()=>{for(let i=0;i<100&&!window.XYON;i++)await new Promise(r=>setTimeout(r,100))})()")
+    if os.environ.get('WIDE'):await pg.add_style_tag(content='#app *{letter-spacing:'+os.environ['WIDE']+'}')
     L=await ev("LES.map((l,t)=>l.map((_,i)=>[t,i,__.lesKey(t,i)])).flat()");assert len({x[2] for x in L})==len(L),'수업 이름이 겹침'
     for t,i,k in L:
       n=await ev(f"(()=>{{__.lesson({t},{i});return __.S.pages.length}})()")

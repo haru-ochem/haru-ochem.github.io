@@ -86,9 +86,9 @@ t 처음 alkyne|나오는 ketone // 끝에 있음|methyl ketone 하나 // 안쪽
 Q ketone 하나만 깨끗하게 얻을 수 없는 것은? ; hex-2-yne ; hex-1-yne ; hex-3-yne
 ## 23.2
 + $
-- 활용: 목표에서 alkyne과 시약 고르기 :: 같은 pent-1-yne에서 시약만 바꾸면 C=O의 자리가 달라져요. 목표 분자의 C=O가 끝에 있으면 borane, 끝에서 두 번째면 HgSO4예요. 부피가 큰 borane으로는 9-BBN이나 Sia2BH를 써요.
+- 활용: 목표에서 alkyne과 시약 고르기 :: 시약만 바꾸면 C=O의 자리가 달라져요. 목표 분자의 C=O가 끝에 있으면 borane, 끝에서 두 번째면 HgSO4예요. 부피가 큰 borane으로는 9-BBN을 써요.
 t 시약|OH가 가는 곳|생성물 // HgSO4, 산|안쪽 탄소|[~CCCC(C)=O] // 큰 borane 다음 H2O2, NaOH|끝 탄소|[~CCCCC=O]
-Q butan-2-one을 만들려면 어떤 alkyne과 시약을 쓸까요? ; but-1-yne과 HgSO4, 산 ; but-1-yne과 큰 borane ; propyne과 HgSO4, 산
+Q butan-2-one을 만들 짝은 무엇일까요? ; but-1-yne과 HgSO4, 산 ; but-1-yne과 큰 borane ; propyne과 HgSO4, 산
 ## 23.3
 + $
 - 어디에 쓰나: 원하는 모양의 alkene 만들기 :: E2로 alkene을 만들면 cis와 trans가 섞이기 쉬워요. alkyne을 거치면 하나만 골라 얻어요. 곤충이 서로를 부르는 냄새 물질은 cis와 trans 가운데 하나만 통해서, 이런 방법이 꼭 필요해요.

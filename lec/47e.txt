@@ -113,7 +113,7 @@ Y LDA가 C=O를 공격하지 않는 까닭은 N에 isopropyl 둘이 붙어 너�
 ## 43.5
 + $
 - 활용: 목표를 보고 길 고르기 :: 목표가 산이면 malonic, methyl ketone이면 acetoacetic이에요. 그다음 C=O 옆 탄소까지 표시하고 남는 것이 붙일 halide예요. 치환기가 둘이면 halide도 둘이에요.
-t 목표|길|halide // CH3CH2CH2CH2COOH|malonic|1-bromopropane // C6H5CH2CH2COCH3|acetoacetic|benzyl bromide // CH3CH2CH(CH3)COOH|malonic, 두 번|CH3I와 CH3CH2Br
+t 목표|길|halide // CH3(CH2)3COOH|malonic|1-bromopropane // C6H5CH2CH2COCH3|acetoacetic|benzyl bromide // C2H5CH(CH3)COOH|malonic, 두 번|CH3I와 CH3CH2Br
 F C=O와 바로 옆 탄소에 표시해요. 시약에서 온 부분이에요 > 나머지가 halide에서 온 R이에요 > R이 methyl이나 1차인지 확인해요
 Q hexanoic acid를 malonic ester로 만들 halide는? ; 1-bromobutane ; 1-bromohexane ; 1-bromopropane
 ## 44.6
@@ -170,5 +170,5 @@ Q 같은 길로 p-methylphenol을 만들려면 마지막에 무엇을 쓸까요?
 ## 46.7
 + $
 - 활용: 목표 amine에서 길 고르기 :: 먼저 출발 물질과 탄소 수를 견줘요. 같으면 azide나 Gabriel, 하나 많으면 nitrile, 하나 적으면 Hofmann이에요. C=O가 있는 재료라면 reductive amination이 가장 짧아요.
-t 출발|목표|길 // 1-bromobutane|butylamine|NaN3, 다음 LiAlH4 // 1-bromobutane|pentylamine|NaCN, 다음 LiAlH4 // pentanamide|butylamine|Br2, NaOH // cyclohexanone|N-methylcyclohexylamine|CH3NH2, NaBH3CN
+t 출발|목표|길 // 1-bromobutane|butylamine|NaN3, 다음 LiAlH4 // 1-bromobutane|pentylamine|NaCN, 다음 LiAlH4 // pentanamide|butylamine|Br2, NaOH // cyclohexanone|N-methyl​cyclohexylamine|CH3NH2, NaBH3CN
 Q benzyl bromide에서 2-phenylethylamine을 만들려면? ; NaCN 다음 LiAlH4 ; NaN3 다음 LiAlH4 ; NH3를 넉넉히
