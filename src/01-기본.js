@@ -30,7 +30,7 @@ function save(){if(DEV)return;G.rev=Date.now();
   const cut=(k,n)=>{if(G[k].length>n)G[k].length=n};cut('words',300);cut('notes',60);cut('wrong',60);cut('miss',100);cut('recent',120);cut('banned',100);
   for(const d of Object.keys(G.days).sort().slice(0,-400))delete G.days[d];for(const d of Object.keys(G.weeks).sort().slice(0,-60))delete G.weeks[d];
   if(store!=='on')stash();dirty=true;pump()}
-const LK='ochem-unsynced';function stash(){try{localStorage.setItem(LK,JSON.stringify(G))}catch{}}
+const LK='ochem-unsynced';function stash(){try{localStorage.setItem(LK,JSON.stringify(G))}catch(e){logErr('기록 임시 저장 '+e?.name,'')}}
 function unstash(){try{const x=JSON.parse(localStorage.getItem(LK)||'null');return x&&x.rev?x:null}catch{return null}}
 async function pump(){if(pumping||!ref||!['on','fail'].includes(store))return;pumping=true;
   while(dirty){dirty=false;const body=clone(G);let ok=false;

@@ -98,16 +98,17 @@ arC=lambda a:a.GetIsAromatic()
 Z={}   # 문제 번호: (시작과 붙일 것, 모든 구조, 안 되는 것을 만들었을 때 할 말)
 def put(ids,st,al,no=''):
     for i in ids.split():Z[i]=(st,al,no)
-put('03-04 03-B1-16a 03-20',ch(5,3),grow('C5H12'))
-put('03-31',ch(4,3),grow('C4H10'));put('03-14 03-B3-4',ch(6,3),grow('C6H14'));put('03-69 03-B3-28',ch(7,3),grow('C7H16'))
-put('03-32',ch(2,2,('O',1)),grow('C2H6O'));put('03-33',ch(3,2,('O',1)),grow('C3H8O'));put('03-38 03-B1-30f',ch(3,2,('N',1)),grow('C3H9N'))
-put('03-13',ch(3,3,('Cl',1)),grow('C3H7Cl'));put('03-73 03-B1-16d',ch(4,3,('Cl',1)),grow('C4H9Cl'));put('03-23',ch(4,3,('Br',1)),grow('C4H9Br'));put('03-B1-30d',ch(3,3,('Br',1)),grow('C3H7Br'))
-put('03-74 03-44',ch(4,3,('OH',1)),only(grow('C4H10O'),'[OX2H]'));put('03-B3-6a',ch(3,3,('OH',1)),only(grow('C3H8O'),'[OX2H]'));put('03-B17-38',ch(5,3,('OH',1)),only(grow('C5H12O'),'[OX2H]'))
+put('03-04 03-20 Visocnt-1',ch(5,3),grow('C5H12'))
+put('03-31 Visocnt-0',ch(4,3),grow('C4H10'));put('03-14 Visocnt-2',ch(6,3),grow('C6H14'));put('03-69 Visocnt-9',ch(7,3),grow('C7H16'))
+put('03-32 Visocnt-6',ch(2,2,('O',1)),grow('C2H6O'));put('03-33 Visocnt-5',ch(3,2,('O',1)),grow('C3H8O'));put('03-38 Visocnt-12',ch(3,2,('N',1)),grow('C3H9N'))
+put('03-13 Visocnt-3',ch(3,3,('Cl',1)),grow('C3H7Cl'));put('03-73 Visocnt-4',ch(4,3,('Cl',1)),grow('C4H9Cl'));put('03-23 03-B3-6b',ch(4,3,('Br',1)),grow('C4H9Br'));put('03-B1-30d',ch(3,3,('Br',1)),grow('C3H7Br'))
+put('03-74 03-44 Visocnt-7',ch(4,3,('OH',1)),only(grow('C4H10O'),'[OX2H]'));put('03-B3-6a',ch(3,3,('OH',1)),only(grow('C3H8O'),'[OX2H]'));put('03-B17-38',ch(5,3,('OH',1)),only(grow('C5H12O'),'[OX2H]'))
 put('03-B3-30 03-45 03-T002',ch(4,2,('O',1)),grow('C4H10O'));put('03-B1-16b',ch(2,2,('N',1)),grow('C2H7N'))
+put('Visocnt-8',ch(3,3,('Cl',2)),grow('C3H6Cl2'));put('Visocnt-10',ch(2,2,('Cl',2)),grow('C2H4Cl2'))
 put('03-B1-30e',[['n2',[['O',1],['=',1]]],['C1CO1',[]]],grow('C2H4O'))
 put('P05-32',[['n3',[['=O',1]]]],only(grow('C3H6O'),'C=O'))
 C4=grow('C4H8');C5=grow('C5H10')
-put('03-46 03-B1-55',ch(4,3,('=',1)),only(C4,ring=False));put('03-47',ch(4,3,('=',1))+[['r4',[]],['r3',[['C',1]]]],C4)
+put('03-46 03-B1-55',ch(4,3,('=',1)),only(C4,ring=False));put('03-47 Visocnt-11',ch(4,3,('=',1))+[['r4',[]],['r3',[['C',1]]]],C4)
 put('03-B4-27',[['r5',[]],['r4',[['C',1]]],['r3',[['C',2]]]],ster(only(C5,ring=True),False))
 put('03-B7-43',ch(5,4,('=',1)),ster(only(C5,ring=False)));put('03-B7-44',[['n6',[['=',1]]]],ster(dbl('CCCCCC',lambda i,j:1)))
 CO=only(grow('C5H10O'),'[#6]C(=O)[#6,#1]')
@@ -142,13 +143,13 @@ al('16-B7-24','CCC(C)CC',2,0,'+가 되는 탄소가 C=C에 들어 있어야 해�
 T={}
 def flip(ids,s,mir=1):
     for i in ids.split():T[i]=(s,mir)
-flip('12-75','CC(Br)C(Br)C');flip('12-76','CC(Br)C(Cl)C');flip('12-78 12-B5-73','CC1CCCC(C)C1');flip('12-B19-53d','O=CC(O)C(O)CO');flip('12-B4-33','CC1CC(C)CC(C)C1',0)
+flip('12-75','CC(Br)C(Br)C');flip('12-76','CC(Br)C(Cl)C');flip('12-78','CC1CCCC(C)C1');flip('12-B19-53d','O=CC(O)C(O)CO');flip('12-B4-33','CC1CC(C)CC(C)C1',0)
 flip('12-B4-46','CC(C)C1CCC(C)CC1O',0);flip('12-B4-56','OC1C(O)C(O)C(O)C(O)C1O',0);flip('12-B5-54 47-N38-6','O=CC(O)C(O)C(O)CO');flip('12-B5-62','OC(=O)C1CCC1C(=O)O');flip('12-B5-71','CC(Br)C(Cl)C(Br)C')
 flip('12-96','OC1CCC(C)CC1Br');flip('P12-26','CCC1CCCCC1C');flip('P12-28','CC1CCCC(Br)C1');flip('18-B5-72 19-88','CC1CCC(C)CC1');flip('19-32','OC(=O)C(O)C(O)C(=O)O');flip('19-34','CCC(O)C(O)CC')
 flip('19-56','ClC1CC1Cl');flip('19-57','ClC1CC1Br');flip('19-87','CC1CCC(C)C1');flip('20-95','CC(O)CCC=CC');flip('20-B17-40','OCCCCCCCCCC=CC=CCCC');flip('P20-16','CC1CCC1C');flip('31-54','CC1OC1C');flip('47-N25-914','OCC(=O)C(O)C(O)CO')
 flip('12-B8-21','OC1CCC(C)C1')
 Q={}
-r=subprocess.run(['node','-e',"const fs=require('fs');const c={};for(let u=1;u<=55;u++)new Function('window',fs.readFileSync(process.argv[1]+'qb/'+u+'.js','utf8'))(c);const o={};for(const t in c.QBD)for(const x of c.QBD[t])if(x.t==='number'||x.t==='choice')o[x.id]=x.t==='number'?[x.a,x.q]:[x.o[x.a][0],x.q];process.stdout.write(JSON.stringify(o))",A],capture_output=True,text=True).stdout
+r=subprocess.run(['node','-e',"const fs=require('fs');const c={};for(let u=1;u<=55;u++)new Function('window',fs.readFileSync(process.argv[1]+'qb/'+u+'.js','utf8'))(c);const o={};for(const t in c.QBD)for(const x of c.QBD[t])if(x.t==='number'||x.t==='choice')o[x.id]=x.t==='number'?[x.a,x.q]:[x.o[x.a][0],x.q];new Function('window',fs.readFileSync(process.argv[1]+'vb/3.js','utf8'))(c);for(const x of c.VBD[2].isocnt)o[x.id]=[x.a,x.q];process.stdout.write(JSON.stringify(o))",A],capture_output=True,text=True).stdout
 Q=json.loads(r);W={'one':1,'two':2,'three':3,'four':4,'five':5}
 def num(i):
     a=Q[i][0]

@@ -1,0 +1,60 @@
+// 버전 53: 겹치는 말을 줄이고, 실제 비율과 값의 조건, 실험실, 짝짓기 반응을 더함
+## 9.5
++ $
+- 이 숫자는 어디서 쟀나 :: 0에서 14 사이의 pKa는 25 °C 물에서 잰 값이에요. 그보다 센 산은 물이 먼저 H⁺를 받아 버리고, 약한 산은 물에서 H⁺를 잃지 않아 직접 잴 수 없어요. 그래서 다른 용매에서 재거나 계산해요. 책마다 1~3쯤 달라도 틀린 것이 아니에요.
+t 산|이 앱의 값|다른 책에서 보이는 값 // HCl|−7|−6에서 −8 // ammonia|36|33에서 38 // ethyne|25|24에서 26 // methane|50|48에서 60
+Q ammonia의 pKa가 책마다 다른 까닭은? ; 물에서 직접 잴 수 없어요 ; 온도를 재지 않았어요 ; ammonia가 산이 아니에요
+## 10.9
+x 시범 3
++ 시범 2
+- 옛 이름으로 나올 때 :: 시험지와 시약병에는 아직 옛 이름이 많아요. 체계적인 이름으로 바꿔 그리면 돼요. 이 앱은 IUPAC 이름을 쓰고, 옛 이름은 이런 표에서만 알려 줘요.
+t 옛 이름|IUPAC 이름 // ethylene|ethene // propylene|propene // acetylene|ethyne // isobutylene|2-methylprop-1-ene // isopropyl alcohol|propan-2-ol // ethylene glycol|ethane-1,2-diol // acetone|propan-2-one
+Q isopropyl alcohol의 IUPAC 이름은? ; propan-2-ol ; propan-1-ol ; 2-methylpropan-1-ol
+! 주사슬, 방향, 치환기, 알파벳, 쉼표와 줄표 차례예요. 번호는 그것이 가리키는 말 바로 앞에 적어요.
+## 20.2
+s 이웃 탄소의 C–H 결합 전자가 π 결합 쪽으로 살짝 번져 도와줘요. 이웃이 많을수록 도움이 커요. => 16단원에서 양이온을 돕던 hyperconjugation이 여기서도 일해요. 빈 orbital 대신 π 결합의 비어 있는 반결합 orbital로 번지는 것만 달라요.
+## 26.6
+= Pd로 탄소 잇기 | Pd는 왜 촉매량만 넣어도 될까요? | 두 탄소를 이어 준 뒤 처음 모습으로 돌아와 다시 일하기 때문이에요.
+x 구리를 쓰면
++ $
+- Pd가 하는 일은 셋뿐이에요 :: Suzuki에서 Pd는 두 탄소를 한자리에 모아 주고 도로 나와요. 그래서 조금만 넣어도 돼요. 아래 셋이 되풀이돼요.
+F Pd가 C–Br 사이로 끼어들어요. oxidative addition > 붕소에 있던 탄소가 Pd로 옮겨 와요. transmetalation > 두 탄소가 이어지며 떠나고 Pd가 돌아와요. reductive elimination
+Q Pd를 촉매량만 써도 되는 까닭은? ; 마지막에 다시 나와서 ; 붕소가 대신 일해서 ; 반응이 되돌아가서
+- 짝만 바꾼 형제들 :: 상대가 달라져도 첫 단계는 모두 Pd가 sp2 탄소와 halogen 사이로 끼어드는 것이에요. 상대를 보고 이름을 붙여요.
+t 이름|상대|새 결합 // Suzuki|boronic acid|sp2–sp2 // Heck|alkene, 염기|alkene의 H 자리에 aryl // Sonogashira|말단 alkyne, Cu, 염기|sp2–sp
+X Brc1ccccc1 ; PhCH=CH2, Pd, 염기 ; C(=C/c1ccccc1)\c1ccccc1 ; Heck, trans && Brc1ccccc1 ; HC≡CCH3, Pd, Cu, 염기 ; CC#Cc1ccccc1 ; Sonogashira
+Q bromobenzene과 말단 alkyne을 Pd와 Cu로 잇는 반응은? ; Sonogashira ; Suzuki ; Heck
+## 27.2
++ 물이나 alcohol만
+- 실제로는 얼마나 섞이나 :: '주로'라는 말은 100%가 아니에요. 2차에 강염기를 써도 치환이 다섯에 하나쯤 나와요. 시험에서는 많은 쪽을 답하고, 실험에서는 나머지를 분리해요. 온도를 올리면 제거 쪽이 더 늘어요.
+t 기질과 시약|치환|제거 // 2-bromopropane, CH3CO2⁻|거의 100%|거의 0% // 2-bromopropane, CH3CH2O⁻|약 20%|약 80% // 2-bromo-2-methylpropane, CH3CH2O⁻|약 3%|약 97% // 2-bromo-2-methylpropane, ethanol만|약 80%|약 20%
+Q 2-bromopropane에 CH3CH2O⁻를 쓰면 치환 생성물은? ; 조금 섞여 나와요 ; 전혀 없어요 ; 대부분이에요
+## 28.8
++ $
+- 버리는 것까지 세기: atom economy :: 수득률이 100%여도 부산물이 많으면 원자를 버리는 셈이에요. *atom economy*는 원하는 생성물의 분자량을 넣은 시약의 분자량 합으로 나눈 값이에요. 첨가와 자리옮김은 버리는 것이 없어 100%예요.
+t 반응|넣은 것의 합|atom economy // propene + H2 → propane|42 + 2 = 44|44 ÷ 44 = 100% // 1-bromobutane + NaCN → pentanenitrile + NaBr|137 + 49 = 186|83 ÷ 186 = 45%
+Q atom economy가 가장 높은 종류는? ; 첨가 ; 치환 ; 제거
+- 덜 해로운 길 고르기 :: *green chemistry*는 같은 물질을 만들더라도 덜 버리고 덜 위험하게 만들자는 생각이에요. 시약표를 볼 때 이런 것도 견줘 보세요.
+t 바꿀 것|까닭 // CrO3 대신 NaOCl이나 Dess–Martin 시약|독성이 큰 Cr(VI)을 안 씀 // 시약 1당량 대신 촉매|버리는 양이 줄어듦 // CH2Cl2 대신 ethyl acetate나 물|해로운 용매를 피함 // 여러 단계 대신 한 번에|분리할 때 쓰는 용매가 줄어듦
+Q green chemistry에서 촉매를 좋아하는 까닭은? ; 조금만 쓰고 다시 나와서 ; 값이 싸서 ; 온도를 높여 줘서
+## 29.7
+s 약한 것부터 *London dispersion force*(분산력), *dipole–dipole force*, *hydrogen bond*예요. 분산력은 모든 분자에 있어요. => 앞에서 본 세 힘을 약한 것부터 놓으면 *London dispersion force*(분산력), *dipole–dipole force*, *hydrogen bond*예요. 견줄 때는 센 것이 있는지부터 보고, 같으면 분산력으로 승부가 나요. 분산력은
+## 29.11
++ 녹는점으로
+- 실험실에서 먼저 챙길 것 :: 반응식에는 안 적히지만 시험과 실험에서 함께 묻는 것들이에요. 까닭은 모두 배운 화학이에요.
+t 시약|조심할 까닭 // ether|증기가 무겁고 잘 타요. 불꽃 없는 곳에서 써요 // 오래된 ether와 THF|공기와 만나 폭발성 peroxide가 생겨요 // 진한 H2SO4|물에 산을 조금씩 넣어요. 거꾸로 하면 끓어 튀어요 // NaCN, KCN|산을 만나면 독한 HCN 기체가 나와요 // LiAlH4, NaH|물과 만나면 H2가 나와 불이 붙어요
+Q NaCN이 든 폐액에 산을 부으면 안 되는 까닭은? ; HCN 기체가 나와서 ; 얼어붙어서 ; 색이 변해서
+## 30.7
++ $
+- 거울상을 골라 만들기 :: OsO4나 Br2로 생기는 거울상은 언제나 반반이에요. 약처럼 한쪽만 필요하면 chiral한 촉매를 써요. chiral한 촉매가 alkene의 한쪽 면을 가려 다른 면에서만 붙게 해요. 이것이 *enantioselective synthesis*예요.
+t 방법|하는 일|얼마나 골라내나 // Sharpless epoxidation|OH가 옆에 있는 alkene의 한 면만 epoxide로|ee 90% 넘게 // chiral한 Rh나 Ru 촉매와 H2|C=C의 한 면에만 H2|ee 95% 넘게 // 효소|몸속 반응|거의 100%
+Q chiral한 촉매가 한쪽 거울상만 많이 만드는 까닭은? ; 한쪽 면의 전이상태가 더 낮아져서 ; 생성물 하나를 없애서 ; 생성물의 에너지가 달라져서
+## 33.3
++ 치환기 바로 옆이
+- 실제로는 섞여 나와요 :: ortho, para로 보낸다고 하면 두 가지가 섞여 나와요. ortho는 자리가 둘이라 많을 것 같지만, 치환기가 클수록 붐벼서 줄어요. 이 앱의 반응식에는 쓰려는 하나만 그릴 때가 많으니, 나머지는 분리한다고 생각하세요.
+t 처음 치환기|ortho|meta|para // CH3|63%|3%|34% // OH|50%|0%|50% // Cl|35%|1%|64% // CN|17%|81%|2% // NO2|7%|91%|2%
+Q toluene에 HNO3, H2SO4를 쓰면? ; ortho와 para가 섞여 나와요 ; para만 나와요 ; meta만 나와요
+## 40.1
+s 옆에 Cl이 있으면 결합을 타고 전자를 더 끌어가요. 이 힘이 *inductive effect*(유도 효과)예요. Cl이 많을수록 세져요. => 9단원의 *inductive effect*(유도 효과)가 여기서 숫자로 보여요. Cl이 하나면 pKa가 4.8에서 2.9로, 셋이면 0.7까지 내려가요.
+## 47.1
+s 종이 위에서 180° 돌리면 가로는 가로, 세로는 세로라 같은 분자예요. 90° 돌리면 앞뒤가 바뀌어 거울상이 돼요. 종이에서 들어 뒤집는 것도 안 돼요. => 돌리는 규칙은 12단원에서 본 그대로예요. 여기서는 치환기를 맞바꾸는 것을 더해요. 한 번 맞바꾸면 거울상, 두 번이면 원래 분자예요.

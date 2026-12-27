@@ -27,6 +27,7 @@ for(const f of fs.readdirSync(D).filter(f=>/^47\w\.txt$/.test(f)).sort())fs.read
 fs.writeFileSync(A+'lec47.js',`'use strict';
 // 버전 47: 겹치는 쪽을 걷어 내고 활용과 예시를 더함. lec/47*.txt를 lec/mk47.mjs가 바꾼 것이라 직접 고치지 않음
 const L47=[];{const miss=x=>L47.push(x);
+${fs.readFileSync(D+'47new.js','utf8').trim()}
 for(const{t,c,o}of ${JSON.stringify(O)}){const x=C[t][c],k=x.st?'st':'s',ls=LES[t].filter(l=>l.c===c),P=x[k],fst=ls.map(l=>l.r&&[P[l.r[0]],P[l.r[1]]]),find=s=>P.findIndex(p=>(p.h||'').startsWith(s)||(p.p||'').startsWith(s)||(p.h&&(p.h+' ::').startsWith(s)));
   const all=f=>{for(const p of P){for(const a of['h','p'])if(p[a])p[a]=f(p[a]);if(p.f)p.f=p.f.map(([a,b])=>[a,f(b||'')])}if(x.p)x.p=f(x.p);for(const l of ls){if(l.y)l.y=f(l.y)}};
   for(const[a,s,u,w]of o){
