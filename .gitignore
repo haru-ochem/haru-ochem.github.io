@@ -1,1 +1,13 @@
 __pycache__/
+*.jks
+*.keystore
+*.aab
+*.apk
+android-twa/app/
+android-twa/gradle/
+android-twa/gradlew
+android-twa/gradlew.bat
+android-twa/build.gradle
+android-twa/settings.gradle
+android-twa/gradle.properties
+android-twa/manifest-checksum.txt

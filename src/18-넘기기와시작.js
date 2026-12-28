@@ -82,7 +82,7 @@ let KB=false;function kbSync(){const a=$('#app'),w=window.visualViewport,e=docum
   else if(KB){KB=false;a.classList.remove('kbon');a.style.height=a.style.transform='';if(!s)fit()}}
 window.visualViewport?.addEventListener('resize',kbSync);window.visualViewport?.addEventListener('scroll',kbSync);addEventListener('focusin',()=>requestAnimationFrame(kbSync));addEventListener('focusout',()=>setTimeout(kbSync,60));
 // 위에 떠 있는 것부터 하나씩 닫음: 낱말 풀이 → 연습장 → 아래 창 → 앞 화면 → 첫 화면. 더 닫을 것이 없으면 false
-const goBack=()=>{const sh=$('.sheet .grab .ico'),b=$('.bar .back');if(document.querySelector('.pop')){closePop();return true}const pd=$('.padx .padok');if(pd)pd.click();else if(sh)sh.click();
+const goBack=()=>{const sh=$('.sheet .grab .ico'),b=$('.bar .back');if(document.querySelector('.pop')){closePop();return true}const pd=$('.padx .padok');if(pd)pd.click();else if(sh)sh.click();else if(S?.ask)closeAsk();
   else if(S){if(S.stage==='ob'&&!S.pg&&!G.ob&&!DEV)return false;if(S.mode==='les'&&S.stage==='concept'&&shift(-1)){dir=-1;render()}else leave()}
   else if(b&&(V.lr||V.pp))b.click();else if(b&&TRAIL.length){dir=-1;V=TRAIL.at(-1).v;render()}else if(b)b.click();else if(V.tab==='dev'&&!DEV?.real)devOff();else if(V.tab!=='home')go('home');else return false;return true};
 addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});document.fonts?.ready.then(fit);addEventListener('focusout',()=>setTimeout(fit,60));
