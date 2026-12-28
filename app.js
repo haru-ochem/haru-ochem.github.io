@@ -410,8 +410,54 @@ function lookup(text,t0){const x=text.toLowerCase(),cut=w=>w.replace(/(이란|�
   const W=[...new Set(x.match(/[a-z]{3,}|[a-z]+\d|[가-힣]{2,}/g)||[])].map(cut).filter(w=>w.length>1&&!/^(뭐|무엇|무슨|어떻게|왜|뜻|설명|알려|차이|이거|그거|the|and|what|why|how|does|are)/.test(w));
   let best=null,top=g?0:2.5;C.forEach((cs,t)=>cs.forEach((c,i)=>{const hd=(c.h+' '+c.e).toLowerCase(),p=(c.p||'').toLowerCase();let n=g&&g.t===t&&g.c===i?2.6:0;for(const w of W)n+=hd.includes(w)?3:p.includes(w)?1:0;if(n&&t===t0)n+=.5;if(n>top){top=n;best=[t,i]}}));return best}
 function toClaude(text){const s=S,q=`유기화학을 처음 배우는 학생이에요. 쉬운 한국어로, 화학 용어는 영어로 짧게 설명해 주세요.\n배우는 주제: ${T[s.topic??s.qt][0]}. ${here().slice(0,400)}\n질문: ${text}`;navigator.clipboard?.writeText(q).catch(()=>{});window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener')}
+const MCP_URL='https://ehcvmmtolsvdgwbfptkk.supabase.co/functions/v1/mcp';
+async function askMcpOffline(question,sessionState){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)throw new Error('offline');
+  const ac=new AbortController,tm=setTimeout(()=>ac.abort(),20000);
+  try{
+    const res=await fetch(MCP_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:'ask_offline',arguments:{question,...(sessionState?{session_state:sessionState}:{})}}}),signal:ac.signal});
+    if(!res.ok)throw new Error('http '+res.status);
+    const raw=await res.text();
+    if(raw.length>200000)throw new Error('response too large');
+    let rpc;
+    if((res.headers.get('content-type')||'').includes('text/event-stream')){
+      const m=raw.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).filter(Boolean).pop();
+      if(!m)throw new Error('empty sse');
+      rpc=JSON.parse(m);
+    }else rpc=JSON.parse(raw);
+    if(rpc?.error)throw new Error(rpc.error.message||'rpc error');
+    const result=rpc?.result;
+    if(!result||result.isError)throw new Error('mcp error');
+    let payload=result.structuredContent;
+    if(!payload||typeof payload!=='object'){
+      const txt=result.content?.[0]?.text;
+      if(typeof txt!=='string')throw new Error('empty content');
+      payload=JSON.parse(txt);
+    }
+    if(!payload||payload.ok===false)throw new Error('mcp failed');
+    return payload;
+  }finally{clearTimeout(tm)}
+}
 async function talk(text){const s=S;text=text.trim().slice(0,400);if(!text||s.busy)return;
-  if(OWN){const t=s.topic??s.qt,f=lookup(text,t),c=f&&C[f[0]][f[1]],turn={u:text,own:1,a:c?`${c.h}. ${(c.p||c.s[0].p).replaceAll('*','')}`:'앱 안에는 맞는 설명이 없어요. 낱말을 바꿔 묻거나 Claude에게 물어보세요.'};s.talk.push(turn);s.sheet=true;s.draft='';if(c){G.notes.unshift({d:day(),t:f[0],q:text.slice(0,120),a:turn.a.slice(0,400)});save()}return askBar(true)}
+  if(OWN){const t=s.topic??s.qt;s.busy=true;s.tErr=null;s.draft='';const turn={u:text};s.talk.push(turn);s.sheet=true;askBar(true);
+    try{
+      const ctx=!s.mcpState?(()=>{try{return here().slice(0,260)}catch{return''}})():'',qText=ctx?`${ctx}\n질문: ${text}`:text;
+      const r=await askMcpOffline(qText,s.mcpState||null);
+      const ans=typeof r.answer==='string'?r.answer.trim():'';
+      if(r.answered===false||r.abstained===true||!ans)throw new Error('abstain');
+      const why=Array.isArray(r.why)?r.why.map(x=>String(x||'').trim()).filter(Boolean).join(' / '):typeof r.why==='string'?r.why.trim():'';
+      const cause=typeof r.decisive_cause==='string'?r.decisive_cause.trim():'';
+      const extra=[cause&&!ans.includes(cause)?`핵심 원인: ${cause}`:'',why&&!ans.includes(why)?`근거: ${why}`:''].filter(Boolean);
+      turn.a=[ans,...extra].join('\n');
+      s.mcpState=r.session_state??null;
+      const sm=smi(r.state?.activeMolecules?.[0]?.smiles);if(sm)turn.s=sm;
+      G.notes.unshift({d:day(),t:t??0,q:text.slice(0,120),a:turn.a.slice(0,400)});save();
+    }catch{
+      const f=lookup(text,t),c=f&&C[f[0]][f[1]];turn.own=1;
+      turn.a=c?`${c.h}. ${(c.p||c.s[0].p).replaceAll('*','')}`:'앱 안에는 맞는 설명이 없어요. 낱말을 바꿔 묻거나 Claude에게 물어보세요.';
+      if(c){G.notes.unshift({d:day(),t:f[0],q:text.slice(0,120),a:turn.a.slice(0,400)});save()}
+    }
+    s.busy=false;if(S===s)askBar(true);return}
   const before=s.talk.at(-1),reply=!!before?.c,first=!s.talk.length;s.busy=true;s.tErr=null;s.draft='';const turn={u:text};s.talk.push(turn);s.sheet=true;askBar(true);
   const t=s.topic??s.qt;try{const b=await excerpt(t,here()),r=await ask(`${TALK}
 주제: ${T[t][0]}. ${here()}
@@ -433,7 +479,7 @@ function askBar(moved){const s=S,bar=$('.ask');if(!bar||!s)return;if(moved)$('.s
     if(x?.a){body.append(lay(x.a,'',richC));if(x.own)body.append(h('div.nav',null,btn('Claude에게 물어보기',()=>toClaude(x.u),'alt')),h('p.small',null,'Claude 앱이 열려요. 질문은 복사해 두니 비어 있으면 붙여 넣으세요.'));if(x.c)body.append(h('p.chk',null,h('b',null,'확인 질문 하나'),h('span',{rich:x.c})))}else if(s.busy)body.append(wait('답을 생각하고 있어요'));
     if(s.tErr)body.append(h('p',{role:'alert'},s.tErr));
     bar.before(sh);if(x?.s){const m=h('div.mol');body.insertBefore(m,body.querySelector('.chk'));mol(m,x.s,72)}
-    const first=moved&&!old;sh.shut=sheetFeel(sh,()=>{if(S!==s)return;s.sheet=false;s.ask=0;s.talk=s.busy?s.talk:[];s.tErr=null;askBar();fit()},first?null:{x:old?.feel?.x||0,v:old?.feel?.v||0});
+    const first=moved&&!old;sh.shut=sheetFeel(sh,()=>{if(S!==s)return;s.sheet=false;s.ask=0;if(!s.busy){s.talk=[];s.mcpState=null}s.tErr=null;askBar();fit()},first?null:{x:old?.feel?.x||0,v:old?.feel?.v||0});
     if(!first&&moved&&x?.a)for(const e of body.children)mo(e,[{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}])}
   if(!s.ask&&!s.sheet&&!s.busy){bar.className='ask dock';bar.replaceChildren(...dockOf());return}bar.className='ask';
   const ta=h('textarea',{id:'say',rows:1,'aria-label':'질문',placeholder:x?.c?'답해 보거나 닫고 계속하세요':x?.a?'더 궁금하면 이어서 물어보세요':OWN?'낱말을 적으면 설명을 찾아 줘요':'궁금한 걸 바로 물어보세요',value:s.draft||'',oninput:e=>{s.draft=e.target.value},onkeydown:e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();talk(ta.value)}else if(e.key==='Escape'&&s.sheet)closeAsk()}});
@@ -1069,7 +1115,7 @@ function Setup(){const k=SETS[V.sub.slice(4)]?V.sub.slice(4):'view',line=(t,d,on
   const B={study:()=>[seg('하루 목표',[[10],[20],[30],[60]].concat([10,20,30,60].includes(G.goal||20)?[]:[[G.goal]]).sort((a,b)=>a[0]-b[0]).map(([g])=>[g===60?'1시간':g+'분',g]),G.goal||20,z=>{G.goal=z}),h('div.list',null,line('시험 날짜',x?`${x[0]} ${x[1].slice(5).replace('-','/')}`:'없음',sub('date')),line('끝내고 싶은 날',G.tgt?G.tgt.slice(2).replaceAll('-','/'):'개강이나 시험에 맞추기',sub('tgt')),line('시작 위치 다시 정하기','',()=>{dir=1;S=fresh('ob',{stage:'ob',pg:1});render()}),OWN&&line('공부 알림','캘린더에 넣기',()=>{const d=day().replace(/-/g,''),m=G.goal||20,z=`20${String(Math.min(59,m)).padStart(2,'0')}00`;open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`유기화학 ${m}분`)}&details=${encodeURIComponent(location.origin+location.pathname)}&dates=${d}T200000/${d}T${m===60?'210000':z}&recur=RRULE:FREQ%3DDAILY`,'_blank','noopener')}),!OWN&&line('영어 원서 PDF',G.book?`${G.book.pages}쪽`:'넣지 않음',sub('pdf')),!OWN&&line('학교 강의계획서',G.plan?'맞춤':'맞추지 않음',sub('plan')))],
     view:()=>[seg('화면 밝기',[['자동',0],['밝게',1],['어둡게',2]],G.look||0,z=>{G.look=z}),seg('글자 크기',[['보통',0],['크게',1],['더 크게',2]],G.font||0,z=>{G.font=z}),h('div.list',null,sw('움직임 줄이기','화면이 미끄러지지 않고 바로 바뀌어요',G.calm,v=>{G.calm=v}),sw('효과음','',G.snd!==false,v=>{G.snd=v;SOUND.set(v);if(v)SOUND.play('right')}),sw('진동','맞고 틀릴 때 짧게 울려요',G.vib!==false,v=>{G.vib=v;if(v)buzz(true)}))],
     quiz:()=>[h('div.list',null,sw('물음 속 물질을 그림으로','이름이나 식으로만 나온 물질의 구조를 함께 보여 줘요',G.pic!==false,v=>{G.pic=v}),sw('번역을 먼저 보기','문제를 우리말로 먼저 보여 줘요. 누르면 영어로 바뀌어요',G.kof,v=>{G.kof=!!v}),sw('맞히면 저절로 다음 문제','정답일 때 2초 뒤에 넘어가요',G.go2,v=>{G.go2=v}),sw('종이에 그리기','그리기 문제를 종이에 풀고 정답과 스스로 맞춰 봐요',G.paper,v=>{G.paper=v}),sw('보기 지우기','보기 옆 단추로 아닌 것을 지워 가며 풀어요',G.xo,v=>{G.xo=v}),!OWN&&sw('새 문제 저절로 채우기','',G.auto,v=>{G.auto=v}))],
-    data:()=>[h('div.list',null,OWN?[!OWN_IN()&&line('앱으로 설치','홈 화면에 두기',sub('home')),line('기록 백업','저장, 불러오기',sub('move')),line('폰에 받아 둔 자료',OFFT(),()=>window.OFFLINE?.get()),line('업데이트',V.up||`버전 ${window.VER||''}`,checkUp),PUSHOK()&&sw('업데이트 알림',V.pu||'앱을 꺼 두어도 새 버전이 나오면 알려요',G.pu&&Notification.permission==='granted',pushSet),line('문제 알리기',V.er||(errs().length?`오류 ${errs().length}건을 함께 보내요`:'이상한 점을 적어 보내요'),tellErr)]:line('진짜 앱으로 쓰기','',sub('home')),saver&&line('요약 내보내기',V.out||'인쇄용 파일',saveNote),line('기록 초기화',V.wipe?'한 번 더 누르면 모두 지워져요':'처음부터 다시',()=>{if(!V.wipe){V.wipe=1;return render()}const g=G;keepOld(g);G={...clone(BLANK),snd:g.snd,look:g.look,font:g.font,vib:g.vib,calm:g.calm,pic:g.pic,kof:g.kof,go2:g.go2,book:g.book,rev:g.rev};save();V={tab:'home'};S=fresh('ob',{stage:'ob',pg:0});dir=-1;render()})),h('div.about',{on:()=>{const n=Date.now();V.tp=n-(V.tt||0)<900?(V.tp||0)+1:1;V.tt=n;if(V.tp>=7){G.dev=!G.dev;V.tp=0;save();flash(G.dev?'개발자 모드를 나 화면에 꺼내 두었어요':'개발자 모드를 숨겼어요')}}},h('i',{html:LOGO(32)}),h('b',null,'유기화학'),h('span.small',null,`버전 ${window.VER||'미리 보기'}`)),h('p.small.pv',null,'문제의 바탕: John McMurry, Organic Chemistry 10판, OpenStax, CC BY-NC-SA 4.0. 문장은 새로 썼어요.')]};
+    data:()=>[h('div.list',null,OWN?[!OWN_IN()&&line('앱으로 설치','홈 화면에 두기',sub('home')),line('기록 백업','저장, 불러오기',sub('move')),line('폰에 받아 둔 자료',OFFT(),()=>window.OFFLINE?.get()),line('업데이트',V.up||`버전 ${window.VER||''}`,checkUp),PUSHOK()&&sw('업데이트 알림',V.pu||'앱을 꺼 두어도 새 버전이 나오면 알려요',G.pu&&Notification.permission==='granted',pushSet),line('문제 알리기',V.er||(errs().length?`오류 ${errs().length}건을 함께 보내요`:'이상한 점을 적어 보내요'),tellErr)]:line('진짜 앱으로 쓰기','',sub('home')),saver&&line('요약 내보내기',V.out||'인쇄용 파일',saveNote),line('기록 초기화',V.wipe?'한 번 더 누르면 모두 지워져요':'처음부터 다시',()=>{if(!V.wipe){V.wipe=1;return render()}const g=G;keepOld(g);G={...clone(BLANK),snd:g.snd,look:g.look,font:g.font,vib:g.vib,calm:g.calm,pic:g.pic,kof:g.kof,go2:g.go2,book:g.book,rev:g.rev};save();V={tab:'home'};S=fresh('ob',{stage:'ob',pg:0});dir=-1;render()})),h('div.about',{on:()=>{const n=Date.now();V.tp=n-(V.tt||0)<900?(V.tp||0)+1:1;V.tt=n;if(V.tp>=7){G.dev=!G.dev;V.tp=0;save();flash(G.dev?'개발자 모드를 나 화면에 꺼내 두었어요':'개발자 모드를 숨겼어요')}}},h('i',{html:LOGO(32)}),h('b',null,'유기화학'),h('span.small',null,`버전 ${window.VER||'미리 보기'}`)),h('p.small.pv',null,'문제의 바탕: John McMurry, ',h('a',{href:BOOKTO,target:'_blank',rel:'noopener',css:'color:var(--link);text-decoration:underline'},'Organic Chemistry 10판 (OpenStax)'),', ',h('a',{href:'https://creativecommons.org/licenses/by-nc-sa/4.0/',target:'_blank',rel:'noopener',css:'color:var(--link);text-decoration:underline'},'CC BY-NC-SA 4.0'),'. Access for free at openstax.org. 문장은 새로 썼으며 2차 저작물도 동일조건(CC BY-NC-SA 4.0)·비영리로 공유돼요. · ',h('a',{href:'privacy.html',target:'_blank',rel:'noopener',css:'color:var(--link);text-decoration:underline'},'개인정보처리방침'))]};
   return[subBar('me',SETS[k]),h('section.pad.grow.setp',null,B[k]())]}
 // 주소만 보냄. 기록은 저마다의 폰에 따로 저장되어 섞이지 않음
 // 문제, 변형, 입체 모형을 폰에 얼마나 받아 두었는지
@@ -1809,7 +1855,7 @@ function trail(d){if(S)return;const k=vKey(V);if(last&&last.k!==k){if(TRAIL.at(-
 function render0(){trail(dir);setLook();SOUND.set(G.snd!==false);const app=$('#app'),key=S?S.stage+S.mode+(S.stage==='concept'?`${S.mode==='les'&&S.cT==null?'L'+S.ct+'.'+S.li+'.'+S.pg:cT(S)+'.'+S.card+'.'+(S.step||0)}`:S.stage==='ob'?S.pg:S.stage==='ldone'?S.li:S.stage==='look'?S.look:S.stage==='game'||S.stage==='puz'?S.n:'')+(S.stage==='talk'?`${S.kind2}${S.lv??''}${S.busy?'w':''}`:'')+(S.q&&S.stage==='quiz'?idOf(S.q):''):V.tab+(V.t??'')+'.'+(V.sg??'')+(V.open??'')+(V.u??'')+(V.seg??'')+(V.pg??'')+(V.tool??'')+(V.sub??'')+(V.p??'')+(V.r??'')+(V.m??'')+(V.map??'')+(V.o2?'b':'')+(V.toc?'c':'')+(V.k??'')+(V.t2??'')+(V.vu??'')+'.'+(V.vt??''),same=render.key===key||!!still,d0=dir;still=0;render.key=key;dir=0;later=[];
   const kids=(S?Lesson():{home:Today,unit:()=>V.p?SUBP():Unit(),ex:Practice,ref:Ref,me:Me,dev:Dev}[V.tab]()).flat().filter(Boolean),mid=h('main.mid'+(G.font?'.f'+G.font:''));
   app.replaceChildren(kids[0],Object.assign(h('p.note',{role:'status'}),{id:'note'}),mid);mid.append(...kids.slice(1));
-  if(S){if(['concept','quiz','essay'].includes(S.stage)&&!(S.mode==='les'&&S.ct<0&&S.cT==null)&&S.kind!=='place'){if(!same&&!S.busy){S.sheet=false;S.ask=0;S.talk=[];S.tErr=null}app.append(h('div.ask'));askBar()}}
+  if(S){if(['concept','quiz','essay'].includes(S.stage)&&!(S.mode==='les'&&S.ct<0&&S.cT==null)&&S.kind!=='place'){if(!same&&!S.busy){S.sheet=false;S.ask=0;S.talk=[];S.mcpState=null;S.tErr=null}app.append(h('div.ask'));askBar()}}
   else if(V.tab!=='dev'&&!DEV?.k)app.append(window.NEWV&&!V.ob?h('div.upd',{role:'status'},h('span',null,'새 버전이 나왔어요'),h('button',{on:()=>{save();location.reload()}},'업데이트')):window.UPD&&!V.ob?h('div.upd.ok',{role:'status'},h('span',null,`버전 ${window.VER} 업데이트를 마쳤어요`)):'',h('nav.foot',null,TABS.map(([k,n])=>h('button',{'aria-current':V.tab===k?'page':null,on:()=>go(k),html:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${I[k]}"/></svg>${n}`}))));
   for(const f of later)f();stack(mid);cubes(mid);if(DEV&&!DEV.nobar&&V.tab+(S?1:'')!=='dev')app.append(devBar());if(!same)mid.scrollTop=0;notice();if(PAGED())pager(mid);
   // 바뀐 것만 움직임

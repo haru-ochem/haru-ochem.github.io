@@ -1,0 +1,49 @@
+Haru OChem (https://haru-ochem.github.io/) — License & Attribution Notice
+
+==============================================================================
+1. Educational Content License — CC BY-NC-SA 4.0
+==============================================================================
+
+The educational curriculum, problem sets, explanations, and adapted materials
+in this repository are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+Full license text:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Source Attribution:
+  Based on: John McMurry, "Organic Chemistry: A Tenth Edition"
+  Publisher: OpenStax, Rice University
+  Access for free at https://openstax.org/details/books/organic-chemistry
+
+Modifications:
+  Problems, hints, translations, and explanations have been newly rewritten
+  and adapted into Korean and English for interactive step-by-step study.
+
+Key Terms:
+  - Attribution (BY): Appropriate credit, link to the license, and indication
+    of changes must be kept.
+  - NonCommercial (NC): This material may not be used for commercial purposes
+    (no ads, paid sales, or in-app purchases).
+  - ShareAlike (SA): If you remix, transform, or build upon the material, you
+    must distribute your contributions under the same CC BY-NC-SA 4.0 license.
+
+==============================================================================
+2. Bundled Third-Party Open Source Components
+==============================================================================
+
+1) smiles-drawer.min.js — SmilesDrawer
+   Repository: https://github.com/reymond-group/smilesDrawer
+   License: MIT License (Reymond Group, University of Bern)
+
+   Bundled inside smiles-drawer.min.js:
+   - chroma.js — BSD-3-Clause License
+     Copyright (c) 2011-2019, Gregor Aisch
+   - ColorBrewer color schemes (colorbrewer2.org) — Apache License 2.0
+     Copyright (c) 2002 Cynthia Brewer, Mark Harrower,
+     and The Pennsylvania State University
+
+2) font.woff2 — Pretendard Variable (subset)
+   Repository: https://github.com/orioncactus/pretendard
+   License: SIL Open Font License 1.1 (OFL-1.1)

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>개인정보처리방침 — 유기화학</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="유기화학(haru-ochem.github.io) 개인정보처리방침 및 출처·라이선스 고지">
+<style>
+  :root { color-scheme: light dark; --bg: #fbfcfe; --card: #ffffff; --ink: #171a21; --soft: #596070; --line: #e2e6ef; --link: #1f5fd6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181d; --card: #1e2128; --ink: #f1f3f7; --soft: #a2a9b8; --line: #2d323e; --link: #7aa7ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--ink); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
+  main { max-width: 680px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 20px; }
+  h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+  h2 { margin: 24px 0 8px; font-size: 16px; }
+  p, li { margin: 0 0 8px; }
+  ul { margin: 0 0 8px; padding-left: 20px; }
+  .meta { color: var(--soft); font-size: 13px; margin-bottom: 16px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+  a { color: var(--link); }
+  .back { display: inline-block; margin-top: 20px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>개인정보처리방침</h1>
+  <p class="meta">유기화학 앱 (https://haru-ochem.github.io/) · 시행일: 2026-12-28</p>
+
+  <h2>1. 기본 원칙 (수집·광고·결제·추적 없음)</h2>
+  <p>유기화학 앱은 비영리 무료 학습 앱입니다. 다음 기능을 사용하지 않습니다.</p>
+  <ul>
+    <li>회원가입·로그인 및 계정 수집 없음</li>
+    <li>광고(AdMob, AdSense 등) 및 광고 식별자 추적 없음</li>
+    <li>유료 판매·구독·인앱 결제 없음</li>
+    <li>Google Analytics, Firebase 등 쿠키·행동 분석 추적 도구 없음</li>
+  </ul>
+
+  <h2>2. 기기 내부 저장 (localStorage / IndexedDB)</h2>
+  <p>학습 진도, 풀이 기록, 복습 일정, 단어장, 메모, 화면 설정 등 모든 학습 데이터는 사용자의 기기 내부(<code>localStorage</code> 및 <code>IndexedDB</code>, 주요 저장 키: <code>ochem:state</code>)에만 저장됩니다. 운영자의 서버로 업로드하거나 제3자에게 판매·공유하지 않습니다.</p>
+  <p>앱 내 <strong>나 → 기록과 앱 → 기록 초기화</strong>를 실행하거나 브라우저·앱 저장 데이터를 삭제하면 기기에 저장된 기록이 즉시 삭제됩니다.</p>
+
+  <h2>3. 질문 기능(ask_offline) 사용 시 일시 전송</h2>
+  <p>학습 화면에서 사용자가 직접 <strong>질문</strong> 기능을 실행할 때에만, 답변을 생성하기 위해 아래 정보가 HTTPS 암호화 연결을 통해 Supabase Edge Function(<code>https://ehcvmmtolsvdgwbfptkk.supabase.co/functions/v1/mcp</code>, <code>ochem-mcp</code>)으로 전송됩니다.</p>
+  <ul>
+    <li>사용자가 입력한 질문 텍스트</li>
+    <li>대화 첫 질문 시 현재 보고 있는 문제·개념의 요약 맥락</li>
+    <li>이어 묻기 시 직전 대화의 비식별 상태 정보(<code>session_state</code>)</li>
+  </ul>
+  <p>이름·이메일·기기 식별자 등 개인 식별 정보와 전체 학습 기록(<code>ochem:state</code>)은 전송되지 않습니다. 오프라인이거나 서버가 응답하지 않거나 기권한 경우에는 기기 내부 개념 검색으로 자동 전환됩니다.</p>
+  <p>폴백 화면에서 사용자가 직접 <strong>Claude에게 물어보기</strong> 버튼을 누른 경우에만 외부 Claude 서비스(<code>claude.ai</code>)가 새 창으로 열리며, 해당 서비스의 정책이 적용됩니다.</p>
+
+  <h2>4. 출처 및 라이선스 (CC BY-NC-SA 4.0)</h2>
+  <p>이 앱의 문제와 커리큘럼 구성은 아래 무료 공개 교재를 바탕으로 문장과 해설을 새로 작성한 2차 저작물입니다.</p>
+  <ul>
+    <li>원서: John McMurry, <em>Organic Chemistry: A Tenth Edition</em> (OpenStax, Rice University)</li>
+    <li>원서 링크: <a href="https://openstax.org/details/books/organic-chemistry" target="_blank" rel="noopener">Access for free at openstax.org</a></li>
+    <li>라이선스: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (저작자 표시 · <strong>비영리(NC)</strong> · <strong>동일조건변경허락(SA)</strong>)</li>
+  </ul>
+  <p>번들된 오픈소스 라이선스 정보는 저장소 루트의 <code>LICENSE</code> 파일에서 확인할 수 있습니다.</p>
+
+  <h2>5. 문의</h2>
+  <p>개인정보 처리 또는 앱 이용과 관련된 문의는 GitHub 저장소 이슈를 통해 접수할 수 있습니다.</p>
+  <p><a href="https://github.com/haru-ochem/haru-ochem.github.io/issues" target="_blank" rel="noopener">https://github.com/haru-ochem/haru-ochem.github.io/issues</a></p>
+
+  <a class="back" href="./">← 앱으로 돌아가기</a>
+</main>
+</body>
+</html>
