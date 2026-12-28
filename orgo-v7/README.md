@@ -58,3 +58,8 @@ GitHub Pages is deployed from the `main` branch, `/ (root)` folder of the `uosmk
 - **Manifest**: After changing data files, refresh `db_manifest.json` so the SHA-256 hashes stay accurate.
 
 Edit on GitHub (pencil icon on the file page) or locally, then commit to `main`. The live GitHub Pages link updates after deployment.
+
+## License & Attribution
+
+- Content based on **John McMurry, _Organic Chemistry: A Tenth Edition_** (OpenStax, Rice University). Access for free at [openstax.org](https://openstax.org/details/books/organic-chemistry).
+- Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution · NonCommercial · ShareAlike).

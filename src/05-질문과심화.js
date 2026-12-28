@@ -7,7 +7,7 @@ async function open(kind){const s=S;dir=1;s.back=s.stage;s.stage='talk';s.kind2=
 function lookup(text,t0){const x=text.toLowerCase(),cut=w=>w.replace(/(이란|인가요|이에요|에서|에는|으로|은|는|이|가|을|를|의|에|와|과|도|로|란)$/,''),tk=(x.match(/[가-힣]{2,}/g)||[]).map(cut),g=GLOSS.filter(g=>{const k=g.en.toLowerCase();return new RegExp('(^|[^a-z])'+k.replace(/[^a-z0-9 ]/g,'.')+'s?([^a-z]|$)').test(x)||!g.d&&(g.ko.length>2?x.includes(g.ko):tk.includes(g.ko))}).sort((a,b)=>b.en.length-a.en.length)[0];
   const W=[...new Set(x.match(/[a-z]{3,}|[a-z]+\d|[가-힣]{2,}/g)||[])].map(cut).filter(w=>w.length>1&&!/^(뭐|무엇|무슨|어떻게|왜|뜻|설명|알려|차이|이거|그거|the|and|what|why|how|does|are)/.test(w));
   let best=null,top=g?0:2.5;C.forEach((cs,t)=>cs.forEach((c,i)=>{const hd=(c.h+' '+c.e).toLowerCase(),p=(c.p||'').toLowerCase();let n=g&&g.t===t&&g.c===i?2.6:0;for(const w of W)n+=hd.includes(w)?3:p.includes(w)?1:0;if(n&&t===t0)n+=.5;if(n>top){top=n;best=[t,i]}}));return best}
-function toClaude(text){const s=S,q=`유기화학을 처음 배우는 학생이에요. 쉬운 한국어로, 화학 용어는 영어로 짧게 설명해 주세요.\n배우는 주제: ${T[s.topic??s.qt][0]}. ${here().slice(0,400)}\n질문: ${text}`;navigator.clipboard?.writeText(q).catch(()=>{});window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener')}
+function toClaude(text){const s=S,q=`유기화학을 처음 배우는 학생이에요. 쉬운 한국어로, 화학 용어는 영어로 짧게 설명해 주세요.\n배우는 주제: ${T[s.topic??s.qt][0]}. ${here().slice(0,400)}\n질문: ${text}`;navigator.clipboard?.writeText(q).catch(()=>{});window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener,noreferrer')}
 const MCP_URL='https://ehcvmmtolsvdgwbfptkk.supabase.co/functions/v1/mcp';
 async function askMcpOffline(question,sessionState){
   if(typeof navigator!=='undefined'&&navigator.onLine===false)throw new Error('offline');

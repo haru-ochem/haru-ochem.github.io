@@ -12,15 +12,15 @@
     :root { --bg: #16181d; --card: #1e2128; --ink: #f1f3f7; --soft: #a2a9b8; --line: #2d323e; --link: #7aa7ff; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--ink); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
+  body { margin: 0; padding: calc(24px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
   main { max-width: 680px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 20px; }
   h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
   h2 { margin: 24px 0 8px; font-size: 16px; }
   p, li { margin: 0 0 8px; }
   ul { margin: 0 0 8px; padding-left: 20px; }
   .meta { color: var(--soft); font-size: 13px; margin-bottom: 16px; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
-  a { color: var(--link); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
+  a { color: var(--link); overflow-wrap: anywhere; }
   .back { display: inline-block; margin-top: 20px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 600; }
 </style>
 </head>
@@ -56,14 +56,15 @@
   <p>이 앱의 문제와 커리큘럼 구성은 아래 무료 공개 교재를 바탕으로 문장과 해설을 새로 작성한 2차 저작물입니다.</p>
   <ul>
     <li>원서: John McMurry, <em>Organic Chemistry: A Tenth Edition</em> (OpenStax, Rice University)</li>
-    <li>원서 링크: <a href="https://openstax.org/details/books/organic-chemistry" target="_blank" rel="noopener">Access for free at openstax.org</a></li>
-    <li>라이선스: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (저작자 표시 · <strong>비영리(NC)</strong> · <strong>동일조건변경허락(SA)</strong>)</li>
+    <li>원서 링크: <a href="https://openstax.org/details/books/organic-chemistry" target="_blank" rel="noopener noreferrer">Access for free at openstax.org</a></li>
+    <li>라이선스: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> (저작자 표시 · <strong>비영리(NC)</strong> · <strong>동일조건변경허락(SA)</strong>)</li>
   </ul>
   <p>번들된 오픈소스 라이선스 정보는 저장소 루트의 <code>LICENSE</code> 파일에서 확인할 수 있습니다.</p>
 
   <h2>5. 문의</h2>
-  <p>개인정보 처리 또는 앱 이용과 관련된 문의는 GitHub 저장소 이슈를 통해 접수할 수 있습니다.</p>
-  <p><a href="https://github.com/haru-ochem/haru-ochem.github.io/issues" target="_blank" rel="noopener">https://github.com/haru-ochem/haru-ochem.github.io/issues</a></p>
+  <p>개인정보 처리 또는 앱 이용과 관련된 문의는 아래 이메일 또는 GitHub 저장소 이슈를 통해 접수할 수 있습니다.</p>
+  <p>이메일: <code>contact@example.com</code> (출시 전 실제 운영 이메일로 교체)</p>
+  <p><a href="https://github.com/haru-ochem/haru-ochem.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/haru-ochem/haru-ochem.github.io/issues</a></p>
 
   <a class="back" href="./">← 앱으로 돌아가기</a>
 </main>

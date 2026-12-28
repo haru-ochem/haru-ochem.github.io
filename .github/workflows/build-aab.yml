@@ -1,0 +1,127 @@
+name: Build Android TWA (.aab)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "Android versionCode (integer, optional)"
+        required: false
+        type: string
+      version_name:
+        description: "Android versionName (e.g. 1.0.1, optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify signing secrets
+        run: |
+          missing=""
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASS ANDROID_KEY_ALIAS ANDROID_KEY_PASS; do
+            if [ -z "${!name}" ]; then
+              missing="$missing $name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing required GitHub Secrets:$missing (see android-twa/RELEASE.md)"
+            exit 1
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configure Android SDK and Bubblewrap
+        run: |
+          SDK_PATH="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_PATH" ]; then
+            echo "::error::ANDROID_HOME is not set"
+            exit 1
+          fi
+          SDKMANAGER="$SDK_PATH/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null || true
+            yes | "$SDKMANAGER" --install "build-tools;36.1.0" "platforms;android-36" > /dev/null
+          elif command -v sdkmanager >/dev/null 2>&1; then
+            yes | sdkmanager --licenses > /dev/null || true
+            yes | sdkmanager --install "build-tools;36.1.0" "platforms;android-36" > /dev/null
+          fi
+          mkdir -p "$HOME/.bubblewrap"
+          jq -n --arg jdk "$JAVA_HOME" --arg sdk "$SDK_PATH" \
+            '{jdkPath: $jdk, androidSdkPath: $sdk}' > "$HOME/.bubblewrap/config.json"
+
+      - name: Apply optional version inputs
+        if: ${{ inputs.version_code != '' || inputs.version_name != '' }}
+        env:
+          INPUT_VERSION_CODE: ${{ inputs.version_code }}
+          INPUT_VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          path = "android-twa/twa-manifest.json"
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+          vc = os.environ.get("INPUT_VERSION_CODE", "").strip()
+          vn = os.environ.get("INPUT_VERSION_NAME", "").strip()
+          if vc:
+              if not vc.isdigit() or int(vc) < 1:
+                  raise SystemExit(f"Invalid version_code: {vc}")
+              data["appVersionCode"] = int(vc)
+          if vn:
+              data["appVersion"] = vn
+              data["appVersionName"] = vn
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Decode upload keystore
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \n\r\t' | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          chmod 600 "$RUNNER_TEMP/upload.keystore"
+
+      - name: Generate Android project and build signed .aab
+        working-directory: android-twa
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          npx --yes @bubblewrap/cli@1.28.1 update --skipVersionUpgrade
+          npx --yes @bubblewrap/cli@1.28.1 build \
+            --skipPwaValidation \
+            --signingKeyPath="$RUNNER_TEMP/upload.keystore" \
+            --signingKeyAlias="$ANDROID_KEY_ALIAS"
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.keystore"
+
+      - name: Upload signed App Bundle (.aab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: haru-ochem-twa-aab
+          path: android-twa/app-release-bundle.aab
+          if-no-files-found: error
+          retention-days: 14
