@@ -1,29 +1,29 @@
 ---
 trigger: always_on
-description: Enforce minimalist UI hierarchy, mobile-first readability, restrained color/cards, and the 8-point visual audit on haru-ochem.github.io screens.
+description: Flexible UI design guidelines and suggested 8-point visual check for haru-ochem.github.io screens (not rigid blockers).
 ---
 
-# UI Design & 8-Point Audit Rules (`haru-ochem.github.io`)
+# UI Design Guidelines (`haru-ochem.github.io`)
 
-Apply these rules whenever editing HTML, CSS, or UI components (`index.html`, `app.js`, layout/styles). If two principles conflict, state why briefly and pick the rule that fits the screen's purpose.
+Use these principles as **flexible guidelines**, not hard requirements, when editing HTML, CSS, or UI components (`index.html`, `app.js`, layout/styles). Adapt or relax any guideline whenever the screen's purpose, usability, or visual character calls for it—just briefly note the reason when making an intentional trade-off.
 
-## Core Rules
+## Core Guidelines
 
-- **Hierarchy:** Max 1-2 strong focal points per screen. Build hierarchy via size and font-weight, not gradients, heavy shadows, or glass effects.
-- **Declutter:** Remove duplicate information and unnecessary dividers; separate groups with whitespace. Empty states show one next-action button without long copy.
-- **Typography:** Raise only one emphasis lever at a time (never size + weight + color together). Keep line-height/letter-spacing uniform, support long names and 2-line wrapping, and avoid decorative brand fonts in UI.
-- **Color & Contrast:** One strong accent color for the single primary action only. Avoid colored fills/gradients on content cards (highlight with a clean border instead). Maintain >= 4.5:1 text contrast; highlight only selected filter chips.
-- **Cards & Lists:** Use cards only when grouping is required. In each row, emphasize only title + core indicator; keep row height, gaps, and type scale uniform across the list.
-- **Mobile First:** Prefer vertical stacking on narrow screens (375px); verify zero text/button clipping or horizontal overflow. Keep icon stroke/fill uniform.
+- **Hierarchy:** Prefer 1-2 strong focal points per screen. Build hierarchy via size and font-weight rather than heavy gradients, shadows, or glass effects.
+- **Declutter:** Reduce duplicate information and unnecessary dividers; use whitespace to separate groups. Keep empty states simple with one clear next-action button.
+- **Typography:** Prefer raising one emphasis lever at a time (avoid stacking size + weight + color unnecessarily). Keep line-height/letter-spacing consistent and plan for long names or 2-line wrapping.
+- **Color & Contrast:** Reserve the strongest accent color for the main primary action where practical. Avoid heavy colored fills/gradients on content cards (a clean border is often clearer). Aim for >= 4.5:1 text contrast and emphasize active filter chips.
+- **Cards & Lists:** Use cards when grouping helps. In each row, emphasize title + core indicator and keep row height, gaps, and type scale consistent across the list.
+- **Mobile First:** Prefer vertical stacking on narrow screens (375px) and watch for text/button clipping or horizontal overflow. Keep icon stroke/fill consistent.
 
-## Mandatory 8-Point Audit Before Reporting Done
+## Suggested 8-Point Visual Check
 
-Report pass/fail for all 8 items after UI changes:
-1. Strong focal points <= 2
+Review when helpful after UI changes (note trade-offs instead of treating as hard blockers):
+1. Strong focal points kept to ~1-2 places
 2. Single strong-color primary button
-3. No excessive card fills/gradients
-4. Row emphasis limited to title + core indicator
-5. Uniform row height, spacing, and type steps
+3. Restrained card fills/gradients
+4. Row emphasis focused on title + core indicator
+5. Consistent row height, spacing, and type steps
 6. Consistent icon stroke weight and fill style
-7. Zero mobile text/button overflow or clipping (375px)
-8. No unnecessary increase in button count
+7. No mobile text/button overflow or clipping (375px)
+8. Lean button count without unnecessary additions
