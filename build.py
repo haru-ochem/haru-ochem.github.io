@@ -17,7 +17,7 @@ if os.path.abspath(font)!=o+'font.woff2': shutil.copy(font,o+'font.woff2')
 # 두 번 이어서 첫 화면을 못 띄우면 세 번째에는 폰에 남아 있는 앞 버전으로 돌아감(sw.js의 bad)
 BOOT=";(function(){try{var k='ochem-boot',b=JSON.parse(localStorage.getItem(k)||'{}'),w=navigator.serviceWorker;if(b.v!==VER)b={v:VER,n:0};b.n++;window.BOOTED=function(){window.BOOTED=null;localStorage.setItem(k,'{\"v\":'+VER+',\"n\":0}')};if(b.n>2&&w&&w.controller){b.n=0;w.controller.postMessage('bad');setTimeout(function(){location.reload()},900)}localStorage.setItem(k,JSON.stringify(b))}catch(e){}})()"
 open(o+'seed.js','w').write('window.SEED='+open(seed).read()+';\n');
-F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','font.woff2','own.js','seed.js']+js
+F=['./','manifest.webmanifest','privacy.html','icon-192.png','icon-512.png','icon-180.png','font.woff2','own.js','seed.js']+js
 # 지난번 오늘 화면을 바로 칠함. 주소에 덧붙은 것이 없고 같은 버전일 때만
 SN="<script>(function(){try{if(location.search||location.hash)return;var s=JSON.parse(localStorage.getItem('ochem-snap')||'null');if(!s||s.v!=="+v+")return;var a=document.getElementById('app');if(s.l)document.documentElement.setAttribute('data-look',s.l);a.className=s.c;a.innerHTML=s.h;a.inert=true;window.SNAP=1}catch(e){}})()</script>"
 H=open(o+'index.html').read().replace('<script src="own.js">',SN+'<script>window.VER='+v+BOOT+'</script><script src="seed.js"></script><script src="own.js">');open(o+'index.html','w').write(H)
@@ -30,7 +30,7 @@ H=open(o+'index.html').read().replace('window.VER='+v+';','window.VER='+v+';wind
 # 이 사이트의 파일만 돌게 함(CSP). 글 속에 쓴 스크립트는 내용 표식으로만 허락
 import base64
 H=open(o+'index.html').read();HS=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',H,re.S))
-H=H.replace('<meta name="robots"','<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' '+HS+'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\'; connect-src \'self\'; worker-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="robots"',1);assert 'Content-Security-Policy' in H;open(o+'index.html','w').write(H)
+H=H.replace('<meta name="robots"','<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' '+HS+'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\'; connect-src \'self\' https://ehcvmmtolsvdgwbfptkk.supabase.co; worker-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="robots"',1);assert 'Content-Security-Policy' in H;open(o+'index.html','w').write(H)
 # 이제 쓰지 않는 옛 파일 치우기
 for f in os.listdir(o):
     if f.endswith('.js') and f not in js+['own.js','seed.js','sw.js']: os.remove(o+f);print('지움',f)
