@@ -54,13 +54,13 @@ const main=async()=>{{if(USE)return USE;const r=await(await caches.open('ochem-m
 // 새로 받은 것은 이 버전의 파일이 맞는지 표식으로 확인. 하나라도 어긋나면 앞 버전을 그대로 쓰고 다음에 다시 받음
 const get1=async f=>{{const r=await fetch(new Request(f,{{cache:'reload'}}));if(!r.ok||!await same(r,f))throw Error('받지 못함 '+f);return r}};
 addEventListener('install',e=>e.waitUntil((async()=>{{const L=await apps(),c=await caches.open(N);await Promise.all(F.map(async f=>c.put(f,await have(f,L)||await get1(f))));await skipWaiting()}})()));
-// 옛 자료 묶음은 새 묶음을 다 채운 뒤에 fill이 지움
+// 옛 자료 묶음은 새 묶음을 다 채운 뒤에 fill이 지움. 받는 동안은 새 버전이 켜지지 못하므로, 새 버전이 기다리면 그만두고 새 버전이 이어서 받음
 const kin=async k=>(await caches.keys()).filter(x=>x.startsWith('ochem'+k+'-')&&x!==D[k][0]);
 addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys(),old1()]).then(async([k,p])=>{{await Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)&&x!==p&&!Object.keys(D).some(d=>x.startsWith('ochem'+d+'-'))).map(x=>caches.delete(x)));return[k,p]}}).then(async([,p])=>{{await clients.claim();
   // 버전 40까지는 켜 둔 화면이 옛것으로 남을 수 있어, 한 번은 여기서 새 버전으로 다시 엶
   if(p&&vn(p)<41)for(const c of await clients.matchAll({{type:'window'}}))c.navigate(c.url).catch(()=>{{}})}})));
 // 자료는 앱을 연 뒤 뒤에서 조용히 받아 둠. 실패해도 앱은 그대로 쓸 수 있고, 다음에 이어서 받음
-const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n),O=await kin(k);for(const f of L)if(!await c.match(f))await c.put(f,await have(f,O)||await get1(f));for(const x of O)await caches.delete(x)}}}};let filling;
+const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n),O=await kin(k);for(const f of L){{if(registration.waiting)return;if(!await c.match(f))await c.put(f,await have(f,O)||await get1(f));}}for(const x of O)await caches.delete(x)}}}};let filling;
 addEventListener('message',e=>{{if(e.data==='bad'){{USE=null;return e.waitUntil(caches.open('ochem-meta').then(c=>c.put('/bad',new Response(N))))}}const K=e.data==='all'?['qb','pp','vb','s3']:e.data==='qb'?['qb']:null;if(K)e.waitUntil(filling=(filling||Promise.resolve()).then(()=>fill(K)).catch(()=>{{}}))}});
 // 앱이 꺼져 있을 때 폰이 하루에 한두 번 깨워 줌. 새 버전이면 알림 하나를 띄움
 addEventListener('periodicsync',e=>{{if(e.tag!=='ver')return;e.waitUntil((async()=>{{const n=+(await(await fetch('version.json?t='+Date.now(),{{cache:'no-store'}})).json()).v,c=await caches.open('ochem-meta'),o=await c.match('/told'),t=o?+await o.text():0;if(!(n>{v})||n<=t)return;await registration.showNotification('유기화학 새 버전이 나왔어요',{{body:'눌러서 열면 바로 업데이트돼요.',icon:'icon-192.png',tag:'ver'}});await c.put('/told',new Response(String(n)));registration.update()}})().catch(()=>{{}}))}});

@@ -18,6 +18,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         import re,hashlib
         for g in ('index.html',):t=re.sub('"'+re.escape('./' if g=='index.html' else g)+r'": "\w{16}"','"%s": "%s"'%('./' if g=='index.html' else g,hashlib.sha256(alt(g).encode()).hexdigest()[:16]),t)
       b=t.encode();s.send_response(200);s.send_header('Content-Type',{'l':'text/html','s':'text/javascript','n':'application/json'}[f[-1]]);s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b);return
+    if SLOW[0] and f[:3] in('qb/','vb/','s3/','pp/'):__import__('time').sleep(.4)
     super().do_GET()
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R));threading.Thread(target=sv.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{sv.server_port}/'
 async def main():
@@ -48,5 +49,8 @@ async def main():
       if q:IM.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'))
       else:await pg.locator('.nav button').first.click()
       await pg.wait_for_timeout(7000);t=await pg.evaluate("[window.VER,location.search,document.querySelector('#app').innerText.slice(0,20),document.querySelectorAll('#want').length]");print('공유 주소' if q else '처음 화면에서',w,t);assert t[0]==int(V)+1 and t[1]=='' and not t[3]
+    # 느린 인터넷에서 문제 자료를 받는 동안 새 버전이 나와도 기다리지 않고 바뀌는지
+    NEW[0]=0;SLOW[0]=1;c=await b2.new_context(viewport={'width':390,'height':844});pg=await c.new_page();await pg.goto(U);await pg.evaluate("navigator.serviceWorker.ready.then(()=>new Promise(r=>setTimeout(r,7000)))")
+    NEW[0]=1;await pg.goto(U);await pg.wait_for_timeout(6000);t=await pg.evaluate('window.VER');print('자료를 받는 중에',t);assert t==int(V)+1
     Z=Image.new('RGB',(len(IM)*398,844),'#888');[Z.paste(x,(i*398,0)) for i,x in enumerate(IM)];Z.save('/tmp/start.png')
 asyncio.run(main())
