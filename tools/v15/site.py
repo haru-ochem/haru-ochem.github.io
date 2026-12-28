@@ -2,18 +2,25 @@
 import asyncio,http.server,threading,json,sys,os,re
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));NEW={'on':0};XX=';for(const[k,g,w]of[["G",()=>G,x=>G=x],["S",()=>S,x=>S=x],["V",()=>V,x=>V=x]])Object.defineProperty(window,k,{get:g,set:w,configurable:true});Object.assign(window,{render,save,getQb});'
+def alt(f):
+    # 검사하려고 고쳐서 내보내는 글. sw.js가 파일마다 내용 표식을 보므로 고친 파일의 표식도 새로 적어 줌
+    import hashlib,base64
+    d=open(R+f).read()
+    if f=='/app.js':d=d.rstrip();return d[:-1]+XX+'}'
+    if NEW['on']:
+        v=json.load(open(R+'/version.json'))['v'];d=d.replace(f'ochem-v{v}',f'ochem-v{v+1}').replace('{"v":%d}'%v,'{"v":%d}'%(v+1)).replace(f'window.VER={v}',f'window.VER={v+1}')
+        if f=='/index.html':
+            H=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',d,re.S));d=re.sub(r"script-src 'self' [^;]*;","script-src 'self' "+H+';',d)
+    if f=='/sw.js':
+        for g,k in(('/app.js','app.js'),('/index.html','./')):d=re.sub('"'+re.escape(k)+r'": "\w{16}"','"%s": "%s"'%(k,hashlib.sha256(alt(g).encode()).hexdigest()[:16]),d)
+    return d
 class Q(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=R,**k)
     def log_message(s,*a):pass
     def do_GET(s):
-        if s.path.startswith('/app.js'):
-            d=open(R+'/app.js').read().rstrip();d=(d[:-1]+XX+'}').encode();s.send_response(200);s.send_header('content-type','text/javascript');s.end_headers();s.wfile.write(d);return
-        if NEW['on'] and s.path.split('?')[0] in('/sw.js','/version.json','/','/index.html'):
-            f=s.path.split('?')[0];f='/index.html' if f=='/' else f;d=open(R+f).read();v=json.load(open(R+'/version.json'))['v'];d=d.replace(f'ochem-v{v}',f'ochem-v{v+1}').replace('{"v":%d}'%v,'{"v":%d}'%(v+1)).replace(f'window.VER={v}',f'window.VER={v+1}')
-            if f=='/index.html':
-                import hashlib,base64
-                H=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',d,re.S));d=re.sub(r"script-src 'self' [^;]*;","script-src 'self' "+H+';',d)
-            d=d.encode();s.send_response(200);s.send_header('content-type','text/javascript' if f.endswith('js') else 'text/html' if f.endswith('html') else 'application/json');s.end_headers();s.wfile.write(d)
+        f=s.path.split('?')[0];f='/index.html' if f=='/' else f
+        if f in('/app.js','/sw.js') or NEW['on'] and f in('/version.json','/index.html'):
+            d=alt(f).encode();s.send_response(200);s.send_header('content-type','text/javascript' if f.endswith('js') else 'text/html' if f.endswith('html') else 'application/json');s.end_headers();s.wfile.write(d)
         else:super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{srv.server_port}/'
 async def main():

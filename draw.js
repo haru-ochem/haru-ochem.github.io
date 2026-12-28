@@ -150,7 +150,6 @@ function put2d(el,L,max,cap,o){const G=[];for(const s of L){const g=graph(s);if(
   el.replaceChildren(...G.flatMap((c,i)=>[...(i?[Object.assign(document.createElement('i'),{textContent:'+'})]:[]),svgOf(c,z,o)]));if(L.length>1)el.classList.add('mset');el.hidden=false;return true}
 const known2d=s=>s.split('.').every(x=>Object.hasOwn(XY,x));
 function drawXY(el,s,max,o={}){return known2d(s)&&put2d(el,s.split('.'),max,o.z||(o.big?1.3:1.15),o)}
-function drawSet(el,s,max,o={}){return drawXY(el,s,max,{z:1.15,...o})}
 // 그림 둘레의 빈 곳을 잘라 내용이 한가운데에 오게 함
 function tight(v,b){let q;try{v.setAttribute('width',b[2]);v.setAttribute('height',b[3]);q=v.getBBox()}catch{return}if(!q.width||!q.height)return;v.setAttribute('viewBox',[q.x-5,q.y-5,q.width+10,q.height+10].map(x=>+x.toFixed(1)).join(' '))}
 function mol(el,s,max,bare){s=String(s??'').trim();

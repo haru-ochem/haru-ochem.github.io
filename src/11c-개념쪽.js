@@ -20,7 +20,7 @@ function memo(key,title){const ta=h('textarea',{id:'memo',rows:3,maxLength:400,p
 const hasSum=c=>!!c.p&&!!(!c.st||c.st.length>1||c.m||c.r||c.t||c.st[0].t&&(c.st[0].ask||c.st[0].X||c.st[0].f));
 const steps=c=>c.st?c.st.length+(hasSum(c)?1:0):c.s?.length||1;
 // 개념의 순서. 새로 쓴 강의는 뒤에 붙였지만 읽는 차례는 ORD를 따름
-const seqOf=t=>ORD[t]||C[t].map((_,i)=>i),cT=s=>s.cT??s.topic,pagesOf=t=>seqOf(t).reduce((a,i)=>a+steps(C[t][i]),0),pageNo=(t,c,k)=>{const Q=seqOf(t),i=Q.indexOf(c);return Q.slice(0,i).reduce((a,j)=>a+steps(C[t][j]),0)+k+1};
+const seqOf=t=>ORD[t]||C[t].map((_,i)=>i),cT=s=>s.cT??s.topic;
 // 앞뒤로 한 쪽. 상태만 바꾸고, 더 갈 곳이 없으면 false
 function shift(d){const s=S;if(s.stage==='concept'){if(s.mode==='les'&&s.cT==null){const n=s.pg+d;if(n<0||n>=s.pages.length)return false;s.pg=n;setPg();return true}const n=steps(C[cT(s)][s.card]),k=Math.min(s.step||0,n-1)+d;if(k<0||k>=n)return false;s.step=k;return true}
   if(s.stage==='look'){if(s.look+d<0||s.look+d>=s.log.length)return false;setLook2(s.look+d);return true}return false}
@@ -33,7 +33,7 @@ const figs=(L,big,fn)=>L.length===1&&tapFig(L[0][0])||h('div.fig.row2',null,L.ma
 const lines=t=>String(t).split(/(?<=[가-힣)][.?!])\s+/).filter(Boolean);
 function lay(t,c='',put=boldC){const L=lines(t),e=h('div.read.lay'+c);L.forEach((x,i)=>{const p=h('p'+(i===0&&L.length>1?'.lead':/^(그래서|따라서|그러니)/.test(x)?'.so':''));put(p,x);e.append(p)});return e}
 function reader(text,noLead){const p=lay(text,noLead?'.nl':'');
-  for(const b of p.querySelectorAll('b')){const k=b.textContent,ko=(b.nextSibling?.textContent?.match(/^\(([^)]+)\)/)||[])[1];if(!/[A-Za-z]/.test(k))continue;b.tabIndex=0;b.setAttribute('role','button');const f=()=>{say(k);const m=GLOSS.find(g=>wk(g.en)===wk(k)),w=ko||m?.ko||WORD[stem(k)]||'';if(w)addWord(k,m?.ko||w);unlock(k);const d=WD[wk(k)];popMol(b,k,d?.f&&!/^[@!]/.test(d.f)&&!d.f.includes('!')?d.f.replace(/^[~+]/,''):nameOf(k),[w,d?.d||PLAIN[wk(k)]].filter(Boolean).join('. '))};b.onclick=f;b.onkeydown=e=>{if(e.key==='Enter')f()}}
+  for(const b of p.querySelectorAll('b')){const k=b.textContent,ko=(b.nextSibling?.textContent?.match(/^\(([^)]+)\)/)||[])[1];if(!/[A-Za-z]/.test(k))continue;b.tabIndex=0;b.setAttribute('role','button');const f=()=>{say(k);const m=GLK.get(wk(k)),w=ko||m?.ko||WORD[stem(k)]||'';if(w)addWord(k,m?.ko||w);unlock(k);const d=WD[wk(k)];popMol(b,k,d?.f&&!/^[@!]/.test(d.f)&&!d.f.includes('!')?d.f.replace(/^[~+]/,''):nameOf(k),[w,d?.d||PLAIN[wk(k)]].filter(Boolean).join('. '))};b.onclick=f;b.onkeydown=e=>{if(e.key==='Enter')f()}}
   return[p]}
 const rowsOf=r=>h('dl',null,r.map(([a,b])=>h('div',null,h('dt',{rich:a}),h('dd',{rich:b}))));
 const prevB=()=>h('button.alt.pv0',{'aria-label':'이전 쪽',on:()=>turn(-1)},chev());

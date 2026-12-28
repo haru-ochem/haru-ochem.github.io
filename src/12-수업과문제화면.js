@@ -5,7 +5,7 @@ function askUI(q,a){const s=S;a.o??=shuffle(q.slice(1));return[h('p.qt2',{rich:q
 const toGame=k=>{const D=deckOf(k);return D.L.length<3?'':h('button.item.gm',{on:()=>play(k)},h('i.num.c',{html:ICO('M4 5h7v6H4zM13 13h7v6h-7zM13 5h7v6h-7zM4 13h7v6H4z')}),h('span',null,h('b',null,'게임으로 외우기'),h('span.small',null,`${D.n} ${D.L.length}개 중 ${known(k)}개 외움`)))};
 // 직접 해 보는 쪽은 맞히기 전까지 다음 단추를 옅게 둠
 const c_ok=(c,a)=>!(c.ask||c.tap)||!!a.ok;
-function Basic(end){const s=S,ck=s.course,L=COURSE[ck].L,c=L[s.at],n=L.length,tall=innerHeight>=740,a=s.ans[ck+s.at]??={on:[]},last=!!end,open1=!c_ok(c,a),strip=!c.f&&!c.t&&!c.X&&!c.name&&!c.ask&&!c.tap&&!c.r&&!c.F&&innerHeight>=640?molsIn(c.p,3):[];s.t1=Date.now();
+function Basic(end){const s=S,ck=s.course,L=COURSE[ck].L,c=L[s.at],tall=innerHeight>=740,a=s.ans[ck+s.at]??={on:[]},last=!!end,open1=!c_ok(c,a),strip=!c.f&&!c.t&&!c.X&&!c.name&&!c.ask&&!c.tap&&!c.r&&!c.F&&innerHeight>=640?molsIn(c.p,3):[];s.t1=Date.now();
   if(c.w)for(const x of c.w)unlock(x[0]);
   const sec=h('section.pad.grow.card',null,h('h1.h.pt',{rich:c.h}),reader(c.p,true),c.name&&tiles(c.name),c.w&&h('div.wgrid'+(c.w.length>6?'.wg2':''),null,c.w.map(x=>h('button',{'aria-label':x[0]+' 발음 듣기',on:()=>say(x[0])},h('b',{lang:'en',rich:x[0]}),h('span.k',{rich:x[1]}),x[2]&&h('span',{rich:x[2]})))),
     c.f&&figs(c.f,tall?(c.f.length>1?120:180):96),c.X&&rxn(c.X,tall),c.F&&flowOf(c.F),c.t&&table(c.t),c.r&&rowsOf(c.r),strip.length>0&&figs(strip.map(([a,b])=>[b,a]),strip.length>1?88:112));
@@ -21,7 +21,7 @@ function Basic(end){const s=S,ck=s.course,L=COURSE[ck].L,c=L[s.at],n=L.length,ta
 // 그리는 문제에서 답이 되는 분자는 풀기 전에 그림을 보여 주지 않음
 const spoil=x=>{const q=S?.q;if(!x||!q||S.graded||q.type!=='draw'||!q.target)return false;try{return [q.target,...(q.alt||[])].some(y=>same(molG(x),molG(y)))}catch{return false}};
 // 문제는 톡 누르면 번역, 화학 낱말은 꾹 누르면 뜻
-function tapText(el,text){text=chg(text);const long=/\S{25}/.test(text);el.replaceChildren(...pieces(text).map(([t,x])=>{const e=h('span',{rich:long?t:t.replace(/-(?=[\w(]|$)/g,'-\u2060')});if(isChem(t,x)){e.className='tw u'+(t.length<17?' nb':'');hold(e,()=>{const m=meaning(t,x);const g=x.k==='term'&&GLOSS.find(g=>g.en.toLowerCase()===x.en);if(x.k!=='form')addWord(g?g.en:x.k==='word'?x.en:t,g?g.ko:clip(m,60));const w=WD[wk(g?g.en:t)];popMol(e,t,spoil(nameOf(t))?'':nameOf(t)||(w?.f||''),(spoil(nameOf(t))?'그림은 푼 뒤에 보여 줘요. ':'')+m+(w?.d&&!m.includes(w.d)?`. ${w.d}`:''))})}return e}))}
+function tapText(el,text){text=chg(text);const long=/\S{25}/.test(text);el.replaceChildren(...pieces(text).map(([t,x])=>{const e=h('span',{rich:long?t:t.replace(/-(?=[\w(]|$)/g,'-\u2060')});if(isChem(t,x)){e.className='tw u'+(t.length<17?' nb':'');hold(e,()=>{const m=meaning(t,x);const g=x.k==='term'&&GLK.get(x.en);if(x.k!=='form')addWord(g?g.en:x.k==='word'?x.en:t,g?g.ko:clip(m,60));const w=WD[wk(g?g.en:t)];popMol(e,t,spoil(nameOf(t))?'':nameOf(t)||(w?.f||''),(spoil(nameOf(t))?'그림은 푼 뒤에 보여 줘요. ':'')+m+(w?.d&&!m.includes(w.d)?`. ${w.d}`:''))})}return e}))}
 // 영어와 우리말을 톡 눌러 오감
 function flipQ(el,en,ko,on){let k=false;const put=()=>{k?richC(el,ko):tapText(el,en);el.lang=k?'ko':'en'};put();el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','누르면 번역');el.onclick=()=>{k=!k;on?.(k);put();fit()};el.onkeydown=e=>{if(e.key==='Enter')el.click()}}
 function Quiz(){const s=S,q=s.q,ex=s.mode==='exam',sec=h('section.pad.grow.quiz',{'aria-live':'polite'}),box=h('div.stem');
@@ -66,4 +66,3 @@ const qMols=(q,g)=>{const ask=q.kq?q.ko:q.question;if(q.type==='draw'&&!g||/draw
 const oMols=q=>{if(G.pic===false||!q.options||q.options.some(o=>o.s)||q.smiles||q.scheme||q.pair)return null;if(/\bname\b|IUPAC|formula|structure/i.test(q.question))return null;const F=q.options.map(o=>{const L=molsIn(o.text,3).filter(([n,m])=>/\d|=|≡/.test(n)&&xyOf(m)?.P.filter(a=>a.e==='C').length>0);return L.length===1?L[0][1]:null});return F.every(Boolean)&&new Set(F).size===F.length?F:null};
 const pics0=q=>!!q.options?.every(o=>o.s);
 // 풀이 그림에서 빼는 용매
-const SOLV=/^(THF|DMSO|DMF|H2O|H₂O|water|HMPA|MeOH|EtOH|CH2Cl2|CHCl3|CCl4|pyridine|Et2O|ether|DME|acetone)$/i;

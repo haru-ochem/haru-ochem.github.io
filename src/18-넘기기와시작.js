@@ -87,7 +87,7 @@ const goBack=()=>{const sh=$('.sheet .grab .ico'),b=$('.bar .back');if(document.
   else if(b&&(V.lr||V.pp))b.click();else if(b&&TRAIL.length){dir=-1;V=TRAIL.at(-1).v;render()}else if(b)b.click();else if(V.tab==='dev'&&!DEV?.real)devOff();else if(V.tab!=='home')go('home');else return false;return true};
 addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});document.fonts?.ready.then(fit);addEventListener('focusout',()=>setTimeout(fit,60));
 // 구조식 좌표는 둘로 나눠 첫 화면을 띄운 뒤에 받음
-const xyLoad=(n,f='xy.js')=>{const e=document.createElement('script');e.src=f;e.onload=()=>{chemMemo.clear();if(f==='xy.js')setTimeout(()=>xyLoad(1,'xy2.js'),30);if(f==='xy2.js')return;if(!document.querySelector('.sheet')&&!(S&&S.stage==='quiz'&&document.activeElement?.tagName==='INPUT'))render()};e.onerror=()=>{e.remove();if(n<4)setTimeout(()=>xyLoad(n+1,f),2000*n)};document.head.append(e)};
+const xyLoad=(n,f='xy.js')=>{const e=document.createElement('script');e.src=f;e.onload=()=>{chemMemo.clear();if(f==='xy.js')(window.requestIdleCallback||setTimeout)(()=>xyLoad(1,'xy2.js'),window.requestIdleCallback?{timeout:3000}:30);if(f==='xy2.js')return;if(!document.querySelector('.sheet')&&!(S&&S.stage==='quiz'&&document.activeElement?.tagName==='INPUT'))render()};e.onerror=()=>{e.remove();if(n<4)setTimeout(()=>xyLoad(n+1,f),2000*n)};document.head.append(e)};
 if(window.SNAP)setTimeout(()=>{if(window.SNAP)render()},1500);else render();requestAnimationFrame(()=>setTimeout(()=>xyLoad(1),30));connect();use('tts').then(t=>{voice=t});use('downloads').then(d=>{saver=d;if(d&&!S&&V.tab==='me')render()});
 // 폰의 뒤로 가기: 열린 창 → 앞 화면 → 첫 화면 → 한 번 더 누르면 꺼짐
 // 브라우저는 손을 대지 않고 쌓은 자리를 건너뛰어 앱을 닫아 버림. 그래서 화면을 누를 때 여러 칸을 미리 쌓아 두고, 뒤로 갈 때마다 한 칸씩 씀

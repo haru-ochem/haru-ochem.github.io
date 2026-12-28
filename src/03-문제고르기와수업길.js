@@ -1,9 +1,8 @@
 // ───────── 문제 고르기: 은행이 먼저, Claude는 원할 때만 ─────────
-const idOf=q=>q.question.slice(0,60)+'|'+(q.smiles||q.key||q.fig||''),POOL={},packing={};
+const idOf=q=>q.question.slice(0,60)+'|'+(q.smiles||q.key||q.fig||''),POOL={};
 // 글로 된 문제는 푼 것을 기억해 두고, 안 푼 것이 거의 없으면 새로 만듦
-const tagOf=q=>{let n=5381;for(const c of idOf(q))n=(n*33^c.charCodeAt(0))>>>0;return n.toString(36)},isUsed=(t,q)=>!!G.used[t]?.includes(tagOf(q)),fresh2=(t,only)=>[...(only?[]:BANK[t]),...(POOL[t]||[])].filter(q=>!isUsed(t,q)&&!G.recent.includes(idOf(q))&&!G.banned.includes(idOf(q)));
-const LOW=2;let supply=null;
-async function getSupply(){if(!side)return;try{const d=(await side('supply').get()).data();if(!d)return;supply=d;if(d.book&&!G.book&&!G.noBook){G.book=d.book}for(const k in d.lex||{})if(/^[a-zø-]{1,30}$/.test(k)&&Array.isArray(d.lex[k]))WORD[k]??=clip(d.lex[k].at(-1),60);await Promise.all(Object.keys(d.n||{}).map(getPool));if(!S)render()}catch{}}
+const tagOf=q=>{let n=5381;for(const c of idOf(q))n=(n*33^c.charCodeAt(0))>>>0;return n.toString(36)},isUsed=(t,q)=>!!G.used[t]?.includes(tagOf(q));
+async function getSupply(){if(!side)return;try{const d=(await side('supply').get()).data();if(!d)return;if(d.book&&!G.book&&!G.noBook){G.book=d.book}for(const k in d.lex||{})if(/^[a-zø-]{1,30}$/.test(k)&&Array.isArray(d.lex[k]))WORD[k]??=clip(d.lex[k].at(-1),60);await Promise.all(Object.keys(d.n||{}).map(getPool));if(!S)render()}catch{}}
 // ───────── 낱말: 먼저 익히고, 익힌 것만 게임에 나옴 ─────────
 const wk=x=>x.toLowerCase(),wordsOf=t=>GLOSS.filter(g=>g.t===t),isDone=t=>DEVALL()||!!G.done[t]||t<G.topic&&!G.gap?.includes(t),open1=g=>!!G.un[wk(g.en)]||cardSeen(g.t,g.c),knows=x=>!!G.kn[wk(x)],unlock=en=>{G.un[wk(en)]=1};
 // ───────── 배우는 순서: 단원 → 수업(개념 하나) → 실력 올리기 → 단원 시험 ─────────
@@ -20,8 +19,8 @@ const HW=LES.map((l,t)=>l.findIndex(x=>C[t][x.c].h==='문제에 나오는 말'))
   road=t=>lessons(t).map((_,i)=>i).filter(i=>t<0||i!==HW[t]);
 const lessons=t=>t<0?PRE0:LES[t],lesKey=(t,i)=>t<0?`p${PRE0[i][0]}${PRE0[i][1]}`:`${t}-${LES[t][i].c}${(LES[t][i].k0??LES[t][i].r?.[0])?'.'+(LES[t][i].k0??LES[t][i].r[0]):''}`,lesName=(t,i)=>t<0?PRE0[i][3]:LES[t][i].h||C[t][LES[t][i].c].h,
   lesDone=(t,i)=>DEVALL()||!!G.les[lesKey(t,i)]||(t>=0&&i===HW[t]&&wdDone(t)&&wd2Done(t)&&LES[t].every((_,j)=>j===i||!!G.les[lesKey(t,j)]))||(t<0?!!(G.skipPre||preDone(PRE0[i][0])):isDone(t)),lesCount=t=>lessons(t).filter((_,i)=>lesDone(t,i)).length,allLes=t=>lesCount(t)===lessons(t).length,
-  learned=t=>isDone(t)||allLes(t),lesOf=(t,c)=>LES[t].findIndex(L=>L.c===c||L.x?.includes(c)),cardSeen=(t,c)=>{if(learned(t))return true;const i=LES[t].findLastIndex(L=>L.c===c||L.x?.includes(c));return i>=0&&lesDone(t,i)};
-const chName=t=>t<0?'준비 과정':`${t+1}. ${T[t][0]}`,passed=t=>t<0?allLes(-1):isDone(t),nowCh=()=>G.at??(allLes(-1)||G.topic>0?Math.min(G.topic,LAST):-1);
+  learned=t=>isDone(t)||allLes(t),cardSeen=(t,c)=>{if(learned(t))return true;const i=LES[t].findLastIndex(L=>L.c===c||L.x?.includes(c));return i>=0&&lesDone(t,i)};
+const chName=t=>t<0?'준비 과정':`${t+1}. ${T[t][0]}`,nowCh=()=>G.at??(allLes(-1)||G.topic>0?Math.min(G.topic,LAST):-1);
 // 지금 할 칸: 안 한 수업 → 실력 올리기 → 단원 시험
 const nextNode=t=>{if(!wdDone(t))return -1;const n=lessons(t).length,i=(t<0?lessons(t).map((_,i)=>i):road(t)).find(i=>!lesDone(t,i))??-9;if(t>=0&&!wd2Done(t)&&(i<0||road(t).indexOf(i)>=wordParts(t).at))return -2;return i>=0?i:t<0?n:(G.lv[t]||0)<3&&!isDone(t)?n:!isDone(t)?n+1:n+2};
 // 수업의 쪽: 설명 → 왜 그럴까 → 예제 → 정리
@@ -107,7 +106,6 @@ const unitTest=t=>gate('u'+t,`${t+1}단원 시험`,()=>newTest(t));
 async function newTest(t){dir=1;const v=V;let L;try{L=(await getQb(t)).filter(o=>o.t!=='essay'&&o.s>=2&&o.s<=5&&okN(o)&&!G.banned.includes(o.q.slice(0,60)+'|'+(o.t==='choice'&&o.m||o.id)))}catch{v.qErr=NOQ;if(V===v&&!S)render();return}
   const m=G.qb[t]||{},A=shuffle(L).sort((a,b)=>(m[(a.s-1)+a.id]===1)-(m[(b.s-1)+b.id]===1)),out=[],cs={};for(const o of A){if(out.length>=UT)break;if((cs[o.c]||0)<1&&out.filter(x=>x.s===o.s).length<3){cs[o.c]=1;out.push(o)}}for(const o of A){if(out.length>=UT)break;if(!out.includes(o))out.push(o)}
   S=fresh('exam',{kind:'unit',ek:'u'+t,ct:t,title:'단원 시험',stage:'quiz',queue:out.sort((a,b)=>a.s-b.s).map(o=>({topic:t,q:{...mix(toQ(t,o)),step:o.s-1}}))});load()}
-const apOpen=t=>APP[t].filter(q=>!isUsed(t,q)&&!G.banned.includes(idOf(q)));
 // ───────── 부별 전체 복습: 그 부의 모든 개념을 문제로 한 번씩 지나감 ─────────
 // ───────── 풀던 시험 이어 가기: 문제를 넘길 때마다 자리를 저장. 마친 시험은 결과를 남겨 다시 봄 ─────────
 const holdKey=s=>!s||s.kind==='dev'||s.kind==='place'?null:s.mode==='exam'?s.ek||s.kind:s.mode==='week'?'w'+s.mon:s.kind==='drill'&&s.part!=null?'p'+s.part:null;
@@ -150,21 +148,6 @@ function choose(s,t,step,last){
   q=mix(clone(q));s.seen.push(idOf(q));G.recent.unshift(idOf(q));return q}
 async function getPool(t){if(POOL[t]||!side)return;try{POOL[t]=(await side('pool-'+t).get()).data()?.q||[]}catch{}}
 // 세 문제를 한 번에 만들고 한 번에 다시 풀어 확인한 뒤 저장해 두고 계속 씀(호출 2번)
-async function pack(t){
-  if(OWN||!G.auto||packing[t]||G.packs[t]===day())return;packing[t]=1;try{await getPool(t);const old=new Set(G.recent),P=POOL[t]??=[];{const f=fresh2(t).length;if(f>LOW||f&&(G.used[t]||[]).length<2)return}
-    G.packs[t]=day();const b=await excerpt(t,concepts(t)),r=await ask(`${RULE}
-주제: ${T[t][0]}. 범위: ${T[t][2]}. 학생이 읽은 개념 번호: ${outline(t)}.
-${b.text}이 범위 안에서 서로 다른 개념을 묻는 문제 3개를 쉬운 것부터 어려운 것 순서로 만든다. 계산으로 끝나는 개수 세기보다 이유와 비교를 묻는다.
-이미 있는 문제(겹치면 안 됨): ${P.slice(-9).map(q=>q.question).join(' / ')||'없음'}
-${SHAPE(t)}
-JSON 하나만 답한다: {"items":[문제 JSON 3개]}`);
-    const qs=(Array.isArray(r?.items)?r.items:[]).slice(0,3).map(q=>clean(q,t,b.pages)).filter(q=>q&&!P.some(x=>x.question===q.question));if(!qs.length)return;
-    const v=await ask(`유기화학 문제들을 처음부터 직접 풀어라. 원자와 결합을 하나씩 세며 확인한다.
-${qs.map((q,n)=>`문제 ${n}: ${q.question}\n번역: ${q.ko}\n${q.smiles?'그림(SMILES): '+q.smiles+'\n':''}${q.options?'보기: '+q.options.map((o,i)=>i+') '+o.text).join(' '):'답은 0 이상의 정수'}`).join('\n')}
-JSON으로만 답한다: {"items":[{"work":"짧은 계산 과정","clear":문제가 분명하고 정답이 정확히 하나이며 번역의 뜻이 같으면 true,"answer":보기 번호 또는 정수} 문제마다 하나씩 순서대로]}`);
-    const good=qs.filter((q,i)=>v?.items?.[i]?.clear===true&&Number(v.items[i].answer)===q.answer);if(!good.length)return;
-    POOL[t]=[...P,...good].slice(-40);await side?.('pool-'+t).set({q:clone(POOL[t])})
-  }catch{}finally{packing[t]=0}}
 const ERR={absent:'Claude를 부를 수 없어요. Claude 앱에 로그인한 상태에서 이 앱을 열어 주세요.',not_granted:'Claude 사용을 허용해야 수업을 할 수 있어요. 다시 시도를 누르고 허용해 주세요.',rate_limited:'Claude 사용량이 잠시 찼어요. 조금 뒤에 다시 시도해 주세요.',slow:'답이 너무 늦어져서 멈췄어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',unsure:'정답이 확실한 문제를 만들지 못해서 내지 않았어요. 다시 시도하면 새로 만들어요.'};
 const errText=e=>ERR[e?.code]||'Claude의 답을 받지 못했어요. 다시 시도해 주세요.';
 

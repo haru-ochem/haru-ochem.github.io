@@ -6,7 +6,7 @@ const VAL={C:4,N:3,O:2,Br:1,Cl:1,F:1,I:1,S:2,B:3,P:3};
 // u는 지금 맺은 결합 수. 황은 2, 4, 6을 모두 맺음
 const VALQ=(e,c,u=0)=>!c&&e==='S'?u<=2?2:u<=4?4:6:!c?VAL[e]:e==='C'?3:c>0?VAL[e]+1:VAL[e]-1;
 function chem(s){ // 방향족·전하 없는 SMILES → 원자, 결합, 수소
-  const A=[],st=[],ring={};let prev=-1,ord=1,end=0;
+  const A=[],st=[],ring={};let prev=-1,ord=1;
   for(const m of s.matchAll(/\[(?:Br|Cl|[CNOFSIBP])H?\d?[+-]?\]|Br|Cl|[CNOFSIBP]|[=#().]|\d/g)){const t=m[0];
     if(t==='.'){prev=-1;ord=1}else if(t==='=')ord=2;else if(t==='#')ord=3;else if(t==='(')st.push(prev);else if(t===')')prev=st.pop();
     else if(/^\d$/.test(t)){if(ring[t]!=null){const o=ring[t];A[o].b.push([prev,ord]);A[prev].b.push([o,ord]);delete ring[t];ord=1}else ring[t]=prev;A[prev].end=m.index+1}
@@ -31,7 +31,6 @@ function cond(s){const A=chem(s).A;let i=0,o='';for(const m of s.matchAll(/Br|Cl
 const num=(g,card,question,ko,answer,unit,hint,solution,smiles='',terms=[])=>({g,type:'number',question,ko,answer,unit,hint,solution,card,smiles,terms,page:''});
 const cho=(g,card,question,ko,right,wrong,hint,solution,smiles='',terms=[])=>({g,type:'choice',question,ko,options:[right,...wrong].map(([text,k,why],i)=>({text,ko:k||text,why:i?why||'':'',ok:!i})),answer:0,hint,solution,card,smiles,terms,page:''});
 const tm=(en,ko)=>({en,ko}),of=(...g)=>M.filter(m=>g.includes(m[3])),size=(a,st)=>{const c=m=>(m[0].match(/C(?!l)|N|O|Br|Cl/g)||[]).length,f=a.filter(m=>st===0?c(m)<=4:st===2?c(m)>=4:true);return f.length?f:a};
-const four=(ans,c)=>{const o=[...new Set(c)].filter(x=>x!==ans);return some(o,3)};
 // 주제마다 만들 수 있는 문제들. st는 난이도 0~2
 for(const m of M)m[2]=m[1];
 const GEN={

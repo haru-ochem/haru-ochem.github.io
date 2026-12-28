@@ -3,7 +3,7 @@
 // 문제 위에 바로 쓰기, 빈 종이에 쓰기, 분자 그려 보기. 획은 저장하지 않고 그 문제를 푸는 동안만 남음
 const INKC=['var(--link)','var(--no)','var(--ok)'];
 function inkPaint(c,L,w,h,live){const d=Math.min(3,devicePixelRatio||1),x=c.getContext('2d');if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);c.style.width=w+'px';c.style.height=h+'px'}
-  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const cs=getComputedStyle(document.documentElement),tmp=c._t??=(()=>{const e=document.createElement('i');e.style.display='none';document.body.append(e);return e})(),col=v=>{tmp.style.color=v;return getComputedStyle(tmp).color};
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const tmp=c._t??=(()=>{const e=document.createElement('i');e.style.display='none';document.body.append(e);return e})(),col=v=>{tmp.style.color=v;return getComputedStyle(tmp).color};
   x.lineCap=x.lineJoin='round';for(const s of live?[...L,live]:L){if(s.k==='pen'||s.k==='hi'){const p=s.p;x.globalAlpha=s.k==='hi'?.32:1;x.strokeStyle=s.k==='hi'?'#f2b705':col(s.c);x.lineWidth=s.k==='hi'?16:2.4;x.beginPath();x.moveTo(p[0],p[1]);if(p.length<4)x.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length-2;i+=2)x.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);if(p.length>2)x.lineTo(p.at(-2),p.at(-1));x.stroke()}
     else{x.globalAlpha=1;x.textAlign='center';x.textBaseline='middle';const[a,b]=s.p;if(s.k==='n'){x.fillStyle=col('var(--link)');x.beginPath();x.arc(a,b,11,0,7);x.fill();x.fillStyle='#fff';x.font='700 13px Pretendard,sans-serif';x.fillText(s.t,a,b+.5)}
       else if(s.t==='··'){x.fillStyle=col('var(--link)');for(const z of[-4,4]){x.beginPath();x.arc(a+z,b,2.6,0,7);x.fill()}}

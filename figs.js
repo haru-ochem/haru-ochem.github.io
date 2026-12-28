@@ -9,7 +9,7 @@ const nameOf=t=>{const f=flatten(t);let i=NAMEX[f];if(i==null&&/^[A-Z][a-z]/.tes
 const chemMemo=new Map;
 function chemParts(t){t=chg(t);if(chemMemo.has(t))return chemMemo.get(t);const out=[];let at=0;const re=/(?<![A-Za-z\d])[([]?[A-Za-z\d][\w,'()[\]=≡#+₀-₉⁺⁻–−-]*/g;let m;
   while(m=re.exec(t)){let x=m[0],two=t.slice(m.index).match(/^[\w,'()[\]–−-]+ [\w,'()[\]–−-]+/)?.[0],hit=null;
-    for(let y of[two,x]){if(!y)continue;for(let n=0;n<3&&y;n++){const s=nameOf(y);if(s){hit=[y,s];break}const z=y.replace(/[.,'\-–−+=]$|\)$|\]$/,'');if(z===y)break;y=z}if(!hit&&/^[([]/.test(y||'')){const y2=y.slice(1).replace(/[)\]].*$/,'');}if(hit)break}
+    for(let y of[two,x]){if(!y)continue;for(let n=0;n<3&&y;n++){const s=nameOf(y);if(s){hit=[y,s];break}const z=y.replace(/[.,'\-–−+=]$|\)$|\]$/,'');if(z===y)break;y=z}if(hit)break}
     if(hit&&m.index>=at){if(m.index>at)out.push([t.slice(at,m.index),null]);out.push(hit);at=m.index+hit[0].length;re.lastIndex=at}}
   if(at<t.length)out.push([t.slice(at),null]);if(chemMemo.size>400)chemMemo.clear();chemMemo.set(t,out);return out}
 // 글 속 물질을 누르면 구조가 뜨게 함

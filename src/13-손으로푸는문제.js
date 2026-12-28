@@ -49,7 +49,7 @@ function tapUI(box,q,g){const w=q.w??={on:[]},m=h('div.mol.tap.tapq'),size=inner
 function chargeUI(box,q,g){const w=q.w??={on:{}},m=h('div.mol.tap.tapq'),size=innerHeight<700?130:innerHeight>800?210:170,draw=()=>{fig(m,q.code+'!l',g?size*.8:size,{tap:true,qs:w.on,ans:g?q.want:null});if(g)return;for(const x of m.querySelectorAll('.hit')){const f=()=>{const i=x.dataset.i,c=w.on[i]||0;w.on[i]=c===0?1:c===1?-1:0;try{navigator.vibrate?.(6)}catch{}draw();say0()};x.onclick=f;x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}};
   if(g){box.append(h('div.fig',null,m));later.push(draw);return}
   const cnt=h('p.small',{role:'status'}),say0=()=>{const n=Object.values(w.on).filter(Boolean).length,z=Object.values(w.on).reduce((a,b)=>a+b,0);cnt.textContent=n?`적은 전하 ${n}개, 모두 더하면 ${z>0?'+'+z:z<0?'−'+-z:0}`:'원자를 누르면 +, 한 번 더 누르면 −, 또 누르면 지워져요.'};say0();
-  box.append(h('div.fig',null,m),cnt,tools(btn('비우기',()=>{w.on={};draw();say0()},'alt'),btn('채점하기',()=>{const K=new Set([...Object.keys(q.want),...Object.keys(w.on)]);let bad=0,hit=0;for(const k of K){const a=q.want[k]||0,b=w.on[k]||0;if(a&&a===b)hit++;else if(a!==b)bad++}const all=Object.keys(q.want).length;q.say=bad?(hit?`${hit}곳은 맞았어요. `:'')+q.solution:'';grade({...w.on},!bad?1:hit&&bad<=1?.5:0)})));later.push(draw)}
+  box.append(h('div.fig',null,m),cnt,tools(btn('비우기',()=>{w.on={};draw();say0()},'alt'),btn('채점하기',()=>{const K=new Set([...Object.keys(q.want),...Object.keys(w.on)]);let bad=0,hit=0;for(const k of K){const a=q.want[k]||0,b=w.on[k]||0;if(a&&a===b)hit++;else if(a!==b)bad++}q.say=bad?(hit?`${hit}곳은 맞았어요. `:'')+q.solution:'';grade({...w.on},!bad?1:hit&&bad<=1?.5:0)})));later.push(draw)}
 // 시약 순서 놓기
 function orderUI(box,q,g){const w=q.w??={on:[],L:shuffle([...q.want,...q.extra])},two=h('div.ft',null,[[q.from,'출발'],[q.to,'목표']].map(([s,n])=>h('figure',null,h('figcaption',null,n),h('div.mol',{draw:['~'+s+'!',innerHeight<700?52:72]}))));box.append(two);
   const row=(L,cls)=>h('ol.slots',null,L.map((x,i)=>h('li',null,h('button'+cls(x,i),{disabled:!!g,on:()=>{w.on.splice(i,1);w.msg='';render()},'aria-label':`${i+1}번째 ${x}${g?'':', 눌러서 빼기'}`},h('em',null,String(i+1)),h('span',{rich:x})))));
@@ -96,11 +96,3 @@ function setLook2(i){const s=S,x=s.log[i];s.look=i;s.stage='look';s.q=x.q;s.q.hi
 function lookAt(i){setLook2(i);render()}
 const Look=()=>Quiz();
 // 풀이 계단: 문제 화면은 그대로 두고 아래에서 올라옴
-function walk(q,t,R){const s=S,app=$('#app');if(s.sheet){s.sheet=false;s.talk=[];askBar()}$('.sheet')?.remove();const L=R||explain(q,t);let k=0;const sh=h('section.sheet.ex',{'aria-live':'polite','aria-label':R?'문제 읽기':'한 계단씩 풀이'}),before=app.querySelector('.ask');
-  let close;const shut=()=>close();
-  const draw=d=>{const x=L[k],old=sh.childElementCount;sh.replaceChildren(h('div.grab',null,h('p.mine',null,R?x.t:`${L.length}계단 중 ${k+1}번째`),stair(L.length,k),h('button.ico',{'aria-label':R?'문제 읽기 닫기':'풀이 닫기',on:shut,html:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'})),
-      h('div.ans',null,x.p&&lay(x.p,'',richC),x.w&&h('div.wl',null,x.w.map(([t,m])=>h('button',{on:()=>say(t),'aria-label':`${t}, ${m}, 발음 듣기`},h('b',{rich:t,lang:'en'}),h('span',{rich:m})))),(x.f??=(k=>k.length?k.map(([a,b])=>[b,a]):null)(molsIn(x.p||'',2)))&&h('div.fig.row2',null,x.f.map(([m,n])=>h('figure',null,h('div.mol',{class:'mol'}),h('figcaption',{rich:n}))))),
-      h('div.nav.exn',null,k>0&&btn('이전',()=>{k--;draw(-1)},'alt'),btn(k<L.length-1?'다음 계단':R?'이제 풀어 보기':'이해했어요',()=>{if(k<L.length-1){k++;draw(1)}else shut()})));
-    sh.querySelectorAll('.mol').forEach((e,i)=>fig(e,(t===1&&!/[~+@]/.test(x.f[i][0][0])&&!x.f[i][0].includes('!')?'~':'')+x.f[i][0],innerHeight<700?64:88,{big:true}));
-    mo(sh.querySelector('.ans'),[{transform:`translateX(${d*24}px)`,opacity:0},{transform:'none',opacity:1}])};
-  if(before)before.before(sh);else app.append(sh);draw(0);close=sheetFeel(sh,()=>{sh.remove();fit()})}

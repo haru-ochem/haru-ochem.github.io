@@ -68,7 +68,7 @@ async function connect(){
     }else if(d&&d.rev>G.rev&&!DEV&&(S||dirty||pumping)){const m=G;G=d;joinRec(m,1);nmRen()}else if(d&&d.rev>G.rev&&!DEV){G=d;mig10();if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()}
   },off)}
 // 예전에 담긴 낱말과 틀린 문제의 번역을 지금 표기로 맞춤
-function tidy(){for(const m of[...G.miss])if(m.q?.nm!=null&&m.q.name){const w=m.q.name+'|'+(m.q.type==='name'?2:1);G.miss.splice(G.miss.indexOf(m),1);(G.nr??={})[w]??=[m.box?1:0,m.due]}for(const w of G.words){const g=GLOSS.find(g=>g.en.toLowerCase()===w.en.toLowerCase());if(g)w.ko=g.ko}for(const m of G.miss){const b=BANK[m.topic]?.concat(APP[m.topic]).find(q=>q.question===m.q?.question);if(b)m.q=mix(clone(b))}}
+function tidy(){for(const m of[...G.miss])if(m.q?.nm!=null&&m.q.name){const w=m.q.name+'|'+(m.q.type==='name'?2:1);G.miss.splice(G.miss.indexOf(m),1);(G.nr??={})[w]??=[m.box?1:0,m.due]}for(const w of G.words){const g=GLK.get(w.en.toLowerCase());if(g)w.ko=g.ko}for(const m of G.miss){const b=BANK[m.topic]?.concat(APP[m.topic]).find(q=>q.question===m.q?.question);if(b)m.q=mix(clone(b))}}
 const NOTE={slow:'기록을 불러오지 못하고 있어요. 공부한 것은 이 기기에 두었다가 연결되면 합쳐요.',off:'이 화면에서는 저장할 수 없어요. Claude 앱에 로그인해서 열어 주세요.',fail:'인터넷에 저장하지 못해 이 기기에 남겨 두었어요. 다음 문제를 풀 때 다시 저장해요.'};if(window.OWN)Object.assign(NOTE,{fail:'이 폰에 저장하지 못했어요. 폰의 저장 공간을 비우고, 나 화면의 기록과 앱에서 파일로 남겨 두세요.',off:NOTE.slow});
 function notice(){const n=$('#note');n.textContent=NOTE[store]||'';n.hidden=!NOTE[store];fit()}
 // 화면을 보며 공부한 시간만 셈. 1분 넘게 만지지 않으면 멈춤

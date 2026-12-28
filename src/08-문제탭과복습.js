@@ -69,7 +69,7 @@ const bkRef=(b,v)=>{if(!b)return'';if(b[0]==='§')return`전공책 ${b.slice(1)}
 // 변형 하나의 바탕 문제: 유형의 것, 또는 그 차례 번호에 따로 적힌 것
 const vsOf=(k,i)=>{const x=VSR[k];if(!Array.isArray(x))return x||'';for(const b in x[1])if(x[1][b].split(',').some(p=>{const[a,z=a]=p.split('-');return i>=+a&&i<=+z}))return b;return x[0]},vsNo=k=>{const x=VSR[k];return Array.isArray(x)?x[0]:x||''},vsLike=(k,b)=>{const n=b?.match(/^\d+-\d+/)?.[0],x=VSR[k];return n&&(Array.isArray(x)?x[0]===n||n in x[1]:x===n)?1:0};
 const bkNo=b=>{const m=/^(\d+)-(\d+)([a-z]?)/.exec(b)||[];return[+m[2]||0,m[3]||'']};
-const bkV=ch=>(VCH[ch]||[]).reduce((a,k)=>a+VF[k][3],0),bkVn=ch=>(VCH[ch]||[]).reduce((a,k)=>a+vNum(k),0),bkSum=()=>bkAll()+Object.keys(VCH).reduce((a,c)=>a+bkV(c),0),bkOn=ch=>bkKeys(ch).some(t=>learned(t)||LES[t].some((_,i)=>lesDone(t,i)));
+const bkOn=ch=>bkKeys(ch).some(t=>learned(t)||LES[t].some((_,i)=>lesDone(t,i)));
 // m: 0 문제와 변형을 섞어서, 1 전공책 문제만, 2 변형만
 async function bookCh(ch,m=0){dir=1;const v=V,ts=bkKeys(ch).filter(t=>learned(t)||LES[t].some((_,i)=>lesDone(t,i)));if(!ts.length)return;
   const err=x=>{v.qErr=x;if(V===v&&!S)render()},FA=(VCH[ch]||[]).filter(k=>famOpen(k));let L=[];const Q=[],used=new Set;

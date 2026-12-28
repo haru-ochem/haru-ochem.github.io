@@ -34,28 +34,37 @@ H=H.replace('<meta name="robots"','<meta http-equiv="Content-Security-Policy" co
 # 이제 쓰지 않는 옛 파일 치우기
 for f in os.listdir(o):
     if f.endswith('.js') and f not in js+['own.js','seed.js','sw.js']: os.remove(o+f);print('지움',f)
+# 이사 주소 바꾸기는 내용 표식을 만들기 전에 해야 함
+for f in ['index.html']+js:
+    t=open(o+f,encoding='utf-8').read();n=t.replace('uosmk.github.io/ochem/','haru-ochem.github.io/')
+    if n!=t: open(o+f,'w',encoding='utf-8').write(n);print('옛 주소를 새 주소로 바꿈:',f)
+M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#ffffff',theme_color='#fbfcfe',categories=['education'],prefer_related_applications=False,related_applications=[dict(platform='webapp',url='https://haru-ochem.github.io/manifest.webmanifest')],screenshots=[dict(src=f'shot{i}.png',sizes='780x1688',type='image/png',form_factor='narrow',label=l) for i,l in((1,'원자 하나부터 전공책 문제까지'),(2,'개념 하나를 그림으로 배우기'),(3,'분자를 돌려 보며 풀기'))],shortcuts=[dict(name=n,url='./?go='+k,icons=[dict(src='icon-192.png',sizes='192x192',type='image/png')]) for n,k in(('이어서 배우기','next'),('오늘의 복습','rev'))]);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
+HX={f:hashlib.sha256(open(o+('index.html' if f=='./' else f),'rb').read()).hexdigest()[:16] for f in F+[f for x in D.values() for f in x[1]]}
 open(o+'sw.js','w').write(f"""// 앱 전체를 폰에 담아 두어 인터넷이 없어도 열리게 함. build.py가 만드는 파일
 const N='ochem-v{v}',F={json.dumps(F)};
 // 자료 묶음마다 이름에 내용 표식을 붙여, 바뀌지 않은 묶음은 다시 받지 않음
 const D={json.dumps(D)},KEEP=[N,'ochem-meta',...Object.values(D).map(x=>x[0])];
+// 파일마다 내용 표식(SHA-256 앞 16자). 폰에 있는 옛 파일과 같으면 받지 않고 그대로 옮겨 씀
+const H={json.dumps(HX)};
+const same=async(r,f)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer()))].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')===H[f];
+const have=async(f,L)=>{{for(const n of L){{const r=await(await caches.open(n)).match(f);if(r&&await same(r,f))return r}}}};
 // 앱 본체는 앞 버전 하나를 남겨 둠. 새 버전이 첫 화면을 못 띄우면 그것으로 돌아감
-const vn=x=>+(/^ochem-v([0-9]+)$/.exec(x)||[])[1]||0,old1=async()=>(await caches.keys()).filter(x=>vn(x)&&x!==N).sort((a,b)=>vn(b)-vn(a))[0];let USE=null;
+const vn=x=>+(/^ochem-v([0-9]+)$/.exec(x)||[])[1]||0,apps=async()=>(await caches.keys()).filter(vn).sort((a,b)=>vn(b)-vn(a)),old1=async()=>(await apps()).filter(x=>vn(x)<vn(N))[0];let USE=null;
 const main=async()=>{{if(USE)return USE;const r=await(await caches.open('ochem-meta')).match('/bad'),p=r&&await r.text()===N&&await old1();return USE=p||N}};
-addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys(),old1()]).then(async([k,p])=>{{await Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)&&x!==p).map(x=>caches.delete(x)));return[k,p]}}).then(async([,p])=>{{await clients.claim();
+// 새로 받은 것은 이 버전의 파일이 맞는지 표식으로 확인. 하나라도 어긋나면 앞 버전을 그대로 쓰고 다음에 다시 받음
+const get1=async f=>{{const r=await fetch(new Request(f,{{cache:'reload'}}));if(!r.ok||!await same(r,f))throw Error('받지 못함 '+f);return r}};
+addEventListener('install',e=>e.waitUntil((async()=>{{const L=await apps(),c=await caches.open(N);await Promise.all(F.map(async f=>c.put(f,await have(f,L)||await get1(f))));await skipWaiting()}})()));
+// 옛 자료 묶음은 새 묶음을 다 채운 뒤에 fill이 지움
+const kin=async k=>(await caches.keys()).filter(x=>x.startsWith('ochem'+k+'-')&&x!==D[k][0]);
+addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys(),old1()]).then(async([k,p])=>{{await Promise.all(k.filter(x=>x.startsWith('ochem')&&!KEEP.includes(x)&&x!==p&&!Object.keys(D).some(d=>x.startsWith('ochem'+d+'-'))).map(x=>caches.delete(x)));return[k,p]}}).then(async([,p])=>{{await clients.claim();
   // 버전 40까지는 켜 둔 화면이 옛것으로 남을 수 있어, 한 번은 여기서 새 버전으로 다시 엶
   if(p&&vn(p)<41)for(const c of await clients.matchAll({{type:'window'}}))c.navigate(c.url).catch(()=>{{}})}})));
 // 자료는 앱을 연 뒤 뒤에서 조용히 받아 둠. 실패해도 앱은 그대로 쓸 수 있고, 다음에 이어서 받음
-const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n);for(const f of L)if(!await c.match(f))await c.add(new Request(f,{{cache:'reload'}}))}}}};let filling;
+const fill=async K=>{{for(const k of K){{const[n,L]=D[k],c=await caches.open(n),O=await kin(k);for(const f of L)if(!await c.match(f))await c.put(f,await have(f,O)||await get1(f));for(const x of O)await caches.delete(x)}}}};let filling;
 addEventListener('message',e=>{{if(e.data==='bad'){{USE=null;return e.waitUntil(caches.open('ochem-meta').then(c=>c.put('/bad',new Response(N))))}}const K=e.data==='all'?['qb','pp','vb','s3']:e.data==='qb'?['qb']:null;if(K)e.waitUntil(filling=(filling||Promise.resolve()).then(()=>fill(K)).catch(()=>{{}}))}});
 // 앱이 꺼져 있을 때 폰이 하루에 한두 번 깨워 줌. 새 버전이면 알림 하나를 띄움
 addEventListener('periodicsync',e=>{{if(e.tag!=='ver')return;e.waitUntil((async()=>{{const n=+(await(await fetch('version.json?t='+Date.now(),{{cache:'no-store'}})).json()).v,c=await caches.open('ochem-meta'),o=await c.match('/told'),t=o?+await o.text():0;if(!(n>{v})||n<=t)return;await registration.showNotification('유기화학 새 버전이 나왔어요',{{body:'눌러서 열면 바로 업데이트돼요.',icon:'icon-192.png',tag:'ver'}});await c.put('/told',new Response(String(n)));registration.update()}})().catch(()=>{{}}))}});
 addEventListener('notificationclick',e=>{{e.notification.close();e.waitUntil(clients.matchAll({{type:'window'}}).then(L=>L[0]?L[0].focus():clients.openWindow('./')))}});
 addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('version.json')||u.pathname.includes('/orgo-v7/'))return;const d=u.pathname.match(/\\/(qb|vb|s3|pp)\\/\\d+\\.js$/)?.[1];
-  e.respondWith((d?Promise.resolve(D[d][0]):main()).then(n=>caches.open(n)).then(async c=>{{const r=await c.match(e.request.mode==='navigate'&&/^\\/(index\\.html)?$/.test(u.pathname)?'./':e.request,{{ignoreSearch:true}});if(r)return r;const n=await fetch(e.request);if(d&&n.ok)c.put(e.request,n.clone());return n}}))}});
+  e.respondWith((d?Promise.resolve(D[d][0]):main()).then(n=>caches.open(n)).then(async c=>{{const r=await c.match(e.request.mode==='navigate'&&/^\\/(index\\.html)?$/.test(u.pathname)?'./':e.request,{{ignoreSearch:true}});if(r)return r;const f=u.pathname.slice(1);if(d){{const z=await have(f,await kin(d));if(z){{c.put(f,z.clone());return z}}}}const n=await fetch(e.request).catch(async x=>{{for(const o of d?await kin(d):[]){{const z=await(await caches.open(o)).match(f);if(z)return z}}throw x}});if(d&&n.ok&&await same(n,f))c.put(f,n.clone());return n}}))}});
 """)
-M=json.load(open(o+'manifest.webmanifest'));M.update(description='유기화학을 처음부터, 하루 20분씩',background_color='#ffffff',theme_color='#fbfcfe',categories=['education'],prefer_related_applications=False,related_applications=[dict(platform='webapp',url='https://haru-ochem.github.io/manifest.webmanifest')],screenshots=[dict(src=f'shot{i}.png',sizes='780x1688',type='image/png',form_factor='narrow',label=l) for i,l in((1,'원자 하나부터 전공책 문제까지'),(2,'개념 하나를 그림으로 배우기'),(3,'분자를 돌려 보며 풀기'))],shortcuts=[dict(name=n,url='./?go='+k,icons=[dict(src='icon-192.png',sizes='192x192',type='image/png')]) for n,k in(('이어서 배우기','next'),('오늘의 복습','rev'))]);open(o+'version.json','w').write('{"v":'+v+'}\n');json.dump(M,open(o+'manifest.webmanifest','w'),ensure_ascii=False)
-# 2026-12-23 이사: 원본 폴더에 옛 주소가 남아 있어도 나가는 파일은 늘 새 주소로 (자산 앱과 주소를 나눔)
-for f in ['index.html']+js:
-    t=open(o+f,encoding='utf-8').read();n=t.replace('uosmk.github.io/ochem/','haru-ochem.github.io/')
-    if n!=t: open(o+f,'w',encoding='utf-8').write(n);print('옛 주소를 새 주소로 바꿈:',f)

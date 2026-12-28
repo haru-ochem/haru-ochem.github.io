@@ -23,6 +23,7 @@ WIDE=.3px python3 tools/v51.py 360 640 || fail "종이 없이 세기"
 WIDE=.3px python3 tools/v53.py 360 640 || fail "풀이의 자료와 세는 도구"
 python3 tools/v38/ins.py || fail "설치 화면"
 [ -n "$CI" ] || xvfb-run -a python3 tools/v39/start.py || fail "시작과 업데이트 알림"
+python3 tools/v54.py || fail "바뀐 파일만 받는 업데이트"
 python3 tools/v38/back.py || fail "고장 난 버전에서 되돌아가기"
 [ "$1" = full ] && { python3 tools/v47.py 390 844 || fail "수업의 모든 쪽"; python3 tools/v47x.py 360 640 || fail "예시 하나 더"; for s in "360 640" "390 844"; do python3 tools/v15/rx.py $s | grep -q "어긋남 \[0" || fail "반응식 $s"; done; python3 tools/v38/new.py 390 844 || fail "새 문제"; python3 tools/v37/share.py || fail "공유"; python3 tools/v38/syn.py || fail "합성"; python3 tools/v28/flow.py || fail "틀린 것 흐름"; python3 tools/v33/up.py || fail "먼저 배우기"; python3 tools/v15/act.py || fail "손 문제"; python3 tools/v15/site.py || fail "사이트"; }
 echo "모두 통과 (버전 $v)"

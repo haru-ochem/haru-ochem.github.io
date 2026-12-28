@@ -1,7 +1,7 @@
 'use strict';
 // ───────── 설명 그림: 전자껍질, orbital, 에너지, 눈금, 거울상, 스펙트럼 ─────────
 // 이름표 '@종류:값' 하나로 그림 하나를 그림. 색은 화면 색을 따라가서 어두운 화면에서도 보임
-const PT={A:'var(--link)',B:'var(--o)',C:'var(--ok)',D:'var(--x)'},svgEl=(w,h,body,label)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.setAttribute('role','img');v.setAttribute('aria-label',label);v.dataset.wide='1';v.innerHTML=body;return v};
+const svgEl=(w,h,body,label)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.setAttribute('role','img');v.setAttribute('aria-label',label);v.dataset.wide='1';v.innerHTML=body;return v};
 const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.z||13}" font-weight="${o.w||600}" fill="${o.c||'currentColor'}"${o.o?` opacity="${o.o}"`:''}>${subs(s)}</text>`;
 // 글자 속 숫자를 아래로 내림: CH3 → CH₃
 const subs=s=>String(s).replace(/\bsp([23])\b/g,(m,d)=>'sp'+(d==='2'?'²':'³')).replace(/(?<=[A-Za-z)\]])\d+(?![\d.]*%)/g,m=>[...m].map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('')).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -16,7 +16,7 @@ const lobe=(x,y,a,len,wd,c,op=.75)=>{const g='g'+(++gid),d=a*180/Math.PI;return`
 const OA='#5b74d6',OB='#d6705b';
 const PICS={
 // 원자의 전자껍질. 원자가 전자를 진하게
-shell(k){const L=ZN[k],n=L.length,R=[26,46,66].slice(0,n),W=n>2?160:n>1?124:88,c=W/2,l=[];let h='';R.forEach((r,i)=>{const o=i===n-1;h+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${o?'var(--link)':'var(--edge)'}" stroke-width="${o?1.8:1.2}" opacity="${o?1:.6}"/>`;const m=L[i];for(let j=0;j<m;j++){const a=m<=2?-Math.PI/2+j*Math.PI:-Math.PI/2+Math.floor(j%4)*Math.PI/2+(j>=4?.16:m>4&&j%4<m-4?-.16:0);h+=`<circle cx="${(c+r*Math.cos(a)).toFixed(1)}" cy="${(c+r*Math.sin(a)).toFixed(1)}" r="${o?5:3.6}" fill="${o?'var(--link)':'var(--edge)'}"/>`}});return svgEl(W,W,h+ball(c,c,14,ACOL[k]||'#666',k),`${k}의 전자껍질, 원자가 전자 ${L.at(-1)}개`)},
+shell(k){const L=ZN[k],n=L.length,R=[26,46,66].slice(0,n),W=n>2?160:n>1?124:88,c=W/2;let h='';R.forEach((r,i)=>{const o=i===n-1;h+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${o?'var(--link)':'var(--edge)'}" stroke-width="${o?1.8:1.2}" opacity="${o?1:.6}"/>`;const m=L[i];for(let j=0;j<m;j++){const a=m<=2?-Math.PI/2+j*Math.PI:-Math.PI/2+Math.floor(j%4)*Math.PI/2+(j>=4?.16:m>4&&j%4<m-4?-.16:0);h+=`<circle cx="${(c+r*Math.cos(a)).toFixed(1)}" cy="${(c+r*Math.sin(a)).toFixed(1)}" r="${o?5:3.6}" fill="${o?'var(--link)':'var(--edge)'}"/>`}});return svgEl(W,W,h+ball(c,c,14,ACOL[k]||'#666',k),`${k}의 전자껍질, 원자가 전자 ${L.at(-1)}개`)},
 // 전자 하나씩 내놓아 함께 쓰기
 share(k){const[a,b]=k.split(',');return svgEl(230,116,`<circle cx="86" cy="52" r="42" fill="${OA}" fill-opacity=".16" stroke="${OA}" stroke-width="1.6"/><circle cx="144" cy="52" r="42" fill="${OB}" fill-opacity=".16" stroke="${OB}" stroke-width="1.6"/>`+ball(72,52,15,ACOL[a],a)+ball(158,52,15,ACOL[b],b)+`<circle cx="115" cy="42" r="5" fill="${OA}"/><circle cx="115" cy="62" r="5" fill="${OB}"/>`+tx(115,112,'함께 쓰는 전자 2개',{z:12,c:'var(--link)'}),`${a}와 ${b}가 전자 두 개를 함께 쓰는 그림`)},
 // 전자를 넘겨 이온이 되기

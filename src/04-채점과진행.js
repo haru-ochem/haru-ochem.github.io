@@ -1,12 +1,11 @@
 // ───────── 공부 흐름 ─────────
 const fresh=(mode,o)=>({mode,stage:'quiz',seen:[],i:0,queue:[],res:[],log:[],talk:[],...o});
-function review(){dir=1;const q=shuffle(dueNow()).map(m=>({topic:m.topic,miss:m}));if(!q.length)return;S=fresh('review',{title:'틀린 문제',kind:'drill',from2:'home',queue:q});load()}
 // 주간 복습: 틀린 것, 이번 주에 배운 개념, 지난 단원, 낱말
 const weekly=(n=weekDue()??0)=>gate('w'+week(n)[0],'주간 복습',()=>newWeek(n));
 function newWeek(n){dir=1;const w=weekSum(n),ts=w.ts.length?w.ts:[Math.max(0,Math.min(nowCh(),LAST))],old=T.map((_,t)=>t).filter(t=>learned(t)&&!ts.includes(t)),D=week(n),Q=[];
   for(const m of[...G.miss].sort((a,b)=>(ts.includes(b.topic)-ts.includes(a.topic))||a.box-b.box).slice(0,4))Q.push({topic:m.topic,miss:m});
   const own=shuffle(ts.flatMap(t=>LES[t].flatMap((L,i)=>lesDone(t,i)||!w.ts.length&&i===0?(L.q||[]).map(q=>[t,L.c,q]):[]))).slice(0,old.length?5:6);for(const[t,c,q]of own)Q.push({topic:t,q:mix(ownQ(c,q))});if(old.length){const t=pick(old),L=pick(LES[t].filter(L=>L.q));if(L)Q.push({topic:t,q:mix(ownQ(L.c,pick(L.q)))});for(const t of shuffle([...old]).slice(0,Math.max(0,6-Q.length))){const L=pick(LES[t].filter(L=>L.q));Q.push({topic:t,q:mix(ownQ(L.c,pick(L.q)))})}}
-  const bag=[...w.words.map(x=>({...GLOSS.find(g=>g.en.toLowerCase()===x.en.toLowerCase()),...x})),...shuffle(GLOSS.filter(g=>ts.includes(g.t)&&open1(g)))].filter((x,i,a)=>a.findIndex(y=>y.en.toLowerCase()===x.en.toLowerCase())===i);for(const x of bag.slice(0,3))Q.push({topic:x.t??ts[0],word:x});
+  const bag=[...w.words.map(x=>({...GLK.get(x.en.toLowerCase()),...x})),...shuffle(GLOSS.filter(g=>ts.includes(g.t)&&open1(g)))].filter((x,i,a)=>a.findIndex(y=>y.en.toLowerCase()===x.en.toLowerCase())===i);for(const x of bag.slice(0,3))Q.push({topic:x.t??ts[0],word:x});
   S=fresh('week',{title:n<0?'지난주 복습':'주간 복습',stage:'recap',page:0,w,mon:D[0],D,queue:Q});render()}
 const EX={mid:{title:'중간 모의시험',of:()=>G.plan?.mid||[0,1,2,3,4,5,6,7],n:10,step:2},fin:{title:'기말 모의시험',of:()=>G.plan?.fin||[...Array(Math.min(N,Math.max(16,G.topic))).keys()],n:10,step:2},mon:{title:'누적 시험',of:()=>{const a=T.map((_,t)=>t).filter(learned);return a.length?a:[0]},n:15,step:1},unit:{title:'단원 시험',of:()=>[S?.ct||0],n:8,step:2}};
 const exam=k=>gate(k,EX[k].title,()=>newExam(k));

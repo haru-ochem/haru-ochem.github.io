@@ -35,7 +35,7 @@ function nextV(s,g){const p=s.vp,q0=s.log.at(-1)?.q,un=p.P.filter(x=>!p.used.has
   if(g){p.up=g.ok?Math.max(0,p.up)+1:-1;if(p.up>=2&&p.lv<5){p.lv++;p.up=0}else if(!g.ok&&p.lv>1)p.lv--;if(!g.ok&&q0?.vk&&!s.slot.ag){const M=A.filter(x=>x[0]===q0.vk&&x[2]<=q0.step+1);if(M.length){L=M;ag=1}}}
   const sc=x=>Math.abs(x[2]-(ag?q0.step:p.lv))*8+(ag?0:(p.last.includes(x[0])?14:0)+(p.ct[x[0]]||0)*4)+(vSeen(x[0]).has(String(x[1]))?5:0)+(p.last.t===tp(x[0],x[1])?7:0)+Math.random()*4,o=L.map(x=>[x,sc(x)]).sort((a,b)=>a[1]-b[1])[0][0],[k,i]=o;
   p.used.add(k+'.'+i);p.ct[k]=(p.ct[k]||0)+1;const t=tp(k,i);p.last=[k,p.last[0]].filter(Boolean);p.last.t=t;return{...toV(k,i,vTop(k,s.vf.u)),ag}}
-const famRun=(k,t)=>vGo({...VF0,u:t==null?null:'t'+t,F:[k]},VF[k][0]),varMix=t=>vGo({...VF0,u:t==null?null:'t'+t},'변형 섞어 풀기');
+const varMix=t=>vGo({...VF0,u:t==null?null:'t'+t},'변형 섞어 풀기');
 const vDone=F=>F.filter(k=>vRun(k)>=3).length;
 const vSet=o=>{G.vf={...vfNow(),...o};save();dir=0;render()};
 function vPickU(){const f=vfNow(),row=(u,b,r,on=1)=>h('button.item'+(f.u===u?'.now':''),{'aria-pressed':String(f.u===u),on:()=>{shut();vSet({u,F:null})}},h('span',null,h('b.cut',{rich:b})),h('span.small.nw',null,r)),n=u=>vIn(u).length+'유형',box=h('div.list.vpk'),

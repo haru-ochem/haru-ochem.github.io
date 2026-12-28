@@ -4,7 +4,7 @@ function Recap(){const s=S,w=s.w,mx=Math.max(1,...w.days),pc=w.n?Math.round(w.ok
     h('div.week',{role:'img','aria-label':'요일별 푼 문제 수 '+w.days.join(', ')},w.days.map((q,i)=>h('div',null,h('span',null,q||''),h('i'+(q?'.d':''),{css:`height:${q?16+Math.round(72*q/mx):8}px`}),h('em',null,'월화수목금토일'[i])))),
     w.wrong.length>0&&[h('div.sech',null,h('h2',null,'가장 헷갈린 것')),h('ul.sum',null,w.wrong.slice(0,innerHeight<700?1:2).map(x=>h('li',{rich:x.why})))],p0&&h('p.small',null,`지난 복습은 ${p0.n}문제 중 ${p0.ok}개였어요.`),h('div.nav',null,btn(`${s.queue.length}문제 풀기`,()=>{dir=1;s.stage='quiz';load()})))}
 function toCard(i){const s=S,t=s.qt??s.topic;if(!C[t][i])i=0;s.back=s.stage;s.cT=t;s.card=i;s.step=0;s.stage='concept';dir=-1;render()}
-function Talk(){const s=S,t=s.topic??s.qt,box=h('section.pad.grow',{'aria-live':'polite'});
+function Talk(){const s=S,box=h('section.pad.grow',{'aria-live':'polite'});
   if(s.kind2==='peek'){const c=C[s.qt][s.peek]||C[s.qt][0];box.append(h('div.head',null,h('p.en',{rich:c.e}),h('h1.h',{rich:c.h})),lay(c.p||c.s[0].p));if(c.r)box.append(h('dl',null,c.r.map(([a,b])=>h('div',null,h('dt',{rich:a}),h('dd',{rich:b})))));if(c.m)box.append(h('div.fig.row2',null,c.m.map(([m,n])=>h('figure',null,h('div.mol',{mol:[m,88]}),h('figcaption',{rich:n})))));box.append(h('div.nav',null,btn('문제로 돌아가기',leave)));return box}
   if(s.kind2==='deep'){const a=s.deep[s.deepKey],x=a[s.lv];box.append(h('div.segw.solo',null,segs(4,s.lv+1)),h('div.head',null,h('p.en',null,`${s.lv+1}단계`),h('h1.h',null,DEEP[s.lv])));
     if(s.busy&&!x)box.append(wait('한 단계 더 깊이 준비하고 있어요'));else if(x){box.append(lay(x.a,'',richC));if(x.s)box.append(h('div.mol',{mol:[x.s,96]}));if(x.p)box.append(h('p.small',null,`교재 ${x.p}쪽`))}

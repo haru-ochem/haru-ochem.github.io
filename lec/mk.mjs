@@ -49,7 +49,7 @@ const ORD=[];
 for(let t=0;t<T.length;t++){for(const i in LECR[t]||{})C[t][i].st=LECR[t][i].st;const n0=C[t].length,o=Array.from({length:n0},(_,i)=>i);let at=null;(LEC[t]||[]).forEach(({af,...c})=>{const i=C[t].push(c)-1;if(af!=null)at=af<0?-1:o.indexOf(af);else if(at==null)at=o.length-1;o.splice(at+1,0,i);at++});ORD.push(o)}
 for(const k in LECC)COURSE[k]={...(COURSE[k]||{}),...LECC[k]};
 {const o={};for(const k of['w','s','n','r'])if(COURSE[k])o[k]=COURSE[k];for(const k in COURSE)delete COURSE[k];Object.assign(COURSE,o)}
-for(const[en,ko,t,c]of ${JSON.stringify(GL.map(([a,b,t,c])=>[a,b,t,c?.at!=null?-2-c.at:T[t].add.indexOf(c)]))}){if(!GLOSS.some(g=>g.en.toLowerCase()===en.toLowerCase()))GLOSS.push({en,ko,t,c:c<-1?-2-c:c<0?0:C[t].length-(LEC[t].length-c)})}
+for(const[en,ko,t,c]of ${JSON.stringify(GL.map(([a,b,t,c])=>[a,b,t,c?.at!=null?-2-c.at:T[t].add.indexOf(c)]))}){glAdd({en,ko,t,c:c<-1?-2-c:c<0?0:C[t].length-(LEC[t].length-c)})}
 // 글만 있던 쪽에 붙이는 그림과 표
 for(const[t,c,k,w,o]of ${JSON.stringify(PX)}){const x=C[t]?.[c],p=(x?.st||x?.s)?.[k];if(p&&!p.f&&!p.X&&!p.t&&!p.F&&!p.r&&!p.A&&!p.ask)p[w]=o}
 {const L=${JSON.stringify(LX)};for(const k in L)if(!WORD[k])WORD[k]=L[k]}
